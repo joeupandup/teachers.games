@@ -1,0 +1,7613 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:cbg:contract:lesson:1.3",
+ "title": "Lesson (cbg-lesson/1), Lessons contract v1.3",
+ "description": "Lesson records, Playlists, the standard index, voice packs and board-to-game messages for Lessons Contract v1.3. The Integration Contract v1.4 owns publishing, shelves, public calls, seals and codes. The document and channel rules apply in addition to these shapes.",
+ "$comment": "The Lessons Contract v1.3 \u00a72.1 defines the strict I-JSON parse and consumer procedure, including duplicate keys, non-finite numbers, surrogates, size bounds and NFC. Its checker and channel rules also apply. The Integration Contract v1.4 owns lesson seals and code delivery. The original v1.2 schema and fixtures remain intact.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "format_revision",
+  "title",
+  "taught_in",
+  "meanings_in",
+  "groups",
+  "cards",
+  "sentences",
+  "questions"
+ ],
+ "properties": {
+  "format": {
+   "const": "cbg-lesson/1"
+  },
+  "format_revision": {
+   "description": "The initial lesson record format revision is 0. Raise it for additive record fields under Lessons Contract v1.3 \u00a716.7.",
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 999
+  },
+  "requires": {
+   "description": "Features a consumer must understand to play this lesson correctly. Any field that changes what counts as right, what may be spoken or what must be shown is listed here. v1.1 defines none.",
+   "type": "array",
+   "maxItems": 16,
+   "uniqueItems": true,
+   "items": {
+    "type": "string",
+    "pattern": "^[a-z][a-z0-9-]{1,31}(?![\\s\\S])"
+   }
+  },
+  "ready": {
+   "$ref": "#/$defs/readyId"
+  },
+  "title": {
+   "type": "string",
+   "$ref": "#/$defs/lessonText",
+   "minLength": 1,
+   "maxLength": 120
+  },
+  "emoji": {
+   "description": "The lesson's label picture. Ready-made lessons only.",
+   "$ref": "#/$defs/emoji"
+  },
+  "taught_in": {
+   "description": "The language pupils learn; every word, sentence, question and statement is in it.",
+   "$ref": "#/$defs/lang"
+  },
+  "meanings_in": {
+   "description": "The language of the cards' meanings, or \"\" for none.",
+   "$ref": "#/$defs/langOrNone"
+  },
+  "groups": {
+   "description": "Topic names in teaching order (WORDS: <topic>). Every non-empty group used below is listed here.",
+   "type": "array",
+   "maxItems": 20,
+   "uniqueItems": true,
+   "items": {
+    "type": "string",
+    "$ref": "#/$defs/lessonText",
+    "minLength": 1,
+    "maxLength": 60
+   }
+  },
+  "sort_by_topic": {
+   "description": "true: the WORDS topics are real categories pupils can sort by (Land / Sea / Air), not lesson names. Only then do sorting games and topic true-or-false use them.",
+   "type": "boolean"
+  },
+  "read_aloud": {
+   "description": "Voice for the kept sections; a missing key means true. false: never read that kind aloud (letters and sounds, a/an sets).",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "words": {
+     "type": "boolean"
+    },
+    "sentences": {
+     "type": "boolean"
+    },
+    "questions": {
+     "type": "boolean"
+    }
+   }
+  },
+  "cards": {
+   "description": "WORDS.",
+   "type": "array",
+   "maxItems": 200,
+   "items": {
+    "$ref": "#/$defs/card"
+   }
+  },
+  "sentences": {
+   "description": "SENTENCES: plain sentences and sentences with one ___ gap.",
+   "type": "array",
+   "maxItems": 100,
+   "items": {
+    "$ref": "#/$defs/sentence"
+   }
+  },
+  "questions": {
+   "description": "QUESTIONS.",
+   "type": "array",
+   "maxItems": 60,
+   "items": {
+    "$ref": "#/$defs/question"
+   }
+  },
+  "true_false": {
+   "type": "array",
+   "maxItems": 10,
+   "items": {
+    "$ref": "#/$defs/tfSet"
+   }
+  },
+  "pairs": {
+   "type": "array",
+   "maxItems": 10,
+   "items": {
+    "$ref": "#/$defs/pairSet"
+   }
+  },
+  "sorts": {
+   "type": "array",
+   "maxItems": 10,
+   "items": {
+    "$ref": "#/$defs/sortSet"
+   }
+  },
+  "orders": {
+   "type": "array",
+   "maxItems": 10,
+   "items": {
+    "$ref": "#/$defs/orderSet"
+   }
+  },
+  "values": {
+   "type": "array",
+   "maxItems": 5,
+   "items": {
+    "$ref": "#/$defs/valueSet"
+   }
+  },
+  "opinions": {
+   "type": "array",
+   "maxItems": 5,
+   "items": {
+    "$ref": "#/$defs/opinionSet"
+   }
+  },
+  "stories": {
+   "type": "array",
+   "maxItems": 5,
+   "items": {
+    "$ref": "#/$defs/story"
+   }
+  },
+  "magnets": {
+   "type": "array",
+   "maxItems": 5,
+   "items": {
+    "$ref": "#/$defs/magnetSet"
+   }
+  },
+  "prompts": {
+   "description": "PROMPTS: speaking questions and talk prompts. At most 10 sets and 200 items in all: a set holds at most 60 items, and with 4 or more sets at most 200 divided by the number of sets (4: 50, 5: 40, 6: 33, 7: 28, 8: 25, 9: 22, 10: 20).",
+   "type": "array",
+   "maxItems": 10,
+   "items": {
+    "$ref": "#/$defs/promptSet"
+   },
+   "allOf": [
+    {
+     "if": {
+      "type": "array",
+      "minItems": 4
+     },
+     "then": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "items": {
+         "type": "array",
+         "maxItems": 50
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "array",
+      "minItems": 5
+     },
+     "then": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "items": {
+         "type": "array",
+         "maxItems": 40
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "array",
+      "minItems": 6
+     },
+     "then": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "items": {
+         "type": "array",
+         "maxItems": 33
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "array",
+      "minItems": 7
+     },
+     "then": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "items": {
+         "type": "array",
+         "maxItems": 28
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "array",
+      "minItems": 8
+     },
+     "then": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "items": {
+         "type": "array",
+         "maxItems": 25
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "array",
+      "minItems": 9
+     },
+     "then": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "items": {
+         "type": "array",
+         "maxItems": 22
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "array",
+      "minItems": 10
+     },
+     "then": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "items": {
+         "type": "array",
+         "maxItems": 20
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "diagrams": {
+   "description": "DIAGRAM: ready-made lessons only.",
+   "type": "array",
+   "maxItems": 4,
+   "items": {
+    "$ref": "#/$defs/diagram"
+   }
+  },
+  "meta": {
+   "$ref": "#/$defs/meta"
+  },
+  "share": {
+   "$ref": "#/$defs/share"
+  },
+  "seal": {
+   "$ref": "#/$defs/seal"
+  }
+ },
+ "anyOf": [
+  {
+   "type": "object",
+   "properties": {
+    "cards": {
+     "type": "array",
+     "minItems": 1
+    }
+   }
+  },
+  {
+   "type": "object",
+   "properties": {
+    "sentences": {
+     "type": "array",
+     "minItems": 1
+    }
+   }
+  },
+  {
+   "type": "object",
+   "properties": {
+    "questions": {
+     "type": "array",
+     "minItems": 1
+    }
+   }
+  },
+  {
+   "type": "object",
+   "required": [
+    "true_false"
+   ],
+   "properties": {
+    "true_false": {
+     "type": "array",
+     "minItems": 1
+    }
+   }
+  },
+  {
+   "type": "object",
+   "required": [
+    "pairs"
+   ],
+   "properties": {
+    "pairs": {
+     "type": "array",
+     "minItems": 1
+    }
+   }
+  },
+  {
+   "type": "object",
+   "required": [
+    "sorts"
+   ],
+   "properties": {
+    "sorts": {
+     "type": "array",
+     "minItems": 1
+    }
+   }
+  },
+  {
+   "type": "object",
+   "required": [
+    "orders"
+   ],
+   "properties": {
+    "orders": {
+     "type": "array",
+     "minItems": 1
+    }
+   }
+  },
+  {
+   "type": "object",
+   "required": [
+    "values"
+   ],
+   "properties": {
+    "values": {
+     "type": "array",
+     "minItems": 1
+    }
+   }
+  },
+  {
+   "type": "object",
+   "required": [
+    "opinions"
+   ],
+   "properties": {
+    "opinions": {
+     "type": "array",
+     "minItems": 1
+    }
+   }
+  },
+  {
+   "type": "object",
+   "required": [
+    "stories"
+   ],
+   "properties": {
+    "stories": {
+     "type": "array",
+     "minItems": 1
+    }
+   }
+  },
+  {
+   "type": "object",
+   "required": [
+    "magnets"
+   ],
+   "properties": {
+    "magnets": {
+     "type": "array",
+     "minItems": 1
+    }
+   }
+  },
+  {
+   "type": "object",
+   "required": [
+    "prompts"
+   ],
+   "properties": {
+    "prompts": {
+     "type": "array",
+     "minItems": 1
+    }
+   }
+  },
+  {
+   "type": "object",
+   "required": [
+    "diagrams"
+   ],
+   "properties": {
+    "diagrams": {
+     "type": "array",
+     "minItems": 1
+    }
+   }
+  }
+ ],
+ "allOf": [
+  {
+   "if": {
+    "type": "object",
+    "required": [
+     "ready"
+    ],
+    "properties": {
+     "ready": true
+    }
+   },
+   "else": {
+    "$ref": "#/$defs/teacherContent"
+   }
+  }
+ ],
+ "$defs": {
+  "lang": {
+   "description": "English, \u570b\u8a9e, \u666e\u901a\u8a71, \u65e5\u672c\u8a9e, \ud55c\uad6d\uc5b4, \u0420\u0443\u0441\u0441\u043a\u0438\u0439, Espa\u00f1ol, \u0e44\u0e17\u0e22, Bahasa Melayu, Ti\u1ebfng Vi\u1ec7t.",
+   "enum": [
+    "en",
+    "zh-TW",
+    "zh-Hans",
+    "ja",
+    "ko",
+    "ru",
+    "es",
+    "th",
+    "ms",
+    "vi"
+   ]
+  },
+  "langOrNone": {
+   "enum": [
+    "",
+    "en",
+    "zh-TW",
+    "zh-Hans",
+    "ja",
+    "ko",
+    "ru",
+    "es",
+    "th",
+    "ms",
+    "vi"
+   ]
+  },
+  "text": {
+   "description": "One line of text, NFC (consumers convert before validating, contract \u00a72.1 step 5), tidy (no space at either end, never two in a row). Refused anywhere: control, format, surrogate, private-use, noncharacter, default-ignorable and blank-like code points (Unicode 15.0; ZWJ and the emoji selector are allowed here for typed names), markup (also full-width), an address with :// or www., a script or data address, and five or more combining marks in a row. Lesson content uses lessonText, which adds the picture rule. The checker cbg-lesson-check/1 still runs its NFKC and confusable passes: this pattern is a floor, not the whole check.",
+   "type": "string",
+   "not": {
+    "type": "string",
+    "pattern": "[\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u034F\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u115F\\u1160\\u17B4\\u17B5\\u180B-\\u180F\\u200B\\u200C\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u206F\\u2800\\u3164\\uD800-\\uF8FF\\uFDD0-\\uFDEF\\uFE00-\\uFE0E\\uFEFF\\uFFA0\\uFFF0-\\uFFFC\\uFFFE\\uFFFF\ud804\udcbd\ud804\udccd\ud80d\udc30-\ud80d\udc3f\ud82f\udca0-\ud82f\udca3\ud834\udd73-\ud834\udd7a\ud83f\udffe\ud83f\udfff\ud87f\udffe\ud87f\udfff\ud8bf\udffe\ud8bf\udfff\ud8ff\udffe\ud8ff\udfff\ud93f\udffe\ud93f\udfff\ud97f\udffe\ud97f\udfff\ud9bf\udffe\ud9bf\udfff\ud9ff\udffe\ud9ff\udfff\uda3f\udffe\uda3f\udfff\uda7f\udffe\uda7f\udfff\udabf\udffe\udabf\udfff\udaff\udffe\udaff\udfff\udb3f\udffe-\udb43\udfff\udb7f\udffe-\udbff\udfff]|[<\\uFE64\\uFF1C][A-Za-z/!?\\uFF01\\uFF0F\\uFF1F\\uFF21-\\uFF3A\\uFF41-\\uFF5A]|[A-Za-z][A-Za-z0-9+.-]{0,20}://|(?:[Jj][Aa][Vv][Aa]|[Vv][Bb])[Ss][Cc][Rr][Ii][Pp][Tt][\\u0020\\u00A0\\u1680\\u2000-\\u200A\\u202F\\u205F\\u3000]*:|[Dd][Aa][Tt][Aa]:(?:,|[A-Za-z]+/[A-Za-z0-9.+-]+[;,])|(?:^|[^A-Za-z0-9])[Ww][Ww][Ww][0-9]?\\.|^[\\u0020\\u00A0\\u1680\\u2000-\\u200A\\u202F\\u205F\\u3000]|[\\u0020\\u00A0\\u1680\\u2000-\\u200A\\u202F\\u205F\\u3000]$|[\\u0020\\u00A0\\u1680\\u2000-\\u200A\\u202F\\u205F\\u3000][\\u0020\\u00A0\\u1680\\u2000-\\u200A\\u202F\\u205F\\u3000]|[\\u0300-\\u036F\\u0483-\\u0489\\u0591-\\u05BD\\u05BF\\u05C1\\u05C2\\u05C4\\u05C5\\u05C7\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06DC\\u06DF-\\u06E4\\u06E7\\u06E8\\u06EA-\\u06ED\\u0711\\u0730-\\u074A\\u07A6-\\u07B0\\u07EB-\\u07F3\\u07FD\\u0816-\\u0819\\u081B-\\u0823\\u0825-\\u0827\\u0829-\\u082D\\u0859-\\u085B\\u0898-\\u089F\\u08CA-\\u08E1\\u08E3-\\u0902\\u093A\\u093C\\u0941-\\u0948\\u094D\\u0951-\\u0957\\u0962\\u0963\\u0981\\u09BC\\u09C1-\\u09C4\\u09CD\\u09E2\\u09E3\\u09FE\\u0A01\\u0A02\\u0A3C\\u0A41\\u0A42\\u0A47\\u0A48\\u0A4B-\\u0A4D\\u0A51\\u0A70\\u0A71\\u0A75\\u0A81\\u0A82\\u0ABC\\u0AC1-\\u0AC5\\u0AC7\\u0AC8\\u0ACD\\u0AE2\\u0AE3\\u0AFA-\\u0AFF\\u0B01\\u0B3C\\u0B3F\\u0B41-\\u0B44\\u0B4D\\u0B55\\u0B56\\u0B62\\u0B63\\u0B82\\u0BC0\\u0BCD\\u0C00\\u0C04\\u0C3C\\u0C3E-\\u0C40\\u0C46-\\u0C48\\u0C4A-\\u0C4D\\u0C55\\u0C56\\u0C62\\u0C63\\u0C81\\u0CBC\\u0CBF\\u0CC6\\u0CCC\\u0CCD\\u0CE2\\u0CE3\\u0D00\\u0D01\\u0D3B\\u0D3C\\u0D41-\\u0D44\\u0D4D\\u0D62\\u0D63\\u0D81\\u0DCA\\u0DD2-\\u0DD4\\u0DD6\\u0E31\\u0E34-\\u0E3A\\u0E47-\\u0E4E\\u0EB1\\u0EB4-\\u0EBC\\u0EC8-\\u0ECE\\u0F18\\u0F19\\u0F35\\u0F37\\u0F39\\u0F71-\\u0F7E\\u0F80-\\u0F84\\u0F86\\u0F87\\u0F8D-\\u0F97\\u0F99-\\u0FBC\\u0FC6\\u102D-\\u1030\\u1032-\\u1037\\u1039\\u103A\\u103D\\u103E\\u1058\\u1059\\u105E-\\u1060\\u1071-\\u1074\\u1082\\u1085\\u1086\\u108D\\u109D\\u135D-\\u135F\\u1712-\\u1714\\u1732\\u1733\\u1752\\u1753\\u1772\\u1773\\u17B4\\u17B5\\u17B7-\\u17BD\\u17C6\\u17C9-\\u17D3\\u17DD\\u180B-\\u180D\\u180F\\u1885\\u1886\\u18A9\\u1920-\\u1922\\u1927\\u1928\\u1932\\u1939-\\u193B\\u1A17\\u1A18\\u1A1B\\u1A56\\u1A58-\\u1A5E\\u1A60\\u1A62\\u1A65-\\u1A6C\\u1A73-\\u1A7C\\u1A7F\\u1AB0-\\u1ACE\\u1B00-\\u1B03\\u1B34\\u1B36-\\u1B3A\\u1B3C\\u1B42\\u1B6B-\\u1B73\\u1B80\\u1B81\\u1BA2-\\u1BA5\\u1BA8\\u1BA9\\u1BAB-\\u1BAD\\u1BE6\\u1BE8\\u1BE9\\u1BED\\u1BEF-\\u1BF1\\u1C2C-\\u1C33\\u1C36\\u1C37\\u1CD0-\\u1CD2\\u1CD4-\\u1CE0\\u1CE2-\\u1CE8\\u1CED\\u1CF4\\u1CF8\\u1CF9\\u1DC0-\\u1DFF\\u20D0-\\u20F0\\u2CEF-\\u2CF1\\u2D7F\\u2DE0-\\u2DFF\\u302A-\\u302D\\u3099\\u309A\\uA66F-\\uA672\\uA674-\\uA67D\\uA69E\\uA69F\\uA6F0\\uA6F1\\uA802\\uA806\\uA80B\\uA825\\uA826\\uA82C\\uA8C4\\uA8C5\\uA8E0-\\uA8F1\\uA8FF\\uA926-\\uA92D\\uA947-\\uA951\\uA980-\\uA982\\uA9B3\\uA9B6-\\uA9B9\\uA9BC\\uA9BD\\uA9E5\\uAA29-\\uAA2E\\uAA31\\uAA32\\uAA35\\uAA36\\uAA43\\uAA4C\\uAA7C\\uAAB0\\uAAB2-\\uAAB4\\uAAB7\\uAAB8\\uAABE\\uAABF\\uAAC1\\uAAEC\\uAAED\\uAAF6\\uABE5\\uABE8\\uABED\\uFB1E\\uFE00-\\uFE0F\\uFE20-\\uFE2F\ud800\uddfd\ud800\udee0\ud800\udf76-\ud800\udf7a\ud802\ude01-\ud802\ude03\ud802\ude05\ud802\ude06\ud802\ude0c-\ud802\ude0f\ud802\ude38-\ud802\ude3a\ud802\ude3f\ud802\udee5\ud802\udee6\ud803\udd24-\ud803\udd27\ud803\udeab\ud803\udeac\ud803\udefd-\ud803\udeff\ud803\udf46-\ud803\udf50\ud803\udf82-\ud803\udf85\ud804\udc01\ud804\udc38-\ud804\udc46\ud804\udc70\ud804\udc73\ud804\udc74\ud804\udc7f-\ud804\udc81\ud804\udcb3-\ud804\udcb6\ud804\udcb9\ud804\udcba\ud804\udcc2\ud804\udd00-\ud804\udd02\ud804\udd27-\ud804\udd2b\ud804\udd2d-\ud804\udd34\ud804\udd73\ud804\udd80\ud804\udd81\ud804\uddb6-\ud804\uddbe\ud804\uddc9-\ud804\uddcc\ud804\uddcf\ud804\ude2f-\ud804\ude31\ud804\ude34\ud804\ude36\ud804\ude37\ud804\ude3e\ud804\ude41\ud804\udedf\ud804\udee3-\ud804\udeea\ud804\udf00\ud804\udf01\ud804\udf3b\ud804\udf3c\ud804\udf40\ud804\udf66-\ud804\udf6c\ud804\udf70-\ud804\udf74\ud805\udc38-\ud805\udc3f\ud805\udc42-\ud805\udc44\ud805\udc46\ud805\udc5e\ud805\udcb3-\ud805\udcb8\ud805\udcba\ud805\udcbf\ud805\udcc0\ud805\udcc2\ud805\udcc3\ud805\uddb2-\ud805\uddb5\ud805\uddbc\ud805\uddbd\ud805\uddbf\ud805\uddc0\ud805\udddc\ud805\udddd\ud805\ude33-\ud805\ude3a\ud805\ude3d\ud805\ude3f\ud805\ude40\ud805\udeab\ud805\udead\ud805\udeb0-\ud805\udeb5\ud805\udeb7\ud805\udf1d-\ud805\udf1f\ud805\udf22-\ud805\udf25\ud805\udf27-\ud805\udf2b\ud806\udc2f-\ud806\udc37\ud806\udc39\ud806\udc3a\ud806\udd3b\ud806\udd3c\ud806\udd3e\ud806\udd43\ud806\uddd4-\ud806\uddd7\ud806\uddda\ud806\udddb\ud806\udde0\ud806\ude01-\ud806\ude0a\ud806\ude33-\ud806\ude38\ud806\ude3b-\ud806\ude3e\ud806\ude47\ud806\ude51-\ud806\ude56\ud806\ude59-\ud806\ude5b\ud806\ude8a-\ud806\ude96\ud806\ude98\ud806\ude99\ud807\udc30-\ud807\udc36\ud807\udc38-\ud807\udc3d\ud807\udc3f\ud807\udc92-\ud807\udca7\ud807\udcaa-\ud807\udcb0\ud807\udcb2\ud807\udcb3\ud807\udcb5\ud807\udcb6\ud807\udd31-\ud807\udd36\ud807\udd3a\ud807\udd3c\ud807\udd3d\ud807\udd3f-\ud807\udd45\ud807\udd47\ud807\udd90\ud807\udd91\ud807\udd95\ud807\udd97\ud807\udef3\ud807\udef4\ud807\udf00\ud807\udf01\ud807\udf36-\ud807\udf3a\ud807\udf40\ud807\udf42\ud80d\udc40\ud80d\udc47-\ud80d\udc55\ud81a\udef0-\ud81a\udef4\ud81a\udf30-\ud81a\udf36\ud81b\udf4f\ud81b\udf8f-\ud81b\udf92\ud81b\udfe4\ud82f\udc9d\ud82f\udc9e\ud833\udf00-\ud833\udf2d\ud833\udf30-\ud833\udf46\ud834\udd67-\ud834\udd69\ud834\udd7b-\ud834\udd82\ud834\udd85-\ud834\udd8b\ud834\uddaa-\ud834\uddad\ud834\ude42-\ud834\ude44\ud836\ude00-\ud836\ude36\ud836\ude3b-\ud836\ude6c\ud836\ude75\ud836\ude84\ud836\ude9b-\ud836\ude9f\ud836\udea1-\ud836\udeaf\ud838\udc00-\ud838\udc06\ud838\udc08-\ud838\udc18\ud838\udc1b-\ud838\udc21\ud838\udc23\ud838\udc24\ud838\udc26-\ud838\udc2a\ud838\udc8f\ud838\udd30-\ud838\udd36\ud838\udeae\ud838\udeec-\ud838\udeef\ud839\udcec-\ud839\udcef\ud83a\udcd0-\ud83a\udcd6\ud83a\udd44-\ud83a\udd4a\udb40\udd00-\udb40\uddef]{5}"
+   }
+  },
+  "emoji": {
+   "description": "Exactly one pictographic grapheme from the house picture table (picture-table/1): a pictograph with optional VS15/VS16 and skin tone, ZWJ joins, a keycap, a flag pair or a subdivision flag. The same table as cartridges.one_emoji.",
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 16,
+   "pattern": "^(?:[\\u00A9\\u00AE\\u203C\\u2049\\u2122\\u2139\\u2194-\\u2199\\u21A9\\u21AA\\u231A\\u231B\\u2328\\u23CF\\u23E9-\\u23F3\\u23F8-\\u23FA\\u24C2\\u25AA\\u25AB\\u25B6\\u25C0\\u25FB-\\u25FE\\u2600-\\u27BF\\u2934\\u2935\\u2B05-\\u2B07\\u2B1B\\u2B1C\\u2B50\\u2B55\\u3030\\u303D\\u3297\\u3299\ud83c\udc00-\ud83c\udde5\ud83c\ude00-\ud83c\udffa\ud83d\udc00-\ud83e\udeff\ud83f\udc00-\ud83f\udffd][\\uFE0E\\uFE0F]?[\ud83c\udffb-\ud83c\udfff]?|[0-9#*]\\uFE0F?\\u20E3|[\ud83c\udde6-\ud83c\uddff]{2}|\ud83c\udff4[\udb40\udc30-\udb40\udc39\udb40\udc61-\udb40\udc7a]{3,6}\udb40\udc7f)(?:\\u200D[\\u00A9\\u00AE\\u203C\\u2049\\u2122\\u2139\\u2194-\\u2199\\u21A9\\u21AA\\u231A\\u231B\\u2328\\u23CF\\u23E9-\\u23F3\\u23F8-\\u23FA\\u24C2\\u25AA\\u25AB\\u25B6\\u25C0\\u25FB-\\u25FE\\u2600-\\u27BF\\u2934\\u2935\\u2B05-\\u2B07\\u2B1B\\u2B1C\\u2B50\\u2B55\\u3030\\u303D\\u3297\\u3299\ud83c\udc00-\ud83c\udde5\ud83c\ude00-\ud83c\udffa\ud83d\udc00-\ud83e\udeff\ud83f\udc00-\ud83f\udffd][\\uFE0E\\uFE0F]?[\ud83c\udffb-\ud83c\udfff]?)*(?![\\s\\S])"
+  },
+  "emojiOrEmpty": {
+   "anyOf": [
+    {
+     "const": ""
+    },
+    {
+     "$ref": "#/$defs/emoji"
+    }
+   ]
+  },
+  "pictures": {
+   "description": "1-12 graphemes of the same table and nothing else, for an item's picture or a counting row (\ud83c\udf4e\ud83c\udf4e\ud83c\udf4e).",
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 192,
+   "pattern": "^(?:(?:[\\u00A9\\u00AE\\u203C\\u2049\\u2122\\u2139\\u2194-\\u2199\\u21A9\\u21AA\\u231A\\u231B\\u2328\\u23CF\\u23E9-\\u23F3\\u23F8-\\u23FA\\u24C2\\u25AA\\u25AB\\u25B6\\u25C0\\u25FB-\\u25FE\\u2600-\\u27BF\\u2934\\u2935\\u2B05-\\u2B07\\u2B1B\\u2B1C\\u2B50\\u2B55\\u3030\\u303D\\u3297\\u3299\ud83c\udc00-\ud83c\udde5\ud83c\ude00-\ud83c\udffa\ud83d\udc00-\ud83e\udeff\ud83f\udc00-\ud83f\udffd][\\uFE0E\\uFE0F]?[\ud83c\udffb-\ud83c\udfff]?|[0-9#*]\\uFE0F?\\u20E3|[\ud83c\udde6-\ud83c\uddff]{2}|\ud83c\udff4[\udb40\udc30-\udb40\udc39\udb40\udc61-\udb40\udc7a]{3,6}\udb40\udc7f)(?:\\u200D[\\u00A9\\u00AE\\u203C\\u2049\\u2122\\u2139\\u2194-\\u2199\\u21A9\\u21AA\\u231A\\u231B\\u2328\\u23CF\\u23E9-\\u23F3\\u23F8-\\u23FA\\u24C2\\u25AA\\u25AB\\u25B6\\u25C0\\u25FB-\\u25FE\\u2600-\\u27BF\\u2934\\u2935\\u2B05-\\u2B07\\u2B1B\\u2B1C\\u2B50\\u2B55\\u3030\\u303D\\u3297\\u3299\ud83c\udc00-\ud83c\udde5\ud83c\ude00-\ud83c\udffa\ud83d\udc00-\ud83e\udeff\ud83f\udc00-\ud83f\udffd][\\uFE0E\\uFE0F]?[\ud83c\udffb-\ud83c\udfff]?)*){1,12}(?![\\s\\S])"
+  },
+  "imageRef": {
+   "description": "A picture a lesson-ready game draws from its own code with DOM calls (never lesson markup): clocks, 2D shapes, the seven place scenes, the four labelled-diagram pictures. Ready-made lessons only.",
+   "type": "string",
+   "pattern": "^drawn:(?:clock:(?:[1-9]|1[0-2]):[0-5][0-9]|shape:(?:circle|square|triangle|rectangle|star|heart|oval|diamond|pentagon|hexagon)|place:(?:in|on|under|next-to|behind|in-front-of|between)|diagram:(?:plant|face|body|house))(?![\\s\\S])"
+  },
+  "timestamp": {
+   "description": "UTC, as security.iso() writes it.",
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?Z(?![\\s\\S])"
+  },
+  "sealTime": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z(?![\\s\\S])"
+  },
+  "licence": {
+   "description": "platform-terms (the default until the owner answers OW-14): the teacher keeps her rights; people she gives the lesson to may play it and copy it inside Teachers.games. The CC licences wait for the owner (OW-14).",
+   "enum": [
+    "platform-terms",
+    "CC-BY-4.0",
+    "CC-BY-SA-4.0",
+    "CC0-1.0"
+   ]
+  },
+  "subject": {
+   "enum": [
+    "english",
+    "mandarin",
+    "other-language",
+    "phonics",
+    "maths",
+    "science",
+    "social-studies",
+    "general"
+   ]
+  },
+  "level": {
+   "description": "Shown on the lesson's label: K2, E1, Grade 3, CEFR A1.",
+   "type": "string",
+   "$ref": "#/$defs/lessonText",
+   "minLength": 1,
+   "maxLength": 24
+  },
+  "madeWith": {
+   "enum": [
+    "scan",
+    "chat-tool",
+    "typed",
+    "maths-generator",
+    "build",
+    "file",
+    "unknown"
+   ]
+  },
+  "shareId": {
+   "description": "Opaque per share: tg.<22 base64url> (Teachers.games, 128 random bits, never the row id), local.<32 hex> (made offline), starter.<shape>.<topic> (ClassBoard).",
+   "type": "string",
+   "pattern": "^(?:tg\\.[A-Za-z0-9_-]{22}|local\\.[0-9a-f]{32}|starter\\.[a-z]+\\.[a-z0-9-]+)(?![\\s\\S])"
+  },
+  "seal": {
+   "description": "Teachers.games' Ed25519 signature, minted when a shared lesson is exported. Signed bytes: the UTF-8 of \"cbg-lesson-seal/1\\n\" followed by the RFC 8785 (JCS) form of the whole shared lesson with seal.sig removed. Proves only that Teachers.games produced these bytes on that date after its automatic checks.",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "alg",
+    "kid",
+    "sealed_at",
+    "expires",
+    "sig"
+   ],
+   "properties": {
+    "alg": {
+     "const": "Ed25519"
+    },
+    "kid": {
+     "type": "string",
+     "pattern": "^[a-z0-9-]{1,32}(?![\\s\\S])"
+    },
+    "sealed_at": {
+     "$ref": "#/$defs/sealTime"
+    },
+    "expires": {
+     "description": "sealed_at + 90 days.",
+     "$ref": "#/$defs/sealTime"
+    },
+    "sig": {
+     "description": "base64url, no padding.",
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{86}(?![\\s\\S])"
+    }
+   }
+  },
+  "readAloud": {
+   "description": "false: never read this set aloud. Ask items and play sets made from it inherit the flag. Default true.",
+   "type": "boolean"
+  },
+  "setTitle": {
+   "type": "string",
+   "$ref": "#/$defs/lessonText",
+   "minLength": 1,
+   "maxLength": 120
+  },
+  "face": {
+   "description": "A thing shown on a tile or card. In a teacher's lesson only text (the noPictures rule); a ready-made lesson may add a picture.",
+   "type": "object",
+   "additionalProperties": false,
+   "minProperties": 1,
+   "properties": {
+    "text": {
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "minLength": 1,
+     "maxLength": 160
+    },
+    "emoji": {
+     "$ref": "#/$defs/pictures"
+    },
+    "image": {
+     "$ref": "#/$defs/imageRef"
+    }
+   }
+  },
+  "face80": {
+   "type": "object",
+   "allOf": [
+    {
+     "$ref": "#/$defs/face"
+    }
+   ],
+   "properties": {
+    "text": {
+     "type": "string",
+     "maxLength": 80
+    }
+   }
+  },
+  "face120": {
+   "type": "object",
+   "allOf": [
+    {
+     "$ref": "#/$defs/face"
+    }
+   ],
+   "properties": {
+    "text": {
+     "type": "string",
+     "maxLength": 120
+    }
+   }
+  },
+  "readyId": {
+   "description": "Source ready-made lesson ID grammar for standard and library-source records.",
+   "type": "string",
+   "maxLength": 80,
+   "pattern": "^starter\\.[a-z]+\\.[a-z0-9-]+(?![\\s\\S])"
+  },
+  "lessonKey": {
+   "description": "l + the first 20 hex digits of the SHA-256 of the RFC 8785 bytes of the game view.",
+   "type": "string",
+   "pattern": "^l[0-9a-f]{20}(?![\\s\\S])"
+  },
+  "frameKey": {
+   "description": "A fresh 32-lowercase-hex correlation key per lesson frame load. Never a lesson identifier or credential.",
+   "type": "string",
+   "pattern": "^[0-9a-f]{32}(?![\\s\\S])"
+  },
+  "lessonCode": {
+   "description": "A lesson code: 9 characters of the board-code alphabet 23456789abcdefghjkmnpqrstuvwxyz (8 random and a check letter).",
+   "type": "string",
+   "pattern": "^[2-9a-hjkmnp-z]{9}(?![\\s\\S])"
+  },
+  "slug": {
+   "description": "A game's slug, as the published-game record (urn:cbg:contract:published-game:2).",
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 120,
+   "pattern": "^[a-z0-9][a-z0-9-]*(?![\\s\\S])"
+  },
+  "sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+  },
+  "tiles": {
+   "description": "The pieces of the text in order (scripts without spaces). Joined without spaces they equal the text without spaces (checker red 'tiles').",
+   "type": "array",
+   "minItems": 2,
+   "maxItems": 12,
+   "items": {
+    "type": "string",
+    "$ref": "#/$defs/lessonText",
+    "minLength": 1,
+    "maxLength": 40
+   }
+  },
+  "madeFrom": {
+   "enum": [
+    "book-pages",
+    "book-rewritten",
+    "teacher-notes",
+    "another-lesson",
+    "generator",
+    "built-in",
+    "unknown"
+   ]
+  },
+  "noPictures": {
+   "description": "A teacher's lesson holds no picture (D33): no property named emoji or image at any level. Applied to every lesson without 'ready'.",
+   "if": {
+    "type": "object"
+   },
+   "then": {
+    "type": "object",
+    "not": {
+     "anyOf": [
+      {
+       "type": "object",
+       "required": [
+        "emoji"
+       ],
+       "properties": {
+        "emoji": true
+       }
+      },
+      {
+       "type": "object",
+       "required": [
+        "image"
+       ],
+       "properties": {
+        "image": true
+       }
+      }
+     ]
+    },
+    "additionalProperties": {
+     "$ref": "#/$defs/noPictures"
+    }
+   },
+   "else": {
+    "if": {
+     "type": "array"
+    },
+    "then": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/noPictures"
+     }
+    }
+   }
+  },
+  "teacherContent": {
+   "description": "The rules for every lesson that is not ready-made: no pictures, no DIAGRAM, no starter. share id.",
+   "type": "object",
+   "allOf": [
+    {
+     "$ref": "#/$defs/noPictures"
+    }
+   ],
+   "properties": {
+    "diagrams": false,
+    "share": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "not": {
+        "type": "string",
+        "pattern": "^starter\\."
+       }
+      }
+     }
+    }
+   }
+  },
+  "card": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "word",
+    "meaning",
+    "group"
+   ],
+   "properties": {
+    "word": {
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "minLength": 1,
+     "maxLength": 60
+    },
+    "meaning": {
+     "description": "In meanings_in; \"\" for none.",
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "maxLength": 120
+    },
+    "emoji": {
+     "$ref": "#/$defs/emojiOrEmpty"
+    },
+    "group": {
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "maxLength": 60
+    },
+    "clue": {
+     "description": "A hint in taught_in (It says woof.).",
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "minLength": 1,
+     "maxLength": 160
+    },
+    "also": {
+     "description": "Other accepted spellings (grey: gray).",
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 5,
+     "uniqueItems": true,
+     "items": {
+      "type": "string",
+      "$ref": "#/$defs/lessonText",
+      "minLength": 1,
+      "maxLength": 60
+     }
+    },
+    "image": {
+     "$ref": "#/$defs/imageRef"
+    }
+   },
+   "description": "WORDS. emoji and image are allowed in ready-made lessons only."
+  },
+  "sentence": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "text",
+    "fills",
+    "group"
+   ],
+   "properties": {
+    "text": {
+     "description": "At most one gap, written ___.",
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "minLength": 1,
+     "maxLength": 200,
+     "not": {
+      "type": "string",
+      "pattern": "___.*___"
+     }
+    },
+    "fills": {
+     "description": "Every word that fits the gap; each is a right answer.",
+     "type": "array",
+     "maxItems": 12,
+     "uniqueItems": true,
+     "items": {
+      "type": "string",
+      "$ref": "#/$defs/lessonText",
+      "minLength": 1,
+      "maxLength": 60
+     }
+    },
+    "group": {
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "maxLength": 60
+    },
+    "tiles": {
+     "description": "Unjumble pieces in order, with the gap filled by the first fill. Required for Unjumble in zh-TW, zh-Hans, ja and th; elsewhere words split on spaces. Joined without spaces they equal the filled text without spaces (checker).",
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 12,
+     "items": {
+      "type": "string",
+      "$ref": "#/$defs/lessonText",
+      "minLength": 1,
+      "maxLength": 40
+     }
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string",
+        "pattern": "___"
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "fills": {
+        "type": "array",
+        "minItems": 1
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "fills": {
+        "type": "array",
+        "minItems": 1
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string",
+        "pattern": "___"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "question": {
+   "description": "QUESTIONS: checkable. 2-6 answers in all; a whole-number answer 0-999999 without leading zeros may have no wrong answers. emoji and image are allowed in ready-made lessons only.",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "q",
+    "answer",
+    "wrong"
+   ],
+   "properties": {
+    "q": {
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "answer": {
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "minLength": 1,
+     "maxLength": 80
+    },
+    "also_right": {
+     "description": "More right answers. Left out of single-pick games and of the cbg-cartridge/1 downgrade.",
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 4,
+     "uniqueItems": true,
+     "items": {
+      "type": "string",
+      "$ref": "#/$defs/lessonText",
+      "minLength": 1,
+      "maxLength": 80
+     }
+    },
+    "wrong": {
+     "type": "array",
+     "maxItems": 5,
+     "uniqueItems": true,
+     "items": {
+      "type": "string",
+      "$ref": "#/$defs/lessonText",
+      "minLength": 1,
+      "maxLength": 80
+     }
+    },
+    "emoji": {
+     "$ref": "#/$defs/pictures"
+    },
+    "image": {
+     "$ref": "#/$defs/imageRef"
+    },
+    "group": {
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "maxLength": 60
+    },
+    "starter": {
+     "description": "An answer starter in taught_in: the cue after a first 'Not yet'.",
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "minLength": 1,
+     "maxLength": 80
+    },
+    "key": {
+     "description": "The teacher's own key word for the cuts; one of the question's words (checker red 'key-not-in-text').",
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "minLength": 1,
+     "maxLength": 60
+    },
+    "tiles": {
+     "$ref": "#/$defs/tiles"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "answer": {
+        "not": {
+         "type": "string",
+         "pattern": "^(?:0|[1-9][0-9]{0,5})(?![\\s\\S])"
+        }
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "wrong": {
+        "type": "array",
+        "minItems": 1
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "also_right"
+      ],
+      "properties": {
+       "also_right": {
+        "type": "array",
+        "minItems": 1
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "wrong": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 4
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "also_right"
+      ],
+      "properties": {
+       "also_right": {
+        "type": "array",
+        "minItems": 2
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "wrong": {
+        "type": "array",
+        "maxItems": 3
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "also_right"
+      ],
+      "properties": {
+       "also_right": {
+        "type": "array",
+        "minItems": 3
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "wrong": {
+        "type": "array",
+        "maxItems": 2
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "also_right"
+      ],
+      "properties": {
+       "also_right": {
+        "type": "array",
+        "minItems": 4
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "wrong": {
+        "type": "array",
+        "maxItems": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "tfSet": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "items"
+   ],
+   "properties": {
+    "title": {
+     "$ref": "#/$defs/setTitle"
+    },
+    "labels": {
+     "description": "Button words; must differ (checker). Default: the taught_in pair.",
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "true",
+      "false"
+     ],
+     "properties": {
+      "true": {
+       "type": "string",
+       "$ref": "#/$defs/lessonText",
+       "minLength": 1,
+       "maxLength": 20
+      },
+      "false": {
+       "type": "string",
+       "$ref": "#/$defs/lessonText",
+       "minLength": 1,
+       "maxLength": 20
+      }
+     }
+    },
+    "read_aloud": {
+     "$ref": "#/$defs/readAloud"
+    },
+    "items": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 100,
+     "uniqueItems": true,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "text",
+       "truth"
+      ],
+      "properties": {
+       "text": {
+        "type": "string",
+        "$ref": "#/$defs/lessonText",
+        "minLength": 1,
+        "maxLength": 200
+       },
+       "truth": {
+        "type": "boolean"
+       },
+       "emoji": {
+        "$ref": "#/$defs/pictures"
+       },
+       "image": {
+        "$ref": "#/$defs/imageRef"
+       }
+      }
+     },
+     "allOf": [
+      {
+       "type": "array",
+       "contains": {
+        "type": "object",
+        "required": [
+         "truth"
+        ],
+        "properties": {
+         "truth": {
+          "const": true
+         }
+        }
+       }
+      },
+      {
+       "type": "array",
+       "contains": {
+        "type": "object",
+        "required": [
+         "truth"
+        ],
+        "properties": {
+         "truth": {
+          "const": false
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "pairSet": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "items"
+   ],
+   "properties": {
+    "title": {
+     "$ref": "#/$defs/setTitle"
+    },
+    "read_aloud": {
+     "$ref": "#/$defs/readAloud"
+    },
+    "items": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 40,
+     "uniqueItems": true,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "left",
+       "right"
+      ],
+      "properties": {
+       "left": {
+        "type": "string",
+        "$ref": "#/$defs/lessonText",
+        "minLength": 1,
+        "maxLength": 120
+       },
+       "right": {
+        "$ref": "#/$defs/face120"
+       }
+      }
+     }
+    }
+   }
+  },
+  "sortSet": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "bins"
+   ],
+   "properties": {
+    "title": {
+     "$ref": "#/$defs/setTitle"
+    },
+    "read_aloud": {
+     "$ref": "#/$defs/readAloud"
+    },
+    "bins": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 8,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "name",
+       "items"
+      ],
+      "properties": {
+       "name": {
+        "type": "string",
+        "$ref": "#/$defs/lessonText",
+        "minLength": 1,
+        "maxLength": 60
+       },
+       "emoji": {
+        "$ref": "#/$defs/emoji"
+       },
+       "image": {
+        "$ref": "#/$defs/imageRef"
+       },
+       "items": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 30,
+        "uniqueItems": true,
+        "items": {
+         "$ref": "#/$defs/face80"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "orderSet": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "items"
+   ],
+   "properties": {
+    "title": {
+     "$ref": "#/$defs/setTitle"
+    },
+    "read_aloud": {
+     "$ref": "#/$defs/readAloud"
+    },
+    "items": {
+     "description": "In the right order, first to last.",
+     "type": "array",
+     "minItems": 3,
+     "maxItems": 20,
+     "uniqueItems": true,
+     "items": {
+      "$ref": "#/$defs/face80"
+     }
+    }
+   }
+  },
+  "valueSet": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "unit",
+    "items"
+   ],
+   "properties": {
+    "title": {
+     "$ref": "#/$defs/setTitle"
+    },
+    "unit": {
+     "description": "Shown after each value (legs); \"\" for none.",
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "maxLength": 20
+    },
+    "read_aloud": {
+     "$ref": "#/$defs/readAloud"
+    },
+    "items": {
+     "type": "array",
+     "minItems": 4,
+     "maxItems": 50,
+     "uniqueItems": true,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "text",
+       "value"
+      ],
+      "properties": {
+       "text": {
+        "type": "string",
+        "$ref": "#/$defs/lessonText",
+        "minLength": 1,
+        "maxLength": 60
+       },
+       "value": {
+        "description": "At most 2 decimals; a whole number is written as an integer.",
+        "type": "number",
+        "minimum": -1000000000,
+        "maximum": 1000000000
+       },
+       "emoji": {
+        "$ref": "#/$defs/pictures"
+       },
+       "image": {
+        "$ref": "#/$defs/imageRef"
+       }
+      }
+     }
+    }
+   }
+  },
+  "opinionSet": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "baskets",
+    "items"
+   ],
+   "properties": {
+    "title": {
+     "$ref": "#/$defs/setTitle"
+    },
+    "read_aloud": {
+     "$ref": "#/$defs/readAloud"
+    },
+    "baskets": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 4,
+     "uniqueItems": true,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "name"
+      ],
+      "properties": {
+       "name": {
+        "type": "string",
+        "$ref": "#/$defs/lessonText",
+        "minLength": 1,
+        "maxLength": 40
+       },
+       "emoji": {
+        "$ref": "#/$defs/emoji"
+       }
+      }
+     }
+    },
+    "items": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 30,
+     "uniqueItems": true,
+     "items": {
+      "$ref": "#/$defs/face80"
+     }
+    }
+   }
+  },
+  "story": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "pages"
+   ],
+   "properties": {
+    "title": {
+     "$ref": "#/$defs/setTitle"
+    },
+    "read_aloud": {
+     "$ref": "#/$defs/readAloud"
+    },
+    "pages": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 6,
+     "items": {
+      "description": "One page. Each [word] is a gap whose answer is that word: at least one, never nested or left open (1-12 per page, checker). Two linear patterns, so a long page cannot make a validator backtrack.",
+      "type": "string",
+      "$ref": "#/$defs/lessonText",
+      "minLength": 3,
+      "maxLength": 600,
+      "allOf": [
+       {
+        "type": "string",
+        "pattern": "^(?:[^\\[\\]]|\\[[^\\[\\]]{1,40}\\])*(?![\\s\\S])"
+       },
+       {
+        "type": "string",
+        "pattern": "\\[[^\\[\\]]{1,40}\\]"
+       }
+      ]
+     }
+    },
+    "extra": {
+     "description": "Word-bank words that fit no gap (never equal to a gap answer, checker).",
+     "type": "array",
+     "maxItems": 10,
+     "uniqueItems": true,
+     "items": {
+      "type": "string",
+      "$ref": "#/$defs/lessonText",
+      "minLength": 1,
+      "maxLength": 40
+     }
+    }
+   }
+  },
+  "magnetSet": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "tiles"
+   ],
+   "properties": {
+    "title": {
+     "$ref": "#/$defs/setTitle"
+    },
+    "read_aloud": {
+     "$ref": "#/$defs/readAloud"
+    },
+    "tiles": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 60,
+     "items": {
+      "type": "string",
+      "$ref": "#/$defs/lessonText",
+      "minLength": 1,
+      "maxLength": 20
+     }
+    }
+   }
+  },
+  "diagram": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "image",
+    "labels"
+   ],
+   "properties": {
+    "title": {
+     "$ref": "#/$defs/setTitle"
+    },
+    "image": {
+     "description": "A drawn:diagram: picture (v1).",
+     "type": "string",
+     "pattern": "^drawn:diagram:(?:plant|face|body|house)(?![\\s\\S])"
+    },
+    "read_aloud": {
+     "$ref": "#/$defs/readAloud"
+    },
+    "labels": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 12,
+     "uniqueItems": true,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "text",
+       "x",
+       "y"
+      ],
+      "properties": {
+       "text": {
+        "type": "string",
+        "$ref": "#/$defs/lessonText",
+        "minLength": 1,
+        "maxLength": 40
+       },
+       "x": {
+        "description": "Percent of the drawn picture's own width from the left.",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100
+       },
+       "y": {
+        "description": "Percent of the drawn picture's own height from the top.",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100
+       }
+      }
+     }
+    }
+   },
+   "description": "DIAGRAM: ready-made lessons only (a drawn picture is needed)."
+  },
+  "promptItem": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "text"
+   ],
+   "properties": {
+    "text": {
+     "description": "The question or talk prompt on the turn's card. Ryan reads it.",
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "minLength": 1,
+     "maxLength": 160
+    },
+    "starter": {
+     "description": "An answer starter (My favorite color is\u2026): the cue after a first 'Not yet', and the model after a second one when there is no answer.",
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "minLength": 1,
+     "maxLength": 80
+    },
+    "answer": {
+     "description": "A model answer: shown in green after 'Yes!', said as the model after a second 'Not yet'. Never checked.",
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "minLength": 1,
+     "maxLength": 80
+    },
+    "key": {
+     "description": "The teacher's own key word for the cuts; one of the item's words or tiles.",
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "minLength": 1,
+     "maxLength": 60
+    },
+    "tiles": {
+     "$ref": "#/$defs/tiles"
+    },
+    "emoji": {
+     "$ref": "#/$defs/pictures"
+    },
+    "image": {
+     "$ref": "#/$defs/imageRef"
+    }
+   },
+   "description": "A speaking question or talk prompt. No game checks it: the teacher marks the spoken answer."
+  },
+  "promptSet": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "items"
+   ],
+   "properties": {
+    "title": {
+     "$ref": "#/$defs/setTitle"
+    },
+    "read_aloud": {
+     "$ref": "#/$defs/readAloud"
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 60,
+     "uniqueItems": true,
+     "items": {
+      "$ref": "#/$defs/promptItem"
+     }
+    }
+   },
+   "description": "PROMPTS (speaking questions, talk). The root's prompts rule keeps 200 items in all."
+  },
+  "meta": {
+   "description": "Private, Teachers.games only. Never in a shared lesson or a game view.",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "version",
+    "created_at",
+    "updated_at",
+    "licence",
+    "visibility",
+    "source",
+    "safety"
+   ],
+   "properties": {
+    "id": {
+     "description": "The row's public_id.",
+     "type": "string",
+     "pattern": "^[0-9a-f]{32}(?![\\s\\S])"
+    },
+    "version": {
+     "description": "Every save is a new, never-changed version.",
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 1000000
+    },
+    "created_at": {
+     "$ref": "#/$defs/timestamp"
+    },
+    "updated_at": {
+     "$ref": "#/$defs/timestamp"
+    },
+    "ages": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "min",
+      "max"
+     ],
+     "properties": {
+      "min": {
+       "type": "integer",
+       "minimum": 2,
+       "maximum": 18
+      },
+      "max": {
+       "type": "integer",
+       "minimum": 2,
+       "maximum": 18
+      }
+     }
+    },
+    "level": {
+     "$ref": "#/$defs/level"
+    },
+    "subject": {
+     "$ref": "#/$defs/subject"
+    },
+    "from": {
+     "description": "Private: book and unit.",
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "maxLength": 160
+    },
+    "licence": {
+     "$ref": "#/$defs/licence"
+    },
+    "visibility": {
+     "enum": [
+      "only-me",
+      "anyone-with-code"
+     ]
+    },
+    "source": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "made_from",
+      "made_with"
+     ],
+     "properties": {
+      "made_from": {
+       "$ref": "#/$defs/madeFrom"
+      },
+      "made_with": {
+       "$ref": "#/$defs/madeWith"
+      },
+      "pages": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 20
+      }
+     }
+    },
+    "safety": {
+     "description": "Advisory. reviewed_by resets to nobody on every copy.",
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "checker",
+      "result",
+      "reviewed_by"
+     ],
+     "properties": {
+      "checker": {
+       "type": "string",
+       "pattern": "^cbg-lesson-check/[0-9]+(?![\\s\\S])"
+      },
+      "result": {
+       "enum": [
+        "checked",
+        "not-checked"
+       ]
+      },
+      "red": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 9999
+      },
+      "amber": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 9999
+      },
+      "checked_at": {
+       "$ref": "#/$defs/timestamp"
+      },
+      "reviewed_by": {
+       "enum": [
+        "teacher",
+        "classboard",
+        "nobody"
+       ]
+      }
+     },
+     "if": {
+      "type": "object",
+      "properties": {
+       "result": {
+        "const": "checked"
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "required": [
+       "red",
+       "amber",
+       "checked_at"
+      ],
+      "properties": {
+       "red": {
+        "const": 0
+       },
+       "amber": {
+        "type": "integer"
+       },
+       "checked_at": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "lineage": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "based_on"
+     ],
+     "properties": {
+      "based_on": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "version"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "pattern": "^(?:[0-9a-f]{32}|starter\\.[a-z]+\\.[a-z0-9-]+)(?![\\s\\S])"
+        },
+        "version": {
+         "type": "integer",
+         "minimum": 1
+        }
+       }
+      }
+     }
+    },
+    "voice": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "state"
+     ],
+     "properties": {
+      "state": {
+       "enum": [
+        "none",
+        "queued",
+        "ready",
+        "held",
+        "off"
+       ]
+      },
+      "pack": {
+       "$ref": "#/$defs/sha256"
+      },
+      "lines": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 1000
+      },
+      "held_lines": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 1000
+      }
+     },
+     "description": "Private: the recorded clips of this version (contract section 11.3)."
+    }
+   }
+  },
+  "share": {
+   "description": "Public facts only: no row id, owner, handle, ages, book note, page count, timestamps or lineage.",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "licence",
+    "made_from",
+    "made_with"
+   ],
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/shareId"
+    },
+    "licence": {
+     "$ref": "#/$defs/licence"
+    },
+    "subject": {
+     "$ref": "#/$defs/subject"
+    },
+    "level": {
+     "$ref": "#/$defs/level"
+    },
+    "made_from": {
+     "$ref": "#/$defs/madeFrom"
+    },
+    "made_with": {
+     "$ref": "#/$defs/madeWith"
+    },
+    "voice": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "pack",
+      "bytes"
+     ],
+     "properties": {
+      "pack": {
+       "$ref": "#/$defs/sha256"
+      },
+      "bytes": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 8388608
+      }
+     },
+     "description": "The SHA-256 of this lesson key's voice pack file, inside the signed bytes."
+    }
+   }
+  },
+  "askItem": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "n",
+    "kind",
+    "text",
+    "voice",
+    "src"
+   ],
+   "properties": {
+    "n": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 300
+    },
+    "kind": {
+     "enum": [
+      "ask",
+      "read"
+     ]
+    },
+    "text": {
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "minLength": 1,
+     "maxLength": 160
+    },
+    "starter": {
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "minLength": 1,
+     "maxLength": 80
+    },
+    "answer": {
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "minLength": 1,
+     "maxLength": 80
+    },
+    "key": {
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "minLength": 1,
+     "maxLength": 60
+    },
+    "tiles": {
+     "$ref": "#/$defs/tiles"
+    },
+    "voice": {
+     "type": "boolean"
+    },
+    "src": {
+     "type": "string",
+     "pattern": "^(?:cards|sentences|questions|true_false|pairs|sorts|orders|values|opinions|stories|magnets|prompts|diagrams)/[0-9]{1,3}/[0-9]{1,3}(?![\\s\\S])"
+    }
+   },
+   "description": "One item of the ask list (play view 'asks', contract section 5.2). Derived, never stored. Text only: the turn's card never shows a picture (D48, TURN-DESIGN section 8)."
+  },
+  "storedLesson": {
+   "description": "A teacher's lesson as Teachers.games stores it: private meta, never share, seal or ready.",
+   "type": "object",
+   "allOf": [
+    {
+     "$ref": "#"
+    }
+   ],
+   "required": [
+    "meta"
+   ],
+   "properties": {
+    "meta": true
+   },
+   "not": {
+    "anyOf": [
+     {
+      "type": "object",
+      "required": [
+       "share"
+      ],
+      "properties": {
+       "share": true
+      }
+     },
+     {
+      "type": "object",
+      "required": [
+       "seal"
+      ],
+      "properties": {
+       "seal": true
+      }
+     },
+     {
+      "type": "object",
+      "required": [
+       "ready"
+      ],
+      "properties": {
+       "ready": true
+      }
+     }
+    ]
+   }
+  },
+  "sharedLesson": {
+   "description": "A teacher's lesson leaving Teachers.games or made offline: the public share block, an optional seal, never meta or ready.",
+   "type": "object",
+   "allOf": [
+    {
+     "$ref": "#"
+    }
+   ],
+   "required": [
+    "share"
+   ],
+   "properties": {
+    "share": true
+   },
+   "not": {
+    "anyOf": [
+     {
+      "type": "object",
+      "required": [
+       "meta"
+      ],
+      "properties": {
+       "meta": true
+      }
+     },
+     {
+      "type": "object",
+      "required": [
+       "ready"
+      ],
+      "properties": {
+       "ready": true
+      }
+     }
+    ]
+   }
+  },
+  "readyMadeLesson": {
+   "description": "A ready-made lesson as ClassBoard makes it: the standard lesson (on boards and in games) and the source files of the 81 library topics (03-SHARED/game-format/ready-made/, Teachers.games' library). Trusted only from the ready-made channel, never because of its id. Pictures are allowed in its picture fields; none ever reaches a game (gameView).",
+   "type": "object",
+   "allOf": [
+    {
+     "$ref": "#"
+    },
+    {
+     "description": "share.id equals ready (red ready-id): pinned here for every known id; the checker still compares the two for any other id.",
+     "allOf": [
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.standard.questions"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.standard.questions"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.quiz.things"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.quiz.things"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.quiz.animals"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.quiz.animals"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.quiz.animalfacts"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.quiz.animalfacts"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.quiz.colours"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.quiz.colours"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.quiz.times"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.quiz.times"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.quiz.prepositions"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.quiz.prepositions"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.quiz.shapes"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.quiz.shapes"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.quiz.time"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.quiz.time"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.quiz.body"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.quiz.body"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.tf.aan"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.tf.aan"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.tf.facts"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.tf.facts"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.tf.plurals"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.tf.plurals"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.tf.thisthese"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.tf.thisthese"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.tf.x4"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.tf.x4"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.pairs.animals"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.pairs.animals"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.pairs.fruit"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.pairs.fruit"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.pairs.classroom"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.pairs.classroom"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.pairs.opposites"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.pairs.opposites"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.pairs.numbers"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.pairs.numbers"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.pairs.numbers1"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.pairs.numbers1"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.pairs.homophones"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.pairs.homophones"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.pairs.thisthese"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.pairs.thisthese"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.pairs.routines"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.pairs.routines"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.pairs.christmas"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.pairs.christmas"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.pairs.easter"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.pairs.easter"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.pairs.sums10"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.pairs.sums10"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.pairs.jobs"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.pairs.jobs"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.groups.afc"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.groups.afc"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.groups.lsa"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.groups.lsa"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.groups.nva"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.groups.nva"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.groups.sah"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.groups.sah"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.groups.hotcold"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.groups.hotcold"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.ordered.days"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.ordered.days"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.ordered.months"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.ordered.months"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.ordered.size"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.ordered.size"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.ordered.butterfly"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.ordered.butterfly"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.ordered.morning"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.ordered.morning"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.ordered.counting"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.ordered.counting"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.words.animals"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.words.animals"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.words.fruit"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.words.fruit"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.words.colours"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.words.colours"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.words.classroom"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.words.classroom"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.words.numberwords"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.words.numberwords"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.words.christmas"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.words.christmas"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.words.halloween"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.words.halloween"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.words.days"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.words.days"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.words.jobs"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.words.jobs"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.sentences.simple"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.sentences.simple"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.sentences.questions"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.sentences.questions"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.sentences.can"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.sentences.can"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.sentences.past"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.sentences.past"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.sentences.there"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.sentences.there"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.cloze.day"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.cloze.day"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.cloze.zoo"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.cloze.zoo"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.cloze.family"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.cloze.family"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.diagrams.plant"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.diagrams.plant"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.diagrams.face"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.diagrams.face"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.diagrams.body"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.diagrams.body"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.diagrams.house"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.diagrams.house"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.lists.talk"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.lists.talk"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.lists.actions"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.lists.actions"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.lists.rather"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.lists.rather"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.lists.present"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.lists.present"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.lists.alphabet"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.lists.alphabet"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.lists.nums"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.lists.nums"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.lists.animals"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.lists.animals"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.lists.fruit"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.lists.fruit"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.lists.classroom"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.lists.classroom"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.numbers.count"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.numbers.count"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.numbers.facts"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.numbers.facts"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.numbers.sums"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.numbers.sums"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.values.legs"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.values.legs"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.values.nums"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.values.nums"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.values.size"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.values.size"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.opinions.like"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.opinions.like"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.opinions.easy"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.opinions.easy"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.opinions.season"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.opinions.season"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.opinions.home"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.opinions.home"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.magnets.builder"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.magnets.builder"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.magnets.phonics"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.magnets.phonics"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "ready"
+        ],
+        "properties": {
+         "ready": {
+          "const": "starter.magnets.story"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "share": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "const": "starter.magnets.story"
+           }
+          }
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "required": [
+    "ready",
+    "share"
+   ],
+   "properties": {
+    "ready": true,
+    "share": {
+     "type": "object",
+     "required": [
+      "id"
+     ],
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^starter\\."
+      },
+      "made_from": {
+       "const": "built-in"
+      },
+      "made_with": {
+       "const": "build"
+      }
+     }
+    }
+   },
+   "not": {
+    "anyOf": [
+     {
+      "type": "object",
+      "required": [
+       "meta"
+      ],
+      "properties": {
+       "meta": true
+      }
+     },
+     {
+      "type": "object",
+      "required": [
+       "seal"
+      ],
+      "properties": {
+       "seal": true
+      }
+     }
+    ]
+   }
+  },
+  "gameView": {
+   "description": "What a game receives from a board: content only, never a picture or a DIAGRAM. 'ready' only for the standard lesson (OW-16).",
+   "allOf": [
+    {
+     "$ref": "#"
+    },
+    {
+     "$ref": "#/$defs/noPictures"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "diagrams": false,
+      "ready": {
+       "$ref": "#/$defs/standardReadyId"
+      }
+     }
+    }
+   ],
+   "not": {
+    "anyOf": [
+     {
+      "type": "object",
+      "required": [
+       "meta"
+      ],
+      "properties": {
+       "meta": true
+      }
+     },
+     {
+      "type": "object",
+      "required": [
+       "share"
+      ],
+      "properties": {
+       "share": true
+      }
+     },
+     {
+      "type": "object",
+      "required": [
+       "seal"
+      ],
+      "properties": {
+       "seal": true
+      }
+     }
+    ]
+   }
+  },
+  "partyState": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "lesson",
+    "teams",
+    "start",
+    "bookmark",
+    "lap",
+    "stars",
+    "practise",
+    "asked",
+    "games"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-party/1"
+    },
+    "lesson": {
+     "$ref": "#/$defs/lessonKey"
+    },
+    "teams": {
+     "description": "1 = the whole class.",
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 4
+    },
+    "names": {
+     "description": "Typed team names: shown, never spoken (INTERFACES L8), never sent off the board.",
+     "type": "array",
+     "maxItems": 4,
+     "items": {
+      "type": "string",
+      "$ref": "#/$defs/text",
+      "minLength": 1,
+      "maxLength": 20
+     }
+    },
+    "start": {
+     "description": "The team index (less than teams) that starts the next game.",
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 3
+    },
+    "bookmark": {
+     "description": "The 0-based index of the next ask item.",
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 299
+    },
+    "lap": {
+     "description": "1 on the first time through the lesson.",
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 99
+    },
+    "stars": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 4,
+     "items": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999
+     }
+    },
+    "practise": {
+     "type": "array",
+     "maxItems": 300,
+     "uniqueItems": true,
+     "items": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 299
+     }
+    },
+    "asked": {
+     "description": "Questions asked in the run, skipped ones not counted.",
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 9999
+    },
+    "games": {
+     "description": "Games finished in the run.",
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 20
+    },
+    "game": {
+     "description": "The current deal for Carry on. The consumer checks the warm, skipped, skippedItems and helped counts against the deal and ask list.",
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "left",
+      "next",
+      "stars",
+      "warm",
+      "skipped",
+      "skippedItems",
+      "helped"
+     ],
+     "properties": {
+      "left": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 40
+      },
+      "next": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 3
+      },
+      "stars": {
+       "type": "array",
+       "minItems": 1,
+       "maxItems": 4,
+       "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9999
+       }
+      },
+      "warm": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 3
+      },
+      "skipped": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 20
+      },
+      "skippedItems": {
+       "type": "array",
+       "uniqueItems": true,
+       "maxItems": 20,
+       "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 299
+       }
+      },
+      "helped": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 40
+      }
+     }
+    }
+   },
+   "description": "What carries from game to game in a Playlist or a Game Party (contract section 9.3).",
+   "allOf": [
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "teams"
+      ],
+      "properties": {
+       "teams": {
+        "const": 1
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "stars": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 1
+       },
+       "names": {
+        "type": "array",
+        "maxItems": 1
+       },
+       "start": {
+        "type": "integer",
+        "maximum": 0
+       },
+       "game": {
+        "type": "object",
+        "properties": {
+         "next": {
+          "type": "integer",
+          "maximum": 0
+         },
+         "stars": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "teams"
+      ],
+      "properties": {
+       "teams": {
+        "const": 2
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "stars": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2
+       },
+       "names": {
+        "type": "array",
+        "maxItems": 2
+       },
+       "start": {
+        "type": "integer",
+        "maximum": 1
+       },
+       "game": {
+        "type": "object",
+        "properties": {
+         "next": {
+          "type": "integer",
+          "maximum": 1
+         },
+         "stars": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "teams"
+      ],
+      "properties": {
+       "teams": {
+        "const": 3
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "stars": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "names": {
+        "type": "array",
+        "maxItems": 3
+       },
+       "start": {
+        "type": "integer",
+        "maximum": 2
+       },
+       "game": {
+        "type": "object",
+        "properties": {
+         "next": {
+          "type": "integer",
+          "maximum": 2
+         },
+         "stars": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "teams"
+      ],
+      "properties": {
+       "teams": {
+        "const": 4
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "stars": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 4
+       },
+       "names": {
+        "type": "array",
+        "maxItems": 4
+       },
+       "start": {
+        "type": "integer",
+        "maximum": 3
+       },
+       "game": {
+        "type": "object",
+        "properties": {
+         "next": {
+          "type": "integer",
+          "maximum": 3
+         },
+         "stars": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "lessonRef": {
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "ready"
+     ],
+     "properties": {
+      "ready": {
+       "$ref": "#/$defs/standardReadyId"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "code"
+     ],
+     "properties": {
+      "code": {
+       "$ref": "#/$defs/lessonCode"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "key"
+     ],
+     "properties": {
+      "key": {
+       "$ref": "#/$defs/lessonKey"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "own"
+     ],
+     "properties": {
+      "own": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{32}(?![\\s\\S])",
+       "description": "A private lesson's row id: inside Teachers.games only."
+      }
+     }
+    }
+   ]
+  },
+  "playlist": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "lesson",
+    "party",
+    "length"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-playlist/1"
+    },
+    "title": {
+     "type": "string",
+     "$ref": "#/$defs/text",
+     "minLength": 1,
+     "maxLength": 120
+    },
+    "lesson": {
+     "$ref": "#/$defs/lessonRef"
+    },
+    "games": {
+     "description": "The run, in order. Absent: the suggested run.",
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 20,
+     "items": {
+      "$ref": "#/$defs/slug"
+     }
+    },
+    "party": {
+     "type": "boolean",
+     "description": "true: a Game Party."
+    },
+    "teams": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 4
+    },
+    "length": {
+     "enum": [
+      "short",
+      "normal",
+      "whole"
+     ]
+    },
+    "think": {
+     "enum": [
+      3,
+      5,
+      8
+     ]
+    },
+    "first": {
+     "$ref": "#/$defs/slug",
+     "description": "Just start (D41): the run begins with this game and goes on by the suggested-run rule (PL4). Only without games."
+    },
+    "reads": {
+     "type": "boolean",
+     "description": "false: the class does not read yet; the suggested run leaves out games whose move needs reading (PL4 step 1, TURN-DESIGN section 8)."
+    }
+   },
+   "description": "One lesson and a run of games (D41); a Game Party when party is true (D46).",
+   "allOf": [
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "first"
+      ],
+      "properties": {
+       "first": true
+      }
+     },
+     "then": {
+      "type": "object",
+      "not": {
+       "type": "object",
+       "required": [
+        "games"
+       ],
+       "properties": {
+        "games": true
+       }
+      }
+     }
+    }
+   ]
+  },
+  "voicePack": {
+   "description": "A lesson's recorded clips (contract section 11.4). Lines are keyed by id, each with its own clip, so an id cannot appear twice, no line lacks a clip and no clip lacks a line. A game hands the player the E2 index and the decoded bytes this file holds (VO9).",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "interface",
+    "lesson",
+    "kbit",
+    "lines"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-lesson-voice/1"
+    },
+    "interface": {
+     "const": 1,
+     "description": "Voice interface version (INTERFACES C1)."
+    },
+    "lesson": {
+     "$ref": "#/$defs/lessonKey"
+    },
+    "kbit": {
+     "const": 48
+    },
+    "lines": {
+     "type": "object",
+     "minProperties": 1,
+     "maxProperties": 1000,
+     "propertyNames": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^std-l-[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"
+     },
+     "additionalProperties": {
+      "$ref": "#/$defs/packLine"
+     }
+    }
+   }
+  },
+  "cutsVector": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "lesson",
+    "keys",
+    "gapped",
+    "tiles_min",
+    "tiles_max",
+    "different_words",
+    "first_word_groups",
+    "mixed"
+   ],
+   "properties": {
+    "lesson": {
+     "$ref": "#/$defs/readyId"
+    },
+    "keys": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 300,
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "gapped": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 300,
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "tiles_min": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 12
+    },
+    "tiles_max": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 12
+    },
+    "different_words": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 1000
+    },
+    "first_word_groups": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 300
+     }
+    },
+    "mixed": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "n",
+      "text"
+     ],
+     "properties": {
+      "n": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 300
+      },
+      "text": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "description": "Expected cuts of a lesson (contract section 5.3, VW14). A test vector, not a record."
+  },
+  "label": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "title",
+    "badge"
+   ],
+   "properties": {
+    "title": {
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "minLength": 1,
+     "maxLength": 120
+    },
+    "badge": {
+     "enum": [
+      "ready-made",
+      "teachers-games",
+      "file",
+      "link",
+      "maths"
+     ]
+    }
+   }
+  },
+  "session": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "mode",
+    "ui",
+    "sound",
+    "voice",
+    "turn",
+    "think",
+    "rail",
+    "length"
+   ],
+   "properties": {
+    "mode": {
+     "enum": [
+      "single",
+      "playlist",
+      "party",
+      "preview"
+     ]
+    },
+    "ui": {
+     "$ref": "#/$defs/lang"
+    },
+    "sound": {
+     "type": "boolean"
+    },
+    "voice": {
+     "type": "boolean"
+    },
+    "turn": {
+     "type": "boolean",
+     "description": "true: the shared turn. false: native play (single mode only)."
+    },
+    "think": {
+     "enum": [
+      3,
+      5,
+      8
+     ]
+    },
+    "rail": {
+     "enum": [
+      "right",
+      "left"
+     ]
+    },
+    "length": {
+     "enum": [
+      "short",
+      "normal",
+      "whole"
+     ]
+    },
+    "teams": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 4,
+     "description": "1 to 4 (1 = the whole class). Absent only when nobody has chosen yet."
+    },
+    "names": {
+     "description": "Typed team names: shown, never spoken (INTERFACES L8), never sent off the board.",
+     "type": "array",
+     "maxItems": 4,
+     "items": {
+      "type": "string",
+      "$ref": "#/$defs/text",
+      "minLength": 1,
+      "maxLength": 20
+     }
+    },
+    "state": {
+     "$ref": "#/$defs/partyState"
+    },
+    "run": {
+     "$ref": "#/$defs/run"
+    },
+    "practise": {
+     "const": true,
+     "description": "Deal state.practise in its order, every item as a warm-up for everybody; the lesson is unchanged (contract PL14)."
+    },
+    "low": {
+     "type": "boolean",
+     "description": "Low-spec mode (4 GB or less, 2 cores or fewer, or ?low=1): the game uses fewer 3D layers and hides its 3D option (carousel spec \u00a73.2 item 2)."
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "turn"
+      ],
+      "properties": {
+       "turn": {
+        "const": false
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "mode": {
+        "const": "single"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "run"
+      ],
+      "properties": {
+       "run": true
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "mode": {
+        "enum": [
+         "playlist",
+         "party"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "practise"
+      ],
+      "properties": {
+       "practise": true
+      }
+     },
+     "then": {
+      "type": "object",
+      "required": [
+       "state"
+      ],
+      "properties": {
+       "state": {
+        "type": "object",
+        "properties": {
+         "practise": {
+          "type": "array",
+          "minItems": 1
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "teams"
+      ],
+      "properties": {
+       "teams": {
+        "const": 1
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "names": {
+        "type": "array",
+        "maxItems": 1
+       },
+       "state": {
+        "type": "object",
+        "required": [
+         "teams"
+        ],
+        "properties": {
+         "teams": {
+          "const": 1
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "teams"
+      ],
+      "properties": {
+       "teams": {
+        "const": 2
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "names": {
+        "type": "array",
+        "maxItems": 2
+       },
+       "state": {
+        "type": "object",
+        "required": [
+         "teams"
+        ],
+        "properties": {
+         "teams": {
+          "const": 2
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "teams"
+      ],
+      "properties": {
+       "teams": {
+        "const": 3
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "names": {
+        "type": "array",
+        "maxItems": 3
+       },
+       "state": {
+        "type": "object",
+        "required": [
+         "teams"
+        ],
+        "properties": {
+         "teams": {
+          "const": 3
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "teams"
+      ],
+      "properties": {
+       "teams": {
+        "const": 4
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "names": {
+        "type": "array",
+        "maxItems": 4
+       },
+       "state": {
+        "type": "object",
+        "required": [
+         "teams"
+        ],
+        "properties": {
+         "teams": {
+          "const": 4
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "mode"
+      ],
+      "properties": {
+       "mode": {
+        "enum": [
+         "playlist",
+         "party"
+        ]
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "required": [
+       "run"
+      ],
+      "properties": {
+       "run": true
+      }
+     }
+    }
+   ],
+   "dependentRequired": {
+    "state": [
+     "teams"
+    ],
+    "names": [
+     "teams"
+    ]
+   }
+  },
+  "msgHello": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "classboard",
+    "type",
+    "accepts",
+    "board"
+   ],
+   "properties": {
+    "classboard": {
+     "const": 1
+    },
+    "type": {
+     "const": "hello"
+    },
+    "accepts": {
+     "description": "[1] is a 7 Nov game. [3], [1,3] or [3,1] supports lessons. The board authorizes lessons from the signed record.",
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 2,
+     "uniqueItems": true,
+     "items": {
+      "enum": [
+       1,
+       3
+      ]
+     }
+    },
+    "board": {
+     "description": "The frame key, or the empty string sent by the frozen 7 Nov helper on a plain launch.",
+     "oneOf": [
+      {
+       "$ref": "#/$defs/frameKey"
+      },
+      {
+       "const": ""
+      }
+     ]
+    }
+   },
+   "description": "Game to board: a game's hello in v1's classboard:1 envelope (7 Nov games and lesson-ready games).",
+   "allOf": [
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "board"
+      ],
+      "properties": {
+       "board": {
+        "const": ""
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "accepts": {
+        "const": [
+         1
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "msgLesson": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "classboard",
+    "type",
+    "lesson",
+    "label",
+    "session"
+   ],
+   "properties": {
+    "classboard": {
+     "const": 3
+    },
+    "type": {
+     "const": "lesson"
+    },
+    "lesson": {
+     "$ref": "#/$defs/gameView"
+    },
+    "label": {
+     "$ref": "#/$defs/label"
+    },
+    "session": {
+     "$ref": "#/$defs/session"
+    }
+   },
+   "description": "Board to game: exactly once per frame load, answering the first valid hello, and only to a version whose record carries the lesson block (lesson-trust flag, BD1). No key: the game computes the lesson key itself (FM12) and names it in ready."
+  },
+  "msgLessonVoice": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "classboard",
+    "type",
+    "pack"
+   ],
+   "properties": {
+    "classboard": {
+     "const": 3
+    },
+    "type": {
+     "const": "lesson-voice"
+    },
+    "pack": {
+     "$ref": "#/$defs/voicePack"
+    }
+   },
+   "description": "Board to game: the lesson's voice pack, at most once per frame load, after the lesson. The pack names its own lesson key."
+  },
+  "msgPause": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "classboard",
+    "type",
+    "on"
+   ],
+   "properties": {
+    "classboard": {
+     "const": 3
+    },
+    "type": {
+     "const": "pause"
+    },
+    "on": {
+     "type": "boolean"
+    }
+   },
+   "description": "Board to game: the board covers (true) or uncovers (false) the game."
+  },
+  "msgReady": {
+   "description": "Game to board: once per lesson message (and once more after a Carry on reload). 'lesson' is the key the game computed; the board compares it with its own (BD12).",
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "classboard",
+      "type",
+      "lesson",
+      "fits",
+      "play",
+      "set",
+      "deal"
+     ],
+     "properties": {
+      "classboard": {
+       "const": 3
+      },
+      "type": {
+       "const": "ready"
+      },
+      "lesson": {
+       "$ref": "#/$defs/lessonKey"
+      },
+      "fits": {
+       "const": true
+      },
+      "play": {
+       "enum": [
+        "turn",
+        "native"
+       ]
+      },
+      "set": {
+       "oneOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "maxLength": 64,
+         "pattern": "^[a-z]+(?:\\.[a-z-]+)?/[a-z-]+(?![\\s\\S])"
+        }
+       ]
+      },
+      "deal": {
+       "$ref": "#/$defs/span"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "classboard",
+      "type",
+      "lesson",
+      "fits",
+      "reason",
+      "playing"
+     ],
+     "properties": {
+      "classboard": {
+       "const": 3
+      },
+      "type": {
+       "const": "ready"
+      },
+      "lesson": {
+       "oneOf": [
+        {
+         "type": "null"
+        },
+        {
+         "$ref": "#/$defs/lessonKey"
+        }
+       ]
+      },
+      "fits": {
+       "const": false
+      },
+      "reason": {
+       "enum": [
+        "unreadable",
+        "format",
+        "too-big",
+        "checks",
+        "cannot-start"
+       ]
+      },
+      "playing": {
+       "oneOf": [
+        {
+         "type": "null"
+        },
+        {
+         "$ref": "#/$defs/lessonKey"
+        }
+       ]
+      },
+      "red": {
+       "description": "With reason 'checks': the ids of the red checks that refused the lesson (contract section 4), so the board can say what to change.",
+       "type": "array",
+       "minItems": 1,
+       "maxItems": 8,
+       "uniqueItems": true,
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{1,31}(?![\\s\\S])"
+       }
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "red"
+        ],
+        "properties": {
+         "red": true
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "reason": {
+          "const": "checks"
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "type": "object",
+        "required": [
+         "reason"
+        ],
+        "properties": {
+         "reason": {
+          "const": "cannot-start"
+         }
+        }
+       },
+       "then": {
+        "type": "object",
+        "properties": {
+         "playing": {
+          "type": "null"
+         }
+        }
+       },
+       "else": {
+        "type": "object",
+        "properties": {
+         "playing": {
+          "$ref": "#/$defs/lessonKey"
+         }
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "msgProgress": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "classboard",
+    "type",
+    "state"
+   ],
+   "properties": {
+    "classboard": {
+     "const": 3
+    },
+    "type": {
+     "const": "progress"
+    },
+    "state": {
+     "$ref": "#/$defs/partyState"
+    },
+    "choices": {
+     "$ref": "#/$defs/choices"
+    }
+   },
+   "description": "Game to board: after every mark, Undo, Skip and correction, once when the first screen closes, and after any change in the Pause panel's choices (PL5)."
+  },
+  "msgGameEnd": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "classboard",
+    "type",
+    "asked",
+    "stars",
+    "points",
+    "winners",
+    "finished",
+    "state"
+   ],
+   "properties": {
+    "classboard": {
+     "const": 3
+    },
+    "type": {
+     "const": "game-end"
+    },
+    "asked": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "before",
+      "take",
+      "after",
+      "skipped"
+     ],
+     "properties": {
+      "before": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 299
+      },
+      "take": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 40
+      },
+      "after": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 299
+      },
+      "skipped": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 20
+      }
+     }
+    },
+    "stars": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 4,
+     "items": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999
+     }
+    },
+    "points": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "array",
+       "minItems": 1,
+       "maxItems": 4,
+       "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 999999
+       }
+      }
+     ]
+    },
+    "winners": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 4,
+     "uniqueItems": true,
+     "items": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+     }
+    },
+    "finished": {
+     "enum": [
+      "questions",
+      "finish-line",
+      "teacher"
+     ]
+    },
+    "state": {
+     "$ref": "#/$defs/partyState"
+    },
+    "choices": {
+     "$ref": "#/$defs/choices"
+    }
+   },
+   "description": "Game to board: once for every game played (Play again in the same load sends another), when the turn's end card shows. winners and the bonus follow contract PL8; the board computes both again.",
+   "allOf": [
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "state"
+      ],
+      "properties": {
+       "state": {
+        "type": "object",
+        "required": [
+         "teams"
+        ],
+        "properties": {
+         "teams": {
+          "const": 1
+         }
+        }
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "stars": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 1
+       },
+       "points": {
+        "oneOf": [
+         {
+          "type": "null"
+         },
+         {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1
+         }
+        ]
+       },
+       "winners": {
+        "type": "array",
+        "maxItems": 0,
+        "items": {
+         "type": "integer",
+         "maximum": 0
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "state"
+      ],
+      "properties": {
+       "state": {
+        "type": "object",
+        "required": [
+         "teams"
+        ],
+        "properties": {
+         "teams": {
+          "const": 2
+         }
+        }
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "stars": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2
+       },
+       "points": {
+        "oneOf": [
+         {
+          "type": "null"
+         },
+         {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2
+         }
+        ]
+       },
+       "winners": {
+        "type": "array",
+        "maxItems": 2,
+        "items": {
+         "type": "integer",
+         "maximum": 1
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "state"
+      ],
+      "properties": {
+       "state": {
+        "type": "object",
+        "required": [
+         "teams"
+        ],
+        "properties": {
+         "teams": {
+          "const": 3
+         }
+        }
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "stars": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "points": {
+        "oneOf": [
+         {
+          "type": "null"
+         },
+         {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3
+         }
+        ]
+       },
+       "winners": {
+        "type": "array",
+        "maxItems": 3,
+        "items": {
+         "type": "integer",
+         "maximum": 2
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "required": [
+       "state"
+      ],
+      "properties": {
+       "state": {
+        "type": "object",
+        "required": [
+         "teams"
+        ],
+        "properties": {
+         "teams": {
+          "const": 4
+         }
+        }
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "stars": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 4
+       },
+       "points": {
+        "oneOf": [
+         {
+          "type": "null"
+         },
+         {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4
+         }
+        ]
+       },
+       "winners": {
+        "type": "array",
+        "maxItems": 4,
+        "items": {
+         "type": "integer",
+         "maximum": 3
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "msgChangeLesson": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "classboard",
+    "type"
+   ],
+   "properties": {
+    "classboard": {
+     "const": 3
+    },
+    "type": {
+     "const": "change-lesson"
+    }
+   },
+   "description": "Game to board: 'Change lesson' in the turn's Pause panel."
+  },
+  "msgPlaylistGo": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "classboard",
+    "type",
+    "go"
+   ],
+   "properties": {
+    "classboard": {
+     "const": 3
+    },
+    "type": {
+     "const": "playlist"
+    },
+    "go": {
+     "enum": [
+      "next",
+      "back",
+      "practise"
+     ]
+    }
+   },
+   "description": "Game to board: next or back in the run, or practise again from the end card."
+  },
+  "lessonText": {
+   "description": "Text inside a lesson (D33): the text rule plus no picture of any kind, inside or at the ends: no character that shows as a colour picture (the astral emoji blocks, BMP emoji presentation), no emoji selector U+FE0F, no keycap U+20E3, no joiner U+200D. Text symbols such as \u2605 \u266a \u2713 stay. Pictures of ready-made lessons live in their picture fields, never in text.",
+   "type": "string",
+   "allOf": [
+    {
+     "$ref": "#/$defs/text"
+    }
+   ],
+   "not": {
+    "type": "string",
+    "pattern": "[\\u200D\\u20E3\\u231A\\u231B\\u23E9-\\u23EC\\u23F0\\u23F3\\u25FD\\u25FE\\u2614\\u2615\\u2648-\\u2653\\u267F\\u2693\\u26A1\\u26AA\\u26AB\\u26BD\\u26BE\\u26C4\\u26C5\\u26CE\\u26D4\\u26EA\\u26F2\\u26F3\\u26F5\\u26FA\\u26FD\\u2705\\u270A\\u270B\\u2728\\u274C\\u274E\\u2753-\\u2755\\u2757\\u2795-\\u2797\\u27B0\\u27BF\\u2B1B\\u2B1C\\u2B50\\u2B55\\uFE0F\ud83c\udc00-\ud83e\udeff\ud83f\udc00-\ud83f\udffd]"
+   }
+  },
+  "readyIds": {
+   "description": "The 82 ready-made ids ClassBoard makes: the standard lesson and the 81 built-in topics of Classroom Games v1.0 (content.js shapes and topic ids, counted 21 Nov). The exporter's index must equal this list (a build test). Only the first reaches boards and games (OW-16); the 81 are library lessons.",
+   "enum": [
+    "starter.standard.questions",
+    "starter.quiz.things",
+    "starter.quiz.animals",
+    "starter.quiz.animalfacts",
+    "starter.quiz.colours",
+    "starter.quiz.times",
+    "starter.quiz.prepositions",
+    "starter.quiz.shapes",
+    "starter.quiz.time",
+    "starter.quiz.body",
+    "starter.tf.aan",
+    "starter.tf.facts",
+    "starter.tf.plurals",
+    "starter.tf.thisthese",
+    "starter.tf.x4",
+    "starter.pairs.animals",
+    "starter.pairs.fruit",
+    "starter.pairs.classroom",
+    "starter.pairs.opposites",
+    "starter.pairs.numbers",
+    "starter.pairs.numbers1",
+    "starter.pairs.homophones",
+    "starter.pairs.thisthese",
+    "starter.pairs.routines",
+    "starter.pairs.christmas",
+    "starter.pairs.easter",
+    "starter.pairs.sums10",
+    "starter.pairs.jobs",
+    "starter.groups.afc",
+    "starter.groups.lsa",
+    "starter.groups.nva",
+    "starter.groups.sah",
+    "starter.groups.hotcold",
+    "starter.ordered.days",
+    "starter.ordered.months",
+    "starter.ordered.size",
+    "starter.ordered.butterfly",
+    "starter.ordered.morning",
+    "starter.ordered.counting",
+    "starter.words.animals",
+    "starter.words.fruit",
+    "starter.words.colours",
+    "starter.words.classroom",
+    "starter.words.numberwords",
+    "starter.words.christmas",
+    "starter.words.halloween",
+    "starter.words.days",
+    "starter.words.jobs",
+    "starter.sentences.simple",
+    "starter.sentences.questions",
+    "starter.sentences.can",
+    "starter.sentences.past",
+    "starter.sentences.there",
+    "starter.cloze.day",
+    "starter.cloze.zoo",
+    "starter.cloze.family",
+    "starter.diagrams.plant",
+    "starter.diagrams.face",
+    "starter.diagrams.body",
+    "starter.diagrams.house",
+    "starter.lists.talk",
+    "starter.lists.actions",
+    "starter.lists.rather",
+    "starter.lists.present",
+    "starter.lists.alphabet",
+    "starter.lists.nums",
+    "starter.lists.animals",
+    "starter.lists.fruit",
+    "starter.lists.classroom",
+    "starter.numbers.count",
+    "starter.numbers.facts",
+    "starter.numbers.sums",
+    "starter.values.legs",
+    "starter.values.nums",
+    "starter.values.size",
+    "starter.opinions.like",
+    "starter.opinions.easy",
+    "starter.opinions.season",
+    "starter.opinions.home",
+    "starter.magnets.builder",
+    "starter.magnets.phonics",
+    "starter.magnets.story"
+   ]
+  },
+  "span": {
+   "description": "Which ask items a game deals or asked: the 'before' items of the ask list come first, then the 'take' items of this game, then the 'after' items. The game deals items before+1 to before+take of before+take+after (contract VW15), so a span can never run backwards; the board checks that the sum is its own ask list's length.",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "before",
+    "take",
+    "after"
+   ],
+   "properties": {
+    "before": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 299
+    },
+    "take": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 40
+    },
+    "after": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 299
+    }
+   }
+  },
+  "choices": {
+   "description": "The teacher's choices in the turn's Pause panel (TURN-DESIGN sections 2 and 10): carried to the next game by the board (contract BD4).",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "sound",
+    "voice",
+    "think",
+    "rail"
+   ],
+   "properties": {
+    "sound": {
+     "type": "boolean"
+    },
+    "voice": {
+     "type": "boolean"
+    },
+    "think": {
+     "enum": [
+      3,
+      5,
+      8
+     ]
+    },
+    "rail": {
+     "enum": [
+      "right",
+      "left"
+     ]
+    }
+   }
+  },
+  "run": {
+   "description": "This game's place in a Playlist or Game Party: game n of 'of'. n = of is the last game (contract PL9, PL10).",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "n",
+    "of"
+   ],
+   "properties": {
+    "n": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 20
+    },
+    "of": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 20
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "of": {
+        "const": 1
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "integer",
+        "maximum": 1
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "of": {
+        "const": 2
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "integer",
+        "maximum": 2
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "of": {
+        "const": 3
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "integer",
+        "maximum": 3
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "of": {
+        "const": 4
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "integer",
+        "maximum": 4
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "of": {
+        "const": 5
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "integer",
+        "maximum": 5
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "of": {
+        "const": 6
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "integer",
+        "maximum": 6
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "of": {
+        "const": 7
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "integer",
+        "maximum": 7
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "of": {
+        "const": 8
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "integer",
+        "maximum": 8
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "of": {
+        "const": 9
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "integer",
+        "maximum": 9
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "of": {
+        "const": 10
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "integer",
+        "maximum": 10
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "of": {
+        "const": 11
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "integer",
+        "maximum": 11
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "of": {
+        "const": 12
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "integer",
+        "maximum": 12
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "of": {
+        "const": 13
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "integer",
+        "maximum": 13
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "of": {
+        "const": 14
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "integer",
+        "maximum": 14
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "of": {
+        "const": 15
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "integer",
+        "maximum": 15
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "of": {
+        "const": 16
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "integer",
+        "maximum": 16
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "of": {
+        "const": 17
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "integer",
+        "maximum": 17
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "of": {
+        "const": 18
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "integer",
+        "maximum": 18
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "type": "object",
+      "properties": {
+       "of": {
+        "const": 19
+       }
+      }
+     },
+     "then": {
+      "type": "object",
+      "properties": {
+       "n": {
+        "type": "integer",
+        "maximum": 19
+       }
+      }
+     }
+    }
+   ]
+  },
+  "msgHold": {
+   "description": "Game to board: the turn's Pause panel opened (on:true) or closed (on:false). While held, the board's 8-second move to the next game stands still (contract PL2).",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "classboard",
+    "type",
+    "on"
+   ],
+   "properties": {
+    "classboard": {
+     "const": 3
+    },
+    "type": {
+     "const": "hold"
+    },
+    "on": {
+     "type": "boolean"
+    }
+   }
+  },
+  "msgReadyV1": {
+   "description": "Game to board: a 7 Nov game's ready (classboard-cartridge.js line 82): it took the cartridge, played its own words, or refused because the cartridge lacked something.",
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "classboard",
+      "type",
+      "fits"
+     ],
+     "properties": {
+      "classboard": {
+       "const": 1
+      },
+      "type": {
+       "const": "ready"
+      },
+      "fits": {
+       "const": true
+      },
+      "own": {
+       "const": true
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "classboard",
+      "type",
+      "fits",
+      "missing"
+     ],
+     "properties": {
+      "classboard": {
+       "const": 1
+      },
+      "type": {
+       "const": "ready"
+      },
+      "fits": {
+       "const": false
+      },
+      "missing": {
+       "enum": [
+        "cards",
+        "pictures",
+        "meanings",
+        "sentences",
+        "gaps",
+        "questions"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "cartridgeV1": {
+   "description": "The cbg-cartridge/1 content a board sends a 7 Nov game: exactly the downgrade of contract \u00a716.4.",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "title",
+    "taught_in",
+    "meanings_in",
+    "groups",
+    "cards",
+    "sentences",
+    "questions"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-cartridge/1"
+    },
+    "title": {
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "minLength": 1,
+     "maxLength": 120
+    },
+    "taught_in": {
+     "$ref": "#/$defs/lang"
+    },
+    "meanings_in": {
+     "$ref": "#/$defs/langOrNone"
+    },
+    "groups": {
+     "type": "array",
+     "maxItems": 20,
+     "items": {
+      "type": "string",
+      "$ref": "#/$defs/lessonText",
+      "minLength": 1,
+      "maxLength": 60
+     }
+    },
+    "cards": {
+     "type": "array",
+     "maxItems": 200,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "word",
+       "meaning",
+       "emoji",
+       "group"
+      ],
+      "properties": {
+       "word": {
+        "type": "string",
+        "$ref": "#/$defs/lessonText",
+        "minLength": 1,
+        "maxLength": 60
+       },
+       "meaning": {
+        "type": "string",
+        "$ref": "#/$defs/lessonText",
+        "maxLength": 120
+       },
+       "emoji": {
+        "$ref": "#/$defs/emojiOrEmpty"
+       },
+       "group": {
+        "type": "string",
+        "$ref": "#/$defs/lessonText",
+        "maxLength": 60
+       }
+      }
+     }
+    },
+    "sentences": {
+     "type": "array",
+     "maxItems": 100,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "text",
+       "fills",
+       "group"
+      ],
+      "properties": {
+       "text": {
+        "type": "string",
+        "$ref": "#/$defs/lessonText",
+        "minLength": 1,
+        "maxLength": 200
+       },
+       "fills": {
+        "type": "array",
+        "maxItems": 12,
+        "items": {
+         "type": "string",
+         "$ref": "#/$defs/lessonText",
+         "minLength": 1,
+         "maxLength": 60
+        }
+       },
+       "group": {
+        "type": "string",
+        "$ref": "#/$defs/lessonText",
+        "maxLength": 60
+       }
+      }
+     }
+    },
+    "questions": {
+     "type": "array",
+     "maxItems": 60,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "q",
+       "answer",
+       "wrong"
+      ],
+      "properties": {
+       "q": {
+        "type": "string",
+        "$ref": "#/$defs/lessonText",
+        "minLength": 1,
+        "maxLength": 200
+       },
+       "answer": {
+        "type": "string",
+        "$ref": "#/$defs/lessonText",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "wrong": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 5,
+        "items": {
+         "type": "string",
+         "$ref": "#/$defs/lessonText",
+         "minLength": 1,
+         "maxLength": 80
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "msgCartridgeV1": {
+   "description": "Board to a 7 Nov game: the downgraded content (contract \u00a716.4).",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "classboard",
+    "type",
+    "cartridge"
+   ],
+   "properties": {
+    "classboard": {
+     "const": 1
+    },
+    "type": {
+     "const": "cartridge"
+    },
+    "cartridge": {
+     "$ref": "#/$defs/cartridgeV1"
+    },
+    "session": {
+     "type": "object",
+     "description": "The 7 Nov session: the helper reads it as an object and ignores what it does not know."
+    }
+   }
+  },
+  "msgNoneV1": {
+   "description": "Board to a 7 Nov game, or to any game whose record has no lesson block: play your own content.",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "classboard",
+    "type"
+   ],
+   "properties": {
+    "classboard": {
+     "const": 1
+    },
+    "type": {
+     "const": "none"
+    },
+    "session": {
+     "type": "object",
+     "description": "The 7 Nov session: the helper reads it as an object and ignores what it does not know."
+    }
+   }
+  },
+  "msgCbgState": {
+   "description": "Game (or the play origin) to board: the game shows its title screen (true) or a round.",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "onTitle"
+   ],
+   "properties": {
+    "type": {
+     "const": "cbg:state"
+    },
+    "onTitle": {
+     "type": "boolean"
+    }
+   }
+  },
+  "msgCbgEsc": {
+   "description": "Game (or the play origin) to board: Esc inside the game; in lesson play it never closes.",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "type": {
+     "const": "cbg:esc"
+    },
+    "onTitle": {
+     "type": "boolean"
+    }
+   }
+  },
+  "msgCbgClose": {
+   "description": "Game (or the play origin) to board: the game asks to go back to the games.",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "type": {
+     "const": "cbg:close"
+    }
+   }
+  },
+  "msgCbgNavigate": {
+   "description": "Game (or the play origin) to board: the game is about to load another of its own pages in its frame.",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "type": {
+     "const": "cbg:navigate"
+    }
+   }
+  },
+  "msgCbgError": {
+   "description": "Game (or the play origin) to board: the play origin's error page: the game could not load.",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "type": {
+     "const": "cbg:error"
+    },
+    "status": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 599
+    }
+   }
+  },
+  "doorMessage": {
+   "description": "cbg-door/1. The turn page and its optional inner window use these closed shapes. The runtime still checks window identity, team membership, phase and the size limit. No lesson text crosses.",
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "cbgdoor",
+      "type"
+     ],
+     "properties": {
+      "cbgdoor": {
+       "const": 1
+      },
+      "type": {
+       "const": "ready"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "cbgdoor",
+      "type"
+     ],
+     "properties": {
+      "cbgdoor": {
+       "const": 1
+      },
+      "type": {
+       "const": "finish"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "cbgdoor",
+      "type"
+     ],
+     "properties": {
+      "cbgdoor": {
+       "const": 1
+      },
+      "type": {
+       "const": "undo-move"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "cbgdoor",
+      "type",
+      "team"
+     ],
+     "properties": {
+      "cbgdoor": {
+       "const": 1
+      },
+      "type": {
+       "const": "move"
+      },
+      "team": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 3
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "cbgdoor",
+      "type",
+      "team"
+     ],
+     "properties": {
+      "cbgdoor": {
+       "const": 1
+      },
+      "type": {
+       "const": "moved"
+      },
+      "team": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 3
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "cbgdoor",
+      "type",
+      "team"
+     ],
+     "properties": {
+      "cbgdoor": {
+       "const": 1
+      },
+      "type": {
+       "const": "no-move"
+      },
+      "team": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 3
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "cbgdoor",
+      "type",
+      "team"
+     ],
+     "properties": {
+      "cbgdoor": {
+       "const": 1
+      },
+      "type": {
+       "const": "no-moved"
+      },
+      "team": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 3
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "cbgdoor",
+      "type",
+      "team"
+     ],
+     "properties": {
+      "cbgdoor": {
+       "const": 1
+      },
+      "type": {
+       "const": "reached"
+      },
+      "team": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 3
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "cbgdoor",
+      "type",
+      "name"
+     ],
+     "properties": {
+      "cbgdoor": {
+       "const": 1
+      },
+      "type": {
+       "const": "hold"
+      },
+      "name": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9-]{0,23}(?![\\s\\S])"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "cbgdoor",
+      "type",
+      "name"
+     ],
+     "properties": {
+      "cbgdoor": {
+       "const": 1
+      },
+      "type": {
+       "const": "release"
+      },
+      "name": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9-]{0,23}(?![\\s\\S])"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "cbgdoor",
+      "type",
+      "points"
+     ],
+     "properties": {
+      "cbgdoor": {
+       "const": 1
+      },
+      "type": {
+       "const": "finished"
+      },
+      "points": {
+       "oneOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 4,
+         "items": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "cbgdoor",
+      "type",
+      "ok"
+     ],
+     "properties": {
+      "cbgdoor": {
+       "const": 1
+      },
+      "type": {
+       "const": "undone"
+      },
+      "ok": {
+       "type": "boolean"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "cbgdoor",
+      "type",
+      "key"
+     ],
+     "properties": {
+      "cbgdoor": {
+       "const": 1
+      },
+      "type": {
+       "const": "key"
+      },
+      "key": {
+       "enum": [
+        "PageDown",
+        "ArrowRight",
+        "ArrowDown",
+        "y",
+        "PageUp",
+        "ArrowLeft",
+        "ArrowUp",
+        "n",
+        ".",
+        "b",
+        "r",
+        "Backspace",
+        "u",
+        "Ctrl+Z",
+        "s",
+        "Escape",
+        "p",
+        "F5",
+        "Space",
+        "Enter"
+       ]
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "cbgdoor",
+      "type",
+      "sound",
+      "voice"
+     ],
+     "properties": {
+      "cbgdoor": {
+       "const": 1
+      },
+      "type": {
+       "const": "sound"
+      },
+      "sound": {
+       "type": "boolean"
+      },
+      "voice": {
+       "type": "boolean"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "cbgdoor",
+      "type",
+      "teams",
+      "team",
+      "low",
+      "ui"
+     ],
+     "properties": {
+      "cbgdoor": {
+       "const": 1
+      },
+      "type": {
+       "const": "start"
+      },
+      "teams": {
+       "const": 1
+      },
+      "team": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 0
+      },
+      "low": {
+       "type": "boolean"
+      },
+      "ui": {
+       "$ref": "#/$defs/lang"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "cbgdoor",
+      "type",
+      "teams",
+      "team",
+      "low",
+      "ui"
+     ],
+     "properties": {
+      "cbgdoor": {
+       "const": 1
+      },
+      "type": {
+       "const": "start"
+      },
+      "teams": {
+       "const": 2
+      },
+      "team": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "low": {
+       "type": "boolean"
+      },
+      "ui": {
+       "$ref": "#/$defs/lang"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "cbgdoor",
+      "type",
+      "teams",
+      "team",
+      "low",
+      "ui"
+     ],
+     "properties": {
+      "cbgdoor": {
+       "const": 1
+      },
+      "type": {
+       "const": "start"
+      },
+      "teams": {
+       "const": 3
+      },
+      "team": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 2
+      },
+      "low": {
+       "type": "boolean"
+      },
+      "ui": {
+       "$ref": "#/$defs/lang"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "cbgdoor",
+      "type",
+      "teams",
+      "team",
+      "low",
+      "ui"
+     ],
+     "properties": {
+      "cbgdoor": {
+       "const": 1
+      },
+      "type": {
+       "const": "start"
+      },
+      "teams": {
+       "const": 4
+      },
+      "team": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 3
+      },
+      "low": {
+       "type": "boolean"
+      },
+      "ui": {
+       "$ref": "#/$defs/lang"
+      }
+     }
+    }
+   ]
+  },
+  "readyIndex": {
+   "description": "The single build-pinned standard lesson at /_cbg/lessons/ready/standard.json (RM11 and Integration Contract v1.4 \u00a723.2).",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "lessons"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-ready-index/1"
+    },
+    "lessons": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 1,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "ready",
+       "key",
+       "path",
+       "bytes",
+       "sha256"
+      ],
+      "properties": {
+       "ready": {
+        "$ref": "#/$defs/standardReadyId"
+       },
+       "key": {
+        "$ref": "#/$defs/lessonKey"
+       },
+       "path": {
+        "const": "standard.json"
+       },
+       "bytes": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 262144
+       },
+       "sha256": {
+        "$ref": "#/$defs/sha256"
+       }
+      }
+     }
+    }
+   }
+  },
+  "packLine": {
+   "description": "One lesson line and its clip. Its id (the key of 'lines') follows INTERFACES L3(b) with the prefix std-l; its key is P3's; sha256 is the SHA-256 of the clip's bytes (P10); clip is the base64 of the MP3 file, unchanged (E3, E7).",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "role",
+    "kind",
+    "say",
+    "key",
+    "ms",
+    "sha256",
+    "clip"
+   ],
+   "properties": {
+    "role": {
+     "const": "teach"
+    },
+    "kind": {
+     "enum": [
+      "sentence",
+      "cue"
+     ]
+    },
+    "say": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 300,
+     "pattern": "^[A-Za-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u024F0-9 .,!?'\":;()&\\u2013\\u2014\\u2026-]+(?![\\s\\S])",
+     "description": "The spoken form (INTERFACES L4, L5).",
+     "not": {
+      "type": "string",
+      "pattern": "(?:^|[^A-Za-z])(?:undefined|NaN|null)(?:[^A-Za-z]|$)"
+     }
+    },
+    "text": {
+     "type": "string",
+     "$ref": "#/$defs/lessonText",
+     "minLength": 1,
+     "maxLength": 300,
+     "description": "The line as the lesson shows it, only when it differs from say (E2)."
+    },
+    "key": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{20}(?![\\s\\S])",
+     "description": "The clip key of INTERFACES P3."
+    },
+    "ms": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 30000
+    },
+    "sha256": {
+     "$ref": "#/$defs/sha256"
+    },
+    "clip": {
+     "type": "string",
+     "minLength": 4,
+     "maxLength": 240000,
+     "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?(?![\\s\\S])"
+    }
+   }
+  },
+  "wrapperLaunch": {
+   "description": "The board sends this to the trusted same-origin wrapper before the bound entry opens. The runtime checks source and origin.",
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "mode",
+      "key"
+     ],
+     "properties": {
+      "mode": {
+       "const": "plain"
+      },
+      "key": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "mode",
+      "key"
+     ],
+     "properties": {
+      "mode": {
+       "const": "lesson"
+      },
+      "key": {
+       "$ref": "#/$defs/frameKey"
+      }
+     }
+    }
+   ]
+  },
+  "gameToBoardMessage": {
+   "oneOf": [
+    {
+     "$ref": "#/$defs/msgHello"
+    },
+    {
+     "$ref": "#/$defs/msgReady"
+    },
+    {
+     "$ref": "#/$defs/msgProgress"
+    },
+    {
+     "$ref": "#/$defs/msgGameEnd"
+    },
+    {
+     "$ref": "#/$defs/msgHold"
+    },
+    {
+     "$ref": "#/$defs/msgChangeLesson"
+    },
+    {
+     "$ref": "#/$defs/msgPlaylistGo"
+    },
+    {
+     "$ref": "#/$defs/msgReadyV1"
+    },
+    {
+     "$ref": "#/$defs/msgCbgState"
+    },
+    {
+     "$ref": "#/$defs/msgCbgEsc"
+    },
+    {
+     "$ref": "#/$defs/msgCbgClose"
+    },
+    {
+     "$ref": "#/$defs/msgCbgNavigate"
+    },
+    {
+     "$ref": "#/$defs/msgCbgError"
+    }
+   ]
+  },
+  "boardToGameMessage": {
+   "oneOf": [
+    {
+     "$ref": "#/$defs/msgLesson"
+    },
+    {
+     "$ref": "#/$defs/msgLessonVoice"
+    },
+    {
+     "$ref": "#/$defs/msgPause"
+    },
+    {
+     "$ref": "#/$defs/msgCartridgeV1"
+    },
+    {
+     "$ref": "#/$defs/msgNoneV1"
+    }
+   ]
+  },
+  "wrapperToBoard": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "key",
+    "message"
+   ],
+   "properties": {
+    "type": {
+     "const": "cbg:frame-relay"
+    },
+    "key": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/frameKey"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "message": {
+     "$ref": "#/$defs/gameToBoardMessage"
+    }
+   },
+   "description": "Trusted same-origin relay. Its source, origin, direction, load key and size are checked by the receiver."
+  },
+  "boardToWrapper": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "key",
+    "message"
+   ],
+   "properties": {
+    "type": {
+     "const": "cbg:frame-relay"
+    },
+    "key": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/frameKey"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "message": {
+     "$ref": "#/$defs/boardToGameMessage"
+    }
+   },
+   "description": "Trusted same-origin relay. Its source, origin, direction, load key and size are checked by the receiver."
+  },
+  "standardReadyId": {
+   "description": "The only ready-made ID allowed on the board or in game views.",
+   "const": "starter.standard.questions"
+  }
+ }
+}

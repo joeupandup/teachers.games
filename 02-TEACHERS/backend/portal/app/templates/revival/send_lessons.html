@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}{{ rt('Send to a board') }}{% endblock %}
+{% block head %}
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="{{ url_for('static', filename='revival/lesson-transfer.css') }}">
+{% endblock %}
+{% block content %}
+<section class="lesson-send panel"
+  data-lesson-send
+  data-api="{{ BASE_PATH }}/api/v1/pairings/"
+  data-sign-in="{{ url_for('auth.login', next=BASE_PATH ~ '/send') }}"
+  data-error="{{ rt('The request could not be completed. Please try again.') }}"
+  data-claim-error="{{ rt("That code didn't open a board. Check the letters, or get a new code on the board.") }}"
+  data-ended="{{ rt('This pairing has ended. Get a new code on the board.') }}"
+  data-sent="{{ rt('Sent. Look at the board.') }}"
+  data-saved="{{ rt('Playlist saved.') }}"
+  data-declined="{{ rt('Playlist declined.') }}"
+  data-stopped="{{ rt('Pairing ended.') }}">
+  <h1>{{ rt('Send to a board') }}</h1>
+  <p class="error" role="alert" data-send-error hidden></p>
+  <p class="lesson-send-status" role="status" data-send-status></p>
+  <noscript><p>{{ rt('Turn on JavaScript to send a lesson to a board.') }}</p></noscript>
+  <form method="post" action="{{ BASE_PATH }}/api/v1/pairings/claim" data-send-claim>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="field">
+      <span class="field-label">{{ rt('Code on the board') }}</span>
+      <input name="code" required maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    </label>
+    <button class="btn btn-primary" type="submit">{{ rt('Connect to the board') }}</button>
+  </form>
+  <div data-send-paired hidden>
+    <p>{{ rt('Board code') }} <strong data-send-visible-code></strong></p>
+    <form method="post" action="{{ BASE_PATH }}/api/v1/pairings/send" data-send-selection>
+      <div class="lesson-send-items">
+        <fieldset>
+          <legend>{{ rt('My lessons') }}</legend>
+          {% for item in lessons %}
+          <label><input type="checkbox" name="lessons" value="{{ item.id }}"><span>{{ item.title }}</span></label>
+          {% else %}
+          <p>{{ rt('You have no lessons to send.') }}{{ sentence_gap() }}<a href="{{ url_for('revival.make_lesson', lang=locale) }}">{{ rt('Make a lesson') }}</a></p>
+          {% endfor %}
+        </fieldset>
+        {% if playlists %}
+        <fieldset>
+          <legend>{{ rt('Saved Playlists') }}</legend>
+          {% for item in playlists %}
+          <label><input type="checkbox" name="playlists" value="{{ item.id }}"><span>{{ item.title }}</span></label>
+          {% endfor %}
+        </fieldset>
+        {% endif %}
+      </div>
+      <div class="row lesson-send-actions">
+        <button class="btn btn-primary" type="submit" disabled>{{ rt('Send') }}</button>
+        <button class="btn btn-outline" type="button" data-send-more hidden>{{ rt('Send more') }}</button>
+        <button class="btn btn-outline" type="button" data-send-stop>{{ rt('Stop') }}</button>
+        <output data-send-count aria-label="{{ rt('Selections, up to 10') }}">0 / 10</output>
+      </div>
+    </form>
+    {% if paired_save_enabled %}
+    <form class="lesson-send-proposal" method="post" action="{{ BASE_PATH }}/api/v1/pairings/save-confirm" data-save-proposal hidden>
+      <h2>{{ rt('Save this playlist from the board?') }}</h2>
+      <p><strong data-proposal-title></strong></p>
+      <p data-proposal-explicit hidden>{{ rt('Games') }} <span data-proposal-game-count></span></p>
+      <p data-proposal-suggested hidden>{{ rt('Suggested games') }}</p>
+      <div class="row">
+        <button class="btn btn-primary" type="submit" value="yes">{{ rt('Save') }}</button>
+        <button class="btn btn-outline" type="submit" value="no">{{ rt('No') }}</button>
+      </div>
+    </form>
+    {% endif %}
+  </div>
+  {% include 'revival/_lesson_board_review.html' %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='revival/lesson-board-review.js') }}" defer></script>
+<script src="{{ url_for('static', filename='revival/lesson-send.js') }}" defer></script>
+{% endblock %}

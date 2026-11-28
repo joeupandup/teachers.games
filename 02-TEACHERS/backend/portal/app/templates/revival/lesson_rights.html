@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ rt('Lesson rights request') }}{% endblock %}
+{% block head %}
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="{{ url_for('static', filename='revival/lesson-library-actions.css') }}">
+{% endblock %}
+{% block content %}
+<section class="lesson-library-form" data-library-form-error="{{ rt('The request could not be completed. Please try again.') }}">
+  <h1>{{ rt('Lesson rights request') }}</h1>
+  <p>{{ rt('Tell the library editors which published lesson contains material you own or represent.') }}</p>
+  <form class="panel" method="post" action="{{ BASE_PATH }}/api/community/lesson-rights"
+        data-library-action="fields" data-success="{{ rt('Your rights request has been sent to the library editors.') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="field">
+      <span>{{ rt('Public lesson ID') }}</span>
+      <input name="public_id" value="{{ public_id or '' }}" required pattern="lesson-[a-f0-9]{32}" maxlength="39"
+             spellcheck="false" autocapitalize="off">
+      <small>{{ rt('Use the public ID at the end of the lesson page address.') }}</small>
+    </label>
+    <label class="field">{{ rt('Email for a reply') }}<input type="email" name="contact" maxlength="200" autocomplete="email" required></label>
+    <label class="field">
+      <span>{{ rt('What material is yours?') }}</span>
+      <textarea name="details" rows="6" maxlength="3000" required></textarea>
+    </label>
+    <button class="btn btn-primary" type="submit">{{ rt('Send request') }}</button>
+    <p class="lesson-library-action-status" role="status" data-action-status></p>
+    <p class="error" role="alert" data-action-error hidden></p>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='revival/lesson-library-actions.js') }}" defer></script>
+{% endblock %}

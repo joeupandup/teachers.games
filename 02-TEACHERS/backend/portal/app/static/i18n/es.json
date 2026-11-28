@@ -1,0 +1,4468 @@
+{
+  "schema_version": 1,
+  "locale": "es",
+  "html_lang": "es",
+  "messages": {
+    "common.language.label": {
+      "kind": "accessibility",
+      "value": "Idioma"
+    },
+    "common.language.option.en": {
+      "kind": "text",
+      "value": "English"
+    },
+    "common.language.option.zhTW": {
+      "kind": "text",
+      "value": "繁體中文（台灣）"
+    },
+    "common.language.option.es": {
+      "kind": "text",
+      "value": "Español"
+    },
+    "common.language.option.ru": {
+      "kind": "text",
+      "value": "Русский"
+    },
+    "brand.name.classboardGames": {
+      "kind": "text",
+      "value": "Teachers.games"
+    },
+    "brand.name.classroomBoardGames": {
+      "kind": "text",
+      "value": "Teachers.games"
+    },
+    "brand.tag.creatorPortal": {
+      "kind": "text",
+      "value": "Portal de creadores"
+    },
+    "brand.slogan": {
+      "kind": "slogan",
+      "value": "Gamifica las aulas con IA",
+      "emphasis": "con IA"
+    },
+    "common.skipToContent": {
+      "kind": "accessibility",
+      "value": "Saltar al contenido"
+    },
+    "common.nav.primary": {
+      "kind": "accessibility",
+      "value": "Navegación principal"
+    },
+    "common.nav.mobilePrimary": {
+      "kind": "accessibility",
+      "value": "Navegación principal en el móvil"
+    },
+    "common.nav.openMenu": {
+      "kind": "accessibility",
+      "value": "Abrir menú"
+    },
+    "common.nav.menu": {
+      "kind": "text",
+      "value": "Menú"
+    },
+    "common.nav.allGames": {
+      "kind": "text",
+      "value": "Todos los juegos"
+    },
+    "common.nav.howItWorks": {
+      "kind": "text",
+      "value": "Cómo funciona"
+    },
+    "common.nav.publishGuide": {
+      "kind": "text",
+      "value": "Guía de publicación"
+    },
+    "common.nav.dashboard": {
+      "kind": "text",
+      "value": "Panel de control"
+    },
+    "common.nav.admin": {
+      "kind": "text",
+      "value": "Administración"
+    },
+    "common.nav.whyItWorks": {
+      "kind": "text",
+      "value": "Por qué funciona"
+    },
+    "common.nav.creatorStudio": {
+      "kind": "text",
+      "value": "Estudio de creadores"
+    },
+    "common.actions.addCreation": {
+      "kind": "text",
+      "value": "Añadir creación"
+    },
+    "common.actions.signIn": {
+      "kind": "text",
+      "value": "Iniciar sesión"
+    },
+    "common.actions.signOut": {
+      "kind": "text",
+      "value": "Cerrar sesión"
+    },
+    "common.actions.joinFree": {
+      "kind": "text",
+      "value": "Unirse gratis"
+    },
+    "common.actions.save": {
+      "kind": "text",
+      "value": "Guardar cambios"
+    },
+    "common.actions.search": {
+      "kind": "text",
+      "value": "Buscar"
+    },
+    "common.pagination.aria": {
+      "kind": "accessibility",
+      "value": "Páginas"
+    },
+    "common.aria.creatorPortalBrand": {
+      "kind": "accessibility",
+      "value": "Portal de creadores de Teachers.games"
+    },
+    "common.header.yourCreatorSpace": {
+      "kind": "text",
+      "value": "Tu portafolio docente: @{username}"
+    },
+    "common.footer.portal": {
+      "kind": "text",
+      "value": "Portal"
+    },
+    "common.footer.aboutPortal": {
+      "kind": "text",
+      "value": "Acerca del portal"
+    },
+    "common.footer.communityGuidelines": {
+      "kind": "text",
+      "value": "Normas de la comunidad"
+    },
+    "common.footer.terms": {
+      "kind": "text",
+      "value": "Condiciones"
+    },
+    "common.footer.privacy": {
+      "kind": "text",
+      "value": "Privacidad"
+    },
+    "common.footer.copyright": {
+      "kind": "text",
+      "value": "© {year} Teachers.games · Portal de creadores v{version}"
+    },
+    "common.meta.defaultDescription": {
+      "kind": "metadata",
+      "value": "Gamifica las aulas con IA. Crea donde quieras, publica a través de Teachers.games y descubre lo que hacen otros educadores."
+    },
+    "common.title.creatorPortalSuffix": {
+      "kind": "metadata",
+      "value": "{page} · Teachers.games"
+    },
+    "common.title.default": {
+      "kind": "metadata",
+      "value": "Portal de creadores"
+    },
+    "site.meta.title": {
+      "kind": "metadata",
+      "value": "Teachers.games | Gamifica las aulas con IA"
+    },
+    "site.meta.description": {
+      "kind": "metadata",
+      "value": "Gamifica las aulas con IA. Crea, publica, juega, comparte y remezcla juegos de aula hechos por docentes."
+    },
+    "site.meta.layoutTitleDefault": {
+      "kind": "metadata",
+      "value": "Teachers.games"
+    },
+    "site.meta.layoutTitleTemplate": {
+      "kind": "metadata",
+      "value": "{title} — Teachers.games"
+    },
+    "site.meta.layoutDescription": {
+      "kind": "metadata",
+      "value": "Gamifica las aulas con IA. Juegos de aula hechos por docentes, listos para jugar, compartir y remezclar."
+    },
+    "site.meta.ogDescription": {
+      "kind": "metadata",
+      "value": "Gamifica las aulas con IA"
+    },
+    "site.wellesley.entryAria": {
+      "kind": "accessibility",
+      "value": "Abrir el Wellesley Portal"
+    },
+    "site.wellesley.entryAlt": {
+      "kind": "accessibility",
+      "value": "Wellesley Portal"
+    },
+    "site.wellesley.entryCta": {
+      "kind": "text",
+      "value": "Haz clic aquí para inspirarte"
+    },
+    "site.hero.kicker": {
+      "kind": "text",
+      "value": "Un estudio vivo de juegos de aula"
+    },
+    "site.hero.lede": {
+      "kind": "text",
+      "value": "Juegos hechos por docentes que llenan el aula de energía, no otra ficha en una pantalla. Crea el tuyo, publícalo para otras personas y convierte la siguiente lección en algo que toda la clase pueda jugar."
+    },
+    "site.hero.browseAllGames": {
+      "kind": "text",
+      "value": "Ver todos los juegos"
+    },
+    "site.hero.openCreatorStudio": {
+      "kind": "text",
+      "value": "Abrir el estudio de creadores"
+    },
+    "site.hero.proofAria": {
+      "kind": "accessibility",
+      "value": "Capacidades de la plataforma"
+    },
+    "site.hero.proof.teacherBuilt": {
+      "kind": "text",
+      "value": "Hecho por docentes"
+    },
+    "site.hero.proof.classroomTested": {
+      "kind": "text",
+      "value": "Probado en el aula"
+    },
+    "site.hero.proof.openToRemix": {
+      "kind": "text",
+      "value": "Abierto a remezclas"
+    },
+    "site.hero.artworkAria": {
+      "kind": "accessibility",
+      "value": "Ilustración de Teachers.games"
+    },
+    "site.hero.windowTagline": {
+      "kind": "text",
+      "value": "Crea. Comparte. Juega."
+    },
+    "site.hero.chip.create": {
+      "kind": "text",
+      "value": "Crear"
+    },
+    "site.hero.chip.remix": {
+      "kind": "text",
+      "value": "Remezclar"
+    },
+    "site.marquee.aria": {
+      "kind": "accessibility",
+      "value": "Promesa de la plataforma"
+    },
+    "site.marquee.createAnywhere": {
+      "kind": "text",
+      "value": "Crea donde quieras"
+    },
+    "site.marquee.publishHere": {
+      "kind": "text",
+      "value": "Publica aquí"
+    },
+    "site.marquee.playInstantly": {
+      "kind": "text",
+      "value": "Juega al instante"
+    },
+    "site.marquee.remixTogether": {
+      "kind": "text",
+      "value": "Remezcla en comunidad"
+    },
+    "site.manifesto.kicker": {
+      "kind": "text",
+      "value": "Diseñado para el aula"
+    },
+    "site.manifesto.headline": {
+      "kind": "text",
+      "value": "La pantalla no es el destino. Es la rampa de lanzamiento."
+    },
+    "site.manifesto.emphasis": {
+      "kind": "text",
+      "value": "Es la rampa de lanzamiento."
+    },
+    "site.manifesto.body": {
+      "kind": "text",
+      "value": "La mejor tecnología de aula se diluye en la lección. Una pantalla compartida se convierte en motivo para hablar, buscar, competir, construir, reír y trabajar juntas."
+    },
+    "site.manifesto.seePublishing": {
+      "kind": "text",
+      "value": "Ver cómo funciona la publicación"
+    },
+    "site.principle.01.title": {
+      "kind": "text",
+      "value": "Hecho por docentes"
+    },
+    "site.principle.01.body": {
+      "kind": "text",
+      "value": "Experiencias prácticas pensadas para el ritmo, las realidades y la alegría de una clase de verdad."
+    },
+    "site.principle.02.title": {
+      "kind": "text",
+      "value": "Listo en un momento"
+    },
+    "site.principle.02.body": {
+      "kind": "text",
+      "value": "Abre un juego, ponlo en la pizarra y convierte toda el aula en el mando."
+    },
+    "site.principle.03.title": {
+      "kind": "text",
+      "value": "Hecho para circular"
+    },
+    "site.principle.03.body": {
+      "kind": "text",
+      "value": "Comparte lo que funciona, adáptalo a tu alumnado y deja que las buenas ideas crezcan más allá de un aula."
+    },
+    "site.callout.kicker": {
+      "kind": "text",
+      "value": "Tu juego también tiene cabida aquí"
+    },
+    "site.callout.headline": {
+      "kind": "text",
+      "value": "Empieza con una idea. Márchate con algo jugable."
+    },
+    "site.callout.codeLives": {
+      "kind": "text",
+      "value": "El código de tu juego vive aquí y se juega en todas partes."
+    },
+    "site.callout.buildAndPublish": {
+      "kind": "text",
+      "value": "Crear y publicar"
+    },
+    "site.notFound.title": {
+      "kind": "text",
+      "value": "Página no encontrada"
+    },
+    "site.notFound.body": {
+      "kind": "text",
+      "value": "Esa puerta lleva a otro sitio."
+    },
+    "site.notFound.return": {
+      "kind": "text",
+      "value": "Volver a Teachers.games"
+    },
+    "asset.og.badge": {
+      "kind": "asset",
+      "value": "HECHO POR DOCENTES"
+    },
+    "asset.og.headline": {
+      "kind": "asset",
+      "value": "Créalo. Compártelo. Remézclalo."
+    },
+    "asset.og.subhead": {
+      "kind": "asset",
+      "value": "Hermosos juegos de aula, listos para jugar."
+    },
+    "portal.home.title": {
+      "kind": "metadata",
+      "value": "Inicio"
+    },
+    "portal.home.kicker": {
+      "kind": "text",
+      "value": "Explora y comparte creaciones para el aula"
+    },
+    "portal.home.lede": {
+      "kind": "text",
+      "value": "Explora juegos y actividades para el aula y comparte lo que has creado. Cuando quieras, añade archivos terminados o un enlace público."
+    },
+    "portal.home.joinPublish": {
+      "kind": "text",
+      "value": "Compartir mi trabajo"
+    },
+    "portal.home.exploreLibrary": {
+      "kind": "text",
+      "value": "Explorar creaciones"
+    },
+    "portal.home.spotlight": {
+      "kind": "text",
+      "value": "Explora una creación publicada"
+    },
+    "portal.home.stat.creations": {
+      "kind": "text",
+      "value": "creaciones publicadas"
+    },
+    "portal.home.stat.creators": {
+      "kind": "text",
+      "value": "creadores"
+    },
+    "portal.home.stat.plays": {
+      "kind": "text",
+      "value": "aperturas de páginas de juego"
+    },
+    "portal.home.step1.title": {
+      "kind": "text",
+      "value": "Crea para tu clase"
+    },
+    "portal.home.step1.body": {
+      "kind": "text",
+      "value": "Crea un juego, relato, cuestionario o herramienta de aula con la herramienta de IA o el editor que prefieras."
+    },
+    "portal.home.step2.title": {
+      "kind": "text",
+      "value": "Añádelo a Teachers.games"
+    },
+    "portal.home.step2.body": {
+      "kind": "text",
+      "value": "Sube una carpeta terminada o un ZIP, pega una página HTML completa o añade un enlace público. Incluye un resumen y un objetivo de aprendizaje."
+    },
+    "portal.home.step3.title": {
+      "kind": "text",
+      "value": "Compártelo con docentes"
+    },
+    "portal.home.step3.body": {
+      "kind": "text",
+      "value": "El trabajo publicado aparece en la biblioteca y en tu portafolio docente. Las creaciones subidas pueden descargarse o adaptarse si su licencia lo permite; las enlazadas se abren en su sitio original."
+    },
+    "portal.home.featuredTitle": {
+      "kind": "text",
+      "value": "Desde el aula"
+    },
+    "portal.home.featuredLede": {
+      "kind": "text",
+      "value": "Explora creaciones publicadas en la biblioteca de Teachers.games."
+    },
+    "portal.home.viewAll": {
+      "kind": "text",
+      "value": "Ver todo →"
+    },
+    "portal.home.emptyTitle": {
+      "kind": "text",
+      "value": "Las estanterías están listas y esperando"
+    },
+    "portal.home.emptyBody": {
+      "kind": "text",
+      "value": "Comparte la primera creación. Sube una carpeta terminada o un ZIP, pega una página HTML o añade un enlace público."
+    },
+    "portal.home.publishFirst": {
+      "kind": "text",
+      "value": "Comparte la primera creación"
+    },
+    "portal.home.mostPlayed": {
+      "kind": "text",
+      "value": "Más abiertos"
+    },
+    "portal.home.mostPlayedLede": {
+      "kind": "text",
+      "value": "Ordenados por el número de aperturas de cada página de juego."
+    },
+    "portal.home.browseNeed": {
+      "kind": "text",
+      "value": "Explorar por necesidad de aula"
+    },
+    "portal.home.openDefault.title": {
+      "kind": "text",
+      "value": "Abierto por defecto"
+    },
+    "portal.home.openDefault.body": {
+      "kind": "text",
+      "value": "Cada juego que publicas lleva una licencia que eliges, y recomendamos licencias abiertas como CC BY 4.0 para que otros docentes copien tu código, lo adapten a su alumnado y publiquen remezclas con crédito. Una buena idea se convierte en cien lecciones mejores. Tu nombre permanece en tu trabajo, y puedes elegir una licencia solo para ver y jugar si lo prefieres."
+    },
+    "portal.home.howSharingWorks": {
+      "kind": "text",
+      "value": "Cómo funciona el intercambio"
+    },
+    "catalog.title": {
+      "kind": "metadata",
+      "value": "Todos los juegos"
+    },
+    "catalog.shelfCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} creación en las estanterías",
+        "other": "{count} creaciones en las estanterías"
+      }
+    },
+    "catalog.lede": {
+      "kind": "text",
+      "value": "Juegos, relatos, cuestionarios y herramientas de aula de educadores. Crea donde quieras y descúbrelos aquí."
+    },
+    "catalog.search.label": {
+      "kind": "text",
+      "value": "Encuentra tu próximo juego de aula"
+    },
+    "catalog.search.placeholder": {
+      "kind": "text",
+      "value": "Busca juegos, habilidades, objetivos de aprendizaje o docentes…"
+    },
+    "catalog.filter.creationType": {
+      "kind": "text",
+      "value": "Tipo de creación"
+    },
+    "catalog.filter.allCreationTypes": {
+      "kind": "text",
+      "value": "Todos los tipos de creación"
+    },
+    "catalog.filter.category": {
+      "kind": "text",
+      "value": "Categoría"
+    },
+    "catalog.filter.allCategories": {
+      "kind": "text",
+      "value": "Todas las categorías"
+    },
+    "catalog.filter.ageLevel": {
+      "kind": "text",
+      "value": "Nivel de edad"
+    },
+    "catalog.filter.allAgeLevels": {
+      "kind": "text",
+      "value": "Todos los niveles de edad"
+    },
+    "catalog.filter.sortBy": {
+      "kind": "text",
+      "value": "Ordenar por"
+    },
+    "catalog.sort.discover": {
+      "kind": "text",
+      "value": "Mezcla para descubrir"
+    },
+    "catalog.discover.note": {
+      "kind": "text",
+      "value": "Una mezcla compartida para este enlace. Mézclala de nuevo para ver otro orden. No es una recomendación personal."
+    },
+    "catalog.discover.shuffle": {
+      "kind": "text",
+      "value": "Mezclar de nuevo"
+    },
+    "catalog.discover.shuffleAria": {
+      "kind": "text",
+      "value": "Mostrar otra mezcla conservando la búsqueda y los filtros"
+    },
+    "catalog.creatorAria": {
+      "kind": "text",
+      "value": "Creaciones de {name}"
+    },
+    "catalog.filter.short": {
+      "kind": "text",
+      "value": "Filtros"
+    },
+    "catalog.filter.activeAria": {
+      "kind": "text",
+      "value": "Filtros, {count} activos"
+    },
+    "catalog.filter.clearShort": {
+      "kind": "text",
+      "value": "Quitar"
+    },
+    "catalog.categoriesAria": {
+      "kind": "text",
+      "value": "Categorías"
+    },
+    "catalog.sort.newest": {
+      "kind": "text",
+      "value": "Más recientes"
+    },
+    "catalog.sort.updated": {
+      "kind": "text",
+      "value": "Actualizados hace poco"
+    },
+    "catalog.sort.popular": {
+      "kind": "text",
+      "value": "Más aperturas"
+    },
+    "catalog.sort.remixed": {
+      "kind": "text",
+      "value": "Más remezclados"
+    },
+    "catalog.sort.title": {
+      "kind": "text",
+      "value": "Título A–Z"
+    },
+    "catalog.filter.more": {
+      "kind": "text",
+      "value": "Modo de aula, materia y creador"
+    },
+    "catalog.filter.classroomMode": {
+      "kind": "text",
+      "value": "Modo de aula"
+    },
+    "catalog.filter.allClassroomModes": {
+      "kind": "text",
+      "value": "Todos los modos de aula"
+    },
+    "catalog.filter.subject": {
+      "kind": "text",
+      "value": "Materia o idioma"
+    },
+    "catalog.filter.subjectPlaceholder": {
+      "kind": "text",
+      "value": "p. ej. fractions, phonics, English"
+    },
+    "catalog.filter.creator": {
+      "kind": "text",
+      "value": "Nombre de usuario del creador"
+    },
+    "catalog.filter.creatorPlaceholder": {
+      "kind": "text",
+      "value": "p. ej. mrsmith"
+    },
+    "catalog.filter.apply": {
+      "kind": "text",
+      "value": "Aplicar filtros"
+    },
+    "catalog.filter.clear": {
+      "kind": "text",
+      "value": "Borrar todos los filtros"
+    },
+    "catalog.results.showing": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "Mostrando {first}–{last} de {count} creación",
+        "other": "Mostrando {first}–{last} de {count} creaciones"
+      }
+    },
+    "catalog.results.none": {
+      "kind": "text",
+      "value": "No hay creaciones coincidentes"
+    },
+    "catalog.results.seeNewest": {
+      "kind": "text",
+      "value": "Ver las subidas más recientes"
+    },
+    "catalog.empty.title": {
+      "kind": "text",
+      "value": "Ninguna creación coincide con esos filtros"
+    },
+    "catalog.empty.body": {
+      "kind": "text",
+      "value": "Prueba una búsqueda más amplia o borra los filtros. Los borradores y los juegos en revisión aparecen en el panel de su creador hasta que se publican."
+    },
+    "catalog.empty.showAll": {
+      "kind": "text",
+      "value": "Mostrar todos los juegos"
+    },
+    "catalog.filterChip.search": {
+      "kind": "text",
+      "value": "Búsqueda"
+    },
+    "catalog.filterChip.type": {
+      "kind": "text",
+      "value": "Tipo"
+    },
+    "catalog.filterChip.age": {
+      "kind": "text",
+      "value": "Edad"
+    },
+    "catalog.filterChip.mode": {
+      "kind": "text",
+      "value": "Modo"
+    },
+    "catalog.filterChip.subject": {
+      "kind": "text",
+      "value": "Materia"
+    },
+    "catalog.filterChip.creator": {
+      "kind": "text",
+      "value": "Creador"
+    },
+    "catalog.currentFiltersAria": {
+      "kind": "accessibility",
+      "value": "Filtros actuales"
+    },
+    "creationType.game": {
+      "kind": "text",
+      "value": "Juego"
+    },
+    "creationType.storybook": {
+      "kind": "text",
+      "value": "Libro de cuentos"
+    },
+    "creationType.questionSet": {
+      "kind": "text",
+      "value": "Conjunto de preguntas"
+    },
+    "creationType.flashcards": {
+      "kind": "text",
+      "value": "Tarjetas didácticas"
+    },
+    "creationType.classroomTool": {
+      "kind": "text",
+      "value": "Herramienta de aula"
+    },
+    "creationType.activity": {
+      "kind": "text",
+      "value": "Actividad interactiva"
+    },
+    "creationType.presentation": {
+      "kind": "text",
+      "value": "Presentación"
+    },
+    "creationType.simulation": {
+      "kind": "text",
+      "value": "Simulación"
+    },
+    "creationType.quiz": {
+      "kind": "text",
+      "value": "Cuestionario"
+    },
+    "creationType.reading": {
+      "kind": "text",
+      "value": "Actividad de lectura"
+    },
+    "creationType.teacherUtility": {
+      "kind": "text",
+      "value": "Utilidad para docentes"
+    },
+    "creationSection.games": {
+      "kind": "text",
+      "value": "Juegos"
+    },
+    "creationSection.storybooks": {
+      "kind": "text",
+      "value": "Libros de cuentos"
+    },
+    "creationSection.questionSets": {
+      "kind": "text",
+      "value": "Conjuntos de preguntas"
+    },
+    "creationSection.classroomTools": {
+      "kind": "text",
+      "value": "Herramientas de aula"
+    },
+    "creationSection.activities": {
+      "kind": "text",
+      "value": "Actividades interactivas"
+    },
+    "creationSection.presentations": {
+      "kind": "text",
+      "value": "Presentaciones"
+    },
+    "creationSection.simulations": {
+      "kind": "text",
+      "value": "Simulaciones"
+    },
+    "creationSection.quizzes": {
+      "kind": "text",
+      "value": "Cuestionarios"
+    },
+    "creationSection.reading": {
+      "kind": "text",
+      "value": "Actividades de lectura"
+    },
+    "creationSection.teacherUtilities": {
+      "kind": "text",
+      "value": "Utilidades para docentes"
+    },
+    "classroomMode.wholeClass": {
+      "kind": "text",
+      "value": "Toda la clase (un jugador)"
+    },
+    "classroomMode.teams": {
+      "kind": "text",
+      "value": "Equipos"
+    },
+    "classroomMode.hybridMovement": {
+      "kind": "text",
+      "value": "Movimiento híbrido"
+    },
+    "status.published": {
+      "kind": "text",
+      "value": "Publicado"
+    },
+    "status.pendingReview": {
+      "kind": "text",
+      "value": "En revisión"
+    },
+    "status.draft": {
+      "kind": "text",
+      "value": "Borrador"
+    },
+    "status.quarantined": {
+      "kind": "text",
+      "value": "En cuarentena"
+    },
+    "status.unpublished": {
+      "kind": "text",
+      "value": "Despublicado"
+    },
+    "status.archived": {
+      "kind": "text",
+      "value": "Archivado"
+    },
+    "licence.ccBy.name": {
+      "kind": "text",
+      "value": "CC BY 4.0"
+    },
+    "licence.ccBy.summary": {
+      "kind": "text",
+      "value": "Copia, remezcla y comparte con atribución."
+    },
+    "licence.ccBySa.name": {
+      "kind": "text",
+      "value": "CC BY-SA 4.0"
+    },
+    "licence.ccBySa.summary": {
+      "kind": "text",
+      "value": "Remezcla share-alike con atribución."
+    },
+    "licence.cc0.name": {
+      "kind": "text",
+      "value": "CC0 1.0"
+    },
+    "licence.cc0.summary": {
+      "kind": "text",
+      "value": "Dedicación al dominio público: reutilización libre."
+    },
+    "licence.mit.name": {
+      "kind": "text",
+      "value": "Licencia MIT"
+    },
+    "licence.mit.summary": {
+      "kind": "text",
+      "value": "Licencia abierta permisiva con aviso de atribución."
+    },
+    "licence.viewOnly.name": {
+      "kind": "text",
+      "value": "Solo ver y jugar"
+    },
+    "licence.viewOnly.summary": {
+      "kind": "text",
+      "value": "Se permite jugar; se desactiva copiar el código."
+    },
+    "category.esl.name": {
+      "kind": "text",
+      "value": "ESL / EFL"
+    },
+    "category.esl.description": {
+      "kind": "text",
+      "value": "Juegos para aprender inglés"
+    },
+    "category.kindergarten.name": {
+      "kind": "text",
+      "value": "Infantil"
+    },
+    "category.kindergarten.description": {
+      "kind": "text",
+      "value": "Juegos de aula para primeros años"
+    },
+    "category.primary.name": {
+      "kind": "text",
+      "value": "Primaria"
+    },
+    "category.primary.description": {
+      "kind": "text",
+      "value": "Actividades de primaria"
+    },
+    "category.vocabulary.name": {
+      "kind": "text",
+      "value": "Vocabulario"
+    },
+    "category.vocabulary.description": {
+      "kind": "text",
+      "value": "Palabras, tarjetas y ortografía"
+    },
+    "category.grammar.name": {
+      "kind": "text",
+      "value": "Gramática"
+    },
+    "category.grammar.description": {
+      "kind": "text",
+      "value": "Estructuras y patrones"
+    },
+    "category.phonics.name": {
+      "kind": "text",
+      "value": "Fonética"
+    },
+    "category.phonics.description": {
+      "kind": "text",
+      "value": "Sonidos y descodificación"
+    },
+    "category.maths.name": {
+      "kind": "text",
+      "value": "Matemáticas"
+    },
+    "category.maths.description": {
+      "kind": "text",
+      "value": "Números y resolución de problemas"
+    },
+    "category.science.name": {
+      "kind": "text",
+      "value": "Ciencias"
+    },
+    "category.science.description": {
+      "kind": "text",
+      "value": "Exploración científica"
+    },
+    "category.teamGames.name": {
+      "kind": "text",
+      "value": "Juegos de equipo"
+    },
+    "category.teamGames.description": {
+      "kind": "text",
+      "value": "Competición de toda la clase"
+    },
+    "category.hybrid.name": {
+      "kind": "text",
+      "value": "Híbrido / movimiento"
+    },
+    "category.hybrid.description": {
+      "kind": "text",
+      "value": "Participación con pantalla y aula"
+    },
+    "category.warmup.name": {
+      "kind": "text",
+      "value": "Calentamientos"
+    },
+    "category.warmup.description": {
+      "kind": "text",
+      "value": "Aperturas de lección"
+    },
+    "category.review.name": {
+      "kind": "text",
+      "value": "Repaso"
+    },
+    "category.review.description": {
+      "kind": "text",
+      "value": "Repaso y práctica"
+    },
+    "category.iwb.name": {
+      "kind": "text",
+      "value": "Pizarra interactiva"
+    },
+    "category.iwb.description": {
+      "kind": "text",
+      "value": "Experiencias pensadas para la pizarra"
+    },
+    "about.title": {
+      "kind": "metadata",
+      "value": "Acerca de"
+    },
+    "about.kicker": {
+      "kind": "text",
+      "value": "De docentes para docentes"
+    },
+    "about.heading": {
+      "kind": "text",
+      "value": "Acerca del portal de creadores"
+    },
+    "about.lede": {
+      "kind": "text",
+      "value": "Teachers.games es un hogar para juegos de aula liderados por docentes, especialmente para pizarras interactivas, proyectores y participación de toda la clase."
+    },
+    "about.body": {
+      "kind": "text",
+      "value": "El profesorado puede crear con las herramientas que prefiera, llevar código, archivos o enlaces públicos a una sola biblioteca y personalizar un espacio en torno a su trabajo. El alojamiento, el reproductor restringido, las descargas y las remezclas con crédito siguen disponibles para los proyectos subidos."
+    },
+    "about.exploreGames": {
+      "kind": "text",
+      "value": "Explorar juegos"
+    },
+    "about.visitMain": {
+      "kind": "text",
+      "value": "Visitar classboardgames.com"
+    },
+    "about.point1.title": {
+      "kind": "text",
+      "value": "El código vive aquí"
+    },
+    "about.point1.body": {
+      "kind": "text",
+      "value": "Los proyectos subidos conservan su código, recursos y versiones guardadas en Teachers.games. Las creaciones externas mantienen su alojamiento original."
+    },
+    "about.point2.title": {
+      "kind": "text",
+      "value": "Seguro por diseño"
+    },
+    "about.point2.body": {
+      "kind": "text",
+      "value": "Los juegos subidos y las vistas incrustadas usan marcos restringidos. Los enlaces de apertura externa identifican claramente su destino. El código subido nunca se ejecuta en nuestros servidores."
+    },
+    "about.point3.title": {
+      "kind": "text",
+      "value": "Abierto por defecto"
+    },
+    "about.point3.body": {
+      "kind": "text",
+      "value": "Recomendamos licencias abiertas para que la idea de una persona docente se convierta en cien lecciones mejores."
+    },
+    "about.ethos.kicker": {
+      "kind": "text",
+      "value": "Nuestra filosofía"
+    },
+    "about.ethos.heading": {
+      "kind": "text",
+      "value": "La creatividad docente, gratis para cada aula."
+    },
+    "about.ethos.body": {
+      "kind": "text",
+      "value": "Los docentes ya crean cosas maravillosas en muchas plataformas, algunas de pago, pero demasiada de esa creatividad se queda escondida en un aula. Las herramientas de hoy permiten dar a sus ideas más forma, personalidad y corazón. Teachers.games ayuda a que ese trabajo viaje: encuéntralo rápido, úsalo en tu pantalla e intégralo en tus propias listas de reproducción, gratis."
+    },
+    "about.ethos.free": {
+      "kind": "text",
+      "value": "Gratis para buscar y jugar"
+    },
+    "about.ethos.credit": {
+      "kind": "text",
+      "value": "El mérito es siempre de quien lo creó"
+    },
+    "about.ethos.fast": {
+      "kind": "text",
+      "value": "Búsqueda rápida, sin fichas interminables"
+    },
+    "about.ethos.lessons": {
+      "kind": "text",
+      "value": "Convertido en listas de reproducción, no perdido en carpetas"
+    },
+    "about.ethos.agents": {
+      "kind": "text",
+      "value": "Muy pronto: agentes de IA llevarán gratis lo que necesitas adonde lo necesites"
+    },
+    "about.ethos.link": {
+      "kind": "text",
+      "value": "Crea una lista de reproducción con varios juegos"
+    },
+    "how.title": {
+      "kind": "metadata",
+      "value": "Cómo funciona"
+    },
+    "how.kicker": {
+      "kind": "text",
+      "value": "Del chat de IA a la pantalla del aula"
+    },
+    "how.heading": {
+      "kind": "text",
+      "value": "Cómo funciona Teachers.games"
+    },
+    "how.lede": {
+      "kind": "text",
+      "value": "Trae código, archivos de proyecto o una URL pública. Cada camino lleva a una página de Teachers.games, con tu identidad y contexto de aula."
+    },
+    "how.step1.title": {
+      "kind": "text",
+      "value": "Crea donde quieras"
+    },
+    "how.step1.body": {
+      "kind": "text",
+      "value": "Crea un juego con ChatGPT, Claude, Gemini, Grok, Codex, o escríbelo a mano. Sirve cualquier herramienta que produzca HTML."
+    },
+    "how.step2.title": {
+      "kind": "text",
+      "value": "Únete y verifica"
+    },
+    "how.step2.body": {
+      "kind": "text",
+      "value": "Crea tu cuenta gratuita y confirma el correo. Al iniciar sesión vas directo a tu panel de subida."
+    },
+    "how.step3.title": {
+      "kind": "text",
+      "value": "Sube y publica"
+    },
+    "how.step3.body": {
+      "kind": "text",
+      "value": "Elige la carpeta del juego, sube un ZIP, pega un documento HTML completo o añade una URL HTTPS pública. Incluye un resumen breve, el rango de edad y el objetivo de aprendizaje."
+    },
+    "how.step4.title": {
+      "kind": "text",
+      "value": "El mundo juega"
+    },
+    "how.step4.body": {
+      "kind": "text",
+      "value": "El profesorado encuentra tu creación en la biblioteca o en tu espacio personalizado. El código subido se reproduce en nuestro reproductor restringido. Los enlaces externos se abren en su sitio original o, si se admite, dentro de un marco."
+    },
+    "how.formats.title": {
+      "kind": "text",
+      "value": "Dos formatos de navegador fiables"
+    },
+    "how.formats.body": {
+      "kind": "text",
+      "value": "Usa un documento HTML completo, o un ZIP de una carpeta lista para ejecutar con exactamente un documento HTML llamado index.html y sus recursos no HTML relativos. Los proyectos React, Vite y similares deben compilarses antes: sube la salida dist desplegable, nunca las dependencias de origen ni node_modules. Los juegos publicados admiten scripts y hojas de estilo HTTPS explícitos; no se admiten APIs remotas, lenguajes de servidor ni comandos de compilación subidos."
+    },
+    "how.uploaded.title": {
+      "kind": "text",
+      "value": "Qué ocurre con el código subido"
+    },
+    "how.uploaded.li1": {
+      "kind": "text",
+      "value": "Se guarda en los servidores de Teachers.games con versiones: al actualizar se crea v2, v3… y las versiones antiguas se conservan."
+    },
+    "how.uploaded.li2": {
+      "kind": "text",
+      "value": "Se reproduce en un reproductor aislado y en sandbox que no puede tocar ninguna cuenta."
+    },
+    "how.uploaded.li3": {
+      "kind": "text",
+      "value": "Se puede descargar como HTML jugable o ZIP completo: tú siempre, y todas las personas cuando tu licencia lo permita."
+    },
+    "how.uploaded.li4": {
+      "kind": "text",
+      "value": "Se puede remezclar con crédito automático si eliges una licencia abierta (recomendamos CC BY 4.0)."
+    },
+    "how.external.title": {
+      "kind": "text",
+      "value": "Las creaciones externas también caben"
+    },
+    "how.external.body": {
+      "kind": "text",
+      "value": "Trae un enlace público de tu plataforma o sitio preferido. Teachers.games guarda el listado y el historial de URL; el sitio original controla el contenido y la disponibilidad. Una vista incrustada incluye siempre el botón Abrir original. Un enlace no aporta archivos de código descargables ni una remezcla nativa."
+    },
+    "how.ready.title": {
+      "kind": "text",
+      "value": "¿Listo?"
+    },
+    "how.ready.body": {
+      "kind": "text",
+      "value": "Dos minutos de pegar a jugable."
+    },
+    "publishGuide.title": {
+      "kind": "metadata",
+      "value": "Guía de publicación"
+    },
+    "publishGuide.kicker": {
+      "kind": "text",
+      "value": "Hazlo excelente para el aula"
+    },
+    "publishGuide.lede": {
+      "kind": "text",
+      "value": "Mantén los juegos simples, pensados para la pizarra y sin datos personales del alumnado. Abajo hay una lista lista para pegar en tu herramienta de IA."
+    },
+    "publishGuide.tips.title": {
+      "kind": "text",
+      "value": "Consejos listos para el aula"
+    },
+    "publishGuide.tips.li1": {
+      "kind": "text",
+      "value": "Botones grandes y texto legible desde el fondo del aula"
+    },
+    "publishGuide.tips.li2": {
+      "kind": "text",
+      "value": "Diseña primero en horizontal para pizarras interactivas y proyectores"
+    },
+    "publishGuide.tips.li3": {
+      "kind": "text",
+      "value": "Sin inicio de sesión ni recogida de datos personales dentro del juego"
+    },
+    "publishGuide.tips.li4": {
+      "kind": "text",
+      "value": "En juegos de un solo archivo, incrusta estilos, scripts y datos para máxima fiabilidad"
+    },
+    "publishGuide.tips.li5": {
+      "kind": "text",
+      "value": "En juegos de varios archivos, sube una carpeta compilada como ZIP con exactamente un documento HTML llamado index.html"
+    },
+    "publishGuide.tips.li6": {
+      "kind": "text",
+      "value": "Los juegos publicados admiten scripts y estilos HTTPS. Las APIs remotas se bloquean; el rastreo, los inicios de sesión y la recogida de datos personales están prohibidos. La validación no puede demostrar que el código de terceros no rastree, y los proveedores externos reciben sus propias peticiones de recursos."
+    },
+    "publishGuide.tips.li7": {
+      "kind": "text",
+      "value": "Objetivos táctiles: muchas pizarras son pantallas táctiles enormes"
+    },
+    "publishGuide.tips.li8": {
+      "kind": "text",
+      "value": "Elige una licencia que coincida con lo abierta que quieres que sea la remezcla"
+    },
+    "publishGuide.prompt.label": {
+      "kind": "text",
+      "value": "Pega esto en tu herramienta de IA antes de generar"
+    },
+    "common.actions.copy": {
+      "kind": "text",
+      "value": "Copiar"
+    },
+    "publishGuide.prompt.body": {
+      "kind": "text",
+      "value": "Create a classroom game as ONE complete self-contained HTML file.\nRequirements:\n- Everything inline: CSS in <style>, JavaScript in <script>, data embedded.\n- Prefer embedded assets. If needed, use HTTPS scripts/styles only; no API calls. No server needed.\n- Landscape layout for an interactive whiteboard; big touch-friendly buttons.\n- Text readable from the back of a classroom.\n- Do not add logins, tracking, or personal-data collection.\n- Start from <!DOCTYPE html> and end with </html>."
+    },
+    "publishGuide.accept.title": {
+      "kind": "text",
+      "value": "Qué aceptamos"
+    },
+    "publishGuide.accept.html": {
+      "kind": "text",
+      "value": "Un documento HTML: pégalo o carga un archivo .html local, hasta {max_size}."
+    },
+    "publishGuide.accept.folder": {
+      "kind": "text",
+      "value": "Carpeta normal del juego: elígela directamente, con imágenes, sonidos y demás archivos. No hace falta ZIP ni RAR. Elige la carpeta terminada con una página de inicio index.html; hasta {max_size} incluyendo nombres de archivo."
+    },
+    "publishGuide.accept.zip": {
+      "kind": "text",
+      "value": "ZIP listo para el navegador: exactamente un documento HTML llamado index.html y recursos no HTML relativos en la raíz o en una carpeta de primer nivel."
+    },
+    "publishGuide.accept.https": {
+      "kind": "text",
+      "value": "Dependencias HTTPS: pueden cargarse scripts, estilos, imágenes, fuentes y medios remotos; no se admiten APIs remotas, claves secretas, incrustaciones externas ni runtimes de servidor."
+    },
+    "publishGuide.accept.safety": {
+      "kind": "text",
+      "value": "Contenido seguro para el aula: están prohibidos el rastreo, la recogida de credenciales, los datos personales del alumnado, las descargas forzadas y los intentos de salir del reproductor. Las comprobaciones estáticas no pueden demostrar que un JavaScript de terceros no rastree."
+    },
+    "publishGuide.startPublishing": {
+      "kind": "text",
+      "value": "Empezar a publicar"
+    },
+    "publishGuide.external.title": {
+      "kind": "text",
+      "value": "Importar una creación externa"
+    },
+    "publishGuide.external.body": {
+      "kind": "text",
+      "value": "Elige Importar creación externa en Añadir creación. Pega la URL HTTPS pública, elige cómo debe abrirse y añade título, tipo y objetivo de aprendizaje. Comprueba el enlace sin sesión iniciada antes de publicar. No se requiere exportar el código fuente."
+    },
+    "publishGuide.external.hint": {
+      "kind": "text",
+      "value": "El proveedor original controla la disponibilidad y puede bloquear la incrustación. Abrir original sigue disponible. Las versiones URL conservan direcciones, no copias del contenido remoto; descargar y remezclar de forma nativa requieren archivos de origen subidos."
+    },
+    "publishGuide.preview.title": {
+      "kind": "text",
+      "value": "Vista previa de tu juego"
+    },
+    "publishGuide.preview.autoOn": {
+      "kind": "text",
+      "value": "Tras guardar, Teachers.games abre tu juego de forma segura en el servidor y crea una imagen de vista previa automáticamente. Puedes salir de la página de subida cuando el juego esté guardado. Algunas creaciones muestran una pantalla de título hasta que alguien pulse Play; esa pantalla inicial será la vista previa. También puedes subir tu propia captura si lo prefieres."
+    },
+    "publishGuide.preview.autoOff": {
+      "kind": "text",
+      "value": "Las vistas previas automáticas aún no están disponibles en esta implementación. También puedes subir tu propia captura si lo prefieres."
+    },
+    "legal.policyEyebrow": {
+      "kind": "text",
+      "value": "Política de la plataforma"
+    },
+    "legal.terms.title": {
+      "kind": "metadata",
+      "value": "Condiciones de uso"
+    },
+    "legal.terms.heading": {
+      "kind": "text",
+      "value": "Condiciones de uso"
+    },
+    "legal.terms.lede": {
+      "kind": "text",
+      "value": "Vigente desde el 9 de agosto de 2026 · Versión 2026-08-09"
+    },
+    "legal.terms.s1.heading": {
+      "kind": "text",
+      "value": "1. El servicio"
+    },
+    "legal.terms.s1.body": {
+      "kind": "text",
+      "value": "Teachers.games permite al profesorado publicar juegos de aula en HTML y ZIP listos para el navegador, jugarlos en un reproductor aislado y compartirlos o remezclarlos según la licencia elegida. La navegación y el juego públicos no requieren una cuenta de creador."
+    },
+    "legal.terms.s2.heading": {
+      "kind": "text",
+      "value": "2. Cuentas de creador"
+    },
+    "legal.terms.s2.body": {
+      "kind": "text",
+      "value": "Las cuentas de creador están pensadas para docentes y profesionales de la educación. Eres responsable de tu cuenta, de tu material publicado y de mantener privados tus datos de acceso. El alumnado no debe crear cuentas de creador ni enviar información personal a través de los juegos."
+    },
+    "legal.terms.s3.heading": {
+      "kind": "text",
+      "value": "3. Tu contenido y licencia"
+    },
+    "legal.terms.s3.body": {
+      "kind": "text",
+      "value": "Conservas la titularidad del contenido que tienes derecho a publicar. Al publicar, confirmas que creaste la obra o que tienes permiso para usar cada elemento incluido. La licencia que eliges indica a otras personas si pueden verla, copiarla, descargarla o remezclarla. También concedes a Teachers.games el permiso limitado necesario para almacenar, reproducir, proteger, mostrar, respaldar y entregar el juego como parte del servicio."
+    },
+    "legal.terms.s4.heading": {
+      "kind": "text",
+      "value": "4. Publicación segura"
+    },
+    "legal.terms.s4.body": {
+      "kind": "text",
+      "value": "No subas código malicioso, rastreo destinado a identificar al alumnado, recogida de credenciales, contenido ilegal, acoso, odio, material explícito ni contenido que vulnere derechos de terceros. No intentes salir del sandbox del reproductor, sondear cuentas, saturar el servicio ni interferir con la moderación."
+    },
+    "legal.terms.s5.heading": {
+      "kind": "text",
+      "value": "5. Moderación y disponibilidad"
+    },
+    "legal.terms.s5.body": {
+      "kind": "text",
+      "value": "Podemos revisar, poner en cuarentena, despublicar o retirar material y suspender cuentas cuando sea razonablemente necesario por seguridad, derechos, fiabilidad o cumplimiento legal. El servicio está en evolución, así que no se garantiza una disponibilidad ininterrumpida. Quienes crean deben conservar su propia copia descargada de cada juego."
+    },
+    "legal.terms.s6.heading": {
+      "kind": "text",
+      "value": "6. Criterio educativo"
+    },
+    "legal.terms.s6.body": {
+      "kind": "text",
+      "value": "Los juegos los aportan creadoras y creadores independientes. El profesorado sigue siendo responsable de comprobar que un juego es preciso, adecuado a la edad, accesible y apropiado para su alumnado antes de usarlo en clase."
+    },
+    "legal.terms.s7.heading": {
+      "kind": "text",
+      "value": "7. Cambios"
+    },
+    "legal.terms.s7.body": {
+      "kind": "text",
+      "value": "Los cambios sustanciales se reflejarán en una nueva versión de las condiciones. Seguir publicando puede exigir aceptar la versión actualizada."
+    },
+    "legal.privacy.title": {
+      "kind": "metadata",
+      "value": "Privacidad"
+    },
+    "legal.privacy.heading": {
+      "kind": "text",
+      "value": "Aviso de privacidad"
+    },
+    "legal.privacy.lede": {
+      "kind": "text",
+      "value": "Vigente desde el 9 de agosto de 2026"
+    },
+    "legal.privacy.stores.heading": {
+      "kind": "text",
+      "value": "Qué almacena el portal"
+    },
+    "legal.privacy.stores.body": {
+      "kind": "text",
+      "value": "En las cuentas de creador, el portal almacena el nombre de usuario, la dirección de correo, el hash de la contraseña, la información de perfil, el estado de la cuenta, los registros de aceptación, las marcas de tiempo de acceso y seguridad, y los juegos y metadatos que publicas. También conserva registros de moderación y auditoría necesarios para operar el servicio con seguridad."
+    },
+    "legal.privacy.technical.heading": {
+      "kind": "text",
+      "value": "Información técnica"
+    },
+    "legal.privacy.technical.body": {
+      "kind": "text",
+      "value": "El servicio trata direcciones IP, horas de petición, información del navegador, eventos de seguridad y cookies de sesión de corta duración para el acceso, la prevención de abusos, la resolución de incidencias y la fiabilidad. Las contraseñas se almacenan solo como hashes unidireccionales. Los tokens de verificación y restablecimiento se almacenan en forma de hash."
+    },
+    "legal.privacy.hosting.heading": {
+      "kind": "text",
+      "value": "Alojamiento y proveedores"
+    },
+    "legal.privacy.hosting.body": {
+      "kind": "text",
+      "value": "La aplicación y la base de datos iniciales se alojan en Singapur con infraestructura de Spaceship. Cloudflare puede tratar el tráfico web para DNS, seguridad, caché y entrega. Los proveedores de correo tratan los mensajes de verificación de cuenta y restablecimiento de contraseña. Estos proveedores tratan datos solo en la medida necesaria para prestar sus servicios."
+    },
+    "legal.privacy.thirdParty.heading": {
+      "kind": "text",
+      "value": "Dependencias de juego de terceros"
+    },
+    "legal.privacy.thirdParty.body": {
+      "kind": "text",
+      "value": "Los juegos publicados pueden cargar scripts, hojas de estilo, imágenes, fuentes o medios HTTPS declarados de forma explícita desde proveedores terceros. Esos proveedores reciben sus propias peticiones de recursos y pueden tratar información de red como la dirección IP y datos del navegador según sus propias políticas. El rastreo y la recogida de datos personales dentro de los juegos están prohibidos, pero la validación estática no puede demostrar que un código de terceros arbitrario no rastree. Las vistas previas de borrador bloquean recursos de terceros; su arranque de propietario de confianza se intercambia antes de que se cargue el código subido, para una capacidad de recurso firmada de corta duración y una cookie de vista previa HttpOnly solo del anfitrión."
+    },
+    "legal.privacy.children.heading": {
+      "kind": "text",
+      "value": "Alumnado e infancia"
+    },
+    "legal.privacy.children.body": {
+      "kind": "text",
+      "value": "Las cuentas de creador son para educadores, no para el alumnado. Los juegos no deben pedir a quienes aprenden nombres, correos, fotografías, grabaciones de voz, ubicaciones precisas, credenciales de cuenta u otra información identificativa. El profesorado debe informar de cualquier juego que lo haga."
+    },
+    "legal.privacy.retention.heading": {
+      "kind": "text",
+      "value": "Conservación y opciones"
+    },
+    "legal.privacy.retention.body": {
+      "kind": "text",
+      "value": "Los registros de cuenta, juego, auditoría y moderación se conservan mientras sean necesarios para operar, proteger y documentar la plataforma. Quienes crean pueden despublicar sus juegos y solicitar ayuda de cuenta por el canal de contacto del sitio principal de Teachers.games. Algunos registros de seguridad, derechos o copias de seguridad pueden conservarse cuando sea razonablemente necesario."
+    },
+    "legal.privacy.cookies.heading": {
+      "kind": "text",
+      "value": "Cookies"
+    },
+    "legal.privacy.cookies.body": {
+      "kind": "text",
+      "value": "El portal de creadores usa una cookie de sesión segura y un token anti-falsificación. El código del juego en sandbox no puede leer esa cookie. El nombre de host dedicado recomendado para el reproductor también se configura sin credenciales del portal, lo que añade un límite de origen separado. Las cookies publicitarias no son necesarias para la versión inicial."
+    },
+    "legal.privacy.external.heading": {
+      "kind": "text",
+      "value": "Enlaces de creaciones externas"
+    },
+    "legal.privacy.external.body": {
+      "kind": "text",
+      "value": "Abrir una creación externa, incluida una vista integrada, conecta tu navegador con el proveedor original. Este puede recibir información de red y del navegador y aplicar sus propias cookies, requisitos de inicio de sesión y políticas de privacidad. Teachers.games no obtiene ni copia la creación remota al enviar su URL. El enlace externo y los colores elegidos por el creador se guardan como parte de la ficha y del portafolio docente."
+    },
+    "legal.community.title": {
+      "kind": "metadata",
+      "value": "Normas de la comunidad"
+    },
+    "legal.community.eyebrow": {
+      "kind": "text",
+      "value": "Publica con responsabilidad"
+    },
+    "legal.community.heading": {
+      "kind": "text",
+      "value": "Normas de la comunidad"
+    },
+    "legal.community.lede": {
+      "kind": "text",
+      "value": "Teachers.games es para experiencias de aprendizaje lúdicas, prácticas y hechas por docentes."
+    },
+    "legal.community.share.heading": {
+      "kind": "text",
+      "value": "Publica lo que puedes compartir"
+    },
+    "legal.community.share.li1": {
+      "kind": "text",
+      "value": "Sube juegos que hayas creado o para los que tengas permiso de publicación."
+    },
+    "legal.community.share.li2": {
+      "kind": "text",
+      "value": "Acredita el material de origen y los juegos previos cuando la licencia lo exija."
+    },
+    "legal.community.share.li3": {
+      "kind": "text",
+      "value": "Elige una licencia que refleje con exactitud lo que otras personas pueden copiar o remezclar."
+    },
+    "legal.community.protect.heading": {
+      "kind": "text",
+      "value": "Protege a quienes aprenden"
+    },
+    "legal.community.protect.li1": {
+      "kind": "text",
+      "value": "No recopiles nombres del alumnado, datos de contacto, credenciales, imágenes, grabaciones ni ubicaciones precisas."
+    },
+    "legal.community.protect.li2": {
+      "kind": "text",
+      "value": "No incluyas rastreo, publicidad conductual, peticiones de red ocultas ni huellas digitales."
+    },
+    "legal.community.protect.li3": {
+      "kind": "text",
+      "value": "Revisa que el contenido sea adecuado a la edad, accesible, preciso y seguro para el aula."
+    },
+    "legal.community.code.heading": {
+      "kind": "text",
+      "value": "Mantén el código seguro"
+    },
+    "legal.community.code.li1": {
+      "kind": "text",
+      "value": "Los juegos deben ser HTML o paquetes ZIP listos para el navegador, pensados para ejecutarse solo dentro del sandbox del reproductor."
+    },
+    "legal.community.code.li2": {
+      "kind": "text",
+      "value": "Sin malware, phishing, criptominería, descargas forzadas, abuso de ventanas emergentes, intentos de salir del sandbox ni ataques a la plataforma."
+    },
+    "legal.community.code.li3": {
+      "kind": "text",
+      "value": "No te hagas pasar por otra persona creadora ni disimules el propósito real de un juego."
+    },
+    "legal.community.moderation.heading": {
+      "kind": "text",
+      "value": "Moderación"
+    },
+    "legal.community.moderation.body": {
+      "kind": "text",
+      "value": "Usa el control de denuncia en la página de un juego para preocupaciones de seguridad, privacidad, derechos o fiabilidad. Quienes moderan pueden poner el contenido en cuarentena mientras lo revisan. Las infracciones graves o reiteradas pueden suponer la suspensión de la cuenta."
+    },
+    "game.meta.description": {
+      "kind": "metadata",
+      "value": "{title_or_summary}: una creación de aula hecha por docentes en Teachers.games."
+    },
+    "game.badge.featured": {
+      "kind": "text",
+      "value": "★ Destacado"
+    },
+    "game.byline.playsRemixes": {
+      "kind": "text",
+      "value": "▶ {plays} aperturas · ⑂ {remixes} remezclas"
+    },
+    "game.by": {
+      "kind": "text",
+      "value": "por"
+    },
+    "game.playNow": {
+      "kind": "text",
+      "value": "▶ Jugar ahora"
+    },
+    "game.shareLink": {
+      "kind": "text",
+      "value": "Comparte este juego"
+    },
+    "game.copyLink": {
+      "kind": "text",
+      "value": "Copiar enlace"
+    },
+    "game.shareHint": {
+      "kind": "text",
+      "value": "Cualquiera que tenga este enlace puede abrir este juego publicado."
+    },
+    "game.viewPackageSource": {
+      "kind": "text",
+      "value": "Ver el código del paquete"
+    },
+    "game.viewCopyCode": {
+      "kind": "text",
+      "value": "Ver y copiar código"
+    },
+    "game.downloadEntryHtml": {
+      "kind": "text",
+      "value": "⬇ Descargar HTML de entrada"
+    },
+    "game.downloadHtml": {
+      "kind": "text",
+      "value": "⬇ Descargar HTML"
+    },
+    "game.downloadCompletePackage": {
+      "kind": "text",
+      "value": "⬇ Descargar paquete completo"
+    },
+    "game.downloadZip": {
+      "kind": "text",
+      "value": "⬇ Descargar ZIP"
+    },
+    "game.remixThis": {
+      "kind": "text",
+      "value": "⑂ Remezclar este juego"
+    },
+    "game.signInToRemix": {
+      "kind": "text",
+      "value": "Inicia sesión para remezclar"
+    },
+    "game.editGame": {
+      "kind": "text",
+      "value": "Editar juego"
+    },
+    "game.remixedFrom": {
+      "kind": "text",
+      "value": "⑂ Remezclado de {title} por @{username}"
+    },
+    "game.originalGame": {
+      "kind": "text",
+      "value": "Juego original: {title} por @{username}"
+    },
+    "game.thumbnailAlt": {
+      "kind": "accessibility",
+      "value": "Miniatura de {title}"
+    },
+    "game.classroomFit": {
+      "kind": "text",
+      "value": "Encaje de aula"
+    },
+    "game.meta.ageLevel": {
+      "kind": "text",
+      "value": "Edad / nivel"
+    },
+    "game.meta.subjectFocus": {
+      "kind": "text",
+      "value": "Enfoque de materia"
+    },
+    "game.meta.classroomMode": {
+      "kind": "text",
+      "value": "Modo de aula"
+    },
+    "game.meta.licence": {
+      "kind": "text",
+      "value": "Licencia"
+    },
+    "game.meta.currentVersion": {
+      "kind": "text",
+      "value": "Versión actual"
+    },
+    "game.attributionRequired": {
+      "kind": "text",
+      "value": "Se requiere atribución al reutilizar este juego."
+    },
+    "game.createdWith": {
+      "kind": "text",
+      "value": "Creado con {tool}"
+    },
+    "game.hostedExternally": {
+      "kind": "text",
+      "value": "Alojado fuera · {provider}. La disponibilidad y el contenido dependen del sitio original. Aquí no se almacenan archivos de origen."
+    },
+    "game.hostedExternallyNoProvider": {
+      "kind": "text",
+      "value": "Alojado fuera. La disponibilidad y el contenido dependen del sitio original. Aquí no se almacenan archivos de origen."
+    },
+    "game.hostedOnClassboard": {
+      "kind": "text",
+      "value": "Alojado en Teachers.games, con código guardado e historial de versiones."
+    },
+    "game.createdUpdated": {
+      "kind": "text",
+      "value": "Creado {created} · Actualizado {updated}"
+    },
+    "game.learningObjective": {
+      "kind": "text",
+      "value": "Objetivo de aprendizaje"
+    },
+    "game.aboutThisCreation": {
+      "kind": "text",
+      "value": "Acerca de esta creación"
+    },
+    "game.remixesHeading": {
+      "kind": "text",
+      "value": "Remezclas de este juego"
+    },
+    "game.report.heading": {
+      "kind": "text",
+      "value": "Informar de un problema con este juego"
+    },
+    "game.report.reason": {
+      "kind": "text",
+      "value": "Motivo"
+    },
+    "game.report.chooseReason": {
+      "kind": "text",
+      "value": "Elige un motivo"
+    },
+    "game.report.unsafe": {
+      "kind": "text",
+      "value": "Contenido inseguro o inapropiado"
+    },
+    "game.report.copyright": {
+      "kind": "text",
+      "value": "Problema de derechos de autor o licencia"
+    },
+    "game.report.privacy": {
+      "kind": "text",
+      "value": "Privacidad o información personal"
+    },
+    "game.report.broken": {
+      "kind": "text",
+      "value": "Juego roto o engañoso"
+    },
+    "game.report.other": {
+      "kind": "text",
+      "value": "Otra preocupación"
+    },
+    "game.report.details": {
+      "kind": "text",
+      "value": "Detalles"
+    },
+    "game.report.noStudentInfo": {
+      "kind": "text",
+      "value": "No incluyas información personal del alumnado."
+    },
+    "game.report.placeholder": {
+      "kind": "text",
+      "value": "Ayuda al equipo de moderación a entender qué hay que revisar."
+    },
+    "game.report.send": {
+      "kind": "text",
+      "value": "Enviar informe"
+    },
+    "game.report.signIn": {
+      "kind": "text",
+      "value": "Inicia sesión para enviar un informe de moderación."
+    },
+    "game.report.signInLink": {
+      "kind": "text",
+      "value": "iniciar sesión"
+    },
+    "play.lede.hosted": {
+      "kind": "text",
+      "value": "por @{username} · en el reproductor aislado de Teachers.games"
+    },
+    "play.lede.external": {
+      "kind": "text",
+      "value": "por @{username} · una creación externa de Teachers.games"
+    },
+    "play.backToDetails": {
+      "kind": "text",
+      "value": "← Detalles del juego"
+    },
+    "play.embedFallbackTitle": {
+      "kind": "text",
+      "value": "Abre el original si la vista incrustada no funciona"
+    },
+    "play.readyTitle": {
+      "kind": "text",
+      "value": "Listo para jugar"
+    },
+    "play.opensOn": {
+      "kind": "text",
+      "value": "Esta creación se abre en {host}. Tu página de Teachers.games permanece aquí."
+    },
+    "play.openOriginal": {
+      "kind": "text",
+      "value": "Abrir original ↗"
+    },
+    "play.playOnOriginal": {
+      "kind": "text",
+      "value": "Jugar en el sitio original ↗"
+    },
+    "play.linkUnavailable.title": {
+      "kind": "text",
+      "value": "Este enlace no está disponible"
+    },
+    "play.linkUnavailable.body": {
+      "kind": "text",
+      "value": "Quien creó esto debe actualizar la URL externa. Puedes informar de un enlace roto en la página de la creación."
+    },
+    "play.iframeTitle": {
+      "kind": "accessibility",
+      "value": "Jugar {title}"
+    },
+    "play.bar.external": {
+      "kind": "text",
+      "value": "Teachers.games · Creación externa"
+    },
+    "play.bar.player": {
+      "kind": "text",
+      "value": "Reproductor de Teachers.games"
+    },
+    "play.fullscreen": {
+      "kind": "text",
+      "value": "⛶ Pantalla completa"
+    },
+    "play.details": {
+      "kind": "text",
+      "value": "Detalles"
+    },
+    "play.embedHint": {
+      "kind": "text",
+      "value": "Algunos sitios bloquean la incrustación. Si la vista está en blanco, bloqueada o pide iniciar sesión, usa Abrir original arriba."
+    },
+    "play.soundHint": {
+      "kind": "text",
+      "value": "Si este juego tiene sonido, haz clic o toca dentro de él. Es posible que el navegador bloquee el sonido hasta entonces."
+    },
+    "play.sandboxHint": {
+      "kind": "text",
+      "value": "Los juegos se ejecutan en un marco en sandbox en nuestros servidores. Su código no puede leer tu cuenta de Teachers.games ni hacerse con la página del portal que lo rodea."
+    },
+    "source.packageTitle": {
+      "kind": "text",
+      "value": "Código del paquete · {title}"
+    },
+    "source.codeTitle": {
+      "kind": "text",
+      "value": "Código · {title}"
+    },
+    "source.credit": {
+      "kind": "text",
+      "value": "acredita a @{username}"
+    },
+    "source.takeIt.title": {
+      "kind": "text",
+      "value": "Tómalo, remezcla y enseña con él"
+    },
+    "source.takeIt.package": {
+      "kind": "text",
+      "value": "El código de abajo es solo el HTML de entrada jugable del paquete. Descarga el ZIP completo para editar o remezclar el juego con todos sus recursos relativos."
+    },
+    "source.takeIt.html": {
+      "kind": "text",
+      "value": "Copia el código de abajo en ChatGPT, Claude, Gemini, Grok —la herramienta que quieras—, cámbialo para tu clase y publica tu remezcla aquí con crédito."
+    },
+    "source.copyEntryHtml": {
+      "kind": "text",
+      "value": "Copiar HTML de entrada"
+    },
+    "source.copyFullCode": {
+      "kind": "text",
+      "value": "Copiar código completo"
+    },
+    "source.copyAiPrompt": {
+      "kind": "text",
+      "value": "Copiar indicación de edición con IA"
+    },
+    "source.aiPromptLabel": {
+      "kind": "text",
+      "value": "Inicio de indicación de edición con IA"
+    },
+    "source.aiPrompt.package": {
+      "kind": "text",
+      "value": "Edit this classroom game for interactive whiteboards. Keep large touch targets and whole-class play. Tracking, logins, personal-data collection, and remote API calls are prohibited. Use the downloaded complete ZIP—not only the entry HTML shown below—and preserve its browser-ready folder structure. Preserve the educational goal. Original creator: @{username} on Teachers.games ({licence})."
+    },
+    "source.aiPrompt.html": {
+      "kind": "text",
+      "value": "Edit this classroom game for interactive whiteboards. Keep large touch targets and whole-class play. Tracking, logins, personal-data collection, and remote API calls are prohibited. Preserve its single-HTML structure. Preserve the educational goal. Original creator: @{username} on Teachers.games ({licence})."
+    },
+    "source.entryHtmlOnly": {
+      "kind": "text",
+      "value": "Solo HTML de entrada · {entry}"
+    },
+    "teacher.spaceTitle": {
+      "kind": "metadata",
+      "value": "{name} · Portafolio docente"
+    },
+    "teacher.coverAria": {
+      "kind": "accessibility",
+      "value": "Portada de aula"
+    },
+    "teacher.editCover": {
+      "kind": "text",
+      "value": "Editar portada"
+    },
+    "teacher.profilePictureAlt": {
+      "kind": "accessibility",
+      "value": "Foto de perfil de {name}"
+    },
+    "teacher.joined": {
+      "kind": "text",
+      "value": "Se unió el {date}"
+    },
+    "teacher.statsAria": {
+      "kind": "accessibility",
+      "value": "Estadísticas de creador"
+    },
+    "teacher.creationsCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} creación",
+        "other": "{count} creaciones"
+      }
+    },
+    "teacher.playsCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} apertura",
+        "other": "{count} aperturas"
+      }
+    },
+    "teacher.personalise": {
+      "kind": "text",
+      "value": "Personalizar mi portafolio"
+    },
+    "teacher.about": {
+      "kind": "text",
+      "value": "Acerca de"
+    },
+    "teacher.emptyBio": {
+      "kind": "text",
+      "value": "Esta persona docente aún no ha añadido una biografía."
+    },
+    "teacher.sectionsAria": {
+      "kind": "accessibility",
+      "value": "Secciones de creaciones"
+    },
+    "teacher.allCreations": {
+      "kind": "text",
+      "value": "Todas las creaciones"
+    },
+    "teacher.showingRange": {
+      "kind": "text",
+      "value": "Mostrando {first}–{last} de {total} creaciones coincidentes"
+    },
+    "teacher.searchThisCreator": {
+      "kind": "text",
+      "value": "Buscar el trabajo de esta persona creadora"
+    },
+    "teacher.noMatch": {
+      "kind": "text",
+      "value": "Ninguna creación coincide con estos filtros."
+    },
+    "teacher.showAll": {
+      "kind": "text",
+      "value": "Mostrar todas las creaciones"
+    },
+    "teacher.emptyTitle": {
+      "kind": "text",
+      "value": "Aún no hay creaciones publicadas"
+    },
+    "teacher.emptyBody": {
+      "kind": "text",
+      "value": "Sus creaciones de aula aparecerán aquí."
+    },
+    "category.eyebrow": {
+      "kind": "text",
+      "value": "Categoría"
+    },
+    "category.backAll": {
+      "kind": "text",
+      "value": "← Todos los juegos"
+    },
+    "category.showing": {
+      "kind": "text",
+      "value": "Mostrando {first}–{last} de {total} creaciones"
+    },
+    "category.searchFilter": {
+      "kind": "text",
+      "value": "Buscar y filtrar esta categoría"
+    },
+    "category.emptyTitle": {
+      "kind": "text",
+      "value": "Aún no hay juegos en esta categoría"
+    },
+    "category.emptyBody": {
+      "kind": "text",
+      "value": "El tuyo podría ser el primero de esta estantería."
+    },
+    "category.publishAGame": {
+      "kind": "text",
+      "value": "Publicar un juego"
+    },
+    "cover.defaultHello": {
+      "kind": "text",
+      "value": "Hola, soy {name}.\nBienvenida o bienvenido a mi aula."
+    },
+    "auth.login.title": {
+      "kind": "metadata",
+      "value": "Iniciar sesión"
+    },
+    "auth.login.heading": {
+      "kind": "text",
+      "value": "Hola de nuevo"
+    },
+    "auth.login.lede": {
+      "kind": "text",
+      "value": "Inicia sesión y ve directo a tu página de subida."
+    },
+    "auth.login.usernameOrEmail": {
+      "kind": "text",
+      "value": "Nombre de usuario o correo"
+    },
+    "auth.field.password": {
+      "kind": "text",
+      "value": "Contraseña"
+    },
+    "auth.toggle.show": {
+      "kind": "text",
+      "value": "Mostrar"
+    },
+    "auth.toggle.hide": {
+      "kind": "text",
+      "value": "Ocultar"
+    },
+    "auth.login.submit": {
+      "kind": "text",
+      "value": "Iniciar sesión"
+    },
+    "auth.login.forgot": {
+      "kind": "text",
+      "value": "¿Olvidaste la contraseña?"
+    },
+    "auth.login.resend": {
+      "kind": "text",
+      "value": "Reenviar verificación"
+    },
+    "auth.login.newHere": {
+      "kind": "text",
+      "value": "¿Nuevo por aquí? Crea una cuenta gratuita"
+    },
+    "auth.register.title": {
+      "kind": "metadata",
+      "value": "Unirse gratis"
+    },
+    "auth.register.heading": {
+      "kind": "text",
+      "value": "Crea tu cuenta"
+    },
+    "auth.register.lede": {
+      "kind": "text",
+      "value": "Publica juegos, comparte código y remezcla con crédito."
+    },
+    "auth.field.username": {
+      "kind": "text",
+      "value": "Nombre de usuario"
+    },
+    "auth.username.hint": {
+      "kind": "text",
+      "value": "3–30 caracteres. Letras, números y guion bajo. Empieza por una letra."
+    },
+    "auth.field.displayName": {
+      "kind": "text",
+      "value": "Nombre visible"
+    },
+    "auth.displayName.hint": {
+      "kind": "text",
+      "value": "se muestra en tus juegos"
+    },
+    "auth.field.email": {
+      "kind": "text",
+      "value": "Correo electrónico"
+    },
+    "auth.email.hint": {
+      "kind": "text",
+      "value": "Enviamos un enlace de verificación. Sin boletines salvo que lo pidas."
+    },
+    "auth.password.hint": {
+      "kind": "text",
+      "value": "Al menos 10 caracteres con mayúscula, minúscula, un número y un símbolo. Los gestores de contraseñas son bienvenidos."
+    },
+    "auth.field.confirmPassword": {
+      "kind": "text",
+      "value": "Confirmar contraseña"
+    },
+    "auth.register.accept": {
+      "kind": "text",
+      "value": "Acepto las condiciones y las normas de la comunidad de Teachers.games, y confirmo que publicaré solo contenido original o autorizado. Acuerdo {terms_version}"
+    },
+    "auth.register.submit": {
+      "kind": "text",
+      "value": "Crear cuenta"
+    },
+    "auth.register.already": {
+      "kind": "text",
+      "value": "¿Ya te registraste? Inicia sesión"
+    },
+    "auth.forgot.title": {
+      "kind": "metadata",
+      "value": "Contraseña olvidada"
+    },
+    "auth.forgot.heading": {
+      "kind": "text",
+      "value": "Contraseña olvidada"
+    },
+    "auth.forgot.mailUnavailable": {
+      "kind": "text",
+      "value": "El correo de restablecimiento de contraseña no está disponible temporalmente. Inténtalo más tarde."
+    },
+    "auth.backToSignIn": {
+      "kind": "text",
+      "value": "Volver al inicio de sesión"
+    },
+    "auth.forgot.genericSent": {
+      "kind": "text",
+      "value": "Si existe una cuenta para ese correo, se ha enviado un enlace de restablecimiento."
+    },
+    "auth.forgot.linkHint": {
+      "kind": "text",
+      "value": "El enlace es válido durante 1 hora. Revisa la bandeja de entrada y el correo no deseado. Solo funciona el enlace más reciente."
+    },
+    "auth.forgot.submit": {
+      "kind": "text",
+      "value": "Enviar enlace de restablecimiento"
+    },
+    "auth.reset.title": {
+      "kind": "metadata",
+      "value": "Restablecer contraseña"
+    },
+    "auth.reset.invalid": {
+      "kind": "text",
+      "value": "Este enlace de restablecimiento no es válido, ha caducado o ya se usó."
+    },
+    "auth.reset.requestNew": {
+      "kind": "text",
+      "value": "Pedir un nuevo enlace de restablecimiento"
+    },
+    "auth.reset.lede": {
+      "kind": "text",
+      "value": "Elige una contraseña nueva de 10–256 caracteres. Se cerrará la sesión en los demás navegadores."
+    },
+    "auth.field.newPassword": {
+      "kind": "text",
+      "value": "Nueva contraseña"
+    },
+    "auth.field.confirm": {
+      "kind": "text",
+      "value": "Confirmar"
+    },
+    "auth.reset.submit": {
+      "kind": "text",
+      "value": "Actualizar contraseña"
+    },
+    "auth.verify.title": {
+      "kind": "metadata",
+      "value": "Verificar correo"
+    },
+    "auth.verify.heading": {
+      "kind": "text",
+      "value": "Verificación de correo"
+    },
+    "auth.verify.ok": {
+      "kind": "text",
+      "value": "Tu correo está verificado. Ya puedes iniciar sesión."
+    },
+    "auth.home": {
+      "kind": "text",
+      "value": "Inicio"
+    },
+    "auth.resend.title": {
+      "kind": "metadata",
+      "value": "Reenviar verificación"
+    },
+    "auth.resend.heading": {
+      "kind": "text",
+      "value": "Reenviar correo de verificación"
+    },
+    "auth.resend.hint": {
+      "kind": "text",
+      "value": "Introduce el correo o el nombre de usuario con el que te registraste. Si hay una cuenta no verificada que coincida, enviaremos un enlace nuevo."
+    },
+    "auth.field.emailOrUsername": {
+      "kind": "text",
+      "value": "Correo o nombre de usuario"
+    },
+    "auth.resend.submit": {
+      "kind": "text",
+      "value": "Enviar correo de verificación"
+    },
+    "auth.resend.generic": {
+      "kind": "text",
+      "value": "Si hay una cuenta no verificada que coincida con esa información, se ha enviado un correo de verificación nuevo."
+    },
+    "auth.flash.welcomeBack": {
+      "kind": "text",
+      "value": "Hola de nuevo, {username}."
+    },
+    "auth.flash.signedOut": {
+      "kind": "text",
+      "value": "Has cerrado la sesión."
+    },
+    "auth.flash.pleaseSignInContinue": {
+      "kind": "text",
+      "value": "Inicia sesión para continuar."
+    },
+    "auth.flash.pleaseSignIn": {
+      "kind": "text",
+      "value": "Inicia sesión."
+    },
+    "auth.flash.passwordUpdated": {
+      "kind": "text",
+      "value": "Contraseña actualizada. Ya puedes iniciar sesión."
+    },
+    "auth.flash.registerGeneric": {
+      "kind": "text",
+      "value": "Si este registro puede continuar, se ha enviado un correo de verificación. Revisa la bandeja de entrada y el correo no deseado. Si ya tienes una cuenta, inicia sesión."
+    },
+    "auth.error.passwordsDoNotMatch": {
+      "kind": "text",
+      "value": "Las contraseñas no coinciden."
+    },
+    "auth.error.acceptTerms": {
+      "kind": "text",
+      "value": "Acepta las normas de la comunidad y las condiciones para continuar."
+    },
+    "auth.error.usernameFormat": {
+      "kind": "text",
+      "value": "El nombre de usuario debe empezar por una letra y usar 3–30 letras, números o guiones bajos."
+    },
+    "auth.error.validEmail": {
+      "kind": "text",
+      "value": "Introduce una dirección de correo válida."
+    },
+    "auth.error.tooManyRegister": {
+      "kind": "text",
+      "value": "Demasiados intentos de registro. Inténtalo más tarde."
+    },
+    "auth.error.mailNotConfigured": {
+      "kind": "text",
+      "value": "El registro no está disponible temporalmente porque el envío de correo no está configurado. Inténtalo más tarde."
+    },
+    "auth.error.mailSendFailed": {
+      "kind": "text",
+      "value": "El registro no está disponible temporalmente porque no pudimos enviar el correo de verificación. Inténtalo más tarde."
+    },
+    "auth.error.verifyInvalid": {
+      "kind": "text",
+      "value": "Este enlace de verificación no es válido o ya se usó."
+    },
+    "auth.error.verifyExpired": {
+      "kind": "text",
+      "value": "Este enlace de verificación ha caducado. Puedes pedir uno nuevo."
+    },
+    "auth.error.cannotActivate": {
+      "kind": "text",
+      "value": "Esta cuenta no se puede activar."
+    },
+    "auth.error.incorrectCredentials": {
+      "kind": "text",
+      "value": "Nombre de usuario/correo o contraseña incorrectos."
+    },
+    "auth.error.tooManySignIn": {
+      "kind": "text",
+      "value": "Demasiados intentos de inicio de sesión. Inténtalo más tarde."
+    },
+    "auth.error.suspended": {
+      "kind": "text",
+      "value": "Esta cuenta está suspendida."
+    },
+    "auth.error.verifyBeforeSignIn": {
+      "kind": "text",
+      "value": "Verifica tu correo antes de iniciar sesión. Revisa la bandeja de entrada y el correo no deseado, o pide un correo de verificación nuevo."
+    },
+    "auth.error.newPasswordsDoNotMatch": {
+      "kind": "text",
+      "value": "Las contraseñas nuevas no coinciden."
+    },
+    "auth.error.currentPasswordIncorrect": {
+      "kind": "text",
+      "value": "La contraseña actual es incorrecta."
+    },
+    "auth.error.resetInvalid": {
+      "kind": "text",
+      "value": "Este enlace de restablecimiento no es válido o ha caducado."
+    },
+    "auth.error.resetFailed": {
+      "kind": "text",
+      "value": "El restablecimiento falló."
+    },
+    "auth.password.max256": {
+      "kind": "text",
+      "value": "No uses más de 256 caracteres."
+    },
+    "auth.password.min10": {
+      "kind": "text",
+      "value": "Usa al menos 10 caracteres."
+    },
+    "auth.password.uppercase": {
+      "kind": "text",
+      "value": "Añade una letra mayúscula."
+    },
+    "auth.password.lowercase": {
+      "kind": "text",
+      "value": "Añade una letra minúscula."
+    },
+    "auth.password.number": {
+      "kind": "text",
+      "value": "Añade un número."
+    },
+    "auth.password.symbol": {
+      "kind": "text",
+      "value": "Añade un símbolo (por ejemplo ! ? #)."
+    },
+    "auth.password.common": {
+      "kind": "text",
+      "value": "Elige algo menos habitual."
+    },
+    "auth.strength.prefix": {
+      "kind": "text",
+      "value": "Fortaleza: {label}"
+    },
+    "auth.strength.tooShort": {
+      "kind": "text",
+      "value": "demasiado corta"
+    },
+    "auth.strength.weak": {
+      "kind": "text",
+      "value": "débil"
+    },
+    "auth.strength.fair": {
+      "kind": "text",
+      "value": "aceptable"
+    },
+    "auth.strength.good": {
+      "kind": "text",
+      "value": "buena"
+    },
+    "auth.strength.strong": {
+      "kind": "text",
+      "value": "fuerte"
+    },
+    "auth.strength.excellent": {
+      "kind": "text",
+      "value": "excelente"
+    },
+    "auth.capsLock": {
+      "kind": "text",
+      "value": "Bloq Mayús está activado"
+    },
+    "email.verify.subject": {
+      "kind": "email",
+      "value": "Verifica tu cuenta docente de Teachers.games"
+    },
+    "email.verify.body": {
+      "kind": "email",
+      "value": "Hola {username}:\n\nVerifica tu correo para el portal de creadores de Teachers.games:\n\n{link}\n\nEste enlace caduca en 24 horas y solo se puede usar una vez.\n\nSi no creaste una cuenta, puedes ignorar este mensaje.\n\n— Teachers.games\n"
+    },
+    "email.reset.subject": {
+      "kind": "email",
+      "value": "Restablece tu contraseña de Teachers.games"
+    },
+    "email.reset.body": {
+      "kind": "email",
+      "value": "Hola {username}:\n\nHemos recibido una solicitud para restablecer tu contraseña de Teachers.games.\n\n{link}\n\nEste enlace caduca en 1 hora y solo se puede usar una vez.\nSi no pediste un restablecimiento, puedes ignorar este mensaje.\n\n— Teachers.games\n"
+    },
+    "dash.title": {
+      "kind": "metadata",
+      "value": "Panel de control"
+    },
+    "dash.hello": {
+      "kind": "text",
+      "value": "Hola, {name}"
+    },
+    "dash.lede": {
+      "kind": "text",
+      "value": "Publica juegos nuevos, actualiza el código y observa cómo crecen las aperturas en el aula."
+    },
+    "dash.stat.yourGames": {
+      "kind": "text",
+      "value": "Tus juegos"
+    },
+    "dash.stat.published": {
+      "kind": "text",
+      "value": "Publicados"
+    },
+    "dash.stat.drafts": {
+      "kind": "text",
+      "value": "Borradores"
+    },
+    "dash.stat.totalPlays": {
+      "kind": "text",
+      "value": "Aperturas totales"
+    },
+    "dash.recentGames": {
+      "kind": "text",
+      "value": "Juegos recientes"
+    },
+    "dash.col.title": {
+      "kind": "text",
+      "value": "Título"
+    },
+    "dash.col.status": {
+      "kind": "text",
+      "value": "Estado"
+    },
+    "dash.col.plays": {
+      "kind": "text",
+      "value": "Aperturas"
+    },
+    "dash.col.updated": {
+      "kind": "text",
+      "value": "Actualizado"
+    },
+    "dash.col.actions": {
+      "kind": "text",
+      "value": "Acciones"
+    },
+    "dash.action.edit": {
+      "kind": "text",
+      "value": "Editar"
+    },
+    "dash.action.play": {
+      "kind": "text",
+      "value": "Jugar"
+    },
+    "dash.emptyFixThat": {
+      "kind": "text",
+      "value": "Tu espacio de creador empieza aquí"
+    },
+    "dash.emptyPaste": {
+      "kind": "text",
+      "value": "Sube una carpeta terminada o un ZIP, pega una página HTML completa o añade un enlace público. Puedes guardar un borrador antes de publicar."
+    },
+    "dash.publishFirst": {
+      "kind": "text",
+      "value": "Añade tu primera creación"
+    },
+    "dash.account": {
+      "kind": "text",
+      "value": "Cuenta"
+    },
+    "dash.editProfile": {
+      "kind": "text",
+      "value": "Personalizar mi portafolio"
+    },
+    "dash.changePassword": {
+      "kind": "text",
+      "value": "Cambiar contraseña"
+    },
+    "dash.viewPublicProfile": {
+      "kind": "text",
+      "value": "Ver mi portafolio"
+    },
+    "dash.games.title": {
+      "kind": "metadata",
+      "value": "Mis juegos"
+    },
+    "dash.games.heading": {
+      "kind": "text",
+      "value": "Mis juegos"
+    },
+    "dash.col.version": {
+      "kind": "text",
+      "value": "Versión"
+    },
+    "dash.col.remixes": {
+      "kind": "text",
+      "value": "Remezclas"
+    },
+    "dash.action.download": {
+      "kind": "text",
+      "value": "Descargar"
+    },
+    "dash.games.empty": {
+      "kind": "text",
+      "value": "Aún no hay juegos"
+    },
+    "creator.new.title": {
+      "kind": "metadata",
+      "value": "Añadir creación"
+    },
+    "creator.new.noscript": {
+      "kind": "text",
+      "value": "Elige un formato y completa sus campos abajo. Deja vacíos los campos de los otros formatos."
+    },
+    "creator.new.heading": {
+      "kind": "text",
+      "value": "Añadir una creación de aula"
+    },
+    "creator.new.lede": {
+      "kind": "text",
+      "value": "Sube un proyecto, pega tu código o trae un enlace público. Dale un hogar en tu biblioteca de Teachers.games y compártelo con otras personas educadoras."
+    },
+    "creator.aboutGame": {
+      "kind": "text",
+      "value": "Cuéntanos tu juego"
+    },
+    "creator.addYourGame": {
+      "kind": "text",
+      "value": "Añade tu juego"
+    },
+    "creator.formatAria": {
+      "kind": "accessibility",
+      "value": "Elige el formato del juego"
+    },
+    "creator.ingest.folder.title": {
+      "kind": "text",
+      "value": "Subir carpeta normal directamente"
+    },
+    "creator.ingest.folder.desc": {
+      "kind": "text",
+      "value": "Elige la carpeta de tu juego. Nosotros nos ocupamos de los archivos."
+    },
+    "creator.ingest.zip.title": {
+      "kind": "text",
+      "value": "Subir ZIP listo para el navegador"
+    },
+    "creator.ingest.zip.desc": {
+      "kind": "text",
+      "value": "Elige un ZIP que ya tengas, con el juego y sus archivos de apoyo."
+    },
+    "creator.ingest.paste.title": {
+      "kind": "text",
+      "value": "Pegar código"
+    },
+    "creator.ingest.paste.desc": {
+      "kind": "text",
+      "value": "Pega un documento completo o carga un archivo .html. Se admiten código en línea y scripts/estilos HTTPS."
+    },
+    "creator.ingest.external.title": {
+      "kind": "text",
+      "value": "Importar creación externa"
+    },
+    "creator.ingest.external.platforms": {
+      "kind": "text",
+      "value": "Trae un enlace público de ChatGPT Sites, Claude Artifacts, Gemini Canvas, Canva Code, Lovable, Base44, Replit, v0 o tu propio sitio."
+    },
+    "creator.field.gameHtml": {
+      "kind": "text",
+      "value": "HTML del juego"
+    },
+    "creator.field.gameHtmlHint": {
+      "kind": "text",
+      "value": "el documento completo, de <!DOCTYPE html> a </html>"
+    },
+    "creator.loadHtmlFile": {
+      "kind": "text",
+      "value": "Cargar archivo .html"
+    },
+    "creator.htmlPlaceholder": {
+      "kind": "text",
+      "value": "<!DOCTYPE html>\n<html>\n  …pega aquí todo el juego…\n</html>\n\nConsejo: también puedes arrastrar un archivo .html a esta caja."
+    },
+    "creator.htmlHint": {
+      "kind": "text",
+      "value": "En juegos publicados pueden cargarse de forma remota scripts, hojas de estilo, imágenes, fuentes y medios HTTPS. Las APIs remotas se bloquean; están prohibidos el rastreo, los inicios de sesión, la recogida de datos personales, el código de servidor y las claves secretas. La validación no puede demostrar que el código de terceros no rastree, y los proveedores externos reciben sus propias peticiones. Máximo: {max_size}."
+    },
+    "creator.htmlNotKept": {
+      "kind": "text",
+      "value": "Tu HTML no se conserva después de un error. Elige el archivo o pega el código de nuevo."
+    },
+    "creator.publishingOptions": {
+      "kind": "text",
+      "value": "Opciones de publicación"
+    },
+    "creator.categoriesOptional": {
+      "kind": "text",
+      "value": "Categorías y detalles extra (opcional)"
+    },
+    "creator.field.languageFocus": {
+      "kind": "text",
+      "value": "Enfoque de idioma / materia"
+    },
+    "creator.languageFocus.placeholder": {
+      "kind": "text",
+      "value": "p. ej. Phonics: long vowels"
+    },
+    "creator.field.categories": {
+      "kind": "text",
+      "value": "Categorías"
+    },
+    "creator.licence.heart": {
+      "kind": "text",
+      "value": "Las licencias abiertas son el corazón de Teachers.games: permiten a otros docentes copiar tu código y publicar remezclas con crédito. CC BY 4.0 es la predeterminada recomendada. ¿Prefieres mantener el código privado? Elige Solo ver y jugar."
+    },
+    "creator.licence.openBadge": {
+      "kind": "text",
+      "value": "Abierta"
+    },
+    "creator.licence.recommended": {
+      "kind": "text",
+      "value": "Recomendada"
+    },
+    "creator.ownership": {
+      "kind": "text",
+      "value": "Confirmo que tengo derecho a publicar este juego y los recursos incluidos, y que no contiene datos personales del alumnado ni claves secretas."
+    },
+    "creator.classroomNotes": {
+      "kind": "text",
+      "value": "Notas de aula"
+    },
+    "creator.saveDraft": {
+      "kind": "text",
+      "value": "Guardar borrador"
+    },
+    "creator.publishCreation": {
+      "kind": "text",
+      "value": "Publicar creación"
+    },
+    "creator.field.title": {
+      "kind": "text",
+      "value": "Título del juego"
+    },
+    "creator.title.placeholder": {
+      "kind": "text",
+      "value": "p. ej. Phonics Rocket Race"
+    },
+    "creator.field.madeWith": {
+      "kind": "text",
+      "value": "Hecho con"
+    },
+    "creator.optional": {
+      "kind": "text",
+      "value": "opcional"
+    },
+    "creator.madeWith.placeholder": {
+      "kind": "text",
+      "value": "ChatGPT Sites, Claude Artifacts, Canva…"
+    },
+    "creator.field.summary": {
+      "kind": "text",
+      "value": "Resumen breve"
+    },
+    "creator.summary.placeholder": {
+      "kind": "text",
+      "value": "Una frase para que otra persona docente elija tu juego."
+    },
+    "creator.summary.hint": {
+      "kind": "text",
+      "value": "Aparece en la tarjeta de tu juego."
+    },
+    "creator.field.ageLevel": {
+      "kind": "text",
+      "value": "Nivel de edad"
+    },
+    "creator.field.minAge": {
+      "kind": "text",
+      "value": "Edad mínima"
+    },
+    "creator.field.maxAge": {
+      "kind": "text",
+      "value": "Edad máxima"
+    },
+    "creator.chooseAge": {
+      "kind": "text",
+      "value": "Elige la edad"
+    },
+    "creator.ageTo": {
+      "kind": "text",
+      "value": "a"
+    },
+    "creator.ageHelp": {
+      "kind": "text",
+      "value": "Edades en años, de 0 a 150."
+    },
+    "creator.ageLegacy": {
+      "kind": "text",
+      "value": "Nivel de edad actual: {band}. Se conserva hasta que elijas un rango."
+    },
+    "creator.field.classroomMode": {
+      "kind": "text",
+      "value": "Modo de aula"
+    },
+    "creator.chooseClassroomMode": {
+      "kind": "text",
+      "value": "Elige un modo de aula"
+    },
+    "creator.existingMode": {
+      "kind": "text",
+      "value": "{mode} (existente)"
+    },
+    "creator.field.creationType": {
+      "kind": "text",
+      "value": "Tipo de creación"
+    },
+    "creator.field.howToPlay": {
+      "kind": "text",
+      "value": "Cómo jugar"
+    },
+    "creator.howToPlay.placeholder": {
+      "kind": "text",
+      "value": "Unas instrucciones simples para el docente y el alumnado."
+    },
+    "creator.field.learningObjective": {
+      "kind": "text",
+      "value": "Objetivo de aprendizaje"
+    },
+    "creator.learningObjective.placeholder": {
+      "kind": "text",
+      "value": "¿Qué practicará o podrá hacer el alumnado?"
+    },
+    "creator.external.url": {
+      "kind": "text",
+      "value": "URL pública de la creación"
+    },
+    "creator.external.urlHelp": {
+      "kind": "text",
+      "value": "Usa la opción Publicar o Compartir de tu plataforma y pega el enlace HTTPS público a la creación jugable. Comprueba que se abre sin sesión iniciada. Teachers.games lo añade a tu biblioteca; la plataforma original lo aloja y puede cambiarlo o quitarlo."
+    },
+    "creator.external.howOpen": {
+      "kind": "text",
+      "value": "¿Cómo debe abrirse?"
+    },
+    "creator.external.launch": {
+      "kind": "text",
+      "value": "Abrir en el sitio original (recomendado)"
+    },
+    "creator.external.embed": {
+      "kind": "text",
+      "value": "Probar dentro de la página de Teachers.games"
+    },
+    "creator.external.openHint": {
+      "kind": "text",
+      "value": "Algunas plataformas bloquean las vistas incrustadas o exigen funciones que el marco no puede ofrecer. El botón «Abrir original» está siempre disponible. Una URL no importa archivos de origen para descargar o remezclar."
+    },
+    "creator.folder.choose": {
+      "kind": "text",
+      "value": "Elige la carpeta de tu juego"
+    },
+    "creator.folder.hint": {
+      "kind": "text",
+      "value": "Selecciona la carpeta normal que contiene tu juego. Incluye imágenes, sonidos y demás archivos. No hace falta ZIP ni RAR."
+    },
+    "creator.folder.none": {
+      "kind": "text",
+      "value": "Aún no se ha seleccionado ninguna carpeta."
+    },
+    "creator.folder.limit": {
+      "kind": "text",
+      "value": "Elige la carpeta que abre tu juego en un navegador, con su página de inicio index.html. Hasta {max_size} incluyendo nombres de archivo."
+    },
+    "creator.zip.choose": {
+      "kind": "text",
+      "value": "Subir ZIP listo para el navegador"
+    },
+    "creator.zip.hint": {
+      "kind": "text",
+      "value": "¿Ya tienes el juego en ZIP? Selecciónalo aquí con todas sus imágenes, sonidos y demás archivos."
+    },
+    "creator.zip.limit": {
+      "kind": "text",
+      "value": "El ZIP necesita una página de inicio index.html y sus archivos de apoyo. Máximo: {max_size} comprimido."
+    },
+    "creator.screenshot.title": {
+      "kind": "text",
+      "value": "Vista previa del juego"
+    },
+    "creator.screenshot.autoOn": {
+      "kind": "text",
+      "value": "Tras guardar, Teachers.games abre tu juego de forma segura en el servidor y crea la imagen de vista previa automáticamente. Puedes cerrar esta página cuando el juego esté guardado."
+    },
+    "creator.screenshot.checking": {
+      "kind": "text",
+      "value": "Comprobando tu vista previa automática…"
+    },
+    "creator.screenshot.retry": {
+      "kind": "text",
+      "value": "Reintentar vista previa automática"
+    },
+    "creator.screenshot.autoOff": {
+      "kind": "text",
+      "value": "Las vistas previas automáticas no están disponibles ahora. Tu juego se puede guardar igual. Puedes añadir una imagen abajo o volver más tarde."
+    },
+    "creator.screenshot.alt": {
+      "kind": "accessibility",
+      "value": "Captura de la tarjeta del juego"
+    },
+    "creator.screenshot.uploadOptional": {
+      "kind": "text",
+      "value": "Sube tu propia captura (opcional)"
+    },
+    "creator.screenshot.uploadLabel": {
+      "kind": "text",
+      "value": "Subir captura — PNG, JPEG, WebP o GIF · hasta 2 MB"
+    },
+    "creator.screenshot.priorityHint": {
+      "kind": "text",
+      "value": "La imagen que elijas tiene prioridad sobre la vista previa automática. Algunos sitios externos piden inicio de sesión o bloquean las vistas previas; en esos casos puedes usar tu propia imagen."
+    },
+    "edit.lede": {
+      "kind": "text",
+      "value": "Actualiza los datos, añade una versión nueva de código o URL, o gestiona versiones anteriores."
+    },
+    "edit.preview": {
+      "kind": "text",
+      "value": "▶ Vista previa"
+    },
+    "edit.publicPage": {
+      "kind": "text",
+      "value": "Página pública"
+    },
+    "edit.notice.published.title": {
+      "kind": "text",
+      "value": "Publicado · visible en Todos los juegos"
+    },
+    "edit.notice.published.body": {
+      "kind": "text",
+      "value": "Tu juego ya está listado. La captura puede terminarse aparte."
+    },
+    "edit.notice.findInAllGames": {
+      "kind": "text",
+      "value": "Encuentra este juego en Todos los juegos →"
+    },
+    "edit.notice.pending.title": {
+      "kind": "text",
+      "value": "Subido · en espera de revisión"
+    },
+    "edit.notice.pending.body": {
+      "kind": "text",
+      "value": "Tu juego está guardado. Aparecerá en Todos los juegos, las categorías y tu portafolio docente cuando un moderador lo apruebe."
+    },
+    "edit.notice.draft.title": {
+      "kind": "text",
+      "value": "Guardado como borrador privado"
+    },
+    "edit.notice.draft.body": {
+      "kind": "text",
+      "value": "Elige Publicar abajo cuando estés listo. Los borradores se ven en tu panel, no en Todos los juegos."
+    },
+    "edit.notice.quarantined.title": {
+      "kind": "text",
+      "value": "Restringido por moderación"
+    },
+    "edit.notice.quarantined.body": {
+      "kind": "text",
+      "value": "Este juego está oculto del catálogo público hasta que una persona moderadora lo libere."
+    },
+    "edit.notice.hidden.title": {
+      "kind": "text",
+      "value": "Oculto de Todos los juegos · {status}"
+    },
+    "edit.notice.hidden.body": {
+      "kind": "text",
+      "value": "Tu juego guardado y las versiones anteriores siguen en tu panel."
+    },
+    "edit.openStagingTerminal": {
+      "kind": "text",
+      "value": "Abrir terminal de ensayo"
+    },
+    "edit.quarantineNotice": {
+      "kind": "text",
+      "value": "Una persona moderadora ha restringido este juego. Puedes editarlo y guardar código corregido; debe liberarlo la moderación antes de volver a publicarlo."
+    },
+    "edit.details": {
+      "kind": "text",
+      "value": "Detalles"
+    },
+    "edit.categoriesExtra": {
+      "kind": "text",
+      "value": "Categorías y detalles extra"
+    },
+    "edit.field.licence": {
+      "kind": "text",
+      "value": "Licencia"
+    },
+    "edit.publish": {
+      "kind": "text",
+      "value": "Publicar"
+    },
+    "edit.unpublish": {
+      "kind": "text",
+      "value": "Despublicar"
+    },
+    "edit.archive": {
+      "kind": "text",
+      "value": "Archivar"
+    },
+    "edit.archiveConfirm": {
+      "kind": "text",
+      "value": "¿Archivar este juego? Desaparecerá de la biblioteca pública, pero no se borra nada."
+    },
+    "edit.deleteGame": {
+      "kind": "text",
+      "value": "Eliminar juego definitivamente"
+    },
+    "edit.deleteZoneTitle": {
+      "kind": "text",
+      "value": "Eliminación definitiva"
+    },
+    "edit.deleteZoneHint": {
+      "kind": "text",
+      "value": "Archivar conserva el juego y sus versiones. Eliminar los retira del portal activo tras la confirmación."
+    },
+    "delete.metaTitle": {
+      "kind": "text",
+      "value": "Eliminar {title}"
+    },
+    "delete.eyebrow": {
+      "kind": "text",
+      "value": "Eliminación definitiva"
+    },
+    "delete.title": {
+      "kind": "text",
+      "value": "¿Eliminar este juego?"
+    },
+    "delete.intro": {
+      "kind": "text",
+      "value": "Estás a punto de eliminar «{title}» de Teachers.games."
+    },
+    "delete.consequences": {
+      "kind": "text",
+      "value": "Se eliminarán el juego y todas sus versiones del portal activo, por lo que sus enlaces públicos dejarán de funcionar. Los archivos subidos se eliminan durante la limpieza; si falla, permanecen privados hasta que el personal la complete. Pueden conservarse copias de seguridad, registros de auditoría e informes de moderación enviados. No se elimina un sitio web externo enlazado."
+    },
+    "delete.typeLabel": {
+      "kind": "text",
+      "value": "Para confirmar, escribe el título exacto del juego:"
+    },
+    "delete.submit": {
+      "kind": "text",
+      "value": "Eliminar juego definitivamente"
+    },
+    "delete.cancel": {
+      "kind": "text",
+      "value": "Conservar este juego"
+    },
+    "delete.blocked.remixes": {
+      "kind": "text",
+      "value": "Hay otras creaciones que dependen de este juego. La eliminación se bloquea mientras existan para conservar su contenido y atribución."
+    },
+    "delete.blocked.terminal": {
+      "kind": "text",
+      "value": "Este juego tiene trabajo asociado en el entorno de pruebas. Debe resolverse antes de eliminarlo."
+    },
+    "delete.blocked.storage": {
+      "kind": "text",
+      "value": "No se pudieron verificar con seguridad los archivos del juego. Se bloquea la eliminación."
+    },
+    "delete.blocked.busy": {
+      "kind": "text",
+      "value": "Se está procesando una captura de este juego. Intenta eliminarlo de nuevo en breve."
+    },
+    "edit.newVersion.title": {
+      "kind": "text",
+      "value": "Añadir una versión nueva: crea la versión {next}; el código y las URL anteriores se conservan"
+    },
+    "edit.replaceFormatAria": {
+      "kind": "accessibility",
+      "value": "Elige el formato de reemplazo"
+    },
+    "edit.ingest.folder.desc": {
+      "kind": "text",
+      "value": "Elige la carpeta que contiene tu juego actualizado."
+    },
+    "edit.ingest.zip.desc": {
+      "kind": "text",
+      "value": "Sube un ZIP listo para el navegador con exactamente un documento HTML llamado index.html."
+    },
+    "edit.ingest.paste.title": {
+      "kind": "text",
+      "value": "Un solo HTML"
+    },
+    "edit.ingest.paste.desc": {
+      "kind": "text",
+      "value": "Pega el nuevo documento HTML completo o carga un archivo .html."
+    },
+    "edit.ingest.external.title": {
+      "kind": "text",
+      "value": "Creación externa"
+    },
+    "edit.newHtml": {
+      "kind": "text",
+      "value": "Nuevo HTML del juego"
+    },
+    "edit.newHtmlPlaceholder": {
+      "kind": "text",
+      "value": "Pega aquí el HTML actualizado, o arrastra el archivo."
+    },
+    "edit.changelog": {
+      "kind": "text",
+      "value": "¿Qué cambió?"
+    },
+    "edit.changelogHint": {
+      "kind": "text",
+      "value": "se muestra en el historial de versiones"
+    },
+    "edit.changelogPlaceholder": {
+      "kind": "text",
+      "value": "p. ej. Botones más grandes, temporizador arreglado, nivel 3"
+    },
+    "edit.ownershipVersion": {
+      "kind": "text",
+      "value": "Confirmo que tengo derecho a publicar esta nueva versión del juego y sus recursos, y que no contiene datos personales del alumnado ni claves secretas."
+    },
+    "edit.saveNewVersion": {
+      "kind": "text",
+      "value": "Guardar como versión nueva"
+    },
+    "edit.versionHistory": {
+      "kind": "text",
+      "value": "Historial de versiones"
+    },
+    "edit.live": {
+      "kind": "text",
+      "value": "en vivo"
+    },
+    "edit.noNotes": {
+      "kind": "text",
+      "value": "Sin notas"
+    },
+    "edit.externalEmbedded": {
+      "kind": "text",
+      "value": "Enlace externo · vista incrustada"
+    },
+    "edit.externalOpensOriginal": {
+      "kind": "text",
+      "value": "Enlace externo · abre el original"
+    },
+    "edit.makeLive": {
+      "kind": "text",
+      "value": "Hacer vigente"
+    },
+    "edit.yourDownloads": {
+      "kind": "text",
+      "value": "Tus descargas"
+    },
+    "edit.downloadsHint": {
+      "kind": "text",
+      "value": "Como persona creadora siempre puedes descargar tu propio juego, sea cual sea su estado o licencia."
+    },
+    "edit.viewCode": {
+      "kind": "text",
+      "value": "Ver código"
+    },
+    "edit.externalNoSource": {
+      "kind": "text",
+      "value": "Esta versión enlaza a una creación externa. Sus archivos de origen los aloja la plataforma original. Selecciona una versión alojada anterior para acceder a sus descargas."
+    },
+    "profile.title": {
+      "kind": "metadata",
+      "value": "Personalizar mi portafolio"
+    },
+    "profile.eyebrow": {
+      "kind": "text",
+      "value": "Tu identidad en Teachers.games"
+    },
+    "profile.heading": {
+      "kind": "text",
+      "value": "Personalizar mi portafolio"
+    },
+    "profile.cover.kicker": {
+      "kind": "text",
+      "value": "Tu aula, tu bienvenida"
+    },
+    "profile.cover.title": {
+      "kind": "text",
+      "value": "Pizarra de portada"
+    },
+    "profile.cover.lede": {
+      "kind": "text",
+      "value": "Escribe una breve presentación en tu pizarra blanca, negra, verde o electrónica y haz una foto. Un poco de tu aula real hace que este espacio sea tuyo."
+    },
+    "profile.cover.choose": {
+      "kind": "text",
+      "value": "Elige tu portada"
+    },
+    "profile.cover.keep": {
+      "kind": "text",
+      "value": "Conservar la portada actual"
+    },
+    "profile.cover.uploadPhoto": {
+      "kind": "text",
+      "value": "Subir una foto de tu pizarra"
+    },
+    "profile.cover.boardPhoto": {
+      "kind": "text",
+      "value": "Foto de la pizarra"
+    },
+    "profile.cover.photoHint": {
+      "kind": "text",
+      "value": "JPEG, PNG o WebP · hasta 5 MB y 12 megapíxeles. Usa una foto ancha; la recortamos a 1600 × 520. Mantén el texto cerca del centro."
+    },
+    "profile.cover.useSaved": {
+      "kind": "text",
+      "value": "Usar la foto de pizarra guardada"
+    },
+    "profile.cover.greenBoard": {
+      "kind": "text",
+      "value": "Hacer una pizarra verde con letras blancas"
+    },
+    "profile.cover.introduction": {
+      "kind": "text",
+      "value": "Tu presentación en la pizarra"
+    },
+    "profile.cover.introHint": {
+      "kind": "text",
+      "value": "Un saludo breve, qué enseñas o qué te encanta aprender. Hasta cinco líneas. Con una foto, esto también sirve como descripción textual."
+    },
+    "profile.cover.charCount": {
+      "kind": "text",
+      "value": "{count} / 240 caracteres"
+    },
+    "profile.cover.createBoard": {
+      "kind": "text",
+      "value": "Crear portada de pizarra"
+    },
+    "profile.cover.previewHint": {
+      "kind": "text",
+      "value": "Vista previa de la portada · Guardar mi portafolio para publicar"
+    },
+    "profile.cover.previewAlt": {
+      "kind": "accessibility",
+      "value": "Vista previa de tu portada de pizarra"
+    },
+    "profile.cover.arialHint": {
+      "kind": "text",
+      "value": "El texto de la pizarra verde usa Arial. Tu foto de perfil se sitúa sobre el borde inferior de la portada."
+    },
+    "profile.aboutYou": {
+      "kind": "text",
+      "value": "Sobre ti"
+    },
+    "profile.aboutLede": {
+      "kind": "text",
+      "value": "Tu nombre, biografía y foto son públicos. Comparte tus intereses docentes y los juegos que te encanta crear."
+    },
+    "profile.nameHint": {
+      "kind": "text",
+      "value": "Hasta 80 caracteres. Déjalo en blanco para usar tu nombre de usuario."
+    },
+    "profile.bio": {
+      "kind": "text",
+      "value": "Biografía"
+    },
+    "profile.bioHint": {
+      "kind": "text",
+      "value": "Cuéntales un poco a otras personas docentes. Evita datos de contacto privados."
+    },
+    "profile.bioCount": {
+      "kind": "text",
+      "value": "{count} / 800 caracteres"
+    },
+    "profile.pictureTitle": {
+      "kind": "text",
+      "value": "Foto de perfil"
+    },
+    "profile.pictureAlt": {
+      "kind": "accessibility",
+      "value": "Tu foto de perfil"
+    },
+    "profile.pictureLede": {
+      "kind": "text",
+      "value": "Elige una foto o uno de nuestros personajes de Teachers.games."
+    },
+    "profile.pictureOptions": {
+      "kind": "text",
+      "value": "Opciones de imagen"
+    },
+    "profile.picture.keep": {
+      "kind": "text",
+      "value": "Conservar la imagen actual"
+    },
+    "profile.picture.upload": {
+      "kind": "text",
+      "value": "Subir una foto"
+    },
+    "profile.picture.chooseImage": {
+      "kind": "text",
+      "value": "Elegir imagen"
+    },
+    "profile.picture.uploadHint": {
+      "kind": "text",
+      "value": "JPEG, PNG o WebP · máximo 2 MB. Recortamos al centro y optimizamos tu foto. Solo imágenes fijas, hasta 12 megapíxeles."
+    },
+    "profile.picture.chooseAvatar": {
+      "kind": "text",
+      "value": "Elige un avatar de Teachers.games"
+    },
+    "profile.picture.surprise": {
+      "kind": "text",
+      "value": "Sorpréndeme con otro avatar de Teachers.games"
+    },
+    "profile.picture.replaceHint": {
+      "kind": "text",
+      "value": "Elegir un personaje sustituye tu foto subida al guardar."
+    },
+    "profile.theme.kicker": {
+      "kind": "text",
+      "value": "Haz que este espacio sea tuyo"
+    },
+    "profile.theme.title": {
+      "kind": "text",
+      "value": "Colores de página"
+    },
+    "profile.theme.lede": {
+      "kind": "text",
+      "value": "Usa un valor predefinido o abre el selector de color completo. Cada color es tu elección."
+    },
+    "profile.theme.background": {
+      "kind": "text",
+      "value": "Fondo"
+    },
+    "profile.theme.accent": {
+      "kind": "text",
+      "value": "Acento y botones"
+    },
+    "profile.theme.card": {
+      "kind": "text",
+      "value": "Tarjetas"
+    },
+    "profile.theme.text": {
+      "kind": "text",
+      "value": "Texto"
+    },
+    "profile.theme.customColour": {
+      "kind": "text",
+      "value": "Color personalizado"
+    },
+    "profile.theme.hex": {
+      "kind": "text",
+      "value": "HEX"
+    },
+    "profile.theme.livePreview": {
+      "kind": "text",
+      "value": "Vista previa en directo · Guardar mi portafolio para publicar tus colores"
+    },
+    "profile.theme.previewEyebrow": {
+      "kind": "text",
+      "value": "Portafolio docente"
+    },
+    "profile.theme.previewKind": {
+      "kind": "text",
+      "value": "Creación de aula"
+    },
+    "profile.theme.previewCardTitle": {
+      "kind": "text",
+      "value": "Algo maravilloso que aprender"
+    },
+    "profile.theme.previewCardBody": {
+      "kind": "text",
+      "value": "Juegos, relatos e ideas brillantes, todo en tu propio espacio."
+    },
+    "profile.theme.playCreation": {
+      "kind": "text",
+      "value": "Jugar creación"
+    },
+    "profile.theme.suggest": {
+      "kind": "text",
+      "value": "Sugerir un color de texto legible"
+    },
+    "profile.theme.contrastHint": {
+      "kind": "text",
+      "value": "Avisamos del contraste bajo de texto y elegimos automáticamente un texto de botón legible. Los colores que elijas siguen bajo tu control."
+    },
+    "profile.theme.noscript": {
+      "kind": "text",
+      "value": "La vista previa en vivo y las sugerencias de contraste necesitan JavaScript. Aun así puedes introducir colores HEX y guardar."
+    },
+    "profile.save": {
+      "kind": "text",
+      "value": "Guardar mi portafolio"
+    },
+    "profile.saveHint": {
+      "kind": "text",
+      "value": "Los cambios aparecen en tu portafolio y tus juegos."
+    },
+    "security.title": {
+      "kind": "metadata",
+      "value": "Seguridad"
+    },
+    "security.heading": {
+      "kind": "text",
+      "value": "Seguridad"
+    },
+    "security.hint": {
+      "kind": "text",
+      "value": "Al cambiar la contraseña, este navegador sigue con la sesión iniciada y se cierra en todos los demás."
+    },
+    "security.currentPassword": {
+      "kind": "text",
+      "value": "Contraseña actual"
+    },
+    "security.passwordHint": {
+      "kind": "text",
+      "value": "Al menos 10 caracteres con mayúscula, minúscula, un número y un símbolo. Una frase de contraseña larga funciona bien."
+    },
+    "security.confirmNew": {
+      "kind": "text",
+      "value": "Confirmar nueva contraseña"
+    },
+    "flash.gameDraft": {
+      "kind": "text",
+      "value": "Juego guardado como borrador. Es privado hasta que lo publiques."
+    },
+    "flash.gamePending": {
+      "kind": "text",
+      "value": "Juego subido y enviado a revisión. Aparecerá en Todos los juegos tras la aprobación."
+    },
+    "flash.gamePublished": {
+      "kind": "text",
+      "value": "¡Juego publicado! Ya aparece en Todos los juegos y en tu portafolio docente."
+    },
+    "flash.gameUpdated": {
+      "kind": "text",
+      "value": "Juego actualizado."
+    },
+    "flash.gameDeleted": {
+      "kind": "text",
+      "value": "Juego eliminado definitivamente del portal activo."
+    },
+    "flash.gameDeleteCleanupPending": {
+      "kind": "text",
+      "value": "El juego se retiró del portal, pero un administrador debe completar la limpieza de archivos."
+    },
+    "flash.deleteTitleMismatch": {
+      "kind": "text",
+      "value": "El título no coincide. Escribe el título exacto para confirmar la eliminación."
+    },
+    "flash.deleteBlocked": {
+      "kind": "text",
+      "value": "Todavía no se puede eliminar este juego. No se han borrado datos del juego."
+    },
+    "flash.gameSubmittedReview": {
+      "kind": "text",
+      "value": "Juego enviado a revisión. Aparecerá en Todos los juegos tras la aprobación."
+    },
+    "flash.versionSelected": {
+      "kind": "text",
+      "value": "Versión {version} seleccionada."
+    },
+    "flash.versionSelectedReview": {
+      "kind": "text",
+      "value": "Versión {version} seleccionada. En espera de revisión de moderación."
+    },
+    "flash.versionMissing": {
+      "kind": "text",
+      "value": "Esa versión no existe."
+    },
+    "flash.versionSaved": {
+      "kind": "text",
+      "value": "Versión {version} guardada."
+    },
+    "flash.versionSavedReview": {
+      "kind": "text",
+      "value": "Versión {version} guardada. En espera de revisión de moderación."
+    },
+    "flash.remixDraft": {
+      "kind": "text",
+      "value": "Borrador de remezcla creado. Edita el código, hazlo tuyo y publícalo cuando esté listo."
+    },
+    "flash.profileUpdated": {
+      "kind": "text",
+      "value": "Tu portafolio se ha guardado."
+    },
+    "flash.passwordChanged": {
+      "kind": "text",
+      "value": "Contraseña cambiada. Se ha cerrado la sesión en los demás navegadores."
+    },
+    "flash.reportDuplicate": {
+      "kind": "text",
+      "value": "Ya tienes un informe abierto para este juego."
+    },
+    "flash.reportReceived": {
+      "kind": "text",
+      "value": "Informe recibido. Una persona moderadora ya puede revisarlo."
+    },
+    "admin.title": {
+      "kind": "metadata",
+      "value": "Administración"
+    },
+    "admin.heading": {
+      "kind": "text",
+      "value": "Administración"
+    },
+    "admin.stat.users": {
+      "kind": "text",
+      "value": "Usuarios"
+    },
+    "admin.stat.pending": {
+      "kind": "text",
+      "value": "En revisión"
+    },
+    "admin.stat.quarantined": {
+      "kind": "text",
+      "value": "En cuarentena"
+    },
+    "admin.stat.openReports": {
+      "kind": "text",
+      "value": "Informes abiertos"
+    },
+    "admin.nav.users": {
+      "kind": "text",
+      "value": "Usuarios"
+    },
+    "admin.nav.games": {
+      "kind": "text",
+      "value": "Juegos"
+    },
+    "admin.nav.categories": {
+      "kind": "text",
+      "value": "Categorías"
+    },
+    "admin.nav.reports": {
+      "kind": "text",
+      "value": "Informes"
+    },
+    "admin.nav.audit": {
+      "kind": "text",
+      "value": "Registro de auditoría"
+    },
+    "admin.recentActivity": {
+      "kind": "text",
+      "value": "Actividad de administración reciente"
+    },
+    "admin.col.when": {
+      "kind": "text",
+      "value": "Cuándo"
+    },
+    "admin.col.who": {
+      "kind": "text",
+      "value": "Quién"
+    },
+    "admin.col.action": {
+      "kind": "text",
+      "value": "Acción"
+    },
+    "admin.col.entity": {
+      "kind": "text",
+      "value": "Entidad"
+    },
+    "admin.noEvents": {
+      "kind": "text",
+      "value": "Aún no hay eventos."
+    },
+    "admin.homeLink": {
+      "kind": "text",
+      "value": "Inicio de administración"
+    },
+    "admin.users.heading": {
+      "kind": "text",
+      "value": "Usuarios"
+    },
+    "admin.col.id": {
+      "kind": "text",
+      "value": "ID"
+    },
+    "admin.col.user": {
+      "kind": "text",
+      "value": "Usuario"
+    },
+    "admin.col.email": {
+      "kind": "text",
+      "value": "Correo"
+    },
+    "admin.col.role": {
+      "kind": "text",
+      "value": "Rol"
+    },
+    "admin.suspend": {
+      "kind": "text",
+      "value": "Suspender"
+    },
+    "admin.reactivate": {
+      "kind": "text",
+      "value": "Reactivar"
+    },
+    "admin.games.heading": {
+      "kind": "text",
+      "value": "Juegos"
+    },
+    "admin.col.owner": {
+      "kind": "text",
+      "value": "Propietario"
+    },
+    "admin.col.featured": {
+      "kind": "text",
+      "value": "Destacado"
+    },
+    "admin.yes": {
+      "kind": "text",
+      "value": "sí"
+    },
+    "admin.no": {
+      "kind": "text",
+      "value": "no"
+    },
+    "admin.notFeatured": {
+      "kind": "text",
+      "value": "no destacado"
+    },
+    "admin.featured": {
+      "kind": "text",
+      "value": "destacado"
+    },
+    "admin.update": {
+      "kind": "text",
+      "value": "Actualizar"
+    },
+    "admin.categories.heading": {
+      "kind": "text",
+      "value": "Categorías"
+    },
+    "admin.col.name": {
+      "kind": "text",
+      "value": "Nombre"
+    },
+    "admin.col.slug": {
+      "kind": "text",
+      "value": "Slug"
+    },
+    "admin.col.order": {
+      "kind": "text",
+      "value": "Orden"
+    },
+    "admin.addCategory": {
+      "kind": "text",
+      "value": "Añadir categoría"
+    },
+    "admin.field.description": {
+      "kind": "text",
+      "value": "Descripción"
+    },
+    "admin.field.sortOrder": {
+      "kind": "text",
+      "value": "Orden"
+    },
+    "admin.add": {
+      "kind": "text",
+      "value": "Añadir"
+    },
+    "admin.reports.heading": {
+      "kind": "text",
+      "value": "Informes"
+    },
+    "admin.reports.lede": {
+      "kind": "text",
+      "value": "Revisa las preocupaciones de la comunidad y registra un resultado claro."
+    },
+    "admin.col.game": {
+      "kind": "text",
+      "value": "Juego"
+    },
+    "admin.col.report": {
+      "kind": "text",
+      "value": "Informe"
+    },
+    "admin.col.reporter": {
+      "kind": "text",
+      "value": "Quien informa"
+    },
+    "admin.removedGame": {
+      "kind": "text",
+      "value": "Juego eliminado #{id}"
+    },
+    "admin.removedGameUnknown": {
+      "kind": "text",
+      "value": "Juego eliminado"
+    },
+    "admin.accountRemoved": {
+      "kind": "text",
+      "value": "Cuenta eliminada"
+    },
+    "admin.reportStatusAria": {
+      "kind": "accessibility",
+      "value": "Estado del informe {id}"
+    },
+    "admin.reportStatus.open": {
+      "kind": "text",
+      "value": "Abierto"
+    },
+    "admin.reportStatus.reviewing": {
+      "kind": "text",
+      "value": "En revisión"
+    },
+    "admin.reportStatus.resolved": {
+      "kind": "text",
+      "value": "Resuelto"
+    },
+    "admin.reportStatus.dismissed": {
+      "kind": "text",
+      "value": "Desestimado"
+    },
+    "admin.noReports": {
+      "kind": "text",
+      "value": "Aún no hay informes."
+    },
+    "admin.audit.heading": {
+      "kind": "text",
+      "value": "Registro de auditoría"
+    },
+    "flash.userUpdated": {
+      "kind": "text",
+      "value": "Usuario actualizado."
+    },
+    "flash.adminGameUpdated": {
+      "kind": "text",
+      "value": "Juego actualizado."
+    },
+    "flash.categoryAdded": {
+      "kind": "text",
+      "value": "Categoría añadida."
+    },
+    "flash.reportStatusUpdated": {
+      "kind": "text",
+      "value": "Estado del informe actualizado."
+    },
+    "errors.400.title": {
+      "kind": "metadata",
+      "value": "Solicitud incorrecta"
+    },
+    "errors.400.heading": {
+      "kind": "text",
+      "value": "No se pudo procesar la solicitud"
+    },
+    "errors.400.default": {
+      "kind": "text",
+      "value": "Token de seguridad no válido o ausente. Vuelve e inténtalo de nuevo."
+    },
+    "errors.csrf": {
+      "kind": "text",
+      "value": "Token CSRF no válido o ausente."
+    },
+    "errors.403.title": {
+      "kind": "metadata",
+      "value": "Prohibido"
+    },
+    "errors.403.heading": {
+      "kind": "text",
+      "value": "Acceso denegado"
+    },
+    "errors.403.body": {
+      "kind": "text",
+      "value": "No tienes permiso para ver esta página."
+    },
+    "errors.404.title": {
+      "kind": "metadata",
+      "value": "No encontrado"
+    },
+    "errors.404.heading": {
+      "kind": "text",
+      "value": "Página no encontrada"
+    },
+    "errors.404.body": {
+      "kind": "text",
+      "value": "Esa página del portal no existe."
+    },
+    "errors.404.home": {
+      "kind": "text",
+      "value": "Inicio del portal de creadores"
+    },
+    "errors.429.title": {
+      "kind": "metadata",
+      "value": "Ve más despacio"
+    },
+    "errors.429.eyebrow": {
+      "kind": "text",
+      "value": "Límite de solicitudes alcanzado"
+    },
+    "errors.429.body": {
+      "kind": "text",
+      "value": "Has hecho varias solicitudes en poco tiempo. Espera un momento e inténtalo de nuevo."
+    },
+    "errors.429.return": {
+      "kind": "text",
+      "value": "Volver a Teachers.games"
+    },
+    "errors.500.title": {
+      "kind": "metadata",
+      "value": "Error del servidor"
+    },
+    "errors.500.heading": {
+      "kind": "text",
+      "value": "Algo salió mal"
+    },
+    "errors.500.body": {
+      "kind": "text",
+      "value": "Inténtalo de nuevo. Aquí no se muestran secretos a propósito."
+    },
+    "errors.methodNotAllowed": {
+      "kind": "text",
+      "value": "Ese método de solicitud no está permitido."
+    },
+    "errors.uploadTooLargeProfile": {
+      "kind": "text",
+      "value": "Las fotos de perfil deben ser de 2 MB o menos y las de portada de 5 MB o menos."
+    },
+    "errors.uploadTooLargeGame": {
+      "kind": "text",
+      "value": "Esa subida es demasiado grande. El tamaño máximo del paquete de juego es 50 MB; una miniatura opcional puede ser de hasta 2 MB."
+    },
+    "errors.requestTooLarge": {
+      "kind": "text",
+      "value": "Esa solicitud es demasiado grande."
+    },
+    "errors.unsupportedMedia": {
+      "kind": "text",
+      "value": "Ese tipo de medio no se admite."
+    },
+    "errors.conflict": {
+      "kind": "text",
+      "value": "No se pudo completar esa solicitud."
+    },
+    "errors.reportReason": {
+      "kind": "text",
+      "value": "Elige un motivo de informe válido."
+    },
+    "errors.reportDetails": {
+      "kind": "text",
+      "value": "Explica brevemente la preocupación."
+    },
+    "errors.tooManyReports": {
+      "kind": "text",
+      "value": "Demasiados informes. Inténtalo de nuevo en unos {minutes} minutos."
+    },
+    "player.unavailable": {
+      "kind": "text",
+      "value": "Recurso del reproductor no disponible."
+    },
+    "player.worker.method": {
+      "kind": "text",
+      "value": "Método no permitido"
+    },
+    "player.worker.mount": {
+      "kind": "text",
+      "value": "El montaje del reproductor está mal configurado"
+    },
+    "player.worker.activeBlocked": {
+      "kind": "text",
+      "value": "Tipo de recurso activo bloqueado"
+    },
+    "router.notConfigured": {
+      "kind": "text",
+      "value": "El enrutamiento del sitio no está configurado."
+    },
+    "router.unknownSite": {
+      "kind": "text",
+      "value": "Sitio desconocido."
+    },
+    "router.invalidPath": {
+      "kind": "text",
+      "value": "Ruta no válida."
+    },
+    "router.portalMoved": {
+      "kind": "text",
+      "value": "El portal de creadores se ha trasladado. Abre https://portal.classboardgames.com e inicia sesión antes de intentarlo de nuevo."
+    },
+    "router.notFound": {
+      "kind": "text",
+      "value": "No encontrado."
+    },
+    "upload.placeholder.title": {
+      "kind": "metadata",
+      "value": "Teachers.games · Portal de creadores"
+    },
+    "upload.placeholder.heading": {
+      "kind": "text",
+      "value": "Portal de creadores"
+    },
+    "upload.placeholder.body1": {
+      "kind": "text",
+      "value": "El portal de creadores lo sirve la aplicación Python montada en /upload."
+    },
+    "upload.placeholder.body2": {
+      "kind": "text",
+      "value": "Si puedes leer esta página, se está mostrando el marcador estático en lugar de la app Flask. Configura Setup Python App de cPanel para la carpeta portal y reiníciala."
+    },
+    "upload.placeholder.return": {
+      "kind": "text",
+      "value": "Volver a classboardgames.com"
+    },
+    "js.copy.copied": {
+      "kind": "text",
+      "value": "¡Copiado!"
+    },
+    "js.copy.manual": {
+      "kind": "text",
+      "value": "Selecciona y copia a mano"
+    },
+    "js.screenshot.queued": {
+      "kind": "text",
+      "value": "Tu captura está en cola. Aparecerá automáticamente: puedes salir de esta página."
+    },
+    "js.screenshot.processing": {
+      "kind": "text",
+      "value": "Classboard está tomando tu captura. Aparecerá aquí y en la tarjeta del juego."
+    },
+    "js.screenshot.failed": {
+      "kind": "text",
+      "value": "Classboard no pudo capturar este juego. Puedes reintentar o subir tu propia captura."
+    },
+    "js.screenshot.unavailable": {
+      "kind": "text",
+      "value": "Las capturas automáticas no están disponibles temporalmente. Tu juego está guardado; puedes subir una imagen o volver más tarde."
+    },
+    "js.screenshot.paused": {
+      "kind": "text",
+      "value": "Las capturas automáticas se pausan mientras esta creación está restringida o archivada."
+    },
+    "js.screenshot.autoReady": {
+      "kind": "text",
+      "value": "Captura automática lista. Puedes sustituirla por tu propia imagen cuando quieras."
+    },
+    "js.screenshot.chosenSaved": {
+      "kind": "text",
+      "value": "Tu captura elegida está guardada. Classboard la conservará."
+    },
+    "js.screenshot.statusUnavailable": {
+      "kind": "text",
+      "value": "Tu juego está guardado. El estado de la captura no está disponible temporalmente."
+    },
+    "js.screenshot.tryAgain": {
+      "kind": "text",
+      "value": "Inténtalo de nuevo en un momento. Tu captura actual no cambia."
+    },
+    "js.cover.fileType": {
+      "kind": "text",
+      "value": "Elige una foto JPEG, PNG o WebP de hasta 5 MB."
+    },
+    "js.cover.defaultText": {
+      "kind": "text",
+      "value": "¡Hola!\nBienvenido/a a mi aula."
+    },
+    "js.cover.fiveLines": {
+      "kind": "text",
+      "value": "Usa hasta cinco líneas para tu presentación."
+    },
+    "js.cover.boardReady": {
+      "kind": "text",
+      "value": "Tu pizarra está lista. Guarda el perfil para usarla en tu página."
+    },
+    "js.thumb.fileType": {
+      "kind": "text",
+      "value": "Elige un PNG, JPEG, WebP o GIF de hasta 2 MB."
+    },
+    "js.thumb.selected": {
+      "kind": "text",
+      "value": "Captura seleccionada. Guarda tu creación para usarla en su tarjeta."
+    },
+    "js.folder.noSupport": {
+      "kind": "text",
+      "value": "Este navegador no puede seleccionar carpetas. Usa un navegador actualizado, o elige subida ZIP o Pegar código."
+    },
+    "js.folder.noStructure": {
+      "kind": "text",
+      "value": "Este navegador no incluyó la estructura de carpetas. Elige la carpeta de nuevo o usa la subida ZIP."
+    },
+    "js.folder.fileTooBig": {
+      "kind": "text",
+      "value": "Uno de estos archivos supera el límite de 25 MB por archivo."
+    },
+    "js.folder.folderTooBig": {
+      "kind": "text",
+      "value": "Esta carpeta supera 50 MB incluyendo los nombres de archivo. Elige una carpeta más pequeña o un ZIP listo para el navegador."
+    },
+    "js.folder.ready": {
+      "kind": "text",
+      "value": "{name} · {files} archivos · {size_mb} MB. Listo para subir."
+    },
+    "js.folder.uploading": {
+      "kind": "text",
+      "value": "Subiendo tu carpeta. Mantén esta página abierta hasta que el juego esté guardado."
+    },
+    "js.age.both": {
+      "kind": "text",
+      "value": "Elige la edad mínima y la máxima."
+    },
+    "js.age.order": {
+      "kind": "text",
+      "value": "La edad máxima debe ser al menos la mínima."
+    },
+    "js.theme.hex": {
+      "kind": "text",
+      "value": "Introduce un color HEX de seis dígitos, como #18324A."
+    },
+    "js.theme.contrastLow": {
+      "kind": "text",
+      "value": "⚠ Contraste de texto bajo. Fondo {bg}:1 · Tarjetas {card}:1. Apunta al menos a 4,5:1."
+    },
+    "js.theme.contrastGood": {
+      "kind": "text",
+      "value": "El contraste de texto se ve bien. Fondo {bg}:1 · Tarjetas {card}:1. Apunta al menos a 4,5:1."
+    },
+    "js.theme.previewName": {
+      "kind": "text",
+      "value": "Tu espacio de creador"
+    },
+    "js.avatar.fileType": {
+      "kind": "text",
+      "value": "Elige una imagen JPEG, PNG o WebP de no más de 2 MB."
+    },
+    "terminal.title": {
+      "kind": "metadata",
+      "value": "Abriendo terminal · Teachers.games"
+    },
+    "terminal.eyebrow": {
+      "kind": "text",
+      "value": "Espacio de trabajo temporal"
+    },
+    "terminal.heading": {
+      "kind": "text",
+      "value": "Abriendo {project}…"
+    },
+    "terminal.expiry": {
+      "kind": "text",
+      "value": "Tu permiso de lanzamiento firmado caduca en unos minutos y se acepta solo una vez."
+    },
+    "terminal.continue": {
+      "kind": "text",
+      "value": "Continuar al terminal"
+    },
+    "terminal.hint": {
+      "kind": "text",
+      "value": "Si el espacio de trabajo no se abre automáticamente, usa el botón de arriba."
+    },
+    "terminal.activeExists": {
+      "kind": "text",
+      "value": "Ya existe un espacio de trabajo activo para esta cuenta."
+    },
+    "val.chooseFolderOption": {
+      "kind": "text",
+      "value": "Elige Subir carpeta normal directamente para enviar una carpeta."
+    },
+    "val.chooseOnePayload": {
+      "kind": "text",
+      "value": "Elige una URL, código pegado o un paquete ZIP para esta versión."
+    },
+    "val.chooseHowOpen": {
+      "kind": "text",
+      "value": "Elige cómo abrir la creación externa."
+    },
+    "val.chooseExternalOption": {
+      "kind": "text",
+      "value": "Elige la opción de creación externa para enviar una URL."
+    },
+    "val.notBothHtmlZip": {
+      "kind": "text",
+      "value": "Elige un solo HTML o un paquete ZIP, no ambos."
+    },
+    "val.htmlFileOrPaste": {
+      "kind": "text",
+      "value": "Elige un archivo .html o código pegado, no ambos."
+    },
+    "val.oneUploadOption": {
+      "kind": "text",
+      "value": "Elige una sola opción de subida: carpeta, ZIP o código pegado."
+    },
+    "val.chooseZip": {
+      "kind": "text",
+      "value": "Elige un archivo .zip listo para el navegador que contenga index.html."
+    },
+    "val.mustBeZip": {
+      "kind": "text",
+      "value": "El juego de varios archivos debe subirse como un archivo .zip."
+    },
+    "val.chooseAnyIngest": {
+      "kind": "text",
+      "value": "Elige una carpeta, un ZIP, código pegado o una URL de creación externa."
+    },
+    "val.validLicence": {
+      "kind": "text",
+      "value": "Elige una licencia activa válida."
+    },
+    "val.categoriesFromList": {
+      "kind": "text",
+      "value": "Elige categorías de la lista disponible."
+    },
+    "val.titleMax120": {
+      "kind": "text",
+      "value": "El título debe tener 120 caracteres o menos."
+    },
+    "val.titleMin3": {
+      "kind": "text",
+      "value": "Ponle a tu juego un título claro (al menos 3 caracteres)."
+    },
+    "val.confirmRights": {
+      "kind": "text",
+      "value": "Confirma que tienes derecho a publicar este juego."
+    },
+    "val.creationType": {
+      "kind": "text",
+      "value": "Elige un tipo de creación admitido."
+    },
+    "val.learningObjectiveLen": {
+      "kind": "text",
+      "value": "Mantén el objetivo de aprendizaje en 600 caracteres o menos."
+    },
+    "val.ageRange": {
+      "kind": "text",
+      "value": "Elige ambas edades de 0 a 150. La máxima debe ser al menos la mínima."
+    },
+    "val.publicHttpsUrl": {
+      "kind": "text",
+      "value": "Introduce una URL HTTPS pública de creación (hasta 2.048 caracteres)."
+    },
+    "val.externalPublicHttps": {
+      "kind": "text",
+      "value": "Usa un enlace HTTPS público externo sin inicio de sesión, dirección local ni puerto personalizado."
+    },
+    "val.packageMax50": {
+      "kind": "text",
+      "value": "El tamaño máximo del paquete de juego es 50 MB."
+    },
+    "val.pasteHtml": {
+      "kind": "text",
+      "value": "Pega un documento HTML completo."
+    },
+    "val.htmlUnicode": {
+      "kind": "text",
+      "value": "El HTML contiene Unicode no válido y no se puede publicar."
+    },
+    "val.htmlNull": {
+      "kind": "text",
+      "value": "El HTML contiene bytes nulos y no se puede publicar."
+    },
+    "val.htmlComplete": {
+      "kind": "text",
+      "value": "Sube un documento HTML completo con <!DOCTYPE html> o un elemento <html>."
+    },
+    "val.htmlSecret": {
+      "kind": "text",
+      "value": "El HTML parece contener una clave privada o una credencial de API. Quita los secretos antes de publicar."
+    },
+    "val.warn.noScripts": {
+      "kind": "text",
+      "value": "No se detectaron scripts: está bien si el juego es HTML/CSS puro."
+    },
+    "val.warn.popups": {
+      "kind": "text",
+      "value": "El reproductor de aula bloquea las ventanas emergentes."
+    },
+    "val.warn.navigation": {
+      "kind": "text",
+      "value": "El reproductor de aula bloquea la navegación fuera del marco del juego."
+    },
+    "val.warn.network": {
+      "kind": "text",
+      "value": "El reproductor de aula bloquea las peticiones de red salvo cargas ordinarias de scripts, hojas de estilo, imágenes, fuentes o medios."
+    },
+    "val.warn.httpsDeps": {
+      "kind": "text",
+      "value": "Se detectaron dependencias HTTPS remotas. La reproducción publicada las admite, pero su disponibilidad y prácticas de privacidad las controla el proveedor externo; las vistas previas de borrador las bloquean para proteger la capacidad de vista previa."
+    },
+    "val.httpsOnly": {
+      "kind": "text",
+      "value": "Las dependencias remotas deben usar URL HTTPS explícitas; no se permiten HTTP ni URL relativas al protocolo."
+    },
+    "val.relativePaths": {
+      "kind": "text",
+      "value": "Los recursos del paquete de juego deben usar rutas relativas; vuelve a compilar el juego con una ruta base relativa."
+    },
+    "val.noRemoteApi": {
+      "kind": "text",
+      "value": "El reproductor de aula no admite APIs remotos ni peticiones de datos en vivo. Incluye los datos necesarios en el paquete del juego."
+    },
+    "val.noRefresh": {
+      "kind": "text",
+      "value": "No se permiten redirecciones automáticas de página."
+    },
+    "val.noJavascriptUrl": {
+      "kind": "text",
+      "value": "No se permiten URL javascript:."
+    },
+    "val.noDataHtml": {
+      "kind": "text",
+      "value": "No se permiten URL data:text/html."
+    },
+    "val.noDataExec": {
+      "kind": "text",
+      "value": "No se permiten URL data: ejecutables."
+    },
+    "val.formScheme": {
+      "kind": "text",
+      "value": "Las URL de acción de formulario deben ser relativas o HTTPS; no se permiten otros esquemas."
+    },
+    "val.noIframe": {
+      "kind": "text",
+      "value": "No se permiten elementos <iframe> incrustados."
+    },
+    "val.noObject": {
+      "kind": "text",
+      "value": "No se permiten elementos <object> incrustados."
+    },
+    "val.noEmbed": {
+      "kind": "text",
+      "value": "No se permiten elementos <embed> incrustados."
+    },
+    "val.noBase": {
+      "kind": "text",
+      "value": "No se permiten etiquetas <base>."
+    },
+    "val.htmlParse": {
+      "kind": "text",
+      "value": "No se pudo analizar el HTML de forma segura."
+    },
+    "val.zip.unsafePath": {
+      "kind": "text",
+      "value": "Ruta insegura o prohibida: {filename}"
+    },
+    "val.zip.duplicate": {
+      "kind": "text",
+      "value": "No se permite una ruta de archivo duplicada: {path}"
+    },
+    "val.zip.collision": {
+      "kind": "text",
+      "value": "No se permite una colisión de ruta archivo/directorio: {path}"
+    },
+    "val.zip.encrypted": {
+      "kind": "text",
+      "value": "No se admiten entradas de archivo cifradas: {filename}"
+    },
+    "val.zip.compression": {
+      "kind": "text",
+      "value": "Método de compresión ZIP no admitido: {filename}"
+    },
+    "val.zip.zip64": {
+      "kind": "text",
+      "value": "Los archivos ZIP64 no se admiten para juegos listos para el navegador."
+    },
+    "val.zip.needIndex": {
+      "kind": "text",
+      "value": "Incluye una página de inicio index.html en la raíz del ZIP o en una carpeta de primer nivel."
+    },
+    "val.zip.integrity": {
+      "kind": "text",
+      "value": "Falló la comprobación de integridad del ZIP; sube un archivo recién creado."
+    },
+    "val.zip.tooLargeUncompressed": {
+      "kind": "text",
+      "value": "El archivo descomprimido es demasiado grande (posible bomba zip)."
+    },
+    "val.zip.suspiciousRatio": {
+      "kind": "text",
+      "value": "Ratio de compresión sospechoso (posible bomba zip)."
+    },
+    "val.zip.fileType": {
+      "kind": "text",
+      "value": "Tipo de archivo no permitido en ZIP listo para el navegador: {path}"
+    },
+    "val.zip.nested": {
+      "kind": "text",
+      "value": "{path}: no se permiten archivos anidados."
+    },
+    "val.zip.executable": {
+      "kind": "text",
+      "value": "{path}: no se permiten ejecutables nativos."
+    },
+    "val.zip.secretInFile": {
+      "kind": "text",
+      "value": "{path}: el archivo parece contener una clave privada o una credencial de API."
+    },
+    "val.thumb.empty": {
+      "kind": "text",
+      "value": "El archivo de imagen está vacío."
+    },
+    "val.thumb.tooLarge": {
+      "kind": "text",
+      "value": "La imagen es demasiado grande (máx. {max_mb} MB)."
+    },
+    "val.thumb.type": {
+      "kind": "text",
+      "value": "Las miniaturas deben ser imágenes PNG, JPEG, WebP o GIF."
+    },
+    "val.folder.empty": {
+      "kind": "text",
+      "value": "Elige la carpeta que contiene tu juego y sus archivos."
+    },
+    "val.folder.tooManyFiles": {
+      "kind": "text",
+      "value": "Elige una carpeta con no más de {max_files} archivos."
+    },
+    "val.folder.listTooLarge": {
+      "kind": "text",
+      "value": "La lista de archivos de la carpeta es demasiado grande."
+    },
+    "val.folder.listUnreadable": {
+      "kind": "text",
+      "value": "Elige la carpeta de nuevo; no se pudo leer su lista de archivos."
+    },
+    "val.folder.listIncomplete": {
+      "kind": "text",
+      "value": "Elige la carpeta de nuevo; su lista de archivos está incompleta."
+    },
+    "val.folder.unsafePath": {
+      "kind": "text",
+      "value": "La carpeta contiene una ruta de archivo insegura o no coincidente. Elige la carpeta exportada del juego."
+    },
+    "val.folder.file25": {
+      "kind": "text",
+      "value": "Un archivo de esta carpeta supera el límite de 25 MB por archivo."
+    },
+    "val.folder.smaller50": {
+      "kind": "text",
+      "value": "Elige una carpeta de juego de menos de 50 MB o un ZIP listo para el navegador."
+    },
+    "val.folder.names50": {
+      "kind": "text",
+      "value": "Esta carpeta supera 50 MB incluyendo los nombres de archivo. Usa una carpeta más pequeña o un ZIP listo para el navegador."
+    },
+    "val.avatar.cover5": {
+      "kind": "text",
+      "value": "Las fotos de portada deben ser de 5 MB o menos."
+    },
+    "val.avatar.pic2": {
+      "kind": "text",
+      "value": "Las fotos de perfil deben ser de 2 MB o menos."
+    },
+    "val.avatar.chooseImage": {
+      "kind": "text",
+      "value": "Elige una imagen JPEG, PNG o WebP."
+    },
+    "val.avatar.typeMismatch": {
+      "kind": "text",
+      "value": "El tipo de archivo no coincide con su contenido. Usa una imagen JPEG, PNG o WebP."
+    },
+    "val.avatar.pixels": {
+      "kind": "text",
+      "value": "Elige una imagen de hasta 12 megapíxeles y 8.192 píxeles por lado."
+    },
+    "val.avatar.still": {
+      "kind": "text",
+      "value": "Elige una imagen fija. No se admiten fotos de perfil animadas."
+    },
+    "val.avatar.unreadable": {
+      "kind": "text",
+      "value": "No se pudo leer esta imagen. Expórtala como JPEG, PNG o WebP e inténtalo de nuevo."
+    },
+    "val.avatar.nameBioLen": {
+      "kind": "text",
+      "value": "Usa hasta 80 caracteres para el nombre y 800 para la biografía."
+    },
+    "val.avatar.pictureOption": {
+      "kind": "text",
+      "value": "Elige una opción de foto de perfil."
+    },
+    "val.avatar.chooseCharacter": {
+      "kind": "text",
+      "value": "Elige uno de los avatares de Teachers.games."
+    },
+    "val.avatar.coverOption": {
+      "kind": "text",
+      "value": "Elige una opción de portada."
+    },
+    "val.avatar.boardLen": {
+      "kind": "text",
+      "value": "Mantén la presentación de la pizarra en 240 caracteres y cinco líneas."
+    },
+    "val.avatar.plainText": {
+      "kind": "text",
+      "value": "Usa texto plano para tu presentación de pizarra."
+    },
+    "val.avatar.chooseCoverPhoto": {
+      "kind": "text",
+      "value": "Elige una foto de portada para subir."
+    },
+    "val.avatar.chooseUpload": {
+      "kind": "text",
+      "value": "Elige una imagen para subir."
+    },
+    "val.avatar.signInAgain": {
+      "kind": "text",
+      "value": "Inicia sesión de nuevo para actualizar tu perfil."
+    },
+    "val.avatar.needPhotoOrBoard": {
+      "kind": "text",
+      "value": "Sube primero una foto de pizarra de aula, o usa la pizarra verde."
+    },
+    "val.profile.tooMany": {
+      "kind": "text",
+      "value": "Demasiadas actualizaciones de perfil. Inténtalo de nuevo en unos minutos."
+    },
+    "val.profile.pictureSave": {
+      "kind": "text",
+      "value": "No se pudo guardar tu imagen. Inténtalo de nuevo."
+    },
+    "val.theme.hexField": {
+      "kind": "text",
+      "value": "Usa un color HEX de seis dígitos para {field}, como #18324A."
+    },
+    "common.language.apply": {
+      "kind": "text",
+      "value": "Cambiar idioma"
+    },
+    "common.language.unsavedChanges": {
+      "kind": "text",
+      "value": "Cambiar de idioma saldrá de esta página. Guarda primero los cambios o archivos seleccionados. ¿Continuar?"
+    },
+    "common.language.ready": {
+      "kind": "text",
+      "value": "Idioma actualizado."
+    },
+    "js.code.size": {
+      "kind": "text",
+      "value": "{size} KB"
+    },
+    "js.code.overLimit": {
+      "kind": "text",
+      "value": "{size} KB — supera el límite de 50 MB del paquete del juego"
+    },
+    "source.metaTitle": {
+      "kind": "text",
+      "value": "Código fuente · {title}"
+    },
+    "play.metaTitle": {
+      "kind": "text",
+      "value": "Jugar · {title}"
+    },
+    "edit.metaTitle": {
+      "kind": "text",
+      "value": "Editar · {title}"
+    },
+    "admin.reports.resolvedBy": {
+      "kind": "text",
+      "value": "por @{username}"
+    },
+    "creator.htmlDocumentHint": {
+      "kind": "text",
+      "value": "— el documento completo, desde <!DOCTYPE html> hasta </html>"
+    },
+    "edit.ownership": {
+      "kind": "text",
+      "value": "Confirmo que tengo derecho a publicar este juego y sus recursos incluidos, y que no contiene datos privados de estudiantes ni claves secretas."
+    },
+    "edit.htmlHint": {
+      "kind": "text",
+      "value": "Los juegos publicados admiten scripts y estilos HTTPS. Las API remotas están bloqueadas; se prohíben el seguimiento, los inicios de sesión, la recopilación de datos personales y las claves secretas. La validación no garantiza que el código de terceros esté libre de seguimiento, y los proveedores externos reciben las solicitudes de sus recursos. Máximo: {max_size}."
+    },
+    "profile.theme.popularAria": {
+      "kind": "text",
+      "value": "Colores populares para {label}"
+    },
+    "profile.theme.setAria": {
+      "kind": "text",
+      "value": "Establecer {label} en {colour}"
+    },
+    "profile.theme.pickerAria": {
+      "kind": "text",
+      "value": "Selector de color de {label}"
+    },
+    "profile.theme.hexAria": {
+      "kind": "text",
+      "value": "Valor HEX de {label}"
+    },
+    "status.active": {
+      "kind": "text",
+      "value": "Activo"
+    },
+    "status.pending": {
+      "kind": "text",
+      "value": "Pendiente"
+    },
+    "status.suspended": {
+      "kind": "text",
+      "value": "Suspendido"
+    },
+    "role.teacher": {
+      "kind": "text",
+      "value": "Docente"
+    },
+    "role.admin": {
+      "kind": "text",
+      "value": "Administrador"
+    },
+    "role.moderator": {
+      "kind": "text",
+      "value": "Moderador"
+    },
+    "creationType.creation": {
+      "kind": "text",
+      "value": "Creación"
+    },
+    "game.remixCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} adaptación",
+        "other": "{count} adaptaciones"
+      }
+    },
+    "play.exitFullscreen": {
+      "kind": "text",
+      "value": "⛶ Salir de pantalla completa"
+    },
+    "val.folder.needIndex": {
+      "kind": "text",
+      "value": "Incluye una página de inicio index.html en la raíz de la carpeta del juego o en una carpeta de primer nivel."
+    },
+    "admin.nav.ratings": {
+      "kind": "text",
+      "value": "Valoraciones"
+    },
+    "admin.ratings.heading": {
+      "kind": "text",
+      "value": "Valoraciones de docentes"
+    },
+    "admin.ratings.lede": {
+      "kind": "text",
+      "value": "Revisa los comentarios antes de que otros docentes los vean."
+    },
+    "admin.ratings.pending": {
+      "kind": "text",
+      "value": "Comentarios en espera de revisión"
+    },
+    "admin.ratings.visible": {
+      "kind": "text",
+      "value": "Comentarios recientes"
+    },
+    "admin.ratings.hidden": {
+      "kind": "text",
+      "value": "Valoraciones ocultas"
+    },
+    "admin.ratings.approve": {
+      "kind": "text",
+      "value": "Aprobar"
+    },
+    "admin.ratings.hideComment": {
+      "kind": "text",
+      "value": "Ocultar comentario"
+    },
+    "admin.ratings.hideRating": {
+      "kind": "text",
+      "value": "Ocultar valoración"
+    },
+    "admin.ratings.restore": {
+      "kind": "text",
+      "value": "Restaurar"
+    },
+    "admin.ratings.empty": {
+      "kind": "text",
+      "value": "No hay nada en espera."
+    },
+    "admin.ratings.updated": {
+      "kind": "text",
+      "value": "Valoración actualizada."
+    },
+    "admin.ratings.teacher": {
+      "kind": "text",
+      "value": "Docente"
+    },
+    "admin.nav.feedback": {
+      "kind": "text",
+      "value": "Comentarios y positivos"
+    },
+    "admin.feedback.heading": {
+      "kind": "text",
+      "value": "Comentarios y positivos"
+    },
+    "admin.feedback.lede": {
+      "kind": "text",
+      "value": "Revisa los comentarios nuevos antes de que aparezcan. Los comentarios con informes vuelven aquí. Oculta los positivos de visitantes si un juego recibe ataques."
+    },
+    "admin.feedback.pending": {
+      "kind": "text",
+      "value": "Pendientes de revisión"
+    },
+    "admin.feedback.visible": {
+      "kind": "text",
+      "value": "Visibles en los juegos"
+    },
+    "admin.feedback.hidden": {
+      "kind": "text",
+      "value": "Ocultos"
+    },
+    "admin.feedback.empty": {
+      "kind": "text",
+      "value": "No hay nada aquí."
+    },
+    "admin.feedback.comment": {
+      "kind": "text",
+      "value": "Comentario"
+    },
+    "admin.feedback.teacher": {
+      "kind": "text",
+      "value": "Docente"
+    },
+    "admin.feedback.reports": {
+      "kind": "text",
+      "value": "Informes: {count}"
+    },
+    "admin.feedback.reasonNew": {
+      "kind": "text",
+      "value": "Comentario nuevo"
+    },
+    "admin.feedback.reasonReported": {
+      "kind": "text",
+      "value": "Con informes"
+    },
+    "admin.feedback.approve": {
+      "kind": "text",
+      "value": "Aprobar"
+    },
+    "admin.feedback.hide": {
+      "kind": "text",
+      "value": "Ocultar"
+    },
+    "admin.feedback.delete": {
+      "kind": "text",
+      "value": "Eliminar"
+    },
+    "admin.feedback.updated": {
+      "kind": "text",
+      "value": "Actualizado."
+    },
+    "admin.feedback.starsHeading": {
+      "kind": "text",
+      "value": "Positivos"
+    },
+    "admin.feedback.starsLede": {
+      "kind": "text",
+      "value": "Positivos por juego. Los positivos de visitantes vienen de navegadores sin cuenta; los positivos ocultos no se cuentan."
+    },
+    "admin.feedback.votes": {
+      "kind": "text",
+      "value": "Positivos"
+    },
+    "admin.feedback.visitorVotes": {
+      "kind": "text",
+      "value": "Positivos de visitantes"
+    },
+    "admin.feedback.hiddenVotes": {
+      "kind": "text",
+      "value": "Positivos ocultos"
+    },
+    "admin.feedback.since": {
+      "kind": "text",
+      "value": "Desde (opcional)"
+    },
+    "admin.feedback.hideVisitors": {
+      "kind": "text",
+      "value": "Ocultar positivos de visitantes"
+    },
+    "admin.feedback.restoreVotes": {
+      "kind": "text",
+      "value": "Restaurar positivos ocultos"
+    },
+    "admin.feedback.noVotes": {
+      "kind": "text",
+      "value": "Aún no hay positivos."
+    },
+    "admin.col.carousel": {
+      "kind": "text",
+      "value": "Carrusel de juegos"
+    },
+    "admin.inCarousel": {
+      "kind": "text",
+      "value": "En el carrusel"
+    },
+    "admin.notInCarousel": {
+      "kind": "text",
+      "value": "Fuera del carrusel"
+    },
+    "admin.carouselOnlyGames": {
+      "kind": "text",
+      "value": "Solo se pueden añadir al carrusel los juegos que se abren en el propio Teachers.games."
+    },
+    "game.signInToDownload": {
+      "kind": "text",
+      "value": "Inicia sesión para descargar"
+    },
+    "play.signInTitle": {
+      "kind": "text",
+      "value": "Inicia sesión para jugar"
+    },
+    "play.signInBody": {
+      "kind": "text",
+      "value": "Este juego es gratis para docentes con una cuenta de Teachers.games."
+    },
+    "edit.carouselHostedOnly": {
+      "kind": "text",
+      "value": "Este juego está en el carrusel de juegos, que solo admite juegos que se abren en el propio Teachers.games. Primero, un administrador debe sacarlo del carrusel."
+    },
+    "creator.field.moments": {
+      "kind": "text",
+      "value": "Momentos de la clase"
+    },
+    "creator.moments.hint": {
+      "kind": "text",
+      "value": "Marca los momentos de la clase para los que sirve tu juego. Los docentes lo encontrarán en «Inicio rápido», en la página principal."
+    },
+    "creator.moment.warmup": {
+      "kind": "text",
+      "value": "Calentamiento"
+    },
+    "creator.moment.team": {
+      "kind": "text",
+      "value": "Juego en equipos"
+    },
+    "creator.moment.moving": {
+      "kind": "text",
+      "value": "¡A moverse!"
+    },
+    "creator.moment.review": {
+      "kind": "text",
+      "value": "Repaso"
+    }
+  }
+}

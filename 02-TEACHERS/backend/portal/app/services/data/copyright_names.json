@@ -1,0 +1,1156 @@
+{
+  "_about": "D94 (26 Nov 2026): famous characters and brands that other companies own. A match is only a maybe sign: the game goes live but stays out of search and the home page until staff look. Latin names match whole words, case-insensitive unless listed under exact_case; names in other scripts match anywhere. Common words and first names (Mario, Elsa, Frozen, Sonic, Minions) are left out on purpose: too many honest games use them. Extended on 26 Nov 2026 from the D94 research (copyrights/copyright-research.json): about 120 more franchises in ten languages. A word listed under two franchises stays with the first. All names are lower-case, because they are matched in lower-case text.",
+  "names": {
+    "Pokémon": [
+      "pokémon",
+      "pokemon",
+      "pikachu",
+      "charizard",
+      "bulbasaur",
+      "squirtle",
+      "jigglypuff",
+      "寶可夢",
+      "宝可梦",
+      "精靈寶可夢",
+      "神奇寶貝",
+      "口袋妖怪",
+      "皮卡丘",
+      "ポケモン",
+      "ピカチュウ",
+      "포켓몬",
+      "피카츄",
+      "покемон",
+      "пикачу"
+    ],
+    "Super Mario": [
+      "super mario",
+      "mario kart",
+      "princess peach",
+      "donkey kong",
+      "超級瑪利歐",
+      "超级马里奥",
+      "瑪利歐",
+      "瑪莉歐",
+      "马里奥",
+      "スーパーマリオ",
+      "슈퍼 마리오",
+      "супер марио"
+    ],
+    "Nintendo": [
+      "nintendo",
+      "任天堂"
+    ],
+    "Zelda": [
+      "zelda",
+      "薩爾達",
+      "塞尔达",
+      "ゼルダ"
+    ],
+    "Sonic the Hedgehog": [
+      "sonic the hedgehog",
+      "音速小子",
+      "刺猬索尼克"
+    ],
+    "Minecraft": [
+      "minecraft",
+      "當個創世神",
+      "マインクラフト",
+      "마인크래프트",
+      "майнкрафт"
+    ],
+    "Roblox": [
+      "roblox"
+    ],
+    "Fortnite": [
+      "fortnite"
+    ],
+    "Disney": [
+      "disney",
+      "mickey mouse",
+      "minnie mouse",
+      "donald duck",
+      "迪士尼",
+      "米老鼠",
+      "米奇老鼠",
+      "ディズニー",
+      "디즈니",
+      "дисней",
+      "микки маус"
+    ],
+    "Frozen": [
+      "冰雪奇緣",
+      "冰雪奇缘",
+      "アナと雪の女王",
+      "겨울왕국",
+      "холодное сердце"
+    ],
+    "Marvel": [
+      "spider-man",
+      "spiderman",
+      "avengers",
+      "漫威",
+      "蜘蛛人",
+      "蜘蛛侠",
+      "復仇者聯盟",
+      "复仇者联盟"
+    ],
+    "DC Comics": [
+      "batman",
+      "superman",
+      "蝙蝠俠",
+      "蝙蝠侠"
+    ],
+    "Ultraman": [
+      "ultraman",
+      "超人力霸王",
+      "奧特曼",
+      "奥特曼",
+      "ウルトラマン"
+    ],
+    "Harry Potter": [
+      "harry potter",
+      "hogwarts",
+      "哈利波特",
+      "哈利·波特",
+      "霍格華茲",
+      "霍格沃茨",
+      "ハリー・ポッター",
+      "해리 포터",
+      "гарри поттер"
+    ],
+    "Peppa Pig": [
+      "peppa pig",
+      "佩佩豬",
+      "粉紅豬小妹",
+      "小猪佩奇",
+      "свинка пеппа"
+    ],
+    "PAW Patrol": [
+      "paw patrol",
+      "汪汪隊",
+      "汪汪队",
+      "щенячий патруль"
+    ],
+    "Bluey": [
+      "bluey"
+    ],
+    "Doraemon": [
+      "doraemon",
+      "哆啦a夢",
+      "哆啦a梦",
+      "哆啦ａ夢",
+      "小叮噹",
+      "ドラえもん",
+      "도라에몽"
+    ],
+    "Hello Kitty": [
+      "hello kitty",
+      "sanrio",
+      "凱蒂貓",
+      "凯蒂猫",
+      "三麗鷗",
+      "三丽鸥",
+      "ハローキティ",
+      "サンリオ",
+      "헬로키티"
+    ],
+    "Angry Birds": [
+      "angry birds",
+      "憤怒鳥",
+      "愤怒的小鸟"
+    ],
+    "Tetris": [
+      "tetris"
+    ],
+    "Pac-Man": [
+      "pac-man",
+      "pacman"
+    ],
+    "Candy Crush": [
+      "candy crush"
+    ],
+    "Baby Shark (Pinkfong)": [
+      "baby shark",
+      "pinkfong",
+      "鯊魚寶寶",
+      "碰碰狐",
+      "핑크퐁",
+      "아기상어"
+    ],
+    "SpongeBob": [
+      "spongebob",
+      "海綿寶寶",
+      "海绵宝宝",
+      "губка боб"
+    ],
+    "Star Wars": [
+      "star wars",
+      "星際大戰",
+      "星球大战",
+      "スター・ウォーズ",
+      "звёздные войны",
+      "звездные войны"
+    ],
+    "LEGO": [
+      "樂高",
+      "乐高",
+      "レゴ",
+      "레고"
+    ],
+    "Barbie": [
+      "barbie",
+      "芭比娃娃"
+    ],
+    "Shrek": [
+      "shrek",
+      "史瑞克",
+      "史莱克"
+    ],
+    "Toy Story": [
+      "toy story",
+      "玩具總動員",
+      "玩具总动员"
+    ],
+    "Cocomelon": [
+      "cocomelon"
+    ],
+    "Sesame Street": [
+      "sesame street",
+      "芝麻街"
+    ],
+    "Teletubbies": [
+      "teletubbies",
+      "天線寶寶",
+      "天线宝宝"
+    ],
+    "Thomas the Tank Engine": [
+      "thomas the tank engine",
+      "湯瑪士小火車",
+      "托马斯小火车"
+    ],
+    "Snoopy": [
+      "snoopy",
+      "史努比"
+    ],
+    "My Little Pony": [
+      "my little pony",
+      "彩虹小馬",
+      "小马宝莉"
+    ],
+    "Dora the Explorer": [
+      "dora the explorer",
+      "愛探險的朵拉",
+      "爱探险的朵拉"
+    ],
+    "Crayon Shin-chan": [
+      "shin-chan",
+      "蠟筆小新",
+      "蜡笔小新",
+      "クレヨンしんちゃん"
+    ],
+    "Detective Conan": [
+      "detective conan",
+      "名偵探柯南",
+      "名侦探柯南",
+      "名探偵コナン"
+    ],
+    "Demon Slayer": [
+      "demon slayer",
+      "鬼滅之刃",
+      "鬼灭之刃",
+      "鬼滅の刃"
+    ],
+    "One Piece": [
+      "航海王",
+      "海賊王",
+      "海贼王",
+      "ワンピース"
+    ],
+    "Dragon Ball": [
+      "dragon ball",
+      "七龍珠",
+      "七龙珠",
+      "ドラゴンボール"
+    ],
+    "Naruto": [
+      "naruto",
+      "火影忍者",
+      "ナルト"
+    ],
+    "Pororo": [
+      "pororo",
+      "뽀로로",
+      "啵樂樂",
+      "啵乐乐"
+    ],
+    "Masha and the Bear": [
+      "masha and the bear",
+      "маша и медведь"
+    ],
+    "Smeshariki": [
+      "смешарики"
+    ],
+    "Among Us": [],
+    "Marvel (brand)": [],
+    "LEGO (brand)": [],
+    "KPop Demon Hunters": [
+      "kpop demon hunters",
+      "k-pop demon hunters",
+      "huntr/x",
+      "huntrix",
+      "saja boys",
+      "케이팝 데몬 헌터스",
+      "케데헌",
+      "헌트릭스",
+      "사자 보이즈",
+      "獵魔女團",
+      "猎魔女团",
+      "デーモン・ハンターズ"
+    ],
+    "Labubu (POP MART The Monsters)": [
+      "labubu",
+      "拉布布",
+      "ラブブ",
+      "라부부",
+      "лабубу",
+      "ลาบูบู้",
+      "pop mart",
+      "泡泡瑪特",
+      "泡泡玛特",
+      "dimoo",
+      "skullpanda"
+    ],
+    "Squid Game": [
+      "squid game",
+      "魷魚遊戲",
+      "鱿鱼游戏",
+      "イカゲーム",
+      "игра в кальмара",
+      "el juego del calamar"
+    ],
+    "Catch! Teenieping": [
+      "teenieping",
+      "티니핑",
+      "하츄핑"
+    ],
+    "Hello Carbot": [
+      "hello carbot",
+      "헬로카봇"
+    ],
+    "Tayo the Little Bus": [
+      "tayo the little bus",
+      "꼬마버스 타요"
+    ],
+    "Robocar POLI": [
+      "robocar poli",
+      "로보카 폴리",
+      "로보카폴리",
+      "變形警車珀利",
+      "变形警车珀利"
+    ],
+    "Shinbi's Haunted House": [
+      "shinbi's haunted house",
+      "신비아파트"
+    ],
+    "Bread Barbershop": [
+      "bread barbershop",
+      "브레드이발소"
+    ],
+    "Super Wings": [
+      "super wings",
+      "超級飛俠",
+      "超级飞侠",
+      "슈퍼윙스",
+      "スーパーウイングス"
+    ],
+    "Bebefinn (Pinkfong)": [
+      "bebefinn",
+      "베베핀"
+    ],
+    "Boonie Bears": [
+      "boonie bears",
+      "光头强",
+      "光頭強"
+    ],
+    "Pleasant Goat and Big Big Wolf": [
+      "pleasant goat and big big wolf",
+      "喜羊羊与灰太狼",
+      "喜羊羊與灰太狼",
+      "喜羊羊",
+      "灰太狼",
+      "懒羊羊",
+      "懶羊羊",
+      "美羊羊",
+      "沸羊羊"
+    ],
+    "GG Bond": [
+      "gg bond",
+      "猪猪侠",
+      "豬豬俠"
+    ],
+    "Big Head Son and Little Head Dad": [
+      "大头儿子",
+      "大頭兒子",
+      "小头爸爸",
+      "小頭爸爸"
+    ],
+    "Calabash Brothers": [
+      "葫芦娃",
+      "葫蘆娃"
+    ],
+    "Ne Zha (Enlight films)": [
+      "哪吒之魔童",
+      "ne zha 2"
+    ],
+    "Black Myth: Wukong": [
+      "black myth: wukong",
+      "黑神话",
+      "黑神話"
+    ],
+    "Eggy Party": [
+      "eggy party",
+      "蛋仔派对",
+      "蛋仔派對"
+    ],
+    "Honor of Kings": [
+      "honor of kings",
+      "王者荣耀",
+      "王者榮耀"
+    ],
+    "Arena of Valor": [
+      "arena of valor",
+      "傳說對決",
+      "liên quân mobile"
+    ],
+    "Genshin Impact": [
+      "genshin impact",
+      "genshin",
+      "原神",
+      "원신",
+      "геншин"
+    ],
+    "Honkai: Star Rail": [
+      "honkai",
+      "崩坏：星穹铁道",
+      "崩壞：星穹鐵道",
+      "星穹铁道",
+      "星穹鐵道",
+      "崩壊：スターレイル",
+      "붕괴: 스타레일"
+    ],
+    "McDull": [
+      "mcdull",
+      "麥兜",
+      "麦兜"
+    ],
+    "Anpanman": [
+      "anpanman",
+      "アンパンマン",
+      "麵包超人",
+      "面包超人",
+      "호빵맨"
+    ],
+    "Chiikawa": [
+      "chiikawa",
+      "ちいかわ",
+      "吉伊卡哇",
+      "치이카와"
+    ],
+    "Sumikko Gurashi": [
+      "sumikko gurashi",
+      "すみっコぐらし",
+      "角落生物",
+      "角落小夥伴",
+      "角落小伙伴",
+      "스밋코구라시"
+    ],
+    "Rilakkuma": [
+      "rilakkuma",
+      "リラックマ",
+      "拉拉熊",
+      "리락쿠마"
+    ],
+    "Sanrio characters (beyond Hello Kitty)": [
+      "산리오",
+      "kuromi",
+      "クロミ",
+      "酷洛米",
+      "쿠로미",
+      "cinnamoroll",
+      "シナモロール",
+      "肉桂狗",
+      "시나모롤",
+      "pompompurin",
+      "ポムポムプリン",
+      "布丁狗",
+      "폼폼푸린",
+      "pochacco",
+      "ポチャッコ",
+      "帕恰狗",
+      "포차코",
+      "gudetama",
+      "ぐでたま",
+      "蛋黃哥",
+      "蛋黄哥",
+      "구데타마",
+      "マイメロディ",
+      "마이멜로디"
+    ],
+    "Pokémon (character names)": [
+      "eevee",
+      "イーブイ",
+      "リザードン",
+      "리자몽",
+      "snorlax",
+      "カビゴン",
+      "卡比獸",
+      "卡比兽",
+      "잠만보",
+      "mewtwo",
+      "ミュウツー",
+      "뮤츠",
+      "フシギダネ",
+      "妙蛙種子",
+      "妙蛙种子",
+      "이상해씨",
+      "傑尼龜",
+      "杰尼龟",
+      "꼬부기",
+      "psyduck",
+      "可達鴨",
+      "可达鸭",
+      "고라파덕",
+      "pokédex",
+      "pokedex"
+    ],
+    "Mario Kart / Princess Peach (Nintendo)": [
+      "マリオカート",
+      "瑪利歐賽車",
+      "马力欧卡丁车",
+      "마리오 카트",
+      "ピーチ姫",
+      "碧姬公主"
+    ],
+    "Donkey Kong": [
+      "ドンキーコング",
+      "大金剛",
+      "大金刚",
+      "동키콩"
+    ],
+    "Kirby": [
+      "星のカービィ",
+      "星之卡比",
+      "별의 커비"
+    ],
+    "Splatoon": [
+      "splatoon",
+      "スプラトゥーン",
+      "斯普拉遁",
+      "漆彈大作戰",
+      "스플래툰"
+    ],
+    "Animal Crossing": [
+      "animal crossing",
+      "どうぶつの森",
+      "動物森友會",
+      "动物森友会",
+      "모여봐요 동물의 숲"
+    ],
+    "Yo-kai Watch": [
+      "yo-kai watch",
+      "妖怪ウォッチ",
+      "妖怪手錶",
+      "妖怪手表",
+      "요괴워치"
+    ],
+    "Studio Ghibli / My Neighbor Totoro": [
+      "studio ghibli",
+      "ghibli",
+      "スタジオジブリ",
+      "吉卜力",
+      "지브리",
+      "totoro",
+      "となりのトトロ",
+      "トトロ",
+      "토토로",
+      "тоторо"
+    ],
+    "Spy × Family": [
+      "spy x family",
+      "spy×family",
+      "スパイファミリー",
+      "間諜家家酒",
+      "间谍过家家",
+      "anya forger"
+    ],
+    "Jujutsu Kaisen": [
+      "jujutsu kaisen",
+      "呪術廻戦",
+      "咒術迴戰",
+      "咒术回战",
+      "주술회전"
+    ],
+    "Attack on Titan": [
+      "attack on titan",
+      "shingeki no kyojin",
+      "進撃の巨人",
+      "進擊的巨人",
+      "进击的巨人",
+      "진격의 거인"
+    ],
+    "Chibi Maruko-chan": [
+      "chibi maruko",
+      "ちびまる子ちゃん",
+      "櫻桃小丸子",
+      "樱桃小丸子"
+    ],
+    "Sailor Moon": [
+      "sailor moon",
+      "セーラームーン",
+      "美少女戰士",
+      "美少女战士",
+      "세일러문",
+      "сейлор мун"
+    ],
+    "Pretty Cure": [
+      "precure",
+      "pretty cure",
+      "プリキュア",
+      "光之美少女"
+    ],
+    "Kamen Rider": [
+      "kamen rider",
+      "仮面ライダー",
+      "假面騎士",
+      "假面骑士",
+      "가면라이더",
+      "ไอ้มดแดง"
+    ],
+    "Gundam": [
+      "gundam",
+      "ガンダム",
+      "鋼彈",
+      "건담"
+    ],
+    "Yu-Gi-Oh!": [
+      "yu-gi-oh",
+      "遊☆戯☆王",
+      "遊戯王",
+      "유희왕"
+    ],
+    "Digimon": [
+      "digimon",
+      "デジモン",
+      "數碼寶貝",
+      "数码宝贝",
+      "디지몬"
+    ],
+    "Beyblade": [
+      "beyblade",
+      "ベイブレード",
+      "베이블레이드"
+    ],
+    "Tamagotchi": [
+      "tamagotchi",
+      "たまごっち",
+      "塔麻可吉"
+    ],
+    "Hatsune Miku": [
+      "hatsune miku",
+      "初音ミク",
+      "初音未來",
+      "初音未来",
+      "하츠네 미쿠"
+    ],
+    "Spider-Man (Marvel)": [
+      "spidey",
+      "スパイダーマン",
+      "스파이더맨",
+      "человек-паук",
+      "hombre araña",
+      "ไอ้แมงมุม"
+    ],
+    "Batman (DC)": [
+      "バットマン",
+      "배트맨",
+      "бэтмен"
+    ],
+    "Avengers (Marvel)": [
+      "アベンジャーズ",
+      "어벤져스",
+      "los vengadores"
+    ],
+    "Mickey Mouse & friends (Disney)": [
+      "ミッキーマウス",
+      "미키 마우스",
+      "唐老鴨",
+      "唐老鸭",
+      "도널드 덕",
+      "дональд дак",
+      "pato donald"
+    ],
+    "Winnie the Pooh (Disney)": [
+      "winnie the pooh",
+      "winnie-the-pooh",
+      "winnie pooh",
+      "くまのプーさん",
+      "小熊維尼",
+      "小熊维尼",
+      "곰돌이 푸",
+      "винни-пух"
+    ],
+    "Moana (Disney)": [
+      "moana",
+      "vaiana",
+      "モアナ",
+      "海洋奇緣",
+      "海洋奇缘",
+      "모아나",
+      "моана"
+    ],
+    "Zootopia (Disney)": [
+      "zootopia",
+      "zootropolis",
+      "zootrópolis",
+      "ズートピア",
+      "動物方城市",
+      "疯狂动物城",
+      "주토피아",
+      "зверополис"
+    ],
+    "Lilo & Stitch (Disney)": [
+      "lilo & stitch",
+      "lilo and stitch",
+      "lilo y stitch",
+      "星際寶貝",
+      "星际宝贝",
+      "史迪奇",
+      "лило и стич"
+    ],
+    "Finding Nemo (Disney·Pixar)": [
+      "finding nemo",
+      "buscando a nemo",
+      "ファインディング・ニモ",
+      "海底總動員",
+      "海底总动员",
+      "니모를 찾아서",
+      "в поисках немо"
+    ],
+    "Inside Out (Disney·Pixar)": [
+      "インサイド・ヘッド",
+      "头脑特工队",
+      "玩轉腦朋友"
+    ],
+    "Encanto (Disney)": [
+      "ミラベルと魔法だらけの家",
+      "魔法滿屋",
+      "魔法满屋",
+      "엔칸토"
+    ],
+    "Despicable Me / Minions (Illumination)": [
+      "despicable me",
+      "mi villano favorito",
+      "怪盗グルー",
+      "神偷奶爸",
+      "卑鄙的我",
+      "슈퍼배드",
+      "гадкий я"
+    ],
+    "Kung Fu Panda (DreamWorks)": [
+      "kung fu panda",
+      "功夫熊貓",
+      "功夫熊猫",
+      "カンフー・パンダ",
+      "쿵푸팬더",
+      "кунг-фу панда"
+    ],
+    "How to Train Your Dragon (DreamWorks)": [
+      "how to train your dragon",
+      "cómo entrenar a tu dragón",
+      "驯龙高手",
+      "馴龍高手",
+      "ヒックとドラゴン",
+      "드래곤 길들이기",
+      "как приручить дракона"
+    ],
+    "Teenage Mutant Ninja Turtles": [
+      "teenage mutant ninja turtles",
+      "ninja turtles",
+      "tortugas ninja",
+      "tmnt",
+      "忍者龜",
+      "忍者神龟",
+      "ミュータント・タートルズ",
+      "닌자 거북이",
+      "черепашки-ниндзя"
+    ],
+    "Transformers (Hasbro)": [
+      "optimus prime",
+      "變形金剛",
+      "变形金刚"
+    ],
+    "Scooby-Doo": [
+      "scooby-doo",
+      "scooby doo",
+      "史酷比",
+      "スクービー・ドゥー",
+      "스쿠비 두",
+      "скуби-ду"
+    ],
+    "Tom and Jerry": [
+      "tom and jerry",
+      "tom y jerry",
+      "トムとジェリー",
+      "톰과 제리",
+      "том и джерри",
+      "湯姆貓與傑利鼠"
+    ],
+    "Looney Tunes": [
+      "looney tunes",
+      "bugs bunny",
+      "兔巴哥",
+      "バッグス・バニー",
+      "벅스 바니",
+      "багз банни"
+    ],
+    "Garfield": [
+      "加菲猫",
+      "加菲貓",
+      "ガーフィールド",
+      "가필드",
+      "гарфилд"
+    ],
+    "Gravity Falls (Disney)": [
+      "gravity falls",
+      "怪诞小镇",
+      "怪誕小鎮",
+      "гравити фолз"
+    ],
+    "Miraculous: Tales of Ladybug & Cat Noir": [
+      "miraculous ladybug",
+      "ladybug & cat noir",
+      "ミラキュラス",
+      "미라큘러스",
+      "奇迹少女",
+      "леди баг"
+    ],
+    "PJ Masks": [
+      "pj masks",
+      "héroes en pijamas",
+      "睡衣小英雄",
+      "герои в масках"
+    ],
+    "Octonauts": [
+      "octonauts",
+      "海底小纵队",
+      "海底小縱隊",
+      "옥토넛"
+    ],
+    "Hey Duggee": [
+      "hey duggee",
+      "duggee"
+    ],
+    "Gabby's Dollhouse": [
+      "gabby's dollhouse"
+    ],
+    "Blippi": [
+      "blippi"
+    ],
+    "Peter Rabbit": [
+      "peter rabbit",
+      "ピーターラビット",
+      "彼得兔",
+      "피터 래빗",
+      "кролик питер"
+    ],
+    "Paddington": [
+      "paddington bear",
+      "パディントン",
+      "帕丁顿熊",
+      "柏靈頓熊"
+    ],
+    "Wallace & Gromit": [
+      "wallace & gromit",
+      "wallace and gromit",
+      "超級無敵掌門狗",
+      "超级无敌掌门狗"
+    ],
+    "Fireman Sam / Postman Pat / Bob the Builder (Mattel/DreamWorks UK)": [
+      "fireman sam",
+      "postman pat",
+      "bob the builder",
+      "bob el constructor"
+    ],
+    "Horrid Henry": [
+      "horrid henry"
+    ],
+    "Five Nights at Freddy's": [
+      "five nights at freddy's",
+      "fnaf",
+      "freddy fazbear",
+      "玩具熊的五夜后宫"
+    ],
+    "Poppy Playtime": [
+      "poppy playtime",
+      "huggy wuggy",
+      "ハギーワギー",
+      "파피 플레이타임"
+    ],
+    "Skibidi Toilet": [
+      "skibidi toilet",
+      "스키비디 토일렛"
+    ],
+    "Subway Surfers": [
+      "subway surfers",
+      "地铁跑酷",
+      "地鐵跑酷"
+    ],
+    "Plants vs. Zombies": [
+      "plants vs. zombies",
+      "plants vs zombies",
+      "植物大戰殭屍",
+      "植物大战僵尸",
+      "プランツ vs. ゾンビ",
+      "식물 vs 좀비",
+      "растения против зомби"
+    ],
+    "Brawl Stars / Clash (Supercell)": [
+      "brawl stars",
+      "clash of clans",
+      "clash royale",
+      "荒野亂鬥",
+      "荒野乱斗",
+      "部落衝突",
+      "部落冲突",
+      "皇室戰爭",
+      "皇室战争",
+      "ブロスタ",
+      "브롤스타즈",
+      "클래시 오브 클랜",
+      "бравл старс"
+    ],
+    "Geometry Dash": [
+      "geometry dash"
+    ],
+    "Stumble Guys / Fall Guys": [
+      "stumble guys",
+      "fall guys",
+      "糖豆人"
+    ],
+    "Talking Tom (Outfit7)": [
+      "talking tom",
+      "my talking tom",
+      "汤姆猫",
+      "湯姆貓"
+    ],
+    "Mobile Legends: Bang Bang": [
+      "mobile legends",
+      "mlbb"
+    ],
+    "Garena Free Fire": [
+      "garena free fire",
+      "free fire max"
+    ],
+    "Undertale / Deltarune": [
+      "undertale",
+      "deltarune"
+    ],
+    "Fixiki (The Fixies)": [
+      "фиксики",
+      "fixiki",
+      "the fixies"
+    ],
+    "Luntik": [
+      "лунтик",
+      "luntik"
+    ],
+    "Barboskiny": [
+      "барбоскины",
+      "barboskins"
+    ],
+    "Kid-E-Cats": [
+      "kid-e-cats"
+    ],
+    "Mi-Mi-Mishki (Trealistic Bears)": [
+      "ми-ми-мишки",
+      "mi-mi-mishki"
+    ],
+    "Booba": [
+      "booba"
+    ],
+    "Fairy Patrol (Skazochny Patrul)": [
+      "сказочный патруль"
+    ],
+    "Malyshariki": [
+      "малышарики"
+    ],
+    "Prostokvashino / Cheburashka (Soyuzmultfilm)": [
+      "простоквашино",
+      "чебурашка",
+      "cheburashka"
+    ],
+    "Upin & Ipin": [
+      "upin & ipin",
+      "upin dan ipin",
+      "upin ipin"
+    ],
+    "BoBoiBoy": [
+      "boboiboy"
+    ],
+    "Ejen Ali": [
+      "ejen ali"
+    ],
+    "Mechamato": [
+      "mechamato"
+    ],
+    "Pang Pond": [
+      "ปังปอนด์",
+      "pangpond"
+    ],
+    "Nu Hin": [
+      "หนูหิ่น"
+    ],
+    "Thần đồng Đất Việt (Trạng Tí)": [
+      "thần đồng đất việt",
+      "trạng tí"
+    ],
+    "Pocoyo": [
+      "pocoyo",
+      "pocoyó"
+    ],
+    "Plim Plim": [
+      "plim plim"
+    ],
+    "El Reino Infantil (La Granja de Zenón)": [
+      "la granja de zenón",
+      "la granja de zenon",
+      "gallina pintadita",
+      "el reino infantil"
+    ],
+    "El Chavo del Ocho (Chespirito)": [
+      "el chavo del ocho",
+      "chavo del 8",
+      "el chapulín colorado",
+      "chapulín colorado"
+    ],
+    "Topo Gigio": [
+      "topo gigio"
+    ],
+    "Condorito": [
+      "condorito"
+    ],
+    "Los Lunnis": [
+      "los lunnis",
+      "lunnis"
+    ],
+    "Gaturro": [
+      "gaturro"
+    ],
+    "Kakao Friends / LINE FRIENDS / BT21": [
+      "kakao friends",
+      "카카오프렌즈",
+      "line friends",
+      "bt21"
+    ],
+    "Pusheen": [
+      "pusheen"
+    ]
+  },
+  "exact_case": {
+    "Among Us": [
+      "Among Us"
+    ],
+    "Marvel (brand)": [
+      "Marvel"
+    ],
+    "LEGO (brand)": [
+      "LEGO",
+      "Lego"
+    ],
+    "Arena of Valor": [
+      "RoV"
+    ]
+  },
+  "_excluded": {
+    "why": "Left out on purpose (D94 research, 26 Nov 2026): ordinary words, first names or phrases that also name a franchise. Do not add them back.",
+    "research_collisions": [
+      "오징어 게임",
+      "tayo",
+      "타요",
+      "poli / 폴리",
+      "larva / 라바",
+      "熊大",
+      "熊二",
+      "哪吒",
+      "悟空",
+      "高达",
+      "游戏王 / 遊戲王",
+      "战斗陀螺 / 戰鬥陀螺",
+      "다마고치",
+      "龙猫 / 龍貓",
+      "腦筋急轉彎",
+      "inside out / del revés / intensamente / головоломка",
+      "avengers / мстители",
+      "transformers / トランスフォーマー / 트랜스포머 / трансформеры",
+      "bumblebee",
+      "mickey / minnie",
+      "pooh",
+      "stitch / スティッチ",
+      "nemo",
+      "minions",
+      "gru",
+      "toothless",
+      "ladybug / miraculous",
+      "skibidi",
+      "kirby",
+      "luigi / yoshi / bowser / toad",
+      "クッパ",
+      "ゼニガメ",
+      "コダック",
+      "プリン",
+      "my melody / 美樂蒂",
+      "garfield",
+      "辛普森 / simpsons",
+      "猫和老鼠",
+      "老夫子",
+      "ก้านกล้วย",
+      "dế mèn",
+      "siêu nhân / 超人",
+      "người nhện",
+      "три кота",
+      "синий трактор",
+      "оранжевая корова",
+      "ну, погоди",
+      "царевны",
+      "буба",
+      "mafalda",
+      "ipin",
+      "didi",
+      "free fire",
+      "rov",
+      "coco / 코코 / リメンバー・ミー",
+      "encanto",
+      "wednesday",
+      "stranger things / 기묘한 이야기 / очень странные дела",
+      "paddington",
+      "동물의 숲",
+      "molly / crybaby",
+      "迷你世界 / mini world",
+      "liên quân",
+      "大耳狗 / 轻松熊",
+      "hulk / thor / loki",
+      "superman"
+    ],
+    "lead": [
+      "Gru",
+      "upin",
+      "喷火龙",
+      "噴火龍",
+      "小小兵",
+      "熊出沒",
+      "熊出没",
+      "超夢",
+      "超梦"
+    ]
+  }
+}

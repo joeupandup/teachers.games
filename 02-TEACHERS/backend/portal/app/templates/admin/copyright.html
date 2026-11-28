@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ rt('Copyright checks') }}{% endblock %}
+{% block content %}
+<div class="section-head"><h1>{{ rt('Copyright checks') }}</h1><a href="{{ url_for('admin.home') }}">{{ t('admin.homeLink') }}</a></div>
+<p class="lede">{{ rt('Games the copyright check flagged. Held games wait here before anyone can see them; the others are live by their link but kept out of search and the home page until you decide.') }}</p>
+{% if not checks %}<div class="panel"><p>{{ rt('Nothing is waiting.') }}</p></div>{% endif %}
+{% for c in checks %}
+<article class="panel copyright-check copyright-check-{{ c.level }}">
+  <div class="copyright-check-head">
+    <span class="tag copyright-tag copyright-tag-{{ 'held' if c.level == 'held' else 'quiet' }}">{{ rt('Held') if c.level == 'held' else rt('Live, kept quiet') }}</span>
+    <h2><a href="{{ url_for('public.game_detail', slug=c.slug) }}">{{ c.title }}</a></h2>
+    <span class="small">@{{ c.username }} · {{ c.created_at[:10] }}{% if c.strikes %} · <strong>{{ rt('Removed games of this teacher: {count}', count=c.strikes) }}</strong>{% endif %}</span>
+  </div>
+  <ul class="copyright-findings">
+    {% for f in c.findings %}<li><strong>{{ rt(sign_labels.get(f.sign, f.sign)) }}</strong>{% if f.detail %}: {{ f.detail }}{% endif %}{% if f.file %} <code>{{ f.file }}</code>{% endif %}</li>{% endfor %}
+  </ul>
+  {% if c.teacher_note %}<p class="copyright-teacher-note"><strong>{{ rt('The teacher says:') }}</strong> {{ c.teacher_note }}</p>{% endif %}
+  <div class="mod-actions">
+    <form method="post" action="{{ url_for('admin.copyright_through', game_id=c.game_id) }}" class="inline-admin-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="mod-btn mod-approve" type="submit">{{ rt('Let it through') }}</button>
+    </form>
+    <form method="post" action="{{ url_for('admin.game_ban', game_id=c.game_id) }}" class="inline-admin-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="next" value="copyright">
+      <label>{{ rt('Reason') }} <select name="reason" required>{% for value, label in ban_reasons %}<option value="{{ value }}">{{ rt(label) }}</option>{% endfor %}</select></label>
+      <label>{{ rt('Note for the teacher (optional)') }} <input name="note" maxlength="1000"></label>
+      <button class="mod-btn mod-delete" type="submit">{{ rt('Ban') }}</button>
+    </form>
+  </div>
+</article>
+{% endfor %}
+{% endblock %}

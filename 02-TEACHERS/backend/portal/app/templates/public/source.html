@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ t('source.metaTitle', title=game.title) }}{% endblock %}
+{% block content %}
+<div class="section-head">
+  <div>
+    <h1>{{ t('source.packageTitle' if is_package else 'source.codeTitle', title=game.title) }}</h1>
+    <p class="lede">
+      {{ system_text(game.licence_name) }}{% if game.requires_attribution %} · {{ t('source.credit', username=game.username) }}{% endif %}
+      {% if version %} · v{{ version.version_number }}{% endif %}
+    </p>
+  </div>
+  <a class="btn btn-ghost" href="{{ url_for('public.game_detail', slug=game.slug) }}">{{ t('play.backToDetails') }}</a>
+</div>
+
+<div class="panel" style="margin-bottom:1.2rem">
+  <h2>{{ t('source.takeIt.title') }}</h2>
+  {% if is_package %}
+  <p class="muted">{{ t('source.takeIt.package') }}</p>
+  {% else %}
+  <p class="muted">{{ t('source.takeIt.html') }}</p>
+  {% endif %}
+  <div class="pill-row">
+    <button class="btn btn-primary" type="button" data-copy-target="source-code">{% if is_package %}{{ t('source.copyEntryHtml') }}{% else %}{{ t('source.copyFullCode') }}{% endif %}</button>
+    <a class="btn btn-secondary" href="{{ url_for('play_api.download_html', slug=game.slug) }}">{{ t('game.downloadEntryHtml') if is_package else t('game.downloadHtml') }}</a>
+    <a class="btn btn-secondary" href="{{ url_for('play_api.download_source', slug=game.slug) }}">{{ t('game.downloadCompletePackage') if is_package else t('game.downloadZip') }}</a>
+    <button class="btn btn-secondary" type="button" data-copy-target="ai-prompt">{{ t('source.copyAiPrompt') }}</button>
+  </div>
+</div>
+
+<div class="source-box" style="margin-bottom:1.2rem">
+  <div class="source-head">
+    <span>{{ t('source.aiPromptLabel') }}</span>
+    <button class="btn btn-ghost btn-sm" type="button" data-copy-target="ai-prompt">{{ t('common.actions.copy') }}</button>
+  </div>
+  <pre id="ai-prompt" style="max-height:9rem">{{ t('source.aiPrompt.package' if is_package else 'source.aiPrompt.html', username=game.username, licence=system_text(game.licence_name)) }}</pre>
+</div>
+
+<div class="source-box">
+  <div class="source-head">
+    <span>{% if is_package %}{{ t('source.entryHtmlOnly', entry=(version.playable_entry)) }}{% else %}{{ game.slug }}.html{% endif %}{% if version %} · {{ (version.byte_size / 1024)|round(1) }} KB{% endif %}</span>
+    <button class="btn btn-ghost btn-sm" type="button" data-copy-target="source-code">{{ t('common.actions.copy') }}</button>
+  </div>
+  <pre id="source-code">{{ source }}</pre>
+</div>
+{% endblock %}

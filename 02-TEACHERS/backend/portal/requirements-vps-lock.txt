@@ -1,0 +1,11 @@
+# The VPS environment (D96): the portal's hashed pins, plus gunicorn and Playwright. gunicorn 27.0.1 has no
+# required dependencies; Playwright 1.65.2 needs only greenlet, which the portal's lock pins for Linux x86_64.
+# The hashes are the releases' own, from https://pypi.org/pypi/<name>/<version>/json: gunicorn's wheel and
+# source, and Playwright's Linux x86_64 wheel only (its source would fetch the driver while it builds).
+-r requirements-lock.txt
+
+gunicorn==27.0.1 \
+    --hash=sha256:378b26b9a38adcf4592f28828233c1716acc55e833ea06bf48719782efaa0d10 \
+    --hash=sha256:b1514965361c8b7e8107a80aa2a92636878df1ccfac6dd204a676426e04d9e3e
+playwright==1.65.2 \
+    --hash=sha256:58932d35f56767ab7ebcdd3d4a733bfb3e62a1a5bc43c08e28b9fa9b3e61cf33

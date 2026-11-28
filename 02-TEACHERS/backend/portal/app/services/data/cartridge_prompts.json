@@ -1,0 +1,29 @@
+{
+  "_about": "The maker fills the age, language, page and question choices in the prompt. The format labels stay in English so the existing reader can read every reply. Keep each fill or answer after its own vertical bar.",
+  "en": {
+    "openings": {
+      "photos": "I am sending photos of pages from my class's course book.",
+      "pdf": "I am sending a PDF of my class's course book. Use pages {from_page} to {to_page} only.",
+      "pdf_all": "I am sending a PDF of my class's course book.",
+      "text": "Below is the text of a unit from my class's course book."
+    },
+    "meaning_rule": "its meaning in {meanings}",
+    "plain_rule": "nothing (leave the meaning empty, keep both bars)",
+    "body": "Please turn these pages into a lesson: the words, sentences and questions my class will play with in classroom games on the board.\n\nRules:\n1. Use only what these pages teach, spelled exactly as the book spells it.\n2. My class is {ages} years old. Keep every line short and simple for them.\n3. WORDS: one word or short phrase per line, written as: word | {meaning_rule} | one emoji that shows it. Put the words under topic lines such as \"WORDS: Animals\".\n4. SENTENCES: the key sentences and patterns of the unit. Write ___ for the gap, then each word that can fill it after its own |.\n5. From a song or a story, take at most 6 key lines.\n6. QUESTIONS: exactly {questions} questions, written as: question | right answer | wrong answer | wrong answer. Put each answer after its own |, so an answer may hold a comma. Take the wrong answers from this unit's words too.\n7. No pupils' names, no photos, no links and no contact details.\n8. If something is unclear or missing, write a line that starts with NOTE: and carry on.\n9. Reply with the whole lesson in one code block, in exactly this format:",
+    "format": "CONTENT PACK\nTitle: the unit's topic\nAges: {ages}\n{taught_line}{meanings_line}From: the book's name and the unit\nWORDS: topic\nword | meaning | emoji\nSENTENCES\na sentence with ___ in it | fill | fill\nQUESTIONS\nquestion | right answer | wrong answer | wrong answer\nEND CONTENT PACK"
+  },
+  "zh-TW": {
+    "openings": {
+      "photos": "我會傳送班上課本的頁面照片。",
+      "pdf": "我會傳送班上課本的 PDF，只使用第 {from_page} 頁到第 {to_page} 頁。",
+      "pdf_all": "我會傳送班上課本的 PDF。",
+      "text": "以下是班上課本中一個單元的文字。"
+    },
+    "meaning_rule": "它的{meanings}意思",
+    "plain_rule": "不寫意思（留空，但保留兩條直線）",
+    "body": "請把這些頁面做成一個「[[lesson]]」：我的班級在教室大螢幕上玩遊戲時要用的單字、句子和問題。\n\n規則：\n1. 只使用這些頁面教的內容，拼寫完全依照課本。\n2. 我的學生 {ages} 歲。每一行都要簡短，適合他們的程度。\n3. WORDS：每行一個單字或短語，寫成：單字 | {meaning_rule} | 一個能表示它的 emoji。把單字放在主題行下面，例如「WORDS: Animals」。\n4. SENTENCES：這個單元的重點句子和句型。空格處寫 ___，再把每個能填進空格的詞寫在後面，每個詞前面都加一條 |。\n5. 歌曲或故事最多只取 6 行重點句。\n6. QUESTIONS：剛好 {questions} 題，寫成：問題 | 正確答案 | 錯誤答案 | 錯誤答案。每個答案前面都加一條 |，所以答案裡可以有逗號。錯誤答案也用這個單元的詞。\n7. 不要寫學生姓名、照片、連結或聯絡方式。\n8. 如果有不清楚或缺少的地方，寫一行以 NOTE: 開頭的說明，然後繼續。\n9. 把整個[[lesson]]放在一個程式碼區塊裡回覆，格式完全依照下面（英文的標記保持英文）：",
+    "format": "CONTENT PACK\nTitle: 單元主題\nAges: {ages}\n{taught_line}{meanings_line}From: 課本名稱和單元\nWORDS: 主題\nword | meaning | emoji\nSENTENCES\na sentence with ___ in it | fill | fill\nQUESTIONS\nquestion | right answer | wrong answer | wrong answer\nEND CONTENT PACK"
+  },
+  "sample": "CONTENT PACK\nTitle: My body\nAges: 4–5\nMeanings in: 繁體中文\nFrom: Unit 3\nWORDS: Body\nhead | 頭 | 🙂\nshoulders | 肩膀 |\nknees | 膝蓋 |\ntoes | 腳趾 | 🦶\nhands | 手 | 👐\nfoot | 腳 | 🦶\ntummy | 肚子 |\near | 耳朵 | 👂\neyes | 眼睛 | 👀\nlegs | 腿 | 🦵\nfingers | 手指 | 🖐️\nmouth | 嘴巴 | 👄\nWORDS: Actions\ntouch | 摸 | 👆\nclap | 拍手 | 👏\nWORDS: Numbers\nsix | 六 | 6️⃣\nseven | 七 | 7️⃣\neight | 八 | 8️⃣\nnine | 九 | 9️⃣\nten | 十 | 🔟\nSENTENCES\nTouch your ___. | head | shoulders | knees | toes\nClap your hands.\nWhat’s wrong? My ___ hurts. | foot | tummy | ear | head\nI have two eyes to see.\nI have two legs to run.\nI have ten fingers to count.\nQUESTIONS\nWhat do you see with? | eyes | ears | toes\nWhat do you hear with? | ears | eyes | knees\nWhat do you count with? | fingers | ears | mouth\nWhat do you run with? | legs | ears | eyes\nHow many eyes do you have? | two | one | ten\nClap your ___! | hands | toes | ears\nMy tummy hurts. What hurts? | tummy | foot | ear\nWhat comes after eight? | nine | six | ten\nNOTE: The song in Lesson 4 has only pictures, so it is left out.\nEND CONTENT PACK",
+  "template": "CONTENT PACK\nTitle: \nAges: \n{taught_line}{meanings_line}WORDS: \nword | meaning | emoji\nSENTENCES\na sentence with ___ in it | fill | fill\nQUESTIONS\nquestion | right answer | wrong answer | wrong answer\nEND CONTENT PACK"
+}

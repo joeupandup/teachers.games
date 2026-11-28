@@ -1,0 +1,20 @@
+name = "classboard-games-player"
+main = "player-worker.js"
+compatibility_date = "2026-08-08"
+workers_dev = false
+preview_urls = false
+
+[vars]
+# Both origin settings are required. Verify the actual origin before deploying.
+ORIGIN_BASE_URL = "https://portal.classboardgames.com"
+PLAYER_MOUNT_PATH = "/"
+PORTAL_ORIGINS = "https://portal.classboardgames.com"
+
+# SECURITY REQUIREMENT: route the entire hostname through the Worker. Do not
+# narrow this to /upload/*; a narrower route could let /login, /dashboard, or
+# /download paths bypass the Worker and reach the Spaceship origin directly.
+# Add the production route only after play.classboardgames.com DNS and TLS exist:
+# routes = [{ pattern = "play.classboardgames.com/*", zone_name = "classboardgames.com" }]
+
+# Then set the Flask/Passenger environment value to the matching public mount:
+# PLAYER_BASE_URL = "https://play.classboardgames.com"

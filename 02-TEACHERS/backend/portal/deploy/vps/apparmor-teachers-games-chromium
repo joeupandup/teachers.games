@@ -1,0 +1,12 @@
+# Ubuntu 24.04 lets a program create user namespaces only under an AppArmor profile that allows it, and Chromium's
+# own sandbox needs them. This profile allows exactly that for the picture worker's browser (Playwright's Chrome
+# Headless Shell, under /srv/teachers-games/browsers) and confines nothing else. Installed by "setup-server.sh
+# pictures" as /etc/apparmor.d/teachers-games-chromium.
+abi <abi/4.0>,
+include <tunables/global>
+
+profile teachers-games-chromium /srv/teachers-games/browsers/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell flags=(unconfined) {
+  userns,
+
+  include if exists <local/teachers-games-chromium>
+}

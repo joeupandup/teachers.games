@@ -1,0 +1,221 @@
+.lesson-library {
+  max-inline-size: var(--read-max);
+  margin: clamp(1.25rem, 4vh, 3rem) auto;
+}
+
+.lesson-library-heading {
+  margin-block-end: 1rem;
+}
+
+.lesson-library-heading h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-block-start: .35rem;
+  overflow-wrap: anywhere;
+}
+
+.lesson-library-search label {
+  font-weight: 800;
+}
+
+.lesson-library-query {
+  display: flex;
+  gap: .5rem;
+  margin-block-start: .4rem;
+}
+
+.lesson-library-query-field {
+  position: relative;
+  flex: 1 1 10rem;
+  min-inline-size: 0;
+}
+
+.lesson-library-query input {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: .55rem .8rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+@media (max-width: 480px) {
+  .lesson-library-search { padding-inline: 16px; }
+  .lesson-library-query { display: grid; }
+  .lesson-library-query > button { justify-self: start; }
+}
+
+.lesson-library-query ul {
+  position: absolute;
+  z-index: 10;
+  inset: 100% 0 auto;
+  margin: .25rem 0 0;
+  padding: .25rem;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  background: var(--surface);
+}
+
+.lesson-library-query li {
+  border-radius: 6px;
+  padding: .55rem .75rem;
+  cursor: pointer;
+}
+
+.lesson-library-query li:is(:hover, [aria-selected=true]) {
+  background: var(--softblue);
+  color: var(--link);
+}
+
+.lesson-library-status:empty {
+  margin-block: 0;
+}
+
+.lesson-library-tools {
+  margin-block-start: .75rem;
+}
+
+.lesson-library-tools .field {
+  margin-block-end: 0;
+}
+
+.lesson-library-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: .75rem;
+  max-block-size: 18rem;
+  overflow-y: auto;
+  margin-block: .5rem;
+}
+
+.lesson-library-filters fieldset {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.lesson-library-filters label {
+  display: block;
+  font-weight: 600;
+}
+
+.lesson-library-doors,
+.lesson-library-reading,
+.lesson-library-repairs,
+.library-entry-tabs,
+.library-entry-actions {
+  margin-block: .75rem 1.25rem;
+}
+
+.lesson-library-doors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.lesson-library-locked {
+  padding: .35rem .8rem;
+  border-radius: 99px;
+  background: var(--softblue);
+  font-weight: 800;
+}
+
+.lesson-library-tier {
+  margin-block: 1.25rem;
+}
+
+.lesson-library-tier h2 {
+  font-size: 1.4rem;
+}
+
+.lesson-library-tier h2 small {
+  margin-inline-start: .25rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lesson-library-entries {
+  display: grid;
+  gap: .4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-library-row {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: .55rem .85rem;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.lesson-library-row a {
+  display: inline-block;
+  min-block-size: 44px;
+  padding-block: .4rem;
+  font-weight: 800;
+}
+
+.lesson-library-row p {
+  margin-block: 0 .3rem;
+  font-size: .94rem;
+}
+
+.library-entry-facts input {
+  inline-size: 9rem;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: .2rem .45rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: ui-monospace, monospace;
+}
+
+.library-entry-tabs [aria-selected=true] {
+  background: var(--softblue);
+  color: var(--link);
+}
+
+.library-entry-section {
+  margin-block: 1rem;
+}
+
+.library-entry-lines > li {
+  margin-block: .75rem;
+  padding-block-end: .5rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.library-entry-lines :is(p, .library-entry-line-title) {
+  margin-block-end: .3rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.library-entry-line-title { font-size: 1rem; }
+
+.library-entry-answer strong {
+  color: var(--green);
+}
+
+.library-source-emoji {
+  font-size: 1.9rem;
+  line-height: 1.4;
+}
+
+.library-source-picture {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  margin-block: .35rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+}
+
+.lesson-library [hidden] {
+  display: none !important;
+}

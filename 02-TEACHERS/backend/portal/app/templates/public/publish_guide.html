@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ t('publishGuide.title') }}{% endblock %}
+{% block content %}
+<div class="section-head">
+  <div>
+    <div class="eyebrow">
+      <span class="eyebrow-line" aria-hidden="true"></span>
+      {{ t('publishGuide.kicker') }}
+    </div>
+    <h1>{{ t('publishGuide.title') }}</h1>
+    <p class="lede">{{ t('publishGuide.lede') }}</p>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>{{ t('publishGuide.tips.title') }}</h2>
+  <ul style="color:var(--muted);line-height:1.9;margin:0">
+    <li>{{ t('publishGuide.tips.li1') }}</li>
+    <li>{{ t('publishGuide.tips.li2') }}</li>
+    <li>{{ t('publishGuide.tips.li3') }}</li>
+    <li>{{ t('publishGuide.tips.li4') }}</li>
+    <li>{{ t('publishGuide.tips.li5') }}</li>
+    <li>{{ t('publishGuide.tips.li6') }}</li>
+    <li>{{ t('publishGuide.tips.li7') }}</li>
+    <li>{{ t('publishGuide.tips.li8') }}</li>
+  </ul>
+</div>
+
+<div class="source-box mt-2">
+  <div class="source-head">
+    <span>{{ t('publishGuide.prompt.label') }}</span>
+    <button class="btn btn-ghost btn-sm" type="button" data-copy-target="gen-prompt">{{ t('common.actions.copy') }}</button>
+  </div>
+  <pre id="gen-prompt">{{ t('publishGuide.prompt.body') }}</pre>
+</div>
+
+<div class="panel mt-2">
+  <h2>{{ t('publishGuide.accept.title') }}</h2>
+  <ul style="color:var(--muted);line-height:1.9;margin:0">
+    <li>{{ t('publishGuide.accept.html' ,max_size=(max_game_package_label)) }}</li>
+    <li>{{ t('publishGuide.accept.folder' ,max_size=(max_game_package_label)) }}</li>
+    <li>{{ t('publishGuide.accept.zip') }}</li>
+    <li>{{ t('publishGuide.accept.https') }}</li>
+    <li>{{ t('publishGuide.accept.safety') }}</li>
+  </ul>
+  {% if current_user or not signup_closed %}<div class="pill-row mt-2">
+    <a class="btn btn-primary btn-lg" href="{{ url_for('dashboard.games_new') if current_user else url_for('auth.register') }}">{{ t('publishGuide.startPublishing') }}</a>
+  </div>{% endif %}
+</div>
+<section class="panel mt-2"><h2>{{ t('publishGuide.external.title') }}</h2><p>{{ t('publishGuide.external.body') }}</p><p class="hint">{{ t('publishGuide.external.hint') }}</p></section>
+<section class="panel mt-2"><h2>{{ t('publishGuide.preview.title') }}</h2><p>{{ t('publishGuide.preview.autoOn' if automatic_screenshots_enabled else 'publishGuide.preview.autoOff') }}</p></section>
+{% endblock %}

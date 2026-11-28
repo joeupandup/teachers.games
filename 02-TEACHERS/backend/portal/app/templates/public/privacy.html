@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ t('legal.privacy.title') }}{% endblock %}
+{% block content %}
+<article class="policy-page panel">
+  <p class="eyebrow">{{ t('legal.policyEyebrow') }}</p>
+  <h1>{{ t('legal.privacy.heading') }}</h1>
+  <p class="lede">{{ t('legal.privacy.lede') }}</p>
+
+  <h2>{{ t('legal.privacy.stores.heading') }}</h2>
+  <p>{{ t('legal.privacy.stores.body') }}</p>
+
+  <h2>{{ t('legal.privacy.technical.heading') }}</h2>
+  <p>{{ t('legal.privacy.technical.body') }}</p>
+
+  <h2>{{ rt('Recorded activity') }}</h2>
+  <p>{{ rt('For the popular chart, we record play-start and share-click totals, not classroom sessions. Duplicate checks use a first-party session cookie, also used for security tokens, and daily keyed hashes of network prefixes. Old hashes are removed after eight days when activity is next recorded. Activity tables store no raw IP addresses or browser fingerprints. Uploaded games contain no added tracking; totals remain after hash removal.') }}</p>
+  <p>{{ rt('Anonymous report text is kept for moderators, without an account attached. Reports store no IP address.') }}</p>
+
+  <h2>{{ rt('Merits and comments') }}</h2>
+  <p>{{ rt("A visitor's merit is stored with a keyed hash of a random cookie; a signed-in teacher's merit is stored with their account. No IP address, name or browser fingerprint is stored with a merit. The same browser or account can take back its merit. Comments come from signed-in teacher accounts, show the teacher's display name and username, and are checked before they appear; links and contact details are refused. Reports on comments are counted with keyed hashes, not IP addresses. Authors can delete their own comments, and moderators can hide comments or merits.") }}</p>
+
+  <h2>{{ t('legal.privacy.hosting.heading') }}</h2>
+  <p>{{ t('legal.privacy.hosting.body') }}</p>
+
+  <h2>{{ t('legal.privacy.thirdParty.heading') }}</h2>
+  <p>{{ t('legal.privacy.thirdParty.body') }}</p>
+
+  <h2>{{ t('legal.privacy.children.heading') }}</h2>
+  <p>{{ t('legal.privacy.children.body') }}</p>
+
+  <h2>{{ t('legal.privacy.retention.heading') }}</h2>
+  <p>{{ t('legal.privacy.retention.body') }}</p>
+
+  <h2>{{ t('legal.privacy.cookies.heading') }}</h2>
+  <p>{{ t('legal.privacy.cookies.body') }}</p>
+</article>
+<section class="panel mt-2"><h2>{{ t('legal.privacy.external.heading') }}</h2><p>{{ t('legal.privacy.external.body') }}</p></section>
+{% endblock %}

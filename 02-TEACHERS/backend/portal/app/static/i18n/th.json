@@ -1,0 +1,4468 @@
+{
+  "schema_version": 1,
+  "locale": "th",
+  "html_lang": "th",
+  "messages": {
+    "common.language.label": {
+      "kind": "accessibility",
+      "value": "ภาษา"
+    },
+    "common.language.option.en": {
+      "kind": "text",
+      "value": "English"
+    },
+    "common.language.option.zhTW": {
+      "kind": "text",
+      "value": "國語"
+    },
+    "common.language.option.es": {
+      "kind": "text",
+      "value": "Español"
+    },
+    "common.language.option.ru": {
+      "kind": "text",
+      "value": "Русский"
+    },
+    "brand.name.classboardGames": {
+      "kind": "text",
+      "value": "Teachers.games"
+    },
+    "brand.name.classroomBoardGames": {
+      "kind": "text",
+      "value": "Teachers.games"
+    },
+    "brand.tag.creatorPortal": {
+      "kind": "text",
+      "value": "พอร์ทัลผู้สร้าง"
+    },
+    "brand.slogan": {
+      "kind": "slogan",
+      "value": "ทำให้ห้องเรียนเป็นเกมด้วย AI",
+      "emphasis": "ด้วย AI"
+    },
+    "common.skipToContent": {
+      "kind": "accessibility",
+      "value": "ข้ามไปที่เนื้อหา"
+    },
+    "common.nav.primary": {
+      "kind": "accessibility",
+      "value": "การนำทางหลัก"
+    },
+    "common.nav.mobilePrimary": {
+      "kind": "accessibility",
+      "value": "การนำทางหลักบนมือถือ"
+    },
+    "common.nav.openMenu": {
+      "kind": "accessibility",
+      "value": "เปิดเมนู"
+    },
+    "common.nav.menu": {
+      "kind": "text",
+      "value": "เมนู"
+    },
+    "common.nav.allGames": {
+      "kind": "text",
+      "value": "เกมทั้งหมด"
+    },
+    "common.nav.howItWorks": {
+      "kind": "text",
+      "value": "วิธีการทำงาน"
+    },
+    "common.nav.publishGuide": {
+      "kind": "text",
+      "value": "คู่มือเผยแพร่"
+    },
+    "common.nav.dashboard": {
+      "kind": "text",
+      "value": "แดชบอร์ด"
+    },
+    "common.nav.admin": {
+      "kind": "text",
+      "value": "ผู้ดูแล"
+    },
+    "common.nav.whyItWorks": {
+      "kind": "text",
+      "value": "เหตุใดจึงได้ผล"
+    },
+    "common.nav.creatorStudio": {
+      "kind": "text",
+      "value": "สตูดิโอผู้สร้าง"
+    },
+    "common.actions.addCreation": {
+      "kind": "text",
+      "value": "เพิ่มผลงาน"
+    },
+    "common.actions.signIn": {
+      "kind": "text",
+      "value": "เข้าสู่ระบบ"
+    },
+    "common.actions.signOut": {
+      "kind": "text",
+      "value": "ออกจากระบบ"
+    },
+    "common.actions.joinFree": {
+      "kind": "text",
+      "value": "เข้าร่วมฟรี"
+    },
+    "common.actions.save": {
+      "kind": "text",
+      "value": "บันทึกการเปลี่ยนแปลง"
+    },
+    "common.actions.search": {
+      "kind": "text",
+      "value": "ค้นหา"
+    },
+    "common.pagination.aria": {
+      "kind": "accessibility",
+      "value": "หน้า"
+    },
+    "common.aria.creatorPortalBrand": {
+      "kind": "accessibility",
+      "value": "พอร์ทัลผู้สร้าง Teachers.games"
+    },
+    "common.header.yourCreatorSpace": {
+      "kind": "text",
+      "value": "แฟ้มผลงานการสอนของคุณ: @{username}"
+    },
+    "common.footer.portal": {
+      "kind": "text",
+      "value": "พอร์ทัล"
+    },
+    "common.footer.aboutPortal": {
+      "kind": "text",
+      "value": "เกี่ยวกับพอร์ทัล"
+    },
+    "common.footer.communityGuidelines": {
+      "kind": "text",
+      "value": "แนวทางชุมชน"
+    },
+    "common.footer.terms": {
+      "kind": "text",
+      "value": "ข้อกำหนด"
+    },
+    "common.footer.privacy": {
+      "kind": "text",
+      "value": "ความเป็นส่วนตัว"
+    },
+    "common.footer.copyright": {
+      "kind": "text",
+      "value": "© {year} Teachers.games · พอร์ทัลผู้สร้าง v{version}"
+    },
+    "common.meta.defaultDescription": {
+      "kind": "metadata",
+      "value": "ทำให้ห้องเรียนเป็นเกมด้วย AI สร้างได้ทุกที่ เผยแพร่ผ่าน Teachers.games และค้นพบผลงานของครูคนอื่น"
+    },
+    "common.title.creatorPortalSuffix": {
+      "kind": "metadata",
+      "value": "{page} · Teachers.games"
+    },
+    "common.title.default": {
+      "kind": "metadata",
+      "value": "พอร์ทัลผู้สร้าง"
+    },
+    "site.meta.title": {
+      "kind": "metadata",
+      "value": "Teachers.games | ทำให้ห้องเรียนเป็นเกมด้วย AI"
+    },
+    "site.meta.description": {
+      "kind": "metadata",
+      "value": "ทำให้ห้องเรียนเป็นเกมด้วย AI สร้าง เผยแพร่ เล่น แชร์ และรีมิกซ์เกมห้องเรียนที่ครูสร้าง"
+    },
+    "site.meta.layoutTitleDefault": {
+      "kind": "metadata",
+      "value": "Teachers.games"
+    },
+    "site.meta.layoutTitleTemplate": {
+      "kind": "metadata",
+      "value": "{title} — Teachers.games"
+    },
+    "site.meta.layoutDescription": {
+      "kind": "metadata",
+      "value": "ทำให้ห้องเรียนเป็นเกมด้วย AI เกมห้องเรียนที่ครูสร้าง พร้อมเล่น แชร์ และรีมิกซ์"
+    },
+    "site.meta.ogDescription": {
+      "kind": "metadata",
+      "value": "ทำให้ห้องเรียนเป็นเกมด้วย AI"
+    },
+    "site.wellesley.entryAria": {
+      "kind": "accessibility",
+      "value": "เปิดพอร์ทัล Wellesley"
+    },
+    "site.wellesley.entryAlt": {
+      "kind": "accessibility",
+      "value": "พอร์ทัล Wellesley"
+    },
+    "site.wellesley.entryCta": {
+      "kind": "text",
+      "value": "คลิกที่นี่เพื่อหาแรงบันดาลใจ"
+    },
+    "site.hero.kicker": {
+      "kind": "text",
+      "value": "สตูดิโอเกมห้องเรียนที่มีชีวิต"
+    },
+    "site.hero.lede": {
+      "kind": "text",
+      "value": "เกมที่ครูสร้างซึ่งเติมห้องด้วยพลังงาน ไม่ใช่ใบงานอีกแผ่นบนจอ สร้างเอง เผยแพร่ให้คนอื่น แล้วเปลี่ยนบทเรียนถัดไปเป็นสิ่งที่ทุกคนเล่นได้"
+    },
+    "site.hero.browseAllGames": {
+      "kind": "text",
+      "value": "เรียกดูเกมทั้งหมด"
+    },
+    "site.hero.openCreatorStudio": {
+      "kind": "text",
+      "value": "เปิดสตูดิโอผู้สร้าง"
+    },
+    "site.hero.proofAria": {
+      "kind": "accessibility",
+      "value": "ความสามารถของแพลตฟอร์ม"
+    },
+    "site.hero.proof.teacherBuilt": {
+      "kind": "text",
+      "value": "สร้างโดยครู"
+    },
+    "site.hero.proof.classroomTested": {
+      "kind": "text",
+      "value": "ลองในห้องเรียนแล้ว"
+    },
+    "site.hero.proof.openToRemix": {
+      "kind": "text",
+      "value": "เปิดให้รีมิกซ์"
+    },
+    "site.hero.artworkAria": {
+      "kind": "accessibility",
+      "value": "งานภาพของ Teachers.games"
+    },
+    "site.hero.windowTagline": {
+      "kind": "text",
+      "value": "สร้าง แชร์ เล่น"
+    },
+    "site.hero.chip.create": {
+      "kind": "text",
+      "value": "สร้าง"
+    },
+    "site.hero.chip.remix": {
+      "kind": "text",
+      "value": "รีมิกซ์"
+    },
+    "site.marquee.aria": {
+      "kind": "accessibility",
+      "value": "คำสัญญาของแพลตฟอร์ม"
+    },
+    "site.marquee.createAnywhere": {
+      "kind": "text",
+      "value": "สร้างได้ทุกที่"
+    },
+    "site.marquee.publishHere": {
+      "kind": "text",
+      "value": "เผยแพร่ที่นี่"
+    },
+    "site.marquee.playInstantly": {
+      "kind": "text",
+      "value": "เล่นได้ทันที"
+    },
+    "site.marquee.remixTogether": {
+      "kind": "text",
+      "value": "รีมิกซ์ไปด้วยกัน"
+    },
+    "site.manifesto.kicker": {
+      "kind": "text",
+      "value": "ออกแบบเพื่อห้องเรียน"
+    },
+    "site.manifesto.headline": {
+      "kind": "text",
+      "value": "หน้าจอไม่ใช่จุดหมาย มันคือแท่นส่ง"
+    },
+    "site.manifesto.emphasis": {
+      "kind": "text",
+      "value": "มันคือแท่นส่ง"
+    },
+    "site.manifesto.body": {
+      "kind": "text",
+      "value": "เทคโนโลยีห้องเรียนที่ดีที่สุดจะกลมกลืนไปกับบทเรียน หน้าจอเดียวที่ใช้ร่วมกันกลายเป็นเหตุให้ได้พูด ได้ค้น ได้แข่ง ได้สร้าง ได้หัวเราะ และได้ทำงานด้วยกัน"
+    },
+    "site.manifesto.seePublishing": {
+      "kind": "text",
+      "value": "ดูว่าการเผยแพร่ทำงานอย่างไร"
+    },
+    "site.principle.01.title": {
+      "kind": "text",
+      "value": "สร้างโดยครู"
+    },
+    "site.principle.01.body": {
+      "kind": "text",
+      "value": "ประสบการณ์ที่ใช้ได้จริง จัดให้เข้ากับจังหวะ ความเป็นจริง และความสนุกของห้องเรียนจริง"
+    },
+    "site.principle.02.title": {
+      "kind": "text",
+      "value": "พร้อมในพริบตา"
+    },
+    "site.principle.02.body": {
+      "kind": "text",
+      "value": "เปิดเกม ขึ้นบนกระดาน แล้วเปลี่ยนทั้งห้องเป็นตัวควบคุม"
+    },
+    "site.principle.03.title": {
+      "kind": "text",
+      "value": "สร้างมาให้ส่งต่อ"
+    },
+    "site.principle.03.body": {
+      "kind": "text",
+      "value": "แชร์สิ่งที่ใช้ได้ผล ปรับให้เข้ากับนักเรียน แล้วให้ไอเดียดีงอกงามเกินกว่าห้องเดียว"
+    },
+    "site.callout.kicker": {
+      "kind": "text",
+      "value": "เกมของคุณก็อยู่ที่นี่ได้"
+    },
+    "site.callout.headline": {
+      "kind": "text",
+      "value": "เริ่มจากไอเดีย ออกไปพร้อมสิ่งที่เล่นได้"
+    },
+    "site.callout.codeLives": {
+      "kind": "text",
+      "value": "โค้ดเกมของคุณอยู่ที่นี่ และเล่นได้ทุกที่"
+    },
+    "site.callout.buildAndPublish": {
+      "kind": "text",
+      "value": "สร้างและเผยแพร่"
+    },
+    "site.notFound.title": {
+      "kind": "text",
+      "value": "ไม่พบหน้านี้"
+    },
+    "site.notFound.body": {
+      "kind": "text",
+      "value": "ประตูนั้นนำไปที่อื่น"
+    },
+    "site.notFound.return": {
+      "kind": "text",
+      "value": "กลับไปที่ Teachers.games"
+    },
+    "asset.og.badge": {
+      "kind": "asset",
+      "value": "ครูสร้าง"
+    },
+    "asset.og.headline": {
+      "kind": "asset",
+      "value": "ทำเลย แชร์เลย รีมิกซ์เลย"
+    },
+    "asset.og.subhead": {
+      "kind": "asset",
+      "value": "เกมห้องเรียนที่สวย พร้อมให้เล่น"
+    },
+    "portal.home.title": {
+      "kind": "metadata",
+      "value": "หน้าแรก"
+    },
+    "portal.home.kicker": {
+      "kind": "text",
+      "value": "สำรวจและแชร์ผลงานห้องเรียน"
+    },
+    "portal.home.lede": {
+      "kind": "text",
+      "value": "สำรวจเกมและกิจกรรมห้องเรียน แล้วแชร์สิ่งที่คุณทำไว้ เพิ่มไฟล์ที่เสร็จแล้วหรือลิงก์สาธารณะเมื่อคุณพร้อม"
+    },
+    "portal.home.joinPublish": {
+      "kind": "text",
+      "value": "แชร์ผลงานของคุณ"
+    },
+    "portal.home.exploreLibrary": {
+      "kind": "text",
+      "value": "สำรวจผลงาน"
+    },
+    "portal.home.spotlight": {
+      "kind": "text",
+      "value": "สำรวจผลงานที่เผยแพร่แล้ว"
+    },
+    "portal.home.stat.creations": {
+      "kind": "text",
+      "value": "ผลงานที่เผยแพร่"
+    },
+    "portal.home.stat.creators": {
+      "kind": "text",
+      "value": "ผู้สร้าง"
+    },
+    "portal.home.stat.plays": {
+      "kind": "text",
+      "value": "ครั้งที่เปิดหน้าเล่น"
+    },
+    "portal.home.step1.title": {
+      "kind": "text",
+      "value": "สร้างเพื่อห้องของคุณ"
+    },
+    "portal.home.step1.body": {
+      "kind": "text",
+      "value": "ทำเกม เรื่องราว ควิซ หรือเครื่องมือห้องเรียนด้วยเครื่องมือ AI หรือตัวแก้ไขที่คุณชอบ"
+    },
+    "portal.home.step2.title": {
+      "kind": "text",
+      "value": "เพิ่มลงใน Teachers.games"
+    },
+    "portal.home.step2.body": {
+      "kind": "text",
+      "value": "อัปโหลดโฟลเดอร์ที่เสร็จแล้วหรือไฟล์ ZIP วางหน้า HTML ที่สมบูรณ์ หรือเพิ่มลิงก์สาธารณะ ใส่บทสรุปสั้นและจุดประสงค์การเรียนรู้"
+    },
+    "portal.home.step3.title": {
+      "kind": "text",
+      "value": "แชร์ให้ครู"
+    },
+    "portal.home.step3.body": {
+      "kind": "text",
+      "value": "ผลงานที่เผยแพร่จะปรากฏในคลังและแฟ้มผลงานการสอนของคุณ ผลงานที่อัปโหลดสามารถดาวน์โหลดหรือดัดแปลงได้ตามที่ใบอนุญาตอนุญาต ส่วนผลงานที่เป็นลิงก์จะเปิดบนเว็บไซต์ต้นฉบับ"
+    },
+    "portal.home.featuredTitle": {
+      "kind": "text",
+      "value": "จากห้องเรียน"
+    },
+    "portal.home.featuredLede": {
+      "kind": "text",
+      "value": "สำรวจผลงานที่เผยแพร่ในคลัง Teachers.games"
+    },
+    "portal.home.viewAll": {
+      "kind": "text",
+      "value": "ดูทั้งหมด →"
+    },
+    "portal.home.emptyTitle": {
+      "kind": "text",
+      "value": "ชั้นวางพร้อมแล้วและกำลังรอ"
+    },
+    "portal.home.emptyBody": {
+      "kind": "text",
+      "value": "แชร์ผลงานชิ้นแรก อัปโหลดโฟลเดอร์ที่เสร็จแล้วหรือไฟล์ ZIP วางหน้า HTML หรือเพิ่มลิงก์สาธารณะ"
+    },
+    "portal.home.publishFirst": {
+      "kind": "text",
+      "value": "แชร์ผลงานชิ้นแรก"
+    },
+    "portal.home.mostPlayed": {
+      "kind": "text",
+      "value": "เปิดมากที่สุด"
+    },
+    "portal.home.mostPlayedLede": {
+      "kind": "text",
+      "value": "เรียงตามจำนวนครั้งที่เปิดหน้าเล่นของแต่ละผลงาน"
+    },
+    "portal.home.browseNeed": {
+      "kind": "text",
+      "value": "เรียกดูตามความต้องการในห้องเรียน"
+    },
+    "portal.home.openDefault.title": {
+      "kind": "text",
+      "value": "เปิดไว้เป็นค่าเริ่มต้น"
+    },
+    "portal.home.openDefault.body": {
+      "kind": "text",
+      "value": "ทุกเกมที่คุณเผยแพร่มีสัญญาอนุญาตที่คุณเลือก และเราแนะนำสัญญาอนุญาตแบบเปิดเช่น CC BY 4.0 เพื่อให้ครูคนอื่นคัดลอกโค้ดของคุณ ปรับให้เหมาะกับผู้เรียน และเผยแพร่รีมิกซ์พร้อมเครดิต ไอเดียดีหนึ่งอย่างกลายเป็นบทเรียนที่ดีกว่าเป็นร้อย ชื่อของคุณอยู่บนผลงานเสมอ และคุณเลือกสัญญาอนุญาตแบบดูและเล่นเท่านั้นได้หากต้องการ"
+    },
+    "portal.home.howSharingWorks": {
+      "kind": "text",
+      "value": "การแชร์ทำงานอย่างไร"
+    },
+    "catalog.title": {
+      "kind": "metadata",
+      "value": "เกมทั้งหมด"
+    },
+    "catalog.shelfCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} ผลงานบนชั้นวาง",
+        "other": "{count} ผลงานบนชั้นวาง"
+      }
+    },
+    "catalog.lede": {
+      "kind": "text",
+      "value": "เกม เรื่องราว ควิซ และเครื่องมือห้องเรียนจากครู สร้างได้ทุกที่ แล้วมาค้นพบด้วยกันที่นี่"
+    },
+    "catalog.search.label": {
+      "kind": "text",
+      "value": "หาเกมห้องเรียนชิ้นถัดไป"
+    },
+    "catalog.search.placeholder": {
+      "kind": "text",
+      "value": "ค้นหาเกม ทักษะ จุดประสงค์การเรียนรู้ หรือครู…"
+    },
+    "catalog.filter.creationType": {
+      "kind": "text",
+      "value": "ประเภทผลงาน"
+    },
+    "catalog.filter.allCreationTypes": {
+      "kind": "text",
+      "value": "ประเภทผลงานทั้งหมด"
+    },
+    "catalog.filter.category": {
+      "kind": "text",
+      "value": "หมวดหมู่"
+    },
+    "catalog.filter.allCategories": {
+      "kind": "text",
+      "value": "หมวดหมู่ทั้งหมด"
+    },
+    "catalog.filter.ageLevel": {
+      "kind": "text",
+      "value": "ระดับอายุ"
+    },
+    "catalog.filter.allAgeLevels": {
+      "kind": "text",
+      "value": "ระดับอายุทั้งหมด"
+    },
+    "catalog.filter.sortBy": {
+      "kind": "text",
+      "value": "เรียงตาม"
+    },
+    "catalog.sort.discover": {
+      "kind": "text",
+      "value": "ชุดคละเพื่อสำรวจ"
+    },
+    "catalog.discover.note": {
+      "kind": "text",
+      "value": "ชุดคละเดียวกันสำหรับลิงก์นี้ คละใหม่เพื่อดูอีกชุด ไม่ใช่คำแนะนำส่วนบุคคล"
+    },
+    "catalog.discover.shuffle": {
+      "kind": "text",
+      "value": "คละใหม่"
+    },
+    "catalog.discover.shuffleAria": {
+      "kind": "text",
+      "value": "แสดงการคละอีกชุด และคงการค้นหาและตัวกรองปัจจุบัน"
+    },
+    "catalog.creatorAria": {
+      "kind": "text",
+      "value": "ผลงานของ {name}"
+    },
+    "catalog.filter.short": {
+      "kind": "text",
+      "value": "ตัวกรอง"
+    },
+    "catalog.filter.activeAria": {
+      "kind": "text",
+      "value": "ตัวกรอง ใช้อยู่ {count} รายการ"
+    },
+    "catalog.filter.clearShort": {
+      "kind": "text",
+      "value": "ล้าง"
+    },
+    "catalog.categoriesAria": {
+      "kind": "text",
+      "value": "หมวดหมู่"
+    },
+    "catalog.sort.newest": {
+      "kind": "text",
+      "value": "อัปโหลดล่าสุด"
+    },
+    "catalog.sort.updated": {
+      "kind": "text",
+      "value": "อัปเดตล่าสุด"
+    },
+    "catalog.sort.popular": {
+      "kind": "text",
+      "value": "เปิดมากที่สุด"
+    },
+    "catalog.sort.remixed": {
+      "kind": "text",
+      "value": "รีมิกซ์มากที่สุด"
+    },
+    "catalog.sort.title": {
+      "kind": "text",
+      "value": "ชื่อ A–Z"
+    },
+    "catalog.filter.more": {
+      "kind": "text",
+      "value": "โหมดห้องเรียน วิชา และผู้สร้าง"
+    },
+    "catalog.filter.classroomMode": {
+      "kind": "text",
+      "value": "โหมดห้องเรียน"
+    },
+    "catalog.filter.allClassroomModes": {
+      "kind": "text",
+      "value": "โหมดห้องเรียนทั้งหมด"
+    },
+    "catalog.filter.subject": {
+      "kind": "text",
+      "value": "วิชาหรือภาษา"
+    },
+    "catalog.filter.subjectPlaceholder": {
+      "kind": "text",
+      "value": "เช่น เศษส่วน โฟนิกส์ ภาษาอังกฤษ"
+    },
+    "catalog.filter.creator": {
+      "kind": "text",
+      "value": "ชื่อผู้ใช้ของผู้สร้าง"
+    },
+    "catalog.filter.creatorPlaceholder": {
+      "kind": "text",
+      "value": "เช่น mrsmith"
+    },
+    "catalog.filter.apply": {
+      "kind": "text",
+      "value": "ใช้ตัวกรอง"
+    },
+    "catalog.filter.clear": {
+      "kind": "text",
+      "value": "ล้างตัวกรองทั้งหมด"
+    },
+    "catalog.results.showing": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "แสดง {first}–{last} จาก {count} ผลงาน",
+        "other": "แสดง {first}–{last} จาก {count} ผลงาน"
+      }
+    },
+    "catalog.results.none": {
+      "kind": "text",
+      "value": "ไม่มีผลงานที่ตรงกัน"
+    },
+    "catalog.results.seeNewest": {
+      "kind": "text",
+      "value": "ดูอัปโหลดล่าสุด"
+    },
+    "catalog.empty.title": {
+      "kind": "text",
+      "value": "ไม่มีผลงานที่ตรงกับตัวกรองเหล่านั้น"
+    },
+    "catalog.empty.body": {
+      "kind": "text",
+      "value": "ลองค้นหาให้กว้างขึ้นหรือล้างตัวกรอง ฉบับร่างและเกมที่รอตรวจสอบจะอยู่ในแดชบอร์ดของผู้สร้างจนกว่าจะเผยแพร่"
+    },
+    "catalog.empty.showAll": {
+      "kind": "text",
+      "value": "แสดงเกมทั้งหมด"
+    },
+    "catalog.filterChip.search": {
+      "kind": "text",
+      "value": "ค้นหา"
+    },
+    "catalog.filterChip.type": {
+      "kind": "text",
+      "value": "ประเภท"
+    },
+    "catalog.filterChip.age": {
+      "kind": "text",
+      "value": "อายุ"
+    },
+    "catalog.filterChip.mode": {
+      "kind": "text",
+      "value": "โหมด"
+    },
+    "catalog.filterChip.subject": {
+      "kind": "text",
+      "value": "วิชา"
+    },
+    "catalog.filterChip.creator": {
+      "kind": "text",
+      "value": "ผู้สร้าง"
+    },
+    "catalog.currentFiltersAria": {
+      "kind": "accessibility",
+      "value": "ตัวกรองปัจจุบัน"
+    },
+    "creationType.game": {
+      "kind": "text",
+      "value": "เกม"
+    },
+    "creationType.storybook": {
+      "kind": "text",
+      "value": "หนังสือนิทาน"
+    },
+    "creationType.questionSet": {
+      "kind": "text",
+      "value": "ชุดคำถาม"
+    },
+    "creationType.flashcards": {
+      "kind": "text",
+      "value": "แฟลชการ์ด"
+    },
+    "creationType.classroomTool": {
+      "kind": "text",
+      "value": "เครื่องมือห้องเรียน"
+    },
+    "creationType.activity": {
+      "kind": "text",
+      "value": "กิจกรรมโต้ตอบ"
+    },
+    "creationType.presentation": {
+      "kind": "text",
+      "value": "งานนำเสนอ"
+    },
+    "creationType.simulation": {
+      "kind": "text",
+      "value": "สถานการณ์จำลอง"
+    },
+    "creationType.quiz": {
+      "kind": "text",
+      "value": "ควิซ"
+    },
+    "creationType.reading": {
+      "kind": "text",
+      "value": "กิจกรรมการอ่าน"
+    },
+    "creationType.teacherUtility": {
+      "kind": "text",
+      "value": "เครื่องมือช่วยครู"
+    },
+    "creationSection.games": {
+      "kind": "text",
+      "value": "เกม"
+    },
+    "creationSection.storybooks": {
+      "kind": "text",
+      "value": "หนังสือนิทาน"
+    },
+    "creationSection.questionSets": {
+      "kind": "text",
+      "value": "ชุดคำถาม"
+    },
+    "creationSection.classroomTools": {
+      "kind": "text",
+      "value": "เครื่องมือห้องเรียน"
+    },
+    "creationSection.activities": {
+      "kind": "text",
+      "value": "กิจกรรมโต้ตอบ"
+    },
+    "creationSection.presentations": {
+      "kind": "text",
+      "value": "งานนำเสนอ"
+    },
+    "creationSection.simulations": {
+      "kind": "text",
+      "value": "สถานการณ์จำลอง"
+    },
+    "creationSection.quizzes": {
+      "kind": "text",
+      "value": "ควิซ"
+    },
+    "creationSection.reading": {
+      "kind": "text",
+      "value": "กิจกรรมการอ่าน"
+    },
+    "creationSection.teacherUtilities": {
+      "kind": "text",
+      "value": "เครื่องมือช่วยครู"
+    },
+    "classroomMode.wholeClass": {
+      "kind": "text",
+      "value": "ทั้งห้อง (ผู้เล่นคนเดียว)"
+    },
+    "classroomMode.teams": {
+      "kind": "text",
+      "value": "ทีม"
+    },
+    "classroomMode.hybridMovement": {
+      "kind": "text",
+      "value": "ผสมผสานการเคลื่อนไหว"
+    },
+    "status.published": {
+      "kind": "text",
+      "value": "เผยแพร่แล้ว"
+    },
+    "status.pendingReview": {
+      "kind": "text",
+      "value": "รอตรวจสอบ"
+    },
+    "status.draft": {
+      "kind": "text",
+      "value": "ฉบับร่าง"
+    },
+    "status.quarantined": {
+      "kind": "text",
+      "value": "กักกัน"
+    },
+    "status.unpublished": {
+      "kind": "text",
+      "value": "ยังไม่เผยแพร่"
+    },
+    "status.archived": {
+      "kind": "text",
+      "value": "เก็บถาวร"
+    },
+    "licence.ccBy.name": {
+      "kind": "text",
+      "value": "CC BY 4.0"
+    },
+    "licence.ccBy.summary": {
+      "kind": "text",
+      "value": "คัดลอก รีมิกซ์ และแชร์ได้เมื่อให้เครดิต"
+    },
+    "licence.ccBySa.name": {
+      "kind": "text",
+      "value": "CC BY-SA 4.0"
+    },
+    "licence.ccBySa.summary": {
+      "kind": "text",
+      "value": "รีมิกซ์โดยให้เครดิต และใช้สัญญาอนุญาตเดียวกัน"
+    },
+    "licence.cc0.name": {
+      "kind": "text",
+      "value": "CC0 1.0"
+    },
+    "licence.cc0.summary": {
+      "kind": "text",
+      "value": "อุทิศสู่สาธารณสมบัติ นำไปใช้ซ้ำได้โดยเสรี"
+    },
+    "licence.mit.name": {
+      "kind": "text",
+      "value": "สัญญาอนุญาต MIT"
+    },
+    "licence.mit.summary": {
+      "kind": "text",
+      "value": "สัญญาอนุญาตแบบเปิดกว้าง พร้อมข้อความให้เครดิต"
+    },
+    "licence.viewOnly.name": {
+      "kind": "text",
+      "value": "ดูและเล่นเท่านั้น"
+    },
+    "licence.viewOnly.summary": {
+      "kind": "text",
+      "value": "เล่นได้ แต่ปิดการคัดลอกซอร์ส"
+    },
+    "category.esl.name": {
+      "kind": "text",
+      "value": "ESL / EFL"
+    },
+    "category.esl.description": {
+      "kind": "text",
+      "value": "เกมเรียนภาษาอังกฤษ"
+    },
+    "category.kindergarten.name": {
+      "kind": "text",
+      "value": "อนุบาล"
+    },
+    "category.kindergarten.description": {
+      "kind": "text",
+      "value": "เกมห้องเรียนปฐมวัย"
+    },
+    "category.primary.name": {
+      "kind": "text",
+      "value": "ประถม"
+    },
+    "category.primary.description": {
+      "kind": "text",
+      "value": "กิจกรรมระดับประถม"
+    },
+    "category.vocabulary.name": {
+      "kind": "text",
+      "value": "คำศัพท์"
+    },
+    "category.vocabulary.description": {
+      "kind": "text",
+      "value": "คำ บัตรคำ การสะกด"
+    },
+    "category.grammar.name": {
+      "kind": "text",
+      "value": "ไวยากรณ์"
+    },
+    "category.grammar.description": {
+      "kind": "text",
+      "value": "โครงสร้างและแบบแผน"
+    },
+    "category.phonics.name": {
+      "kind": "text",
+      "value": "โฟนิกส์"
+    },
+    "category.phonics.description": {
+      "kind": "text",
+      "value": "เสียงและการถอดรหัส"
+    },
+    "category.maths.name": {
+      "kind": "text",
+      "value": "คณิตศาสตร์"
+    },
+    "category.maths.description": {
+      "kind": "text",
+      "value": "จำนวนและการแก้ปัญหา"
+    },
+    "category.science.name": {
+      "kind": "text",
+      "value": "วิทยาศาสตร์"
+    },
+    "category.science.description": {
+      "kind": "text",
+      "value": "การสำรวจวิทยาศาสตร์"
+    },
+    "category.teamGames.name": {
+      "kind": "text",
+      "value": "เกมทีม"
+    },
+    "category.teamGames.description": {
+      "kind": "text",
+      "value": "การแข่งขันทั้งห้อง"
+    },
+    "category.hybrid.name": {
+      "kind": "text",
+      "value": "ผสม / เคลื่อนไหว"
+    },
+    "category.hybrid.description": {
+      "kind": "text",
+      "value": "จอร่วมกับการมีส่วนร่วมในห้อง"
+    },
+    "category.warmup.name": {
+      "kind": "text",
+      "value": "อุ่นเครื่อง"
+    },
+    "category.warmup.description": {
+      "kind": "text",
+      "value": "กิจกรรมเปิดบทเรียน"
+    },
+    "category.review.name": {
+      "kind": "text",
+      "value": "ทบทวน"
+    },
+    "category.review.description": {
+      "kind": "text",
+      "value": "ทบทวนและฝึกฝน"
+    },
+    "category.iwb.name": {
+      "kind": "text",
+      "value": "กระดานโต้ตอบ"
+    },
+    "category.iwb.description": {
+      "kind": "text",
+      "value": "ประสบการณ์ที่เริ่มจากกระดาน"
+    },
+    "about.title": {
+      "kind": "metadata",
+      "value": "เกี่ยวกับ"
+    },
+    "about.kicker": {
+      "kind": "text",
+      "value": "โดยครู เพื่อครู"
+    },
+    "about.heading": {
+      "kind": "text",
+      "value": "เกี่ยวกับพอร์ทัลผู้สร้าง"
+    },
+    "about.lede": {
+      "kind": "text",
+      "value": "Teachers.games คือบ้านของเกมห้องเรียนที่ครูนำ โดยเฉพาะสำหรับกระดานโต้ตอบ โปรเจกเตอร์ และการมีส่วนร่วมทั้งห้อง"
+    },
+    "about.body": {
+      "kind": "text",
+      "value": "ครูสร้างด้วยเครื่องมือที่ชอบ นำโค้ด ไฟล์ หรือลิงก์สาธารณะมารวมในคลังเดียว และปรับแต่งพื้นที่รอบผลงานของตน การโฮสต์ที่มีอยู่ ตัวเล่นที่จำกัด การดาวน์โหลด และรีมิกซ์พร้อมเครดิตยังใช้ได้กับโปรเจกต์ที่อัปโหลด"
+    },
+    "about.exploreGames": {
+      "kind": "text",
+      "value": "สำรวจเกม"
+    },
+    "about.visitMain": {
+      "kind": "text",
+      "value": "ไปที่ classboardgames.com"
+    },
+    "about.point1.title": {
+      "kind": "text",
+      "value": "โค้ดอยู่ที่นี่"
+    },
+    "about.point1.body": {
+      "kind": "text",
+      "value": "โปรเจกต์ที่อัปโหลดเก็บโค้ด ไฟล์ประกอบ และรุ่นที่บันทึกไว้บน Teachers.games ส่วนลิงก์สาธารณะยังอยู่กับโฮสต์เดิม"
+    },
+    "about.point2.title": {
+      "kind": "text",
+      "value": "ปลอดภัยตั้งแต่การออกแบบ"
+    },
+    "about.point2.body": {
+      "kind": "text",
+      "value": "เกมที่อัปโหลดและมุมมองฝังใช้เฟรมที่จำกัด ลิงก์ที่เปิดออกภายนอกระบุปลายทางชัดเจน โค้ดที่อัปโหลดไม่ถูกสั่งทำงานบนเซิร์ฟเวอร์ของเรา"
+    },
+    "about.point3.title": {
+      "kind": "text",
+      "value": "เปิดไว้เป็นค่าเริ่มต้น"
+    },
+    "about.point3.body": {
+      "kind": "text",
+      "value": "เราแนะนำสัญญาอนุญาตแบบเปิด เพื่อให้ไอเดียของครูคนหนึ่งเติบโตเป็นบทเรียนที่ดีกว่าอีกเป็นร้อย"
+    },
+    "about.ethos.kicker": {
+      "kind": "text",
+      "value": "แนวคิดของเรา"
+    },
+    "about.ethos.heading": {
+      "kind": "text",
+      "value": "ความคิดสร้างสรรค์ของครู ฟรีสำหรับทุกห้องเรียน"
+    },
+    "about.ethos.body": {
+      "kind": "text",
+      "value": "ครูสร้างสรรค์สิ่งดี ๆ มากมายบนหลายแพลตฟอร์ม บางแห่งต้องเสียเงิน แต่ความคิดสร้างสรรค์จำนวนมากกลับถูกเก็บไว้แค่ในห้องเรียนเดียว เครื่องมือทุกวันนี้ช่วยให้ครูเติมรูปแบบ บุคลิก และหัวใจให้ไอเดียได้มากขึ้น Teachers.games ช่วยให้ผลงานเหล่านั้นไปได้ไกลขึ้น: ค้นหาได้เร็ว ใช้บนกระดานได้ทันที และนำไปรวมในเพลย์ลิสต์ของคุณเองได้ฟรี"
+    },
+    "about.ethos.free": {
+      "kind": "text",
+      "value": "ค้นหาและเล่นได้ฟรี"
+    },
+    "about.ethos.credit": {
+      "kind": "text",
+      "value": "เครดิตเป็นของผู้สร้างเสมอ"
+    },
+    "about.ethos.fast": {
+      "kind": "text",
+      "value": "ค้นหาได้เร็ว ไม่ต้องเลื่อนดูการ์ดไม่รู้จบ"
+    },
+    "about.ethos.lessons": {
+      "kind": "text",
+      "value": "ประกอบเป็นเพลย์ลิสต์ ไม่หายไปในโฟลเดอร์"
+    },
+    "about.ethos.agents": {
+      "kind": "text",
+      "value": "เร็ว ๆ นี้: เอเจนต์ AI จะนำสิ่งที่คุณต้องการไปถึงทุกที่ที่คุณต้องการ ฟรี"
+    },
+    "about.ethos.link": {
+      "kind": "text",
+      "value": "สร้างเพลย์ลิสต์จากหลายเกม"
+    },
+    "how.title": {
+      "kind": "metadata",
+      "value": "วิธีการทำงาน"
+    },
+    "how.kicker": {
+      "kind": "text",
+      "value": "จากแชท AI สู่จอห้องเรียน"
+    },
+    "how.heading": {
+      "kind": "text",
+      "value": "Teachers.games ทำงานอย่างไร"
+    },
+    "how.lede": {
+      "kind": "text",
+      "value": "นำโค้ด ไฟล์โปรเจกต์ หรือ URL ของผลงานสาธารณะมา ทุกเส้นทางไปสู่หน้า Teachers.games พร้อมตัวตนและบริบทห้องเรียนของคุณ"
+    },
+    "how.step1.title": {
+      "kind": "text",
+      "value": "สร้างได้ทุกที่"
+    },
+    "how.step1.body": {
+      "kind": "text",
+      "value": "สร้างเกมด้วย ChatGPT, Claude, Gemini, Grok, Codex หรือเขียนเอง เครื่องมือใดที่สร้าง HTML ได้ก็ใช้ได้"
+    },
+    "how.step2.title": {
+      "kind": "text",
+      "value": "เข้าร่วมและยืนยัน"
+    },
+    "how.step2.body": {
+      "kind": "text",
+      "value": "สร้างบัญชีฟรีแล้วยืนยันอีเมล เมื่อเข้าสู่ระบบคุณจะไปที่แดชบอร์ดอัปโหลดทันที"
+    },
+    "how.step3.title": {
+      "kind": "text",
+      "value": "อัปโหลดและเผยแพร่"
+    },
+    "how.step3.body": {
+      "kind": "text",
+      "value": "เลือกโฟลเดอร์เกมโดยตรง อัปโหลด ZIP วางเอกสาร HTML ที่สมบูรณ์ หรือเพิ่ม URL ผลงานสาธารณะแบบ HTTPS ใส่บทสรุปสั้น ช่วงอายุ และจุดประสงค์การเรียนรู้"
+    },
+    "how.step4.title": {
+      "kind": "text",
+      "value": "โลกได้เล่น"
+    },
+    "how.step4.body": {
+      "kind": "text",
+      "value": "ครูพบผลงานของคุณในคลังหรือในพื้นที่ที่คุณปรับแต่ง โค้ดที่อัปโหลดเล่นในตัวเล่นที่จำกัดของเรา ลิงก์ภายนอกเปิดบนเว็บไซต์ต้นทาง หรือในเฟรมเมื่อรองรับ"
+    },
+    "how.formats.title": {
+      "kind": "text",
+      "value": "สองรูปแบบเบราว์เซอร์ที่วางใจได้"
+    },
+    "how.formats.body": {
+      "kind": "text",
+      "value": "ใช้เอกสาร HTML ที่สมบูรณ์หนึ่งไฟล์ หรือ ZIP โฟลเดอร์ที่พร้อมรันซึ่งมีเอกสาร HTML ชื่อ index.html เพียงไฟล์เดียวพร้อมไฟล์ประกอบอื่นแบบเส้นทางสัมพัทธ์ โปรเจกต์ React, Vite และที่คล้ายกันต้องบิลด์ก่อน อัปโหลดผลลัพธ์ dist ที่นำไปใช้ได้ ห้ามอัปโหลดซอร์ส ส่วนพึ่งพา หรือ node_modules เกมที่เผยแพร่รองรับสคริปต์และสไตล์ชีตแบบ HTTPS ที่ระบุชัด ไม่รองรับทั้ง API ระยะไกล ภาษาฝั่งเซิร์ฟเวอร์ และคำสั่งบิลด์ที่อัปโหลด"
+    },
+    "how.uploaded.title": {
+      "kind": "text",
+      "value": "เกิดอะไรขึ้นกับโค้ดที่อัปโหลด"
+    },
+    "how.uploaded.li1": {
+      "kind": "text",
+      "value": "เก็บไว้บนเซิร์ฟเวอร์ Teachers.games แบบมีรุ่น การอัปเดตเกมจะสร้าง v2, v3… และรุ่นเก่ายังถูกเก็บไว้"
+    },
+    "how.uploaded.li2": {
+      "kind": "text",
+      "value": "เล่นในตัวเล่นที่แยกเป็นแซนด์บ็อกซ์ ซึ่งเข้าถึงบัญชีของใครไม่ได้"
+    },
+    "how.uploaded.li3": {
+      "kind": "text",
+      "value": "ดาวน์โหลดเป็น HTML ทางเข้าที่เล่นได้หรือ ZIP ทั้งชุด คุณทำได้เสมอ และทุกคนทำได้เมื่อสัญญาอนุญาตเปิดให้"
+    },
+    "how.uploaded.li4": {
+      "kind": "text",
+      "value": "รีมิกซ์พร้อมเครดิตอัตโนมัติเมื่อคุณเลือกสัญญาอนุญาตแบบเปิด (เราแนะนำ CC BY 4.0)"
+    },
+    "how.external.title": {
+      "kind": "text",
+      "value": "ลิงก์สาธารณะก็มีที่เช่นกัน"
+    },
+    "how.external.body": {
+      "kind": "text",
+      "value": "นำลิงก์สาธารณะจากแพลตฟอร์มสร้างผลงานหรือเว็บไซต์ที่คุณชอบ Teachers.games เก็บรายการและประวัติ URL เว็บไซต์ต้นทางควบคุมเนื้อหาและความพร้อมใช้งาน มุมมองฝังมีปุ่มเปิดต้นฉบับเสมอ ลิงก์ไม่ได้ให้ไฟล์ซอร์สสำหรับดาวน์โหลดหรือการรีมิกซ์ในระบบ"
+    },
+    "how.ready.title": {
+      "kind": "text",
+      "value": "พร้อมหรือยัง"
+    },
+    "how.ready.body": {
+      "kind": "text",
+      "value": "จากวางถึงเล่นได้ใน 2 นาที"
+    },
+    "publishGuide.title": {
+      "kind": "metadata",
+      "value": "คู่มือเผยแพร่"
+    },
+    "publishGuide.kicker": {
+      "kind": "text",
+      "value": "ทำให้พร้อมสำหรับห้องเรียน"
+    },
+    "publishGuide.lede": {
+      "kind": "text",
+      "value": "ทำให้เกมเรียบง่าย เป็นมิตรกับกระดาน และไม่มีข้อมูลส่วนตัวของนักเรียน ด้านล่างมีรายการตรวจที่พร้อมวางในเครื่องมือ AI"
+    },
+    "publishGuide.tips.title": {
+      "kind": "text",
+      "value": "เคล็ดลับให้พร้อมใช้ในห้องเรียน"
+    },
+    "publishGuide.tips.li1": {
+      "kind": "text",
+      "value": "ปุ่มและข้อความขนาดใหญ่ อ่านได้จากท้ายห้อง"
+    },
+    "publishGuide.tips.li2": {
+      "kind": "text",
+      "value": "ออกแบบแนวนอนเป็นหลักสำหรับกระดานโต้ตอบและโปรเจกเตอร์"
+    },
+    "publishGuide.tips.li3": {
+      "kind": "text",
+      "value": "ไม่มีการเข้าสู่ระบบหรือการเก็บข้อมูลส่วนบุคคลในเกม"
+    },
+    "publishGuide.tips.li4": {
+      "kind": "text",
+      "value": "สำหรับเกมไฟล์เดียว ให้ฝังสไตล์ สคริปต์ และข้อมูล เพื่อความน่าเชื่อถือสูงสุด"
+    },
+    "publishGuide.tips.li5": {
+      "kind": "text",
+      "value": "สำหรับเกมหลายไฟล์ ให้อัปโหลดโฟลเดอร์ที่บิลด์แล้วเป็น ZIP โดยมีเอกสาร HTML ชื่อ index.html เพียงไฟล์เดียว"
+    },
+    "publishGuide.tips.li6": {
+      "kind": "text",
+      "value": "เกมที่เผยแพร่รองรับสคริปต์และสไตล์แบบ HTTPS API ระยะไกลถูกบล็อก ห้ามการติดตาม การเข้าสู่ระบบ และการเก็บข้อมูลส่วนบุคคล การตรวจสอบพิสูจน์ไม่ได้ว่าโค้ดของบุคคลที่สามไม่ติดตาม และผู้ให้บริการภายนอกได้รับคำขอทรัพยากรของตนเอง"
+    },
+    "publishGuide.tips.li7": {
+      "kind": "text",
+      "value": "เป้าที่แตะง่าย กระดานจำนวนมากเป็นจอสัมผัสขนาดใหญ่"
+    },
+    "publishGuide.tips.li8": {
+      "kind": "text",
+      "value": "เลือกสัญญาอนุญาตให้ตรงกับว่าคุณอยากเปิดให้รีมิกซ์มากแค่ไหน"
+    },
+    "publishGuide.prompt.label": {
+      "kind": "text",
+      "value": "วางข้อความนี้ในเครื่องมือ AI ก่อนสร้าง"
+    },
+    "common.actions.copy": {
+      "kind": "text",
+      "value": "คัดลอก"
+    },
+    "publishGuide.prompt.body": {
+      "kind": "text",
+      "value": "สร้างเกมห้องเรียนเป็นไฟล์ HTML ไฟล์เดียวที่สมบูรณ์ในตัวเอง\nข้อกำหนด:\n- ใส่ทุกอย่างในไฟล์: CSS ใน <style> JavaScript ใน <script> และข้อมูลที่ฝังไว้\n- ควรฝังไฟล์ประกอบ หากจำเป็นให้ใช้สคริปต์และสไตล์แบบ HTTPS เท่านั้น ห้ามเรียก API ไม่ต้องมีเซิร์ฟเวอร์\n- จัดวางแนวนอนสำหรับกระดานโต้ตอบ ปุ่มใหญ่แตะง่าย\n- ข้อความอ่านได้จากท้ายห้องเรียน\n- อย่าใส่การเข้าสู่ระบบ การติดตาม หรือการเก็บข้อมูลส่วนบุคคล\n- เริ่มที่ <!DOCTYPE html> และจบด้วย </html>"
+    },
+    "publishGuide.accept.title": {
+      "kind": "text",
+      "value": "สิ่งที่เรารับ"
+    },
+    "publishGuide.accept.html": {
+      "kind": "text",
+      "value": "เอกสาร HTML หนึ่งไฟล์ วางข้อความหรือโหลดไฟล์ .html ในเครื่อง สูงสุด {max_size}"
+    },
+    "publishGuide.accept.folder": {
+      "kind": "text",
+      "value": "โฟลเดอร์เกมปกติ เลือกโฟลเดอร์โดยตรง รวมภาพ เสียง และไฟล์อื่น ไม่ต้องทำ ZIP หรือ RAR เลือกโฟลเดอร์เกมที่เสร็จแล้วซึ่งมีหน้าเริ่ม index.html สูงสุด {max_size} รวมชื่อไฟล์"
+    },
+    "publishGuide.accept.zip": {
+      "kind": "text",
+      "value": "ZIP ที่พร้อมใช้ในเบราว์เซอร์ ใส่เอกสาร HTML ชื่อ index.html เพียงไฟล์เดียว และไฟล์ประกอบอื่นที่ไม่ใช่ HTML แบบเส้นทางสัมพัทธ์ ที่รากหรือในโฟลเดอร์ชั้นบนสุดหนึ่งโฟลเดอร์"
+    },
+    "publishGuide.accept.https": {
+      "kind": "text",
+      "value": "ส่วนพึ่งพาแบบ HTTPS โหลดสคริปต์ สไตล์ ภาพ ฟอนต์ และสื่อจากระยะไกลได้ โหลด API ระยะไกล กุญแจลับ สิ่งฝังภายนอก และรันไทม์ของเซิร์ฟเวอร์ไม่ได้"
+    },
+    "publishGuide.accept.safety": {
+      "kind": "text",
+      "value": "เนื้อหาที่ปลอดภัยสำหรับห้องเรียน ห้ามการติดตาม การเก็บข้อมูลเข้าสู่ระบบ ข้อมูลส่วนบุคคลของนักเรียน การบังคับดาวน์โหลด และความพยายามออกจากตัวเล่น การตรวจแบบคงที่พิสูจน์ไม่ได้ว่า JavaScript ของบุคคลที่สามไม่มีการติดตาม"
+    },
+    "publishGuide.startPublishing": {
+      "kind": "text",
+      "value": "เริ่มเผยแพร่"
+    },
+    "publishGuide.external.title": {
+      "kind": "text",
+      "value": "นำเข้าลิงก์สาธารณะ"
+    },
+    "publishGuide.external.body": {
+      "kind": "text",
+      "value": "เลือกนำเข้าลิงก์สาธารณะในหน้าเพิ่มผลงาน วาง URL แบบ HTTPS ที่เป็นสาธารณะ เลือกวิธีเปิด แล้วใส่ชื่อ ประเภทผลงาน และจุดประสงค์การเรียนรู้ ตรวจลิงก์ขณะออกจากระบบก่อนเผยแพร่ ไม่ต้องส่งออกซอร์สโค้ด"
+    },
+    "publishGuide.external.hint": {
+      "kind": "text",
+      "value": "ผู้ให้บริการต้นทางควบคุมความพร้อมใช้งาน และอาจบล็อกการฝัง ปุ่มเปิดต้นฉบับยังใช้ได้ รุ่นของ URL เก็บที่อยู่ ไม่ได้เก็บสำเนาเนื้อหาปลายทาง การดาวน์โหลดและการรีมิกซ์ในระบบต้องใช้ไฟล์ซอร์สที่อัปโหลด"
+    },
+    "publishGuide.preview.title": {
+      "kind": "text",
+      "value": "ตัวอย่างเกมของคุณ"
+    },
+    "publishGuide.preview.autoOn": {
+      "kind": "text",
+      "value": "หลังจากคุณบันทึก Teachers.games จะเปิดเกมของคุณอย่างปลอดภัยบนเซิร์ฟเวอร์และสร้างภาพตัวอย่างให้อัตโนมัติ คุณออกจากหน้าอัปโหลดได้เมื่อเกมถูกบันทึกแล้ว บางผลงานค้างที่หน้าชื่อเกมจนกว่าจะมีคนกดเล่น หน้าเปิดนั้นจะกลายเป็นตัวอย่าง คุณอัปโหลดภาพหน้าจอเองได้หากต้องการ"
+    },
+    "publishGuide.preview.autoOff": {
+      "kind": "text",
+      "value": "ตัวอย่างเกมอัตโนมัติยังไม่พร้อมบนระบบนี้ คุณอัปโหลดภาพหน้าจอเองได้หากต้องการ"
+    },
+    "legal.policyEyebrow": {
+      "kind": "text",
+      "value": "นโยบายแพลตฟอร์ม"
+    },
+    "legal.terms.title": {
+      "kind": "metadata",
+      "value": "ข้อกำหนดการใช้งาน"
+    },
+    "legal.terms.heading": {
+      "kind": "text",
+      "value": "ข้อกำหนดการใช้งาน"
+    },
+    "legal.terms.lede": {
+      "kind": "text",
+      "value": "มีผล 9 สิงหาคม 2026 · รุ่น 2026-08-09"
+    },
+    "legal.terms.s1.heading": {
+      "kind": "text",
+      "value": "1. บริการ"
+    },
+    "legal.terms.s1.body": {
+      "kind": "text",
+      "value": "Teachers.games ให้ครูเผยแพร่เกมห้องเรียนแบบ HTML และ ZIP ที่พร้อมใช้ในเบราว์เซอร์ เล่นในตัวเล่นเบราว์เซอร์ที่แยกออกจากระบบ และแชร์หรือรีมิกซ์ตามสัญญาอนุญาตที่เลือก การเรียกดูและการเล่นแบบสาธารณะไม่ต้องมีบัญชีผู้สร้าง"
+    },
+    "legal.terms.s2.heading": {
+      "kind": "text",
+      "value": "2. บัญชีผู้สร้าง"
+    },
+    "legal.terms.s2.body": {
+      "kind": "text",
+      "value": "บัญชีผู้สร้างมีไว้สำหรับครูและบุคลากรทางการศึกษา คุณรับผิดชอบบัญชี เนื้อหาที่เผยแพร่ และการเก็บข้อมูลเข้าสู่ระบบเป็นความลับ นักเรียนไม่ควรสร้างบัญชีผู้สร้างหรือส่งข้อมูลส่วนบุคคลผ่านเกม"
+    },
+    "legal.terms.s3.heading": {
+      "kind": "text",
+      "value": "3. เนื้อหาและสัญญาอนุญาตของคุณ"
+    },
+    "legal.terms.s3.body": {
+      "kind": "text",
+      "value": "คุณยังเป็นเจ้าของเนื้อหาที่คุณมีสิทธิเผยแพร่ เมื่อเผยแพร่ คุณยืนยันว่าสร้างผลงานนั้นเองหรือได้รับอนุญาตให้ใช้ทุกองค์ประกอบที่รวมอยู่ สัญญาอนุญาตที่คุณเลือกบอกผู้ใช้อื่นว่าจะดู คัดลอก ดาวน์โหลด หรือรีมิกซ์ได้หรือไม่ คุณยังให้ Teachers.games สิทธิเท่าที่จำเป็นเพื่อจัดเก็บ ทำซ้ำ รักษาความปลอดภัย แสดง สำรองข้อมูล และส่งมอบเกมในฐานะส่วนหนึ่งของบริการ"
+    },
+    "legal.terms.s4.heading": {
+      "kind": "text",
+      "value": "4. การเผยแพร่อย่างปลอดภัย"
+    },
+    "legal.terms.s4.body": {
+      "kind": "text",
+      "value": "อย่าอัปโหลดโค้ดที่เป็นอันตราย การติดตามที่มุ่งระบุตัวนักเรียน การเก็บข้อมูลเข้าสู่ระบบ เนื้อหาผิดกฎหมาย การคุกคาม ความเกลียดชัง เนื้อหาทางเพศที่เปิดเผย หรือเนื้อหาที่ละเมิดสิทธิของผู้อื่น อย่าพยายามหลุดจากแซนด์บ็อกซ์ของตัวเล่น อย่าเจาะบัญชี อย่าทำให้บริการรับภาระเกิน และอย่ารบกวนการดูแลเนื้อหา"
+    },
+    "legal.terms.s5.heading": {
+      "kind": "text",
+      "value": "5. การดูแลเนื้อหาและความพร้อมให้บริการ"
+    },
+    "legal.terms.s5.body": {
+      "kind": "text",
+      "value": "เราอาจตรวจสอบ กักกัน ยกเลิกการเผยแพร่ หรือนำเนื้อหาออก และระงับบัญชีเมื่อจำเป็นอย่างสมเหตุสมผลเพื่อความปลอดภัย สิทธิ ความน่าเชื่อถือ หรือการปฏิบัติตามกฎหมาย บริการยังพัฒนาอยู่ จึงไม่รับประกันว่าจะพร้อมใช้งานตลอดเวลา ผู้สร้างควรเก็บสำเนาที่ดาวน์โหลดของทุกเกมไว้เอง"
+    },
+    "legal.terms.s6.heading": {
+      "kind": "text",
+      "value": "6. ดุลยพินิจทางการศึกษา"
+    },
+    "legal.terms.s6.body": {
+      "kind": "text",
+      "value": "เกมมาจากผู้สร้างอิสระ ครูยังคงรับผิดชอบการตรวจว่าเกมถูกต้อง เหมาะกับวัย เข้าถึงได้ และเหมาะกับผู้เรียนก่อนใช้ในห้องเรียน"
+    },
+    "legal.terms.s7.heading": {
+      "kind": "text",
+      "value": "7. การเปลี่ยนแปลง"
+    },
+    "legal.terms.s7.body": {
+      "kind": "text",
+      "value": "การเปลี่ยนแปลงสำคัญจะแสดงด้วยข้อกำหนดรุ่นใหม่ การเผยแพร่ต่อไปอาจต้องยอมรับรุ่นที่อัปเดต"
+    },
+    "legal.privacy.title": {
+      "kind": "metadata",
+      "value": "ความเป็นส่วนตัว"
+    },
+    "legal.privacy.heading": {
+      "kind": "text",
+      "value": "ประกาศความเป็นส่วนตัว"
+    },
+    "legal.privacy.lede": {
+      "kind": "text",
+      "value": "มีผล 9 สิงหาคม 2026"
+    },
+    "legal.privacy.stores.heading": {
+      "kind": "text",
+      "value": "สิ่งที่พอร์ทัลจัดเก็บ"
+    },
+    "legal.privacy.stores.body": {
+      "kind": "text",
+      "value": "สำหรับบัญชีผู้สร้าง พอร์ทัลจัดเก็บชื่อผู้ใช้ ที่อยู่อีเมล แฮชรหัสผ่าน ข้อมูลโปรไฟล์ สถานะบัญชี บันทึกการยอมรับ เวลาเข้าสู่ระบบและเวลาด้านความปลอดภัย รวมถึงเกมและข้อมูลกำกับที่คุณเผยแพร่ นอกจากนี้ยังเก็บบันทึกการดูแลเนื้อหาและบันทึกตรวจสอบที่จำเป็นต่อการให้บริการอย่างปลอดภัย"
+    },
+    "legal.privacy.technical.heading": {
+      "kind": "text",
+      "value": "ข้อมูลทางเทคนิค"
+    },
+    "legal.privacy.technical.body": {
+      "kind": "text",
+      "value": "บริการประมวลผลที่อยู่ IP เวลาของคำขอ ข้อมูลเบราว์เซอร์ เหตุการณ์ด้านความปลอดภัย และคุกกี้เซสชันอายุสั้น เพื่อการเข้าสู่ระบบ การป้องกันการใช้ในทางที่ผิด การแก้ปัญหา และความน่าเชื่อถือ รหัสผ่านถูกเก็บเฉพาะเป็นแฮชทางเดียว โทเค็นยืนยันและโทเค็นรีเซ็ตถูกเก็บในรูปที่แฮชแล้ว"
+    },
+    "legal.privacy.hosting.heading": {
+      "kind": "text",
+      "value": "การโฮสต์และผู้ให้บริการ"
+    },
+    "legal.privacy.hosting.body": {
+      "kind": "text",
+      "value": "แอปพลิเคชันเริ่มต้นและฐานข้อมูลโฮสต์ในสิงคโปร์โดยใช้โครงสร้างพื้นฐาน Spaceship Cloudflare อาจประมวลผลการเข้าชมเว็บเพื่อ DNS ความปลอดภัย การแคช และการส่งมอบ ผู้ให้บริการอีเมลประมวลผลข้อความยืนยันบัญชีและรีเซ็ตรหัสผ่าน ผู้ให้บริการเหล่านี้จัดการข้อมูลเท่าที่จำเป็นต่อการให้บริการของตน"
+    },
+    "legal.privacy.thirdParty.heading": {
+      "kind": "text",
+      "value": "ส่วนพึ่งพาของเกมจากบุคคลที่สาม"
+    },
+    "legal.privacy.thirdParty.body": {
+      "kind": "text",
+      "value": "เกมที่เผยแพร่แล้วอาจโหลดสคริปต์ สไตล์ชีต ภาพ ฟอนต์ หรือสื่อแบบ HTTPS ที่ระบุไว้อย่างชัดเจนจากผู้ให้บริการบุคคลที่สาม ผู้ให้บริการเหล่านั้นได้รับคำขอทรัพยากรของตนเอง และอาจประมวลผลข้อมูลเครือข่าย เช่น ที่อยู่ IP และรายละเอียดเบราว์เซอร์ ตามนโยบายของตน ห้ามการติดตามและการเก็บข้อมูลส่วนบุคคลในเกม แต่การตรวจแบบคงที่พิสูจน์ไม่ได้ว่าโค้ดของบุคคลที่สาม ไม่ว่าชุดใด จะไม่มีการติดตาม การดูตัวอย่างฉบับร่างจะบล็อกทรัพยากรของบุคคลที่สาม ก่อนที่โค้ดที่อัปโหลดจะโหลด จะมีการแลกเปลี่ยนข้อมูลเริ่มต้นที่เจ้าของเชื่อถือได้ เพื่อขอความสามารถใช้ไฟล์แบบมีลายเซ็นอายุสั้น และคุกกี้ตัวอย่างแยกแบบ HttpOnly ที่จำกัดเฉพาะโฮสต์"
+    },
+    "legal.privacy.children.heading": {
+      "kind": "text",
+      "value": "นักเรียนและเด็ก"
+    },
+    "legal.privacy.children.body": {
+      "kind": "text",
+      "value": "บัญชีผู้สร้างมีไว้สำหรับครู ไม่ใช่นักเรียน เกมต้องไม่ขอให้ผู้เรียนกรอกชื่อ ที่อยู่อีเมล ภาพถ่าย เสียงบันทึก ตำแหน่งที่แม่นยำ ข้อมูลเข้าสู่ระบบ หรือข้อมูลระบุตัวอื่น ครูควรรายงานเกมที่ทำเช่นนั้น"
+    },
+    "legal.privacy.retention.heading": {
+      "kind": "text",
+      "value": "การเก็บรักษาและทางเลือก"
+    },
+    "legal.privacy.retention.body": {
+      "kind": "text",
+      "value": "บันทึกบัญชี เกม การตรวจสอบ และการดูแลเนื้อหาจะถูกเก็บไว้ตราบเท่าที่จำเป็นต่อการดำเนินงาน การรักษาความปลอดภัย และการบันทึกหลักฐานของแพลตฟอร์ม ผู้สร้างอาจยกเลิกการเผยแพร่เกม และขอความช่วยเหลือเกี่ยวกับบัญชีผ่านช่องทางติดต่อบนเว็บไซต์หลักของ Teachers.games บันทึกด้านความปลอดภัย สิทธิ หรือข้อมูลสำรองบางส่วนอาจถูกเก็บไว้เมื่อจำเป็นอย่างสมเหตุสมผล"
+    },
+    "legal.privacy.cookies.heading": {
+      "kind": "text",
+      "value": "คุกกี้"
+    },
+    "legal.privacy.cookies.body": {
+      "kind": "text",
+      "value": "พอร์ทัลผู้สร้างใช้คุกกี้เซสชันที่ปลอดภัยและโทเค็นป้องกันการปลอมแปลง โค้ดเกมในแซนด์บ็อกซ์อ่านคุกกี้นั้นไม่ได้ ชื่อโฮสต์ของตัวเล่นเฉพาะที่แนะนำก็ตั้งค่าไว้โดยไม่มีข้อมูลเข้าสู่ระบบของพอร์ทัล เพื่อเพิ่มขอบเขตต้นทางอีกชั้น คุกกี้โฆษณาไม่จำเป็นสำหรับรุ่นแรก"
+    },
+    "legal.privacy.external.heading": {
+      "kind": "text",
+      "value": "ลิงก์สาธารณะ"
+    },
+    "legal.privacy.external.body": {
+      "kind": "text",
+      "value": "การเปิดผลงานภายนอก รวมถึงมุมมองแบบฝัง จะเชื่อมต่อเบราว์เซอร์ของคุณกับผู้ให้บริการต้นฉบับ ผู้ให้บริการอาจได้รับข้อมูลเครือข่ายและเบราว์เซอร์ และใช้คุกกี้ ข้อกำหนดการลงชื่อเข้าใช้ และนโยบายความเป็นส่วนตัวของตน Teachers.games ไม่ดึงหรือคัดลอกผลงานภายนอกเมื่อส่ง URL ลิงก์ภายนอกและสีหน้าที่ผู้สร้างเลือกจะถูกบันทึกในข้อมูลผลงานและแฟ้มผลงานการสอน"
+    },
+    "legal.community.title": {
+      "kind": "metadata",
+      "value": "แนวทางชุมชน"
+    },
+    "legal.community.eyebrow": {
+      "kind": "text",
+      "value": "เผยแพร่อย่างรับผิดชอบ"
+    },
+    "legal.community.heading": {
+      "kind": "text",
+      "value": "แนวทางชุมชน"
+    },
+    "legal.community.lede": {
+      "kind": "text",
+      "value": "Teachers.games มีไว้สำหรับประสบการณ์การเรียนรู้ที่สนุก ใช้ได้จริง และครูเป็นผู้สร้าง"
+    },
+    "legal.community.share.heading": {
+      "kind": "text",
+      "value": "เผยแพร่สิ่งที่คุณมีสิทธิแชร์"
+    },
+    "legal.community.share.li1": {
+      "kind": "text",
+      "value": "อัปโหลดเกมที่คุณสร้างเองหรือได้รับอนุญาตให้เผยแพร่"
+    },
+    "legal.community.share.li2": {
+      "kind": "text",
+      "value": "ให้เครดิตแหล่งที่มาและเกมเดิมเมื่อสัญญาอนุญาตกำหนด"
+    },
+    "legal.community.share.li3": {
+      "kind": "text",
+      "value": "เลือกสัญญาอนุญาตที่บอกตรงๆ ว่าผู้อื่นจะคัดลอกหรือรีมิกซ์อะไรได้"
+    },
+    "legal.community.protect.heading": {
+      "kind": "text",
+      "value": "ปกป้องผู้เรียน"
+    },
+    "legal.community.protect.li1": {
+      "kind": "text",
+      "value": "อย่าเก็บชื่อนักเรียน รายละเอียดการติดต่อ ข้อมูลเข้าสู่ระบบ ภาพ เสียงบันทึก หรือตำแหน่งที่แม่นยำ"
+    },
+    "legal.community.protect.li2": {
+      "kind": "text",
+      "value": "อย่าใส่การติดตาม โฆษณาตามพฤติกรรม คำขอเครือข่ายที่ซ่อนไว้ หรือการเก็บลายนิ้วมือดิจิทัล"
+    },
+    "legal.community.protect.li3": {
+      "kind": "text",
+      "value": "ตรวจเนื้อหาเรื่องความเหมาะกับวัย การเข้าถึงได้ ความถูกต้อง และความปลอดภัยในห้องเรียน"
+    },
+    "legal.community.code.heading": {
+      "kind": "text",
+      "value": "รักษาโค้ดให้ปลอดภัย"
+    },
+    "legal.community.code.li1": {
+      "kind": "text",
+      "value": "เกมต้องเป็น HTML หรือแพ็กเกจ ZIP ที่พร้อมใช้ในเบราว์เซอร์ และตั้งใจให้ทำงานเฉพาะในแซนด์บ็อกซ์ของตัวเล่น"
+    },
+    "legal.community.code.li2": {
+      "kind": "text",
+      "value": "ห้ามมัลแวร์ ฟิชชิง การขุดคริปโต การบังคับดาวน์โหลด การใช้ป๊อปอัปในทางที่ผิด ความพยายามหลุดจากแซนด์บ็อกซ์ หรือการโจมตีแพลตฟอร์ม"
+    },
+    "legal.community.code.li3": {
+      "kind": "text",
+      "value": "อย่าแอบอ้างเป็นผู้สร้างคนอื่น หรือปิดบังจุดประสงค์ที่แท้จริงของเกม"
+    },
+    "legal.community.moderation.heading": {
+      "kind": "text",
+      "value": "การดูแลเนื้อหา"
+    },
+    "legal.community.moderation.body": {
+      "kind": "text",
+      "value": "ใช้ปุ่มรายงานในหน้าเกมเมื่อมีข้อกังวลด้านความปลอดภัย ความเป็นส่วนตัว สิทธิ หรือความน่าเชื่อถือ ผู้ดูแลเนื้อหาอาจกักกันเนื้อหาระหว่างตรวจสอบ การละเมิดที่ร้ายแรงหรือซ้ำอาจทำให้บัญชีถูกระงับ"
+    },
+    "game.meta.description": {
+      "kind": "metadata",
+      "value": "{title_or_summary} — ผลงานห้องเรียนที่ครูสร้างบน Teachers.games"
+    },
+    "game.badge.featured": {
+      "kind": "text",
+      "value": "★ แนะนำ"
+    },
+    "game.byline.playsRemixes": {
+      "kind": "text",
+      "value": "▶ {plays} ครั้งที่เปิด · ⑂ {remixes} รีมิกซ์"
+    },
+    "game.by": {
+      "kind": "text",
+      "value": "โดย"
+    },
+    "game.playNow": {
+      "kind": "text",
+      "value": "▶ เล่นเลย"
+    },
+    "game.shareLink": {
+      "kind": "text",
+      "value": "แชร์เกมนี้"
+    },
+    "game.copyLink": {
+      "kind": "text",
+      "value": "คัดลอกลิงก์"
+    },
+    "game.shareHint": {
+      "kind": "text",
+      "value": "ใครก็ตามที่มีลิงก์นี้เปิดเกมที่เผยแพร่แล้วนี้ได้"
+    },
+    "game.viewPackageSource": {
+      "kind": "text",
+      "value": "ดูซอร์สแพ็กเกจ"
+    },
+    "game.viewCopyCode": {
+      "kind": "text",
+      "value": "ดูและคัดลอกโค้ด"
+    },
+    "game.downloadEntryHtml": {
+      "kind": "text",
+      "value": "⬇ ดาวน์โหลด HTML ทางเข้า"
+    },
+    "game.downloadHtml": {
+      "kind": "text",
+      "value": "⬇ ดาวน์โหลด HTML"
+    },
+    "game.downloadCompletePackage": {
+      "kind": "text",
+      "value": "⬇ ดาวน์โหลดแพ็กเกจทั้งหมด"
+    },
+    "game.downloadZip": {
+      "kind": "text",
+      "value": "⬇ ดาวน์โหลด ZIP"
+    },
+    "game.remixThis": {
+      "kind": "text",
+      "value": "⑂ รีมิกซ์เกมนี้"
+    },
+    "game.signInToRemix": {
+      "kind": "text",
+      "value": "เข้าสู่ระบบเพื่อรีมิกซ์"
+    },
+    "game.editGame": {
+      "kind": "text",
+      "value": "แก้ไขเกม"
+    },
+    "game.remixedFrom": {
+      "kind": "text",
+      "value": "⑂ รีมิกซ์จาก {title} โดย @{username}"
+    },
+    "game.originalGame": {
+      "kind": "text",
+      "value": "เกมต้นฉบับ: {title} โดย @{username}"
+    },
+    "game.thumbnailAlt": {
+      "kind": "accessibility",
+      "value": "ภาพขนาดย่อของ {title}"
+    },
+    "game.classroomFit": {
+      "kind": "text",
+      "value": "ความเหมาะกับห้องเรียน"
+    },
+    "game.meta.ageLevel": {
+      "kind": "text",
+      "value": "อายุ / ระดับ"
+    },
+    "game.meta.subjectFocus": {
+      "kind": "text",
+      "value": "จุดเน้นของวิชา"
+    },
+    "game.meta.classroomMode": {
+      "kind": "text",
+      "value": "โหมดห้องเรียน"
+    },
+    "game.meta.licence": {
+      "kind": "text",
+      "value": "สัญญาอนุญาต"
+    },
+    "game.meta.currentVersion": {
+      "kind": "text",
+      "value": "รุ่นปัจจุบัน"
+    },
+    "game.attributionRequired": {
+      "kind": "text",
+      "value": "ต้องให้เครดิตเมื่อนำเกมนี้ไปใช้ซ้ำ"
+    },
+    "game.createdWith": {
+      "kind": "text",
+      "value": "สร้างด้วย {tool}"
+    },
+    "game.hostedExternally": {
+      "kind": "text",
+      "value": "โฮสต์อยู่ภายนอก · {provider} ความพร้อมใช้งานและเนื้อหาขึ้นอยู่กับเว็บไซต์ต้นทาง ไม่ได้เก็บไฟล์ซอร์สไว้ที่นี่"
+    },
+    "game.hostedExternallyNoProvider": {
+      "kind": "text",
+      "value": "โฮสต์อยู่ภายนอก ความพร้อมใช้งานและเนื้อหาขึ้นอยู่กับเว็บไซต์ต้นทาง ไม่ได้เก็บไฟล์ซอร์สไว้ที่นี่"
+    },
+    "game.hostedOnClassboard": {
+      "kind": "text",
+      "value": "โฮสต์บน Teachers.games พร้อมโค้ดที่บันทึกและประวัติรุ่น"
+    },
+    "game.createdUpdated": {
+      "kind": "text",
+      "value": "สร้างเมื่อ {created} · อัปเดตเมื่อ {updated}"
+    },
+    "game.learningObjective": {
+      "kind": "text",
+      "value": "จุดประสงค์การเรียนรู้"
+    },
+    "game.aboutThisCreation": {
+      "kind": "text",
+      "value": "เกี่ยวกับผลงานนี้"
+    },
+    "game.remixesHeading": {
+      "kind": "text",
+      "value": "รีมิกซ์ของเกมนี้"
+    },
+    "game.report.heading": {
+      "kind": "text",
+      "value": "รายงานข้อกังวลเกี่ยวกับเกมนี้"
+    },
+    "game.report.reason": {
+      "kind": "text",
+      "value": "เหตุผล"
+    },
+    "game.report.chooseReason": {
+      "kind": "text",
+      "value": "เลือกเหตุผล"
+    },
+    "game.report.unsafe": {
+      "kind": "text",
+      "value": "เนื้อหาไม่ปลอดภัยหรือไม่เหมาะสม"
+    },
+    "game.report.copyright": {
+      "kind": "text",
+      "value": "ข้อกังวลด้านลิขสิทธิ์หรือสัญญาอนุญาต"
+    },
+    "game.report.privacy": {
+      "kind": "text",
+      "value": "ความเป็นส่วนตัวหรือข้อมูลส่วนบุคคล"
+    },
+    "game.report.broken": {
+      "kind": "text",
+      "value": "เกมเสียหรือทำให้เข้าใจผิด"
+    },
+    "game.report.other": {
+      "kind": "text",
+      "value": "ข้อกังวลอื่น"
+    },
+    "game.report.details": {
+      "kind": "text",
+      "value": "รายละเอียด"
+    },
+    "game.report.noStudentInfo": {
+      "kind": "text",
+      "value": "อย่าใส่ข้อมูลส่วนบุคคลของนักเรียน"
+    },
+    "game.report.placeholder": {
+      "kind": "text",
+      "value": "ช่วยทีมดูแลเนื้อหาให้เข้าใจว่าต้องตรวจอะไร"
+    },
+    "game.report.send": {
+      "kind": "text",
+      "value": "ส่งรายงาน"
+    },
+    "game.report.signIn": {
+      "kind": "text",
+      "value": "โปรดเข้าสู่ระบบเพื่อส่งรายงานการดูแลเนื้อหา"
+    },
+    "game.report.signInLink": {
+      "kind": "text",
+      "value": "เข้าสู่ระบบ"
+    },
+    "play.lede.hosted": {
+      "kind": "text",
+      "value": "โดย @{username} · ทำงานในตัวเล่น Teachers.games ที่แยกออกจากระบบ"
+    },
+    "play.lede.external": {
+      "kind": "text",
+      "value": "โดย @{username} · ลิงก์สาธารณะบน Teachers.games"
+    },
+    "play.backToDetails": {
+      "kind": "text",
+      "value": "← รายละเอียดเกม"
+    },
+    "play.embedFallbackTitle": {
+      "kind": "text",
+      "value": "หากมุมมองฝังใช้ไม่ได้ ให้เปิดต้นฉบับ"
+    },
+    "play.readyTitle": {
+      "kind": "text",
+      "value": "พร้อมเล่น"
+    },
+    "play.opensOn": {
+      "kind": "text",
+      "value": "ผลงานนี้เปิดบน {host} หน้า Teachers.games ของคุณยังเปิดอยู่ที่นี่"
+    },
+    "play.openOriginal": {
+      "kind": "text",
+      "value": "เปิดต้นฉบับ ↗"
+    },
+    "play.playOnOriginal": {
+      "kind": "text",
+      "value": "เล่นบนเว็บไซต์ต้นทาง ↗"
+    },
+    "play.linkUnavailable.title": {
+      "kind": "text",
+      "value": "ลิงก์นี้ใช้ไม่ได้"
+    },
+    "play.linkUnavailable.body": {
+      "kind": "text",
+      "value": "ผู้สร้างต้องอัปเดต URL ภายนอก คุณรายงานลิงก์เสียได้ที่หน้าผลงาน"
+    },
+    "play.iframeTitle": {
+      "kind": "accessibility",
+      "value": "เล่น {title}"
+    },
+    "play.bar.external": {
+      "kind": "text",
+      "value": "Teachers.games · ลิงก์สาธารณะ"
+    },
+    "play.bar.player": {
+      "kind": "text",
+      "value": "ตัวเล่น Teachers.games"
+    },
+    "play.fullscreen": {
+      "kind": "text",
+      "value": "⛶ เต็มจอ"
+    },
+    "play.details": {
+      "kind": "text",
+      "value": "รายละเอียด"
+    },
+    "play.embedHint": {
+      "kind": "text",
+      "value": "บางเว็บไซต์บล็อกการฝัง หากมุมมองว่าง ถูกบล็อก หรือขอให้เข้าสู่ระบบ ให้ใช้ปุ่มเปิดต้นฉบับด้านบน"
+    },
+    "play.soundHint": {
+      "kind": "text",
+      "value": "ถ้าเกมนี้มีเสียง ให้คลิกหรือแตะในเกม เบราว์เซอร์อาจบล็อกเสียงจนกว่าคุณจะทำ"
+    },
+    "play.sandboxHint": {
+      "kind": "text",
+      "value": "เกมทำงานในเฟรมแซนด์บ็อกซ์บนเซิร์ฟเวอร์ของเรา โค้ดของเกมอ่านบัญชี Teachers.games ของคุณไม่ได้ และยึดหน้าพอร์ทัลรอบๆ ไม่ได้"
+    },
+    "source.packageTitle": {
+      "kind": "text",
+      "value": "ซอร์สแพ็กเกจ · {title}"
+    },
+    "source.codeTitle": {
+      "kind": "text",
+      "value": "โค้ด · {title}"
+    },
+    "source.credit": {
+      "kind": "text",
+      "value": "โปรดให้เครดิต @{username}"
+    },
+    "source.takeIt.title": {
+      "kind": "text",
+      "value": "นำไปใช้ รีมิกซ์ แล้วนำไปสอน"
+    },
+    "source.takeIt.package": {
+      "kind": "text",
+      "value": "โค้ดด้านล่างเป็นเพียง HTML ทางเข้าที่เล่นได้ของแพ็กเกจ ดาวน์โหลด ZIP ทั้งชุดเพื่อแก้หรือรีมิกซ์เกมพร้อมไฟล์ประกอบแบบเส้นทางสัมพัทธ์ทั้งหมด"
+    },
+    "source.takeIt.html": {
+      "kind": "text",
+      "value": "คัดลอกโค้ดด้านล่างไปยัง ChatGPT, Claude, Gemini, Grok หรือเครื่องมือใดก็ได้ ปรับให้เข้ากับห้องของคุณ แล้วเผยแพร่รีมิกซ์กลับมาที่นี่พร้อมเครดิต"
+    },
+    "source.copyEntryHtml": {
+      "kind": "text",
+      "value": "คัดลอก HTML ทางเข้า"
+    },
+    "source.copyFullCode": {
+      "kind": "text",
+      "value": "คัดลอกโค้ดทั้งหมด"
+    },
+    "source.copyAiPrompt": {
+      "kind": "text",
+      "value": "คัดลอกพรอมต์แก้ด้วย AI"
+    },
+    "source.aiPromptLabel": {
+      "kind": "text",
+      "value": "พรอมต์เริ่มต้นสำหรับแก้ด้วย AI"
+    },
+    "source.aiPrompt.package": {
+      "kind": "text",
+      "value": "แก้เกมห้องเรียนนี้สำหรับกระดานโต้ตอบ คงเป้าแตะขนาดใหญ่และการเล่นทั้งห้อง ห้ามการติดตาม การเข้าสู่ระบบ การเก็บข้อมูลส่วนบุคคล และการเรียก API ระยะไกล ใช้ ZIP ที่ดาวน์โหลดทั้งชุด ไม่ใช่แค่ HTML ทางเข้าที่แสดงด้านล่าง และคงโครงสร้างโฟลเดอร์ที่พร้อมใช้ในเบราว์เซอร์ คงเป้าหมายทางการศึกษา ผู้สร้างต้นฉบับ: @{username} บน Teachers.games ({licence})"
+    },
+    "source.aiPrompt.html": {
+      "kind": "text",
+      "value": "แก้เกมห้องเรียนนี้สำหรับกระดานโต้ตอบ คงเป้าแตะขนาดใหญ่และการเล่นทั้งห้อง ห้ามการติดตาม การเข้าสู่ระบบ การเก็บข้อมูลส่วนบุคคล และการเรียก API ระยะไกล คงโครงสร้าง HTML ไฟล์เดียว คงเป้าหมายทางการศึกษา ผู้สร้างต้นฉบับ: @{username} บน Teachers.games ({licence})"
+    },
+    "source.entryHtmlOnly": {
+      "kind": "text",
+      "value": "เฉพาะ HTML ทางเข้า · {entry}"
+    },
+    "teacher.spaceTitle": {
+      "kind": "metadata",
+      "value": "{name} · แฟ้มผลงานการสอน"
+    },
+    "teacher.coverAria": {
+      "kind": "accessibility",
+      "value": "ภาพปกห้องเรียน"
+    },
+    "teacher.editCover": {
+      "kind": "text",
+      "value": "แก้ไขภาพปก"
+    },
+    "teacher.profilePictureAlt": {
+      "kind": "accessibility",
+      "value": "รูปโปรไฟล์ของ {name}"
+    },
+    "teacher.joined": {
+      "kind": "text",
+      "value": "เข้าร่วมเมื่อ {date}"
+    },
+    "teacher.statsAria": {
+      "kind": "accessibility",
+      "value": "สถิติผู้สร้าง"
+    },
+    "teacher.creationsCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} ผลงาน",
+        "other": "{count} ผลงาน"
+      }
+    },
+    "teacher.playsCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} ครั้งที่เปิด",
+        "other": "{count} ครั้งที่เปิด"
+      }
+    },
+    "teacher.personalise": {
+      "kind": "text",
+      "value": "ปรับแต่งแฟ้มผลงานของฉัน"
+    },
+    "teacher.about": {
+      "kind": "text",
+      "value": "เกี่ยวกับ"
+    },
+    "teacher.emptyBio": {
+      "kind": "text",
+      "value": "ครูคนนี้ยังไม่ได้เพิ่มประวัติ"
+    },
+    "teacher.sectionsAria": {
+      "kind": "accessibility",
+      "value": "ส่วนของผลงาน"
+    },
+    "teacher.allCreations": {
+      "kind": "text",
+      "value": "ผลงานทั้งหมด"
+    },
+    "teacher.showingRange": {
+      "kind": "text",
+      "value": "แสดง {first}–{last} จาก {total} ผลงานที่ตรงกัน"
+    },
+    "teacher.searchThisCreator": {
+      "kind": "text",
+      "value": "ค้นหาผลงานของผู้สร้างคนนี้"
+    },
+    "teacher.noMatch": {
+      "kind": "text",
+      "value": "ไม่มีผลงานที่ตรงกับตัวกรองเหล่านี้"
+    },
+    "teacher.showAll": {
+      "kind": "text",
+      "value": "แสดงผลงานทั้งหมด"
+    },
+    "teacher.emptyTitle": {
+      "kind": "text",
+      "value": "ยังไม่มีผลงานที่เผยแพร่"
+    },
+    "teacher.emptyBody": {
+      "kind": "text",
+      "value": "ผลงานห้องเรียนของครูคนนี้จะปรากฏที่นี่"
+    },
+    "category.eyebrow": {
+      "kind": "text",
+      "value": "หมวดหมู่"
+    },
+    "category.backAll": {
+      "kind": "text",
+      "value": "← เกมทั้งหมด"
+    },
+    "category.showing": {
+      "kind": "text",
+      "value": "แสดง {first}–{last} จาก {total} ผลงาน"
+    },
+    "category.searchFilter": {
+      "kind": "text",
+      "value": "ค้นหาและกรองหมวดหมู่นี้"
+    },
+    "category.emptyTitle": {
+      "kind": "text",
+      "value": "ยังไม่มีเกมในหมวดหมู่นี้"
+    },
+    "category.emptyBody": {
+      "kind": "text",
+      "value": "ของคุณอาจเป็นชิ้นแรกบนชั้นนี้"
+    },
+    "category.publishAGame": {
+      "kind": "text",
+      "value": "เผยแพร่เกม"
+    },
+    "cover.defaultHello": {
+      "kind": "text",
+      "value": "สวัสดี ฉันคือ {name}\nยินดีต้อนรับสู่ห้องเรียนของฉัน"
+    },
+    "auth.login.title": {
+      "kind": "metadata",
+      "value": "เข้าสู่ระบบ"
+    },
+    "auth.login.heading": {
+      "kind": "text",
+      "value": "ยินดีต้อนรับกลับ"
+    },
+    "auth.login.lede": {
+      "kind": "text",
+      "value": "เข้าสู่ระบบแล้วไปที่หน้าอัปโหลดได้เลย"
+    },
+    "auth.login.usernameOrEmail": {
+      "kind": "text",
+      "value": "ชื่อผู้ใช้หรืออีเมล"
+    },
+    "auth.field.password": {
+      "kind": "text",
+      "value": "รหัสผ่าน"
+    },
+    "auth.toggle.show": {
+      "kind": "text",
+      "value": "แสดง"
+    },
+    "auth.toggle.hide": {
+      "kind": "text",
+      "value": "ซ่อน"
+    },
+    "auth.login.submit": {
+      "kind": "text",
+      "value": "เข้าสู่ระบบ"
+    },
+    "auth.login.forgot": {
+      "kind": "text",
+      "value": "ลืมรหัสผ่านหรือไม่"
+    },
+    "auth.login.resend": {
+      "kind": "text",
+      "value": "ส่งการยืนยันอีกครั้ง"
+    },
+    "auth.login.newHere": {
+      "kind": "text",
+      "value": "เพิ่งมาใช่ไหม สร้างบัญชีฟรี"
+    },
+    "auth.register.title": {
+      "kind": "metadata",
+      "value": "เข้าร่วมฟรี"
+    },
+    "auth.register.heading": {
+      "kind": "text",
+      "value": "สร้างบัญชีของคุณ"
+    },
+    "auth.register.lede": {
+      "kind": "text",
+      "value": "เผยแพร่เกม แชร์โค้ด รีมิกซ์พร้อมเครดิต"
+    },
+    "auth.field.username": {
+      "kind": "text",
+      "value": "ชื่อผู้ใช้"
+    },
+    "auth.username.hint": {
+      "kind": "text",
+      "value": "3–30 ตัวอักษร ใช้ตัวอักษรภาษาอังกฤษ ตัวเลข และขีดล่าง ต้องขึ้นต้นด้วยตัวอักษร"
+    },
+    "auth.field.displayName": {
+      "kind": "text",
+      "value": "ชื่อที่แสดง"
+    },
+    "auth.displayName.hint": {
+      "kind": "text",
+      "value": "แสดงบนเกมของคุณ"
+    },
+    "auth.field.email": {
+      "kind": "text",
+      "value": "อีเมล"
+    },
+    "auth.email.hint": {
+      "kind": "text",
+      "value": "เราส่งลิงก์ยืนยันเพียงครั้งเดียว ไม่ส่งจดหมายข่าวเว้นแต่คุณขอ"
+    },
+    "auth.password.hint": {
+      "kind": "text",
+      "value": "อย่างน้อย 10 ตัวอักษร มีตัวอักษรพิมพ์ใหญ่ ตัวอักษรพิมพ์เล็ก ตัวเลข และสัญลักษณ์ ใช้โปรแกรมจัดการรหัสผ่านได้"
+    },
+    "auth.field.confirmPassword": {
+      "kind": "text",
+      "value": "ยืนยันรหัสผ่าน"
+    },
+    "auth.register.accept": {
+      "kind": "text",
+      "value": "ฉันยอมรับข้อกำหนดและแนวทางชุมชนของ Teachers.games และยืนยันว่าจะเผยแพร่เฉพาะเนื้อหาต้นฉบับหรือที่ได้รับอนุญาต ข้อตกลง {terms_version}"
+    },
+    "auth.register.submit": {
+      "kind": "text",
+      "value": "สร้างบัญชี"
+    },
+    "auth.register.already": {
+      "kind": "text",
+      "value": "ลงทะเบียนแล้วหรือ เข้าสู่ระบบ"
+    },
+    "auth.forgot.title": {
+      "kind": "metadata",
+      "value": "ลืมรหัสผ่าน"
+    },
+    "auth.forgot.heading": {
+      "kind": "text",
+      "value": "ลืมรหัสผ่าน"
+    },
+    "auth.forgot.mailUnavailable": {
+      "kind": "text",
+      "value": "อีเมลรีเซ็ตรหัสผ่านไม่พร้อมชั่วคราว โปรดลองใหม่ภายหลัง"
+    },
+    "auth.backToSignIn": {
+      "kind": "text",
+      "value": "กลับไปเข้าสู่ระบบ"
+    },
+    "auth.forgot.genericSent": {
+      "kind": "text",
+      "value": "หากมีบัญชีสำหรับอีเมลนั้น ระบบได้ส่งลิงก์รีเซ็ตรหัสผ่านแล้ว"
+    },
+    "auth.forgot.linkHint": {
+      "kind": "text",
+      "value": "ลิงก์ใช้ได้ 1 ชั่วโมง ตรวจกล่องจดหมายและจดหมายขยะ ใช้ได้เฉพาะลิงก์ล่าสุด"
+    },
+    "auth.forgot.submit": {
+      "kind": "text",
+      "value": "ส่งลิงก์รีเซ็ต"
+    },
+    "auth.reset.title": {
+      "kind": "metadata",
+      "value": "รีเซ็ตรหัสผ่าน"
+    },
+    "auth.reset.invalid": {
+      "kind": "text",
+      "value": "ลิงก์รีเซ็ตนี้ไม่ถูกต้อง หมดอายุ หรือถูกใช้แล้ว"
+    },
+    "auth.reset.requestNew": {
+      "kind": "text",
+      "value": "ขอลิงก์รีเซ็ตใหม่"
+    },
+    "auth.reset.lede": {
+      "kind": "text",
+      "value": "ตั้งรหัสผ่านใหม่ 10–256 ตัวอักษร เบราว์เซอร์อื่นที่เข้าสู่ระบบอยู่จะถูกออกจากระบบ"
+    },
+    "auth.field.newPassword": {
+      "kind": "text",
+      "value": "รหัสผ่านใหม่"
+    },
+    "auth.field.confirm": {
+      "kind": "text",
+      "value": "ยืนยัน"
+    },
+    "auth.reset.submit": {
+      "kind": "text",
+      "value": "อัปเดตรหัสผ่าน"
+    },
+    "auth.verify.title": {
+      "kind": "metadata",
+      "value": "ยืนยันอีเมล"
+    },
+    "auth.verify.heading": {
+      "kind": "text",
+      "value": "การยืนยันอีเมล"
+    },
+    "auth.verify.ok": {
+      "kind": "text",
+      "value": "ยืนยันอีเมลแล้ว ตอนนี้เข้าสู่ระบบได้"
+    },
+    "auth.home": {
+      "kind": "text",
+      "value": "หน้าแรก"
+    },
+    "auth.resend.title": {
+      "kind": "metadata",
+      "value": "ส่งการยืนยันอีกครั้ง"
+    },
+    "auth.resend.heading": {
+      "kind": "text",
+      "value": "ส่งอีเมลยืนยันอีกครั้ง"
+    },
+    "auth.resend.hint": {
+      "kind": "text",
+      "value": "ป้อนอีเมลหรือชื่อผู้ใช้ที่ใช้ตอนลงทะเบียน หากตรงกับบัญชีที่ยังไม่ยืนยัน เราจะส่งลิงก์ใหม่"
+    },
+    "auth.field.emailOrUsername": {
+      "kind": "text",
+      "value": "อีเมลหรือชื่อผู้ใช้"
+    },
+    "auth.resend.submit": {
+      "kind": "text",
+      "value": "ส่งอีเมลยืนยัน"
+    },
+    "auth.resend.generic": {
+      "kind": "text",
+      "value": "หากมีบัญชีที่ยังไม่ยืนยันตรงกับข้อมูลนั้น ระบบได้ส่งอีเมลยืนยันใหม่แล้ว"
+    },
+    "auth.flash.welcomeBack": {
+      "kind": "text",
+      "value": "ยินดีต้อนรับกลับ {username}"
+    },
+    "auth.flash.signedOut": {
+      "kind": "text",
+      "value": "คุณออกจากระบบแล้ว"
+    },
+    "auth.flash.pleaseSignInContinue": {
+      "kind": "text",
+      "value": "โปรดเข้าสู่ระบบเพื่อดำเนินการต่อ"
+    },
+    "auth.flash.pleaseSignIn": {
+      "kind": "text",
+      "value": "โปรดเข้าสู่ระบบ"
+    },
+    "auth.flash.passwordUpdated": {
+      "kind": "text",
+      "value": "อัปเดตรหัสผ่านแล้ว ตอนนี้เข้าสู่ระบบได้"
+    },
+    "auth.flash.registerGeneric": {
+      "kind": "text",
+      "value": "หากการลงทะเบียนนี้ไปต่อได้ ระบบได้ส่งอีเมลยืนยันแล้ว ตรวจกล่องจดหมายและจดหมายขยะ หากคุณมีบัญชีอยู่แล้ว ให้เข้าสู่ระบบแทน"
+    },
+    "auth.error.passwordsDoNotMatch": {
+      "kind": "text",
+      "value": "รหัสผ่านไม่ตรงกัน"
+    },
+    "auth.error.acceptTerms": {
+      "kind": "text",
+      "value": "โปรดยอมรับแนวทางชุมชนและข้อกำหนดเพื่อดำเนินการต่อ"
+    },
+    "auth.error.usernameFormat": {
+      "kind": "text",
+      "value": "ชื่อผู้ใช้ต้องขึ้นต้นด้วยตัวอักษร และใช้ตัวอักษรภาษาอังกฤษ ตัวเลข หรือขีดล่าง 3–30 ตัว"
+    },
+    "auth.error.validEmail": {
+      "kind": "text",
+      "value": "ป้อนที่อยู่อีเมลที่ถูกต้อง"
+    },
+    "auth.error.tooManyRegister": {
+      "kind": "text",
+      "value": "พยายามลงทะเบียนมากเกินไป โปรดลองใหม่ภายหลัง"
+    },
+    "auth.error.mailNotConfigured": {
+      "kind": "text",
+      "value": "การลงทะเบียนไม่พร้อมชั่วคราว เพราะยังไม่ได้ตั้งค่าการส่งอีเมล โปรดลองใหม่ภายหลัง"
+    },
+    "auth.error.mailSendFailed": {
+      "kind": "text",
+      "value": "การลงทะเบียนไม่พร้อมชั่วคราว เพราะส่งอีเมลยืนยันไม่ได้ โปรดลองใหม่ภายหลัง"
+    },
+    "auth.error.verifyInvalid": {
+      "kind": "text",
+      "value": "ลิงก์ยืนยันนี้ไม่ถูกต้องหรือถูกใช้แล้ว"
+    },
+    "auth.error.verifyExpired": {
+      "kind": "text",
+      "value": "ลิงก์ยืนยันนี้หมดอายุแล้ว คุณขอลิงก์ใหม่ได้"
+    },
+    "auth.error.cannotActivate": {
+      "kind": "text",
+      "value": "เปิดใช้งานบัญชีนี้ไม่ได้"
+    },
+    "auth.error.incorrectCredentials": {
+      "kind": "text",
+      "value": "ชื่อผู้ใช้ อีเมล หรือรหัสผ่านไม่ถูกต้อง"
+    },
+    "auth.error.tooManySignIn": {
+      "kind": "text",
+      "value": "พยายามเข้าสู่ระบบมากเกินไป โปรดลองใหม่ภายหลัง"
+    },
+    "auth.error.suspended": {
+      "kind": "text",
+      "value": "บัญชีนี้ถูกระงับ"
+    },
+    "auth.error.verifyBeforeSignIn": {
+      "kind": "text",
+      "value": "โปรดยืนยันอีเมลก่อนเข้าสู่ระบบ ตรวจกล่องจดหมายและจดหมายขยะ หรือขออีเมลยืนยันใหม่"
+    },
+    "auth.error.newPasswordsDoNotMatch": {
+      "kind": "text",
+      "value": "รหัสผ่านใหม่ไม่ตรงกัน"
+    },
+    "auth.error.currentPasswordIncorrect": {
+      "kind": "text",
+      "value": "รหัสผ่านปัจจุบันไม่ถูกต้อง"
+    },
+    "auth.error.resetInvalid": {
+      "kind": "text",
+      "value": "ลิงก์รีเซ็ตนี้ไม่ถูกต้องหรือหมดอายุ"
+    },
+    "auth.error.resetFailed": {
+      "kind": "text",
+      "value": "รีเซ็ตไม่สำเร็จ"
+    },
+    "auth.password.max256": {
+      "kind": "text",
+      "value": "ใช้ไม่เกิน 256 ตัวอักษร"
+    },
+    "auth.password.min10": {
+      "kind": "text",
+      "value": "ใช้อย่างน้อย 10 ตัวอักษร"
+    },
+    "auth.password.uppercase": {
+      "kind": "text",
+      "value": "ใส่ตัวอักษรภาษาอังกฤษพิมพ์ใหญ่"
+    },
+    "auth.password.lowercase": {
+      "kind": "text",
+      "value": "ใส่ตัวอักษรภาษาอังกฤษพิมพ์เล็ก"
+    },
+    "auth.password.number": {
+      "kind": "text",
+      "value": "ใส่ตัวเลข"
+    },
+    "auth.password.symbol": {
+      "kind": "text",
+      "value": "ใส่สัญลักษณ์ (เช่น ! ? #)"
+    },
+    "auth.password.common": {
+      "kind": "text",
+      "value": "เลือกสิ่งที่พบได้น้อยกว่านี้"
+    },
+    "auth.strength.prefix": {
+      "kind": "text",
+      "value": "ความแข็งแรง: {label}"
+    },
+    "auth.strength.tooShort": {
+      "kind": "text",
+      "value": "สั้นเกินไป"
+    },
+    "auth.strength.weak": {
+      "kind": "text",
+      "value": "อ่อน"
+    },
+    "auth.strength.fair": {
+      "kind": "text",
+      "value": "พอใช้"
+    },
+    "auth.strength.good": {
+      "kind": "text",
+      "value": "ดี"
+    },
+    "auth.strength.strong": {
+      "kind": "text",
+      "value": "แข็งแรง"
+    },
+    "auth.strength.excellent": {
+      "kind": "text",
+      "value": "ยอดเยี่ยม"
+    },
+    "auth.capsLock": {
+      "kind": "text",
+      "value": "เปิด Caps Lock อยู่"
+    },
+    "email.verify.subject": {
+      "kind": "email",
+      "value": "ยืนยันบัญชีครู Teachers.games ของคุณ"
+    },
+    "email.verify.body": {
+      "kind": "email",
+      "value": "สวัสดี {username}\n\nโปรดยืนยันอีเมลสำหรับพอร์ทัลผู้สร้าง Teachers.games:\n\n{link}\n\nลิงก์นี้หมดอายุใน 24 ชั่วโมง และใช้ได้ครั้งเดียว\n\nหากคุณไม่ได้สร้างบัญชี สามารถเพิกเฉยข้อความนี้ได้\n\n— Teachers.games\n"
+    },
+    "email.reset.subject": {
+      "kind": "email",
+      "value": "รีเซ็ตรหัสผ่าน Teachers.games ของคุณ"
+    },
+    "email.reset.body": {
+      "kind": "email",
+      "value": "สวัสดี {username}\n\nเราได้รับคำขอให้รีเซ็ตรหัสผ่าน Teachers.games ของคุณ\n\n{link}\n\nลิงก์นี้หมดอายุใน 1 ชั่วโมง และใช้ได้ครั้งเดียว\nหากคุณไม่ได้ขอรีเซ็ต สามารถเพิกเฉยข้อความนี้ได้\n\n— Teachers.games\n"
+    },
+    "dash.title": {
+      "kind": "metadata",
+      "value": "แดชบอร์ด"
+    },
+    "dash.hello": {
+      "kind": "text",
+      "value": "สวัสดี {name}"
+    },
+    "dash.lede": {
+      "kind": "text",
+      "value": "เผยแพร่เกมใหม่ อัปเดตโค้ด และดูครั้งที่เปิดในห้องเรียนของคุณเพิ่มขึ้น"
+    },
+    "dash.stat.yourGames": {
+      "kind": "text",
+      "value": "เกมของคุณ"
+    },
+    "dash.stat.published": {
+      "kind": "text",
+      "value": "เผยแพร่แล้ว"
+    },
+    "dash.stat.drafts": {
+      "kind": "text",
+      "value": "ฉบับร่าง"
+    },
+    "dash.stat.totalPlays": {
+      "kind": "text",
+      "value": "ครั้งที่เปิดทั้งหมด"
+    },
+    "dash.recentGames": {
+      "kind": "text",
+      "value": "เกมล่าสุด"
+    },
+    "dash.col.title": {
+      "kind": "text",
+      "value": "ชื่อ"
+    },
+    "dash.col.status": {
+      "kind": "text",
+      "value": "สถานะ"
+    },
+    "dash.col.plays": {
+      "kind": "text",
+      "value": "ครั้งที่เปิด"
+    },
+    "dash.col.updated": {
+      "kind": "text",
+      "value": "อัปเดตแล้ว"
+    },
+    "dash.col.actions": {
+      "kind": "text",
+      "value": "การกระทำ"
+    },
+    "dash.action.edit": {
+      "kind": "text",
+      "value": "แก้ไข"
+    },
+    "dash.action.play": {
+      "kind": "text",
+      "value": "เล่น"
+    },
+    "dash.emptyFixThat": {
+      "kind": "text",
+      "value": "พื้นที่ผู้สร้างของคุณเริ่มที่นี่"
+    },
+    "dash.emptyPaste": {
+      "kind": "text",
+      "value": "อัปโหลดโฟลเดอร์ที่เสร็จแล้วหรือไฟล์ ZIP วางหน้า HTML ที่สมบูรณ์ หรือเพิ่มลิงก์สาธารณะ คุณบันทึกฉบับร่างก่อนเผยแพร่ได้"
+    },
+    "dash.publishFirst": {
+      "kind": "text",
+      "value": "เพิ่มผลงานชิ้นแรก"
+    },
+    "dash.account": {
+      "kind": "text",
+      "value": "บัญชี"
+    },
+    "dash.editProfile": {
+      "kind": "text",
+      "value": "ปรับแต่งแฟ้มผลงานของฉัน"
+    },
+    "dash.changePassword": {
+      "kind": "text",
+      "value": "เปลี่ยนรหัสผ่าน"
+    },
+    "dash.viewPublicProfile": {
+      "kind": "text",
+      "value": "ดูแฟ้มผลงานของฉัน"
+    },
+    "dash.games.title": {
+      "kind": "metadata",
+      "value": "เกมของฉัน"
+    },
+    "dash.games.heading": {
+      "kind": "text",
+      "value": "เกมของฉัน"
+    },
+    "dash.col.version": {
+      "kind": "text",
+      "value": "รุ่น"
+    },
+    "dash.col.remixes": {
+      "kind": "text",
+      "value": "รีมิกซ์"
+    },
+    "dash.action.download": {
+      "kind": "text",
+      "value": "ดาวน์โหลด"
+    },
+    "dash.games.empty": {
+      "kind": "text",
+      "value": "ยังไม่มีเกม"
+    },
+    "creator.new.title": {
+      "kind": "metadata",
+      "value": "เพิ่มผลงาน"
+    },
+    "creator.new.noscript": {
+      "kind": "text",
+      "value": "เลือกรูปแบบ แล้วกรอกช่องของรูปแบบนั้นด้านล่าง ปล่อยช่องของรูปแบบอื่นว่างไว้"
+    },
+    "creator.new.heading": {
+      "kind": "text",
+      "value": "เพิ่มผลงานห้องเรียน"
+    },
+    "creator.new.lede": {
+      "kind": "text",
+      "value": "อัปโหลดโปรเจกต์ วางโค้ด หรือนำลิงก์สาธารณะของผลงานมาเก็บในคลัง Teachers.games ของคุณ แล้วแชร์กับครูคนอื่น"
+    },
+    "creator.aboutGame": {
+      "kind": "text",
+      "value": "เล่าเกี่ยวกับเกมของคุณ"
+    },
+    "creator.addYourGame": {
+      "kind": "text",
+      "value": "เพิ่มเกมของคุณ"
+    },
+    "creator.formatAria": {
+      "kind": "accessibility",
+      "value": "เลือกรูปแบบเกม"
+    },
+    "creator.ingest.folder.title": {
+      "kind": "text",
+      "value": "อัปโหลดโฟลเดอร์ปกติโดยตรง"
+    },
+    "creator.ingest.folder.desc": {
+      "kind": "text",
+      "value": "เลือกโฟลเดอร์เกมของคุณ เราจัดการไฟล์ให้"
+    },
+    "creator.ingest.zip.title": {
+      "kind": "text",
+      "value": "อัปโหลด ZIP ที่พร้อมใช้ในเบราว์เซอร์"
+    },
+    "creator.ingest.zip.desc": {
+      "kind": "text",
+      "value": "เลือก ZIP ที่คุณมีอยู่แล้ว พร้อมเกมและไฟล์ประกอบ"
+    },
+    "creator.ingest.paste.title": {
+      "kind": "text",
+      "value": "วางโค้ด"
+    },
+    "creator.ingest.paste.desc": {
+      "kind": "text",
+      "value": "วางเอกสารที่สมบูรณ์หนึ่งไฟล์ หรือโหลดไฟล์ .html รองรับโค้ดในไฟล์และสคริปต์หรือสไตล์แบบ HTTPS"
+    },
+    "creator.ingest.external.title": {
+      "kind": "text",
+      "value": "นำเข้าลิงก์สาธารณะ"
+    },
+    "creator.ingest.external.platforms": {
+      "kind": "text",
+      "value": "นำลิงก์สาธารณะจาก ChatGPT Sites, Claude Artifacts, Gemini Canvas, Canva Code, Lovable, Base44, Replit, v0 หรือเว็บไซต์ของคุณ"
+    },
+    "creator.field.gameHtml": {
+      "kind": "text",
+      "value": "HTML ของเกม"
+    },
+    "creator.field.gameHtmlHint": {
+      "kind": "text",
+      "value": "เอกสารทั้งไฟล์ ตั้งแต่ <!DOCTYPE html> ถึง </html>"
+    },
+    "creator.loadHtmlFile": {
+      "kind": "text",
+      "value": "โหลดไฟล์ .html"
+    },
+    "creator.htmlPlaceholder": {
+      "kind": "text",
+      "value": "<!DOCTYPE html>\n<html>\n  …วางเกมทั้งเกมที่นี่…\n</html>\n\nเคล็ดลับ: คุณลากไฟล์ .html เข้ามาในช่องนี้ได้เลย"
+    },
+    "creator.htmlHint": {
+      "kind": "text",
+      "value": "เกมที่เผยแพร่แล้วอาจโหลดสคริปต์ สไตล์ชีต ภาพ ฟอนต์ และสื่อแบบ HTTPS จากระยะไกล API ระยะไกลถูกบล็อก ห้ามการติดตาม การเข้าสู่ระบบ การเก็บข้อมูลส่วนบุคคล โค้ดฝั่งเซิร์ฟเวอร์ และกุญแจลับ การตรวจสอบพิสูจน์ไม่ได้ว่าโค้ดของบุคคลที่สามไม่ติดตาม และผู้ให้บริการภายนอกได้รับคำขอทรัพยากรของตนเอง สูงสุด {max_size}"
+    },
+    "creator.htmlNotKept": {
+      "kind": "text",
+      "value": "เมื่อเกิดข้อผิดพลาด ระบบจะไม่เก็บ HTML ของคุณไว้ เลือกไฟล์หรือวางโค้ดอีกครั้ง"
+    },
+    "creator.publishingOptions": {
+      "kind": "text",
+      "value": "ตัวเลือกการเผยแพร่"
+    },
+    "creator.categoriesOptional": {
+      "kind": "text",
+      "value": "หมวดหมู่และรายละเอียดเพิ่มเติม (ไม่บังคับ)"
+    },
+    "creator.field.languageFocus": {
+      "kind": "text",
+      "value": "ภาษา / จุดเน้นของวิชา"
+    },
+    "creator.languageFocus.placeholder": {
+      "kind": "text",
+      "value": "เช่น โฟนิกส์: สระเสียงยาว"
+    },
+    "creator.field.categories": {
+      "kind": "text",
+      "value": "หมวดหมู่"
+    },
+    "creator.licence.heart": {
+      "kind": "text",
+      "value": "สัญญาอนุญาตแบบเปิดคือหัวใจของ Teachers.games เพราะให้ครูคนอื่นคัดลอกโค้ดของคุณและเผยแพร่รีมิกซ์พร้อมเครดิต CC BY 4.0 คือค่าเริ่มต้นที่เราแนะนำ อยากเก็บโค้ดเป็นส่วนตัวหรือไม่ เลือกดูและเล่นเท่านั้น"
+    },
+    "creator.licence.openBadge": {
+      "kind": "text",
+      "value": "เปิด"
+    },
+    "creator.licence.recommended": {
+      "kind": "text",
+      "value": "แนะนำ"
+    },
+    "creator.ownership": {
+      "kind": "text",
+      "value": "ฉันยืนยันว่ามีสิทธิเผยแพร่เกมนี้และไฟล์ประกอบทั้งหมด และไม่มีข้อมูลส่วนตัวของนักเรียนหรือกุญแจลับ"
+    },
+    "creator.classroomNotes": {
+      "kind": "text",
+      "value": "บันทึกสำหรับห้องเรียน"
+    },
+    "creator.saveDraft": {
+      "kind": "text",
+      "value": "บันทึกฉบับร่าง"
+    },
+    "creator.publishCreation": {
+      "kind": "text",
+      "value": "เผยแพร่ผลงาน"
+    },
+    "creator.field.title": {
+      "kind": "text",
+      "value": "ชื่อเกม"
+    },
+    "creator.title.placeholder": {
+      "kind": "text",
+      "value": "เช่น การแข่งจรวดโฟนิกส์"
+    },
+    "creator.field.madeWith": {
+      "kind": "text",
+      "value": "สร้างด้วย"
+    },
+    "creator.optional": {
+      "kind": "text",
+      "value": "ไม่บังคับ"
+    },
+    "creator.madeWith.placeholder": {
+      "kind": "text",
+      "value": "ChatGPT Sites, Claude Artifacts, Canva…"
+    },
+    "creator.field.summary": {
+      "kind": "text",
+      "value": "บทสรุปสั้น"
+    },
+    "creator.summary.placeholder": {
+      "kind": "text",
+      "value": "ประโยคเดียวที่ช่วยให้ครูคนอื่นเลือกเกมของคุณ"
+    },
+    "creator.summary.hint": {
+      "kind": "text",
+      "value": "ข้อความนี้ปรากฏบนการ์ดเกมของคุณ"
+    },
+    "creator.field.ageLevel": {
+      "kind": "text",
+      "value": "ระดับอายุ"
+    },
+    "creator.field.minAge": {
+      "kind": "text",
+      "value": "อายุต่ำสุด"
+    },
+    "creator.field.maxAge": {
+      "kind": "text",
+      "value": "อายุสูงสุด"
+    },
+    "creator.chooseAge": {
+      "kind": "text",
+      "value": "เลือกอายุ"
+    },
+    "creator.ageTo": {
+      "kind": "text",
+      "value": "ถึง"
+    },
+    "creator.ageHelp": {
+      "kind": "text",
+      "value": "อายุเป็นปี ตั้งแต่ 0 ถึง 150"
+    },
+    "creator.ageLegacy": {
+      "kind": "text",
+      "value": "ระดับอายุปัจจุบัน: {band} ค่านี้จะอยู่จนกว่าคุณจะเลือกช่วง"
+    },
+    "creator.field.classroomMode": {
+      "kind": "text",
+      "value": "โหมดห้องเรียน"
+    },
+    "creator.chooseClassroomMode": {
+      "kind": "text",
+      "value": "เลือกโหมดห้องเรียน"
+    },
+    "creator.existingMode": {
+      "kind": "text",
+      "value": "{mode} (ที่มีอยู่)"
+    },
+    "creator.field.creationType": {
+      "kind": "text",
+      "value": "ประเภทผลงาน"
+    },
+    "creator.field.howToPlay": {
+      "kind": "text",
+      "value": "วิธีเล่น"
+    },
+    "creator.howToPlay.placeholder": {
+      "kind": "text",
+      "value": "คำแนะนำสั้นๆ สำหรับครูและผู้เรียน"
+    },
+    "creator.field.learningObjective": {
+      "kind": "text",
+      "value": "จุดประสงค์การเรียนรู้"
+    },
+    "creator.learningObjective.placeholder": {
+      "kind": "text",
+      "value": "ผู้เรียนจะได้ฝึกหรือทำอะไรได้"
+    },
+    "creator.external.url": {
+      "kind": "text",
+      "value": "URL สาธารณะของผลงาน"
+    },
+    "creator.external.urlHelp": {
+      "kind": "text",
+      "value": "ใช้ตัวเลือกเผยแพร่หรือแชร์ของแพลตฟอร์ม แล้ววางลิงก์ HTTPS สาธารณะของผลงานที่เล่นได้ ทดสอบว่าเปิดได้ขณะออกจากระบบ Teachers.games เพิ่มเข้าคลังของคุณ แพลตฟอร์มต้นทางเป็นผู้โฮสต์ และอาจเปลี่ยนหรือนำออก"
+    },
+    "creator.external.howOpen": {
+      "kind": "text",
+      "value": "ควรเปิดอย่างไร"
+    },
+    "creator.external.launch": {
+      "kind": "text",
+      "value": "เปิดบนเว็บไซต์ต้นทาง (แนะนำ)"
+    },
+    "creator.external.embed": {
+      "kind": "text",
+      "value": "ลองเปิดในหน้า Teachers.games"
+    },
+    "creator.external.openHint": {
+      "kind": "text",
+      "value": "บางแพลตฟอร์มบล็อกมุมมองฝัง หรือต้องการสิ่งที่เฟรมให้ไม่ได้ ปุ่มเปิดต้นฉบับมีเสมอ URL ไม่ได้นำเข้าไฟล์ซอร์สสำหรับดาวน์โหลดหรือรีมิกซ์"
+    },
+    "creator.folder.choose": {
+      "kind": "text",
+      "value": "เลือกโฟลเดอร์เกมของคุณ"
+    },
+    "creator.folder.hint": {
+      "kind": "text",
+      "value": "เลือกโฟลเดอร์ปกติที่มีเกมของคุณ รวมภาพ เสียง และไฟล์อื่น ไม่ต้องใช้ ZIP หรือ RAR"
+    },
+    "creator.folder.none": {
+      "kind": "text",
+      "value": "ยังไม่ได้เลือกโฟลเดอร์"
+    },
+    "creator.folder.limit": {
+      "kind": "text",
+      "value": "เลือกโฟลเดอร์ที่เปิดเกมในเบราว์เซอร์ พร้อมหน้าเริ่ม index.html สูงสุด {max_size} รวมชื่อไฟล์"
+    },
+    "creator.zip.choose": {
+      "kind": "text",
+      "value": "อัปโหลด ZIP ที่พร้อมใช้ในเบราว์เซอร์"
+    },
+    "creator.zip.hint": {
+      "kind": "text",
+      "value": "มีเกมเป็น ZIP อยู่แล้วหรือไม่ เลือกที่นี่พร้อมภาพ เสียง และไฟล์อื่นทั้งหมด"
+    },
+    "creator.zip.limit": {
+      "kind": "text",
+      "value": "ZIP ต้องมีหน้าเริ่ม index.html และไฟล์ประกอบ สูงสุด {max_size} เมื่อบีบอัด"
+    },
+    "creator.screenshot.title": {
+      "kind": "text",
+      "value": "ตัวอย่างเกม"
+    },
+    "creator.screenshot.autoOn": {
+      "kind": "text",
+      "value": "หลังจากคุณบันทึก Teachers.games จะเปิดเกมของคุณอย่างปลอดภัยบนเซิร์ฟเวอร์และสร้างภาพตัวอย่างให้อัตโนมัติ คุณปิดหน้านี้ได้เมื่อเกมถูกบันทึกแล้ว"
+    },
+    "creator.screenshot.checking": {
+      "kind": "text",
+      "value": "กำลังตรวจตัวอย่างอัตโนมัติ…"
+    },
+    "creator.screenshot.retry": {
+      "kind": "text",
+      "value": "ลองสร้างตัวอย่างอัตโนมัติอีกครั้ง"
+    },
+    "creator.screenshot.autoOff": {
+      "kind": "text",
+      "value": "ตัวอย่างอัตโนมัติยังไม่พร้อมในขณะนี้ เกมของคุณยังบันทึกได้ คุณเพิ่มภาพด้านล่างหรือกลับมาทีหลังได้"
+    },
+    "creator.screenshot.alt": {
+      "kind": "accessibility",
+      "value": "ภาพหน้าจอของการ์ดเกม"
+    },
+    "creator.screenshot.uploadOptional": {
+      "kind": "text",
+      "value": "อัปโหลดภาพหน้าจอของคุณเอง (ไม่บังคับ)"
+    },
+    "creator.screenshot.uploadLabel": {
+      "kind": "text",
+      "value": "อัปโหลดภาพหน้าจอ — PNG, JPEG, WebP หรือ GIF · สูงสุด 2 MB"
+    },
+    "creator.screenshot.priorityHint": {
+      "kind": "text",
+      "value": "ภาพที่คุณเลือกจะมาก่อนตัวอย่างอัตโนมัติ บางเว็บไซต์ภายนอกต้องเข้าสู่ระบบหรือบล็อกตัวอย่าง คุณใช้ภาพของตัวเองสำหรับกรณีนั้นได้"
+    },
+    "edit.lede": {
+      "kind": "text",
+      "value": "อัปเดตรายละเอียด เพิ่มโค้ดหรือรุ่น URL ใหม่ หรือจัดการรุ่นก่อนหน้า"
+    },
+    "edit.preview": {
+      "kind": "text",
+      "value": "▶ ดูตัวอย่าง"
+    },
+    "edit.publicPage": {
+      "kind": "text",
+      "value": "หน้าสาธารณะ"
+    },
+    "edit.notice.published.title": {
+      "kind": "text",
+      "value": "เผยแพร่แล้ว · มองเห็นในเกมทั้งหมด"
+    },
+    "edit.notice.published.body": {
+      "kind": "text",
+      "value": "เกมของคุณอยู่ในรายการแล้ว ภาพหน้าจออาจสร้างเสร็จแยกต่างหาก"
+    },
+    "edit.notice.findInAllGames": {
+      "kind": "text",
+      "value": "หาเกมนี้ในเกมทั้งหมด →"
+    },
+    "edit.notice.pending.title": {
+      "kind": "text",
+      "value": "อัปโหลดแล้ว · รอตรวจสอบ"
+    },
+    "edit.notice.pending.body": {
+      "kind": "text",
+      "value": "บันทึกเกมของคุณแล้ว หลังจากผู้ดูแลอนุมัติ เกมจะปรากฏในเกมทั้งหมด หมวดหมู่ และแฟ้มผลงานการสอนของคุณ"
+    },
+    "edit.notice.draft.title": {
+      "kind": "text",
+      "value": "บันทึกเป็นฉบับร่างส่วนตัวแล้ว"
+    },
+    "edit.notice.draft.body": {
+      "kind": "text",
+      "value": "เลือกเผยแพร่ด้านล่างเมื่อคุณพร้อม ฉบับร่างเห็นได้ในแดชบอร์ดของคุณ ไม่ได้อยู่ในเกมทั้งหมด"
+    },
+    "edit.notice.quarantined.title": {
+      "kind": "text",
+      "value": "ผู้ดูแลเนื้อหาจำกัดไว้"
+    },
+    "edit.notice.quarantined.body": {
+      "kind": "text",
+      "value": "เกมนี้ถูกซ่อนจากคลังสาธารณะจนกว่าผู้ดูแลเนื้อหาจะปล่อย"
+    },
+    "edit.notice.hidden.title": {
+      "kind": "text",
+      "value": "ซ่อนจากเกมทั้งหมด · {status}"
+    },
+    "edit.notice.hidden.body": {
+      "kind": "text",
+      "value": "เกมที่บันทึกและรุ่นก่อนหน้ายังอยู่ในแดชบอร์ดของคุณ"
+    },
+    "edit.openStagingTerminal": {
+      "kind": "text",
+      "value": "เปิดเทอร์มินัลจัดเตรียม"
+    },
+    "edit.quarantineNotice": {
+      "kind": "text",
+      "value": "ผู้ดูแลเนื้อหาจำกัดเกมนี้ไว้ คุณแก้ไขและบันทึกโค้ดที่แก้แล้วได้ ผู้ดูแลเนื้อหาต้องปล่อยก่อนจึงจะเผยแพร่ได้อีก"
+    },
+    "edit.details": {
+      "kind": "text",
+      "value": "รายละเอียด"
+    },
+    "edit.categoriesExtra": {
+      "kind": "text",
+      "value": "หมวดหมู่และรายละเอียดเพิ่มเติม"
+    },
+    "edit.field.licence": {
+      "kind": "text",
+      "value": "สัญญาอนุญาต"
+    },
+    "edit.publish": {
+      "kind": "text",
+      "value": "เผยแพร่"
+    },
+    "edit.unpublish": {
+      "kind": "text",
+      "value": "ยกเลิกการเผยแพร่"
+    },
+    "edit.archive": {
+      "kind": "text",
+      "value": "เก็บถาวร"
+    },
+    "edit.archiveConfirm": {
+      "kind": "text",
+      "value": "เก็บถาวรเกมนี้หรือไม่ เกมจะหายจากคลังสาธารณะ แต่ไม่มีอะไรถูกลบ"
+    },
+    "edit.deleteGame": {
+      "kind": "text",
+      "value": "ลบเกมถาวร"
+    },
+    "edit.deleteZoneTitle": {
+      "kind": "text",
+      "value": "การนำออกถาวร"
+    },
+    "edit.deleteZoneHint": {
+      "kind": "text",
+      "value": "การเก็บถาวรยังเก็บเกมและรุ่นไว้ การลบจะนำออกจากพอร์ทัลที่ใช้งานอยู่หลังยืนยัน"
+    },
+    "delete.metaTitle": {
+      "kind": "text",
+      "value": "ลบ {title}"
+    },
+    "delete.eyebrow": {
+      "kind": "text",
+      "value": "การลบถาวร"
+    },
+    "delete.title": {
+      "kind": "text",
+      "value": "ลบเกมนี้หรือไม่"
+    },
+    "delete.intro": {
+      "kind": "text",
+      "value": "คุณกำลังจะลบ “{title}” ออกจาก Teachers.games"
+    },
+    "delete.consequences": {
+      "kind": "text",
+      "value": "การลบนี้จะนำเกมและทุกรุ่นออกจากพอร์ทัลที่เปิดใช้งานอยู่ ลิงก์สาธารณะจึงใช้ไม่ได้อีก ไฟล์ที่อัปโหลดจะถูกลบในขั้นตอนลบไฟล์ของระบบ หากขั้นตอนนั้นไม่สำเร็จ ไฟล์จะยังคงเป็นส่วนตัวจนกว่าผู้ปฏิบัติงานจะทำให้เสร็จ ข้อมูลสำรอง บันทึกการตรวจสอบ และรายงานการกลั่นกรองที่ส่งไว้แล้วอาจยังคงอยู่ เว็บไซต์ภายนอกที่เพียงเชื่อมลิงก์ไว้จะไม่ถูกลบ"
+    },
+    "delete.typeLabel": {
+      "kind": "text",
+      "value": "เพื่อยืนยัน ให้พิมพ์ชื่อเกมตรงทุกตัวอักษร:"
+    },
+    "delete.submit": {
+      "kind": "text",
+      "value": "ลบเกมถาวร"
+    },
+    "delete.cancel": {
+      "kind": "text",
+      "value": "เก็บเกมนี้ไว้"
+    },
+    "delete.blocked.remixes": {
+      "kind": "text",
+      "value": "มีผลงานอื่นที่อ้างอิงเกมนี้ การลบถูกบล็อกขณะที่ผลงานเหล่านั้นยังอยู่ เพื่อให้งานและการให้เครดิตยังคงครบ"
+    },
+    "delete.blocked.terminal": {
+      "kind": "text",
+      "value": "เกมนี้มีงานแซนด์บ็อกซ์ผูกอยู่ การลบถูกบล็อกจนกว่างานนั้นจะจัดการเสร็จ"
+    },
+    "delete.blocked.storage": {
+      "kind": "text",
+      "value": "ตรวจไฟล์ของเกมอย่างปลอดภัยไม่ได้ การลบถูกบล็อก"
+    },
+    "delete.blocked.busy": {
+      "kind": "text",
+      "value": "กำลังประมวลผลภาพหน้าจอของเกมนี้อยู่ ลองลบอีกครั้งในอีกสักครู่"
+    },
+    "edit.newVersion.title": {
+      "kind": "text",
+      "value": "เพิ่มรุ่นใหม่ — สร้างรุ่น {next} โค้ดและรุ่นของ URL ก่อนหน้ายังถูกเก็บไว้"
+    },
+    "edit.replaceFormatAria": {
+      "kind": "accessibility",
+      "value": "เลือกรูปแบบที่ใช้แทน"
+    },
+    "edit.ingest.folder.desc": {
+      "kind": "text",
+      "value": "เลือกโฟลเดอร์ที่มีเกมที่อัปเดตแล้ว"
+    },
+    "edit.ingest.zip.desc": {
+      "kind": "text",
+      "value": "อัปโหลด ZIP ที่พร้อมใช้ในเบราว์เซอร์ ซึ่งมีเอกสาร HTML ชื่อ index.html เพียงไฟล์เดียว"
+    },
+    "edit.ingest.paste.title": {
+      "kind": "text",
+      "value": "HTML ไฟล์เดียว"
+    },
+    "edit.ingest.paste.desc": {
+      "kind": "text",
+      "value": "วางเอกสาร HTML ที่สมบูรณ์ชุดใหม่ หรือโหลดไฟล์ .html"
+    },
+    "edit.ingest.external.title": {
+      "kind": "text",
+      "value": "ลิงก์สาธารณะ"
+    },
+    "edit.newHtml": {
+      "kind": "text",
+      "value": "HTML เกมใหม่"
+    },
+    "edit.newHtmlPlaceholder": {
+      "kind": "text",
+      "value": "วาง HTML ที่อัปเดตที่นี่ หรือลากไฟล์เข้ามา"
+    },
+    "edit.changelog": {
+      "kind": "text",
+      "value": "เปลี่ยนอะไรไป"
+    },
+    "edit.changelogHint": {
+      "kind": "text",
+      "value": "แสดงในประวัติรุ่น"
+    },
+    "edit.changelogPlaceholder": {
+      "kind": "text",
+      "value": "เช่น ปุ่มใหญ่ขึ้น แก้ตัวจับเวลา เพิ่มด่าน 3"
+    },
+    "edit.ownershipVersion": {
+      "kind": "text",
+      "value": "ฉันยืนยันว่ามีสิทธิเผยแพร่รุ่นใหม่ของเกมนี้และไฟล์ประกอบ และไม่มีข้อมูลส่วนตัวของนักเรียนหรือกุญแจลับ"
+    },
+    "edit.saveNewVersion": {
+      "kind": "text",
+      "value": "บันทึกเป็นรุ่นใหม่"
+    },
+    "edit.versionHistory": {
+      "kind": "text",
+      "value": "ประวัติรุ่น"
+    },
+    "edit.live": {
+      "kind": "text",
+      "value": "ใช้งานอยู่"
+    },
+    "edit.noNotes": {
+      "kind": "text",
+      "value": "ไม่มีบันทึก"
+    },
+    "edit.externalEmbedded": {
+      "kind": "text",
+      "value": "ลิงก์สาธารณะ · มุมมองฝัง"
+    },
+    "edit.externalOpensOriginal": {
+      "kind": "text",
+      "value": "ลิงก์สาธารณะ · เปิดต้นฉบับ"
+    },
+    "edit.makeLive": {
+      "kind": "text",
+      "value": "ทำให้ใช้งานอยู่"
+    },
+    "edit.yourDownloads": {
+      "kind": "text",
+      "value": "ไฟล์ดาวน์โหลดของคุณ"
+    },
+    "edit.downloadsHint": {
+      "kind": "text",
+      "value": "ในฐานะผู้สร้าง คุณดาวน์โหลดเกมของตัวเองได้เสมอ ไม่ว่าสถานะหรือสัญญาอนุญาตจะเป็นอย่างไร"
+    },
+    "edit.viewCode": {
+      "kind": "text",
+      "value": "ดูโค้ด"
+    },
+    "edit.externalNoSource": {
+      "kind": "text",
+      "value": "รุ่นนี้ลิงก์ไปยังผลงานภายนอก ไฟล์ซอร์สถูกโฮสต์โดยแพลตฟอร์มต้นทาง เลือกรุ่นที่โฮสต์ก่อนหน้าเพื่อเข้าถึงไฟล์ดาวน์โหลด"
+    },
+    "profile.title": {
+      "kind": "metadata",
+      "value": "ปรับแต่งแฟ้มผลงานของฉัน"
+    },
+    "profile.eyebrow": {
+      "kind": "text",
+      "value": "ตัวตน Teachers.games ของคุณ"
+    },
+    "profile.heading": {
+      "kind": "text",
+      "value": "ปรับแต่งแฟ้มผลงานของฉัน"
+    },
+    "profile.cover.kicker": {
+      "kind": "text",
+      "value": "ห้องเรียนของคุณ คำต้อนรับของคุณ"
+    },
+    "profile.cover.title": {
+      "kind": "text",
+      "value": "กระดานภาพปก"
+    },
+    "profile.cover.lede": {
+      "kind": "text",
+      "value": "เขียนคำแนะนำสั้นๆ บนไวต์บอร์ด กระดานดำ กระดานเขียว หรือกระดานอิเล็กทรอนิกส์ แล้วถ่ายภาพ บรรยากาศห้องเรียนจริงเล็กน้อยทำให้พื้นที่นี้เป็นของคุณ"
+    },
+    "profile.cover.choose": {
+      "kind": "text",
+      "value": "เลือกภาพปกของคุณ"
+    },
+    "profile.cover.keep": {
+      "kind": "text",
+      "value": "ใช้ภาพปกปัจจุบันต่อ"
+    },
+    "profile.cover.uploadPhoto": {
+      "kind": "text",
+      "value": "อัปโหลดภาพกระดานของคุณ"
+    },
+    "profile.cover.boardPhoto": {
+      "kind": "text",
+      "value": "ภาพกระดาน"
+    },
+    "profile.cover.photoHint": {
+      "kind": "text",
+      "value": "JPEG, PNG หรือ WebP · สูงสุด 5 MB และ 12 เมกะพิกเซล ใช้ภาพกว้าง เราจะตัดเป็น 1600 × 520 ให้เขียนใกล้ตรงกลาง"
+    },
+    "profile.cover.useSaved": {
+      "kind": "text",
+      "value": "ใช้ภาพกระดานที่บันทึกไว้"
+    },
+    "profile.cover.greenBoard": {
+      "kind": "text",
+      "value": "ทำกระดานเขียวด้วยตัวอักษรสีขาว"
+    },
+    "profile.cover.introduction": {
+      "kind": "text",
+      "value": "คำแนะนำบนกระดานของคุณ"
+    },
+    "profile.cover.introHint": {
+      "kind": "text",
+      "value": "คำทักทายสั้นๆ สิ่งที่คุณสอน หรือสิ่งที่คุณชอบเรียนรู้ ไม่เกินห้าบรรทัด หากมีภาพ ข้อความนี้ยังใช้เป็นคำอธิบายภาพ"
+    },
+    "profile.cover.charCount": {
+      "kind": "text",
+      "value": "{count} / 240 ตัวอักษร"
+    },
+    "profile.cover.createBoard": {
+      "kind": "text",
+      "value": "สร้างภาพปกกระดาน"
+    },
+    "profile.cover.previewHint": {
+      "kind": "text",
+      "value": "ตัวอย่างภาพปก · กดบันทึกแฟ้มผลงานของฉันเพื่อเผยแพร่"
+    },
+    "profile.cover.previewAlt": {
+      "kind": "accessibility",
+      "value": "ตัวอย่างภาพปกกระดานของคุณ"
+    },
+    "profile.cover.arialHint": {
+      "kind": "text",
+      "value": "ตัวอักษรบนกระดานเขียวใช้ Arial รูปโปรไฟล์ของคุณวางทับขอบล่างของภาพปก"
+    },
+    "profile.aboutYou": {
+      "kind": "text",
+      "value": "เกี่ยวกับคุณ"
+    },
+    "profile.aboutLede": {
+      "kind": "text",
+      "value": "ชื่อ ประวัติ และรูปของคุณเป็นสาธารณะ เล่าความสนใจในการสอนและเกมที่คุณชอบสร้าง"
+    },
+    "profile.nameHint": {
+      "kind": "text",
+      "value": "ไม่เกิน 80 ตัวอักษร เว้นว่างเพื่อใช้ชื่อผู้ใช้"
+    },
+    "profile.bio": {
+      "kind": "text",
+      "value": "ประวัติ"
+    },
+    "profile.bioHint": {
+      "kind": "text",
+      "value": "เล่าให้ครูคนอื่นรู้จักคุณสักเล็กน้อย หลีกเลี่ยงข้อมูลติดต่อส่วนตัว"
+    },
+    "profile.bioCount": {
+      "kind": "text",
+      "value": "{count} / 800 ตัวอักษร"
+    },
+    "profile.pictureTitle": {
+      "kind": "text",
+      "value": "รูปโปรไฟล์"
+    },
+    "profile.pictureAlt": {
+      "kind": "accessibility",
+      "value": "รูปโปรไฟล์ของคุณ"
+    },
+    "profile.pictureLede": {
+      "kind": "text",
+      "value": "เลือกภาพถ่ายหรือตัวละคร Teachers.games ของเรา"
+    },
+    "profile.pictureOptions": {
+      "kind": "text",
+      "value": "ตัวเลือกรูป"
+    },
+    "profile.picture.keep": {
+      "kind": "text",
+      "value": "ใช้รูปปัจจุบันต่อ"
+    },
+    "profile.picture.upload": {
+      "kind": "text",
+      "value": "อัปโหลดภาพถ่าย"
+    },
+    "profile.picture.chooseImage": {
+      "kind": "text",
+      "value": "เลือกภาพ"
+    },
+    "profile.picture.uploadHint": {
+      "kind": "text",
+      "value": "JPEG, PNG หรือ WebP · สูงสุด 2 MB เราตัดตรงกลางและปรับภาพให้เหมาะ ใช้ภาพนิ่งเท่านั้น สูงสุด 12 เมกะพิกเซล"
+    },
+    "profile.picture.chooseAvatar": {
+      "kind": "text",
+      "value": "เลือกอวตาร Teachers.games"
+    },
+    "profile.picture.surprise": {
+      "kind": "text",
+      "value": "สุ่มอวตาร Teachers.games อีกแบบให้ฉัน"
+    },
+    "profile.picture.replaceHint": {
+      "kind": "text",
+      "value": "การเลือกตัวละครจะแทนที่ภาพที่คุณอัปโหลดเมื่อบันทึก"
+    },
+    "profile.theme.kicker": {
+      "kind": "text",
+      "value": "ทำให้พื้นที่นี้เป็นของคุณ"
+    },
+    "profile.theme.title": {
+      "kind": "text",
+      "value": "สีของหน้า"
+    },
+    "profile.theme.lede": {
+      "kind": "text",
+      "value": "ใช้ชุดสีสำเร็จหรือเปิดตัวเลือกสีทั้งหมด ทุกสีคุณเลือกเองได้"
+    },
+    "profile.theme.background": {
+      "kind": "text",
+      "value": "พื้นหลัง"
+    },
+    "profile.theme.accent": {
+      "kind": "text",
+      "value": "สีเน้นและปุ่ม"
+    },
+    "profile.theme.card": {
+      "kind": "text",
+      "value": "การ์ด"
+    },
+    "profile.theme.text": {
+      "kind": "text",
+      "value": "ข้อความ"
+    },
+    "profile.theme.customColour": {
+      "kind": "text",
+      "value": "สีกำหนดเอง"
+    },
+    "profile.theme.hex": {
+      "kind": "text",
+      "value": "HEX"
+    },
+    "profile.theme.livePreview": {
+      "kind": "text",
+      "value": "ตัวอย่างสด · กดบันทึกแฟ้มผลงานของฉันเพื่อเผยแพร่สี"
+    },
+    "profile.theme.previewEyebrow": {
+      "kind": "text",
+      "value": "แฟ้มผลงานการสอน"
+    },
+    "profile.theme.previewKind": {
+      "kind": "text",
+      "value": "ผลงานห้องเรียน"
+    },
+    "profile.theme.previewCardTitle": {
+      "kind": "text",
+      "value": "สิ่งน่าเรียนรู้"
+    },
+    "profile.theme.previewCardBody": {
+      "kind": "text",
+      "value": "เกม เรื่องราว และไอเดียสดใส ทั้งหมดในพื้นที่ของคุณ"
+    },
+    "profile.theme.playCreation": {
+      "kind": "text",
+      "value": "เล่นผลงาน"
+    },
+    "profile.theme.suggest": {
+      "kind": "text",
+      "value": "แนะนำสีข้อความที่อ่านง่าย"
+    },
+    "profile.theme.contrastHint": {
+      "kind": "text",
+      "value": "เราเตือนเมื่อความต่างของข้อความต่ำ และเลือกสีข้อความบนปุ่มที่อ่านง่ายให้อัตโนมัติ สีที่คุณเลือกยังอยู่ในการควบคุมของคุณ"
+    },
+    "profile.theme.noscript": {
+      "kind": "text",
+      "value": "ตัวอย่างสดและคำแนะนำความต่างของสีต้องใช้ JavaScript คุณยังป้อนสี HEX แล้วบันทึกได้"
+    },
+    "profile.save": {
+      "kind": "text",
+      "value": "บันทึกแฟ้มผลงานของฉัน"
+    },
+    "profile.saveHint": {
+      "kind": "text",
+      "value": "การเปลี่ยนแปลงจะปรากฏในแฟ้มผลงานและเกมของคุณ"
+    },
+    "security.title": {
+      "kind": "metadata",
+      "value": "ความปลอดภัย"
+    },
+    "security.heading": {
+      "kind": "text",
+      "value": "ความปลอดภัย"
+    },
+    "security.hint": {
+      "kind": "text",
+      "value": "การเปลี่ยนรหัสผ่านจะคงการเข้าสู่ระบบของเบราว์เซอร์นี้ และออกจากระบบเบราว์เซอร์อื่นทุกตัวที่ใช้บัญชีของคุณ"
+    },
+    "security.currentPassword": {
+      "kind": "text",
+      "value": "รหัสผ่านปัจจุบัน"
+    },
+    "security.passwordHint": {
+      "kind": "text",
+      "value": "อย่างน้อย 10 ตัวอักษร มีตัวอักษรพิมพ์ใหญ่ ตัวอักษรพิมพ์เล็ก ตัวเลข และสัญลักษณ์ วลีรหัสผ่านที่ยาวยังใช้ได้ดี"
+    },
+    "security.confirmNew": {
+      "kind": "text",
+      "value": "ยืนยันรหัสผ่านใหม่"
+    },
+    "flash.gameDraft": {
+      "kind": "text",
+      "value": "บันทึกเกมเป็นฉบับร่างแล้ว เป็นส่วนตัวจนกว่าคุณจะเผยแพร่"
+    },
+    "flash.gamePending": {
+      "kind": "text",
+      "value": "อัปโหลดเกมและส่งให้ตรวจสอบแล้ว จะปรากฏในเกมทั้งหมดหลังได้รับอนุมัติ"
+    },
+    "flash.gamePublished": {
+      "kind": "text",
+      "value": "เผยแพร่เกมแล้ว! ตอนนี้ปรากฏในเกมทั้งหมดและแฟ้มผลงานการสอนของคุณ"
+    },
+    "flash.gameUpdated": {
+      "kind": "text",
+      "value": "อัปเดตเกมแล้ว"
+    },
+    "flash.gameDeleted": {
+      "kind": "text",
+      "value": "ลบเกมออกจากพอร์ทัลที่ใช้งานอยู่ถาวรแล้ว"
+    },
+    "flash.gameDeleteCleanupPending": {
+      "kind": "text",
+      "value": "นำเกมออกจากพอร์ทัลแล้ว แต่การลบไฟล์ยังต้องให้ผู้ปฏิบัติงานดูแล"
+    },
+    "flash.deleteTitleMismatch": {
+      "kind": "text",
+      "value": "ชื่อไม่ตรงกัน พิมพ์ชื่อเกมตรงทุกตัวอักษรเพื่อยืนยันการลบ"
+    },
+    "flash.deleteBlocked": {
+      "kind": "text",
+      "value": "ยังลบเกมนี้ไม่ได้ ไม่ได้ลบข้อมูลเกมใดๆ"
+    },
+    "flash.gameSubmittedReview": {
+      "kind": "text",
+      "value": "ส่งเกมให้ตรวจสอบแล้ว จะปรากฏในเกมทั้งหมดหลังได้รับอนุมัติ"
+    },
+    "flash.versionSelected": {
+      "kind": "text",
+      "value": "เลือกรุ่น {version} แล้ว"
+    },
+    "flash.versionSelectedReview": {
+      "kind": "text",
+      "value": "เลือกรุ่น {version} แล้ว กำลังรอผู้ดูแลเนื้อหาตรวจสอบ"
+    },
+    "flash.versionMissing": {
+      "kind": "text",
+      "value": "ไม่มีรุ่นนั้น"
+    },
+    "flash.versionSaved": {
+      "kind": "text",
+      "value": "บันทึกรุ่น {version} แล้ว"
+    },
+    "flash.versionSavedReview": {
+      "kind": "text",
+      "value": "บันทึกรุ่น {version} แล้ว กำลังรอผู้ดูแลเนื้อหาตรวจสอบ"
+    },
+    "flash.remixDraft": {
+      "kind": "text",
+      "value": "สร้างฉบับร่างรีมิกซ์แล้ว แก้โค้ด ทำให้เป็นของคุณ แล้วเผยแพร่เมื่อพร้อม"
+    },
+    "flash.profileUpdated": {
+      "kind": "text",
+      "value": "บันทึกแฟ้มผลงานของคุณแล้ว"
+    },
+    "flash.passwordChanged": {
+      "kind": "text",
+      "value": "เปลี่ยนรหัสผ่านแล้ว เบราว์เซอร์อื่นที่เข้าสู่ระบบอยู่ถูกออกจากระบบแล้ว"
+    },
+    "flash.reportDuplicate": {
+      "kind": "text",
+      "value": "คุณมีรายงานที่ยังเปิดอยู่สำหรับเกมนี้อยู่แล้ว"
+    },
+    "flash.reportReceived": {
+      "kind": "text",
+      "value": "ได้รับรายงานแล้ว ผู้ดูแลเนื้อหาตรวจสอบได้แล้ว"
+    },
+    "admin.title": {
+      "kind": "metadata",
+      "value": "ผู้ดูแล"
+    },
+    "admin.heading": {
+      "kind": "text",
+      "value": "การดูแลระบบ"
+    },
+    "admin.stat.users": {
+      "kind": "text",
+      "value": "ผู้ใช้"
+    },
+    "admin.stat.pending": {
+      "kind": "text",
+      "value": "รอตรวจสอบ"
+    },
+    "admin.stat.quarantined": {
+      "kind": "text",
+      "value": "กักกัน"
+    },
+    "admin.stat.openReports": {
+      "kind": "text",
+      "value": "รายงานที่เปิดอยู่"
+    },
+    "admin.nav.users": {
+      "kind": "text",
+      "value": "ผู้ใช้"
+    },
+    "admin.nav.games": {
+      "kind": "text",
+      "value": "เกม"
+    },
+    "admin.nav.categories": {
+      "kind": "text",
+      "value": "หมวดหมู่"
+    },
+    "admin.nav.reports": {
+      "kind": "text",
+      "value": "รายงาน"
+    },
+    "admin.nav.audit": {
+      "kind": "text",
+      "value": "บันทึกตรวจสอบ"
+    },
+    "admin.recentActivity": {
+      "kind": "text",
+      "value": "กิจกรรมของผู้ดูแลล่าสุด"
+    },
+    "admin.col.when": {
+      "kind": "text",
+      "value": "เมื่อใด"
+    },
+    "admin.col.who": {
+      "kind": "text",
+      "value": "ใคร"
+    },
+    "admin.col.action": {
+      "kind": "text",
+      "value": "การกระทำ"
+    },
+    "admin.col.entity": {
+      "kind": "text",
+      "value": "รายการ"
+    },
+    "admin.noEvents": {
+      "kind": "text",
+      "value": "ยังไม่มีเหตุการณ์"
+    },
+    "admin.homeLink": {
+      "kind": "text",
+      "value": "หน้าแรกผู้ดูแล"
+    },
+    "admin.users.heading": {
+      "kind": "text",
+      "value": "ผู้ใช้"
+    },
+    "admin.col.id": {
+      "kind": "text",
+      "value": "ID"
+    },
+    "admin.col.user": {
+      "kind": "text",
+      "value": "ผู้ใช้"
+    },
+    "admin.col.email": {
+      "kind": "text",
+      "value": "อีเมล"
+    },
+    "admin.col.role": {
+      "kind": "text",
+      "value": "บทบาท"
+    },
+    "admin.suspend": {
+      "kind": "text",
+      "value": "ระงับ"
+    },
+    "admin.reactivate": {
+      "kind": "text",
+      "value": "เปิดใช้อีกครั้ง"
+    },
+    "admin.games.heading": {
+      "kind": "text",
+      "value": "เกม"
+    },
+    "admin.col.owner": {
+      "kind": "text",
+      "value": "เจ้าของ"
+    },
+    "admin.col.featured": {
+      "kind": "text",
+      "value": "แนะนำ"
+    },
+    "admin.yes": {
+      "kind": "text",
+      "value": "ใช่"
+    },
+    "admin.no": {
+      "kind": "text",
+      "value": "ไม่"
+    },
+    "admin.notFeatured": {
+      "kind": "text",
+      "value": "ไม่ได้แนะนำ"
+    },
+    "admin.featured": {
+      "kind": "text",
+      "value": "แนะนำแล้ว"
+    },
+    "admin.update": {
+      "kind": "text",
+      "value": "อัปเดต"
+    },
+    "admin.categories.heading": {
+      "kind": "text",
+      "value": "หมวดหมู่"
+    },
+    "admin.col.name": {
+      "kind": "text",
+      "value": "ชื่อ"
+    },
+    "admin.col.slug": {
+      "kind": "text",
+      "value": "ชื่อใน URL"
+    },
+    "admin.col.order": {
+      "kind": "text",
+      "value": "ลำดับ"
+    },
+    "admin.addCategory": {
+      "kind": "text",
+      "value": "เพิ่มหมวดหมู่"
+    },
+    "admin.field.description": {
+      "kind": "text",
+      "value": "คำอธิบาย"
+    },
+    "admin.field.sortOrder": {
+      "kind": "text",
+      "value": "ลำดับการจัดเรียง"
+    },
+    "admin.add": {
+      "kind": "text",
+      "value": "เพิ่ม"
+    },
+    "admin.reports.heading": {
+      "kind": "text",
+      "value": "รายงาน"
+    },
+    "admin.reports.lede": {
+      "kind": "text",
+      "value": "ตรวจข้อกังวลของชุมชนและบันทึกผลให้ชัดเจน"
+    },
+    "admin.col.game": {
+      "kind": "text",
+      "value": "เกม"
+    },
+    "admin.col.report": {
+      "kind": "text",
+      "value": "รายงาน"
+    },
+    "admin.col.reporter": {
+      "kind": "text",
+      "value": "ผู้รายงาน"
+    },
+    "admin.removedGame": {
+      "kind": "text",
+      "value": "เกมที่นำออก #{id}"
+    },
+    "admin.removedGameUnknown": {
+      "kind": "text",
+      "value": "เกมที่นำออก"
+    },
+    "admin.accountRemoved": {
+      "kind": "text",
+      "value": "บัญชีที่นำออก"
+    },
+    "admin.reportStatusAria": {
+      "kind": "accessibility",
+      "value": "สถานะของรายงาน {id}"
+    },
+    "admin.reportStatus.open": {
+      "kind": "text",
+      "value": "เปิดอยู่"
+    },
+    "admin.reportStatus.reviewing": {
+      "kind": "text",
+      "value": "กำลังตรวจสอบ"
+    },
+    "admin.reportStatus.resolved": {
+      "kind": "text",
+      "value": "แก้ไขแล้ว"
+    },
+    "admin.reportStatus.dismissed": {
+      "kind": "text",
+      "value": "ปิดเรื่อง"
+    },
+    "admin.noReports": {
+      "kind": "text",
+      "value": "ยังไม่มีรายงาน"
+    },
+    "admin.audit.heading": {
+      "kind": "text",
+      "value": "บันทึกตรวจสอบ"
+    },
+    "flash.userUpdated": {
+      "kind": "text",
+      "value": "อัปเดตผู้ใช้แล้ว"
+    },
+    "flash.adminGameUpdated": {
+      "kind": "text",
+      "value": "อัปเดตเกมแล้ว"
+    },
+    "flash.categoryAdded": {
+      "kind": "text",
+      "value": "เพิ่มหมวดหมู่แล้ว"
+    },
+    "flash.reportStatusUpdated": {
+      "kind": "text",
+      "value": "อัปเดตสถานะรายงานแล้ว"
+    },
+    "errors.400.title": {
+      "kind": "metadata",
+      "value": "คำขอไม่ถูกต้อง"
+    },
+    "errors.400.heading": {
+      "kind": "text",
+      "value": "ประมวลผลคำขอไม่ได้"
+    },
+    "errors.400.default": {
+      "kind": "text",
+      "value": "โทเค็นความปลอดภัยไม่ถูกต้องหรือหายไป โปรดย้อนกลับแล้วลองอีกครั้ง"
+    },
+    "errors.csrf": {
+      "kind": "text",
+      "value": "โทเค็น CSRF ไม่ถูกต้องหรือหายไป"
+    },
+    "errors.403.title": {
+      "kind": "metadata",
+      "value": "ไม่มีสิทธิ"
+    },
+    "errors.403.heading": {
+      "kind": "text",
+      "value": "ปฏิเสธการเข้าถึง"
+    },
+    "errors.403.body": {
+      "kind": "text",
+      "value": "คุณไม่มีสิทธิดูหน้านี้"
+    },
+    "errors.404.title": {
+      "kind": "metadata",
+      "value": "ไม่พบ"
+    },
+    "errors.404.heading": {
+      "kind": "text",
+      "value": "ไม่พบหน้านี้"
+    },
+    "errors.404.body": {
+      "kind": "text",
+      "value": "ไม่มีหน้าพอร์ทัลนั้น"
+    },
+    "errors.404.home": {
+      "kind": "text",
+      "value": "หน้าแรกพอร์ทัลผู้สร้าง"
+    },
+    "errors.429.title": {
+      "kind": "metadata",
+      "value": "โปรดช้าลงหน่อย"
+    },
+    "errors.429.eyebrow": {
+      "kind": "text",
+      "value": "ถึงขีดจำกัดคำขอแล้ว"
+    },
+    "errors.429.body": {
+      "kind": "text",
+      "value": "คุณส่งคำขอหลายครั้งในเวลาสั้นๆ รอสักครู่แล้วลองอีกครั้ง"
+    },
+    "errors.429.return": {
+      "kind": "text",
+      "value": "กลับไปที่ Teachers.games"
+    },
+    "errors.500.title": {
+      "kind": "metadata",
+      "value": "ข้อผิดพลาดของเซิร์ฟเวอร์"
+    },
+    "errors.500.heading": {
+      "kind": "text",
+      "value": "มีบางอย่างผิดพลาด"
+    },
+    "errors.500.body": {
+      "kind": "text",
+      "value": "โปรดลองอีกครั้ง ที่นี่จงใจไม่แสดงข้อมูลลับ"
+    },
+    "errors.methodNotAllowed": {
+      "kind": "text",
+      "value": "วิธีคำขอนั้นไม่ได้รับอนุญาต"
+    },
+    "errors.uploadTooLargeProfile": {
+      "kind": "text",
+      "value": "รูปโปรไฟล์ต้องไม่เกิน 2 MB และภาพปกต้องไม่เกิน 5 MB"
+    },
+    "errors.uploadTooLargeGame": {
+      "kind": "text",
+      "value": "ไฟล์ที่อัปโหลดใหญ่เกินไป แพ็กเกจเกมสูงสุด 50 MB ภาพขนาดย่อที่ใส่เพิ่มได้สูงสุด 2 MB"
+    },
+    "errors.requestTooLarge": {
+      "kind": "text",
+      "value": "คำขอนั้นใหญ่เกินไป"
+    },
+    "errors.unsupportedMedia": {
+      "kind": "text",
+      "value": "ไม่รองรับชนิดสื่อนั้น"
+    },
+    "errors.conflict": {
+      "kind": "text",
+      "value": "ทำคำขอนั้นให้เสร็จไม่ได้"
+    },
+    "errors.reportReason": {
+      "kind": "text",
+      "value": "เลือกเหตุผลการรายงานที่ถูกต้อง"
+    },
+    "errors.reportDetails": {
+      "kind": "text",
+      "value": "โปรดอธิบายข้อกังวลโดยย่อ"
+    },
+    "errors.tooManyReports": {
+      "kind": "text",
+      "value": "รายงานมากเกินไป ลองอีกครั้งในประมาณ {minutes} นาที"
+    },
+    "player.unavailable": {
+      "kind": "text",
+      "value": "ทรัพยากรตัวเล่นไม่พร้อมใช้งาน"
+    },
+    "player.worker.method": {
+      "kind": "text",
+      "value": "วิธีนี้ไม่ได้รับอนุญาต"
+    },
+    "player.worker.mount": {
+      "kind": "text",
+      "value": "การเมานต์ตัวเล่นตั้งค่าไม่ถูกต้อง"
+    },
+    "player.worker.activeBlocked": {
+      "kind": "text",
+      "value": "ชนิดไฟล์ที่กำลังใช้งานถูกบล็อก"
+    },
+    "router.notConfigured": {
+      "kind": "text",
+      "value": "ยังไม่ได้ตั้งค่าการจัดเส้นทางของเว็บไซต์"
+    },
+    "router.unknownSite": {
+      "kind": "text",
+      "value": "ไม่รู้จักเว็บไซต์"
+    },
+    "router.invalidPath": {
+      "kind": "text",
+      "value": "เส้นทางไม่ถูกต้อง"
+    },
+    "router.portalMoved": {
+      "kind": "text",
+      "value": "พอร์ทัลผู้สร้างย้ายแล้ว เปิด https://portal.classboardgames.com แล้วเข้าสู่ระบบก่อนลองอีกครั้ง"
+    },
+    "router.notFound": {
+      "kind": "text",
+      "value": "ไม่พบ"
+    },
+    "upload.placeholder.title": {
+      "kind": "metadata",
+      "value": "Teachers.games · พอร์ทัลผู้สร้าง"
+    },
+    "upload.placeholder.heading": {
+      "kind": "text",
+      "value": "พอร์ทัลผู้สร้าง"
+    },
+    "upload.placeholder.body1": {
+      "kind": "text",
+      "value": "พอร์ทัลผู้สร้างให้บริการโดยแอปพลิเคชัน Python ที่เมานต์ไว้ที่ /upload"
+    },
+    "upload.placeholder.body2": {
+      "kind": "text",
+      "value": "หากคุณอ่านหน้านี้ได้ กำลังแสดงหน้าตัวยึดแบบคงที่แทนแอป Flask ตั้งค่า cPanel Setup Python App สำหรับโฟลเดอร์พอร์ทัลแล้วเริ่มใหม่"
+    },
+    "upload.placeholder.return": {
+      "kind": "text",
+      "value": "กลับไปที่ classboardgames.com"
+    },
+    "js.copy.copied": {
+      "kind": "text",
+      "value": "คัดลอกแล้ว"
+    },
+    "js.copy.manual": {
+      "kind": "text",
+      "value": "เลือกแล้วคัดลอกเอง"
+    },
+    "js.screenshot.queued": {
+      "kind": "text",
+      "value": "ภาพหน้าจอของคุณอยู่ในคิว จะปรากฏเอง คุณออกจากหน้านี้ได้"
+    },
+    "js.screenshot.processing": {
+      "kind": "text",
+      "value": "Teachers.games กำลังถ่ายภาพหน้าจอให้ จะปรากฏที่นี่และบนการ์ดเกมของคุณ"
+    },
+    "js.screenshot.failed": {
+      "kind": "text",
+      "value": "Teachers.games จับภาพเกมนี้ไม่ได้ คุณลองใหม่หรืออัปโหลดภาพหน้าจอเองได้"
+    },
+    "js.screenshot.unavailable": {
+      "kind": "text",
+      "value": "ภาพหน้าจออัตโนมัติไม่พร้อมชั่วคราว เกมของคุณถูกบันทึกแล้ว คุณอัปโหลดภาพหรือกลับมาตรวจทีหลังได้"
+    },
+    "js.screenshot.paused": {
+      "kind": "text",
+      "value": "ภาพหน้าจออัตโนมัติหยุดชั่วคราวขณะผลงานนี้ถูกจำกัดหรือเก็บถาวร"
+    },
+    "js.screenshot.autoReady": {
+      "kind": "text",
+      "value": "ภาพหน้าจออัตโนมัติพร้อมแล้ว คุณเปลี่ยนเป็นภาพของตัวเองเมื่อใดก็ได้"
+    },
+    "js.screenshot.chosenSaved": {
+      "kind": "text",
+      "value": "บันทึกภาพหน้าจอที่คุณเลือกแล้ว Teachers.games จะเก็บไว้"
+    },
+    "js.screenshot.statusUnavailable": {
+      "kind": "text",
+      "value": "บันทึกเกมของคุณแล้ว สถานะภาพหน้าจอไม่พร้อมชั่วคราว"
+    },
+    "js.screenshot.tryAgain": {
+      "kind": "text",
+      "value": "โปรดลองอีกครั้งในอีกสักครู่ ภาพหน้าจอปัจจุบันไม่เปลี่ยน"
+    },
+    "js.cover.fileType": {
+      "kind": "text",
+      "value": "เลือกภาพ JPEG, PNG หรือ WebP ที่ไม่เกิน 5 MB"
+    },
+    "js.cover.defaultText": {
+      "kind": "text",
+      "value": "สวัสดี!\nยินดีต้อนรับสู่ห้องเรียนของฉัน"
+    },
+    "js.cover.fiveLines": {
+      "kind": "text",
+      "value": "ใช้คำแนะนำไม่เกินห้าบรรทัด"
+    },
+    "js.cover.boardReady": {
+      "kind": "text",
+      "value": "กระดานของคุณพร้อมแล้ว บันทึกโปรไฟล์เพื่อใช้บนหน้าของคุณ"
+    },
+    "js.thumb.fileType": {
+      "kind": "text",
+      "value": "เลือกไฟล์ PNG, JPEG, WebP หรือ GIF ที่ไม่เกิน 2 MB"
+    },
+    "js.thumb.selected": {
+      "kind": "text",
+      "value": "เลือกภาพหน้าจอแล้ว บันทึกผลงานเพื่อใช้บนการ์ด"
+    },
+    "js.folder.noSupport": {
+      "kind": "text",
+      "value": "เบราว์เซอร์นี้เลือกโฟลเดอร์ไม่ได้ ใช้เบราว์เซอร์ที่อัปเดตแล้ว หรือเลือกอัปโหลด ZIP หรือวางโค้ด"
+    },
+    "js.folder.noStructure": {
+      "kind": "text",
+      "value": "เบราว์เซอร์นี้ไม่ได้ส่งโครงสร้างโฟลเดอร์มา เลือกโฟลเดอร์อีกครั้งหรือใช้อัปโหลด ZIP"
+    },
+    "js.folder.fileTooBig": {
+      "kind": "text",
+      "value": "มีไฟล์หนึ่งเกินขีดจำกัด 25 MB ต่อไฟล์"
+    },
+    "js.folder.folderTooBig": {
+      "kind": "text",
+      "value": "โฟลเดอร์นี้เกิน 50 MB รวมชื่อไฟล์ เลือกโฟลเดอร์ที่เล็กลงหรือใช้ ZIP ที่พร้อมใช้ในเบราว์เซอร์"
+    },
+    "js.folder.ready": {
+      "kind": "text",
+      "value": "{name} · {files} ไฟล์ · {size_mb} MB พร้อมอัปโหลด"
+    },
+    "js.folder.uploading": {
+      "kind": "text",
+      "value": "กำลังอัปโหลดโฟลเดอร์ของคุณ โปรดเปิดหน้านี้ไว้จนกว่าเกมจะถูกบันทึก"
+    },
+    "js.age.both": {
+      "kind": "text",
+      "value": "เลือกทั้งอายุต่ำสุดและอายุสูงสุด"
+    },
+    "js.age.order": {
+      "kind": "text",
+      "value": "อายุสูงสุดต้องไม่ต่ำกว่าอายุต่ำสุด"
+    },
+    "js.theme.hex": {
+      "kind": "text",
+      "value": "ป้อนสี HEX หกหลัก เช่น #18324A"
+    },
+    "js.theme.contrastLow": {
+      "kind": "text",
+      "value": "⚠ ความต่างของข้อความต่ำ พื้นหลัง {bg}:1 · การ์ด {card}:1 ควรอย่างน้อย 4.5:1"
+    },
+    "js.theme.contrastGood": {
+      "kind": "text",
+      "value": "ความต่างของข้อความดูดี พื้นหลัง {bg}:1 · การ์ด {card}:1 ควรอย่างน้อย 4.5:1"
+    },
+    "js.theme.previewName": {
+      "kind": "text",
+      "value": "พื้นที่ผู้สร้างของคุณ"
+    },
+    "js.avatar.fileType": {
+      "kind": "text",
+      "value": "เลือกภาพ JPEG, PNG หรือ WebP ที่ไม่เกิน 2 MB"
+    },
+    "terminal.title": {
+      "kind": "metadata",
+      "value": "กำลังเปิดเทอร์มินัล · Teachers.games"
+    },
+    "terminal.eyebrow": {
+      "kind": "text",
+      "value": "พื้นที่ทำงานชั่วคราว"
+    },
+    "terminal.heading": {
+      "kind": "text",
+      "value": "กำลังเปิด {project}…"
+    },
+    "terminal.expiry": {
+      "kind": "text",
+      "value": "สิทธิเปิดที่มีลายเซ็นของคุณหมดอายุในไม่กี่นาที และยอมรับเพียงครั้งเดียว"
+    },
+    "terminal.continue": {
+      "kind": "text",
+      "value": "ไปที่เทอร์มินัลต่อ"
+    },
+    "terminal.hint": {
+      "kind": "text",
+      "value": "หากพื้นที่ทำงานไม่เปิดเอง ให้ใช้ปุ่มด้านบน"
+    },
+    "terminal.activeExists": {
+      "kind": "text",
+      "value": "บัญชีนี้มีพื้นที่ทำงานที่ใช้งานอยู่แล้ว"
+    },
+    "val.chooseFolderOption": {
+      "kind": "text",
+      "value": "เลือกอัปโหลดโฟลเดอร์ปกติโดยตรงเพื่อส่งโฟลเดอร์"
+    },
+    "val.chooseOnePayload": {
+      "kind": "text",
+      "value": "เลือก URL โค้ดที่วาง หรือแพ็กเกจ ZIP สำหรับรุ่นนี้"
+    },
+    "val.chooseHowOpen": {
+      "kind": "text",
+      "value": "เลือกว่าจะเปิดลิงก์สาธารณะอย่างไร"
+    },
+    "val.chooseExternalOption": {
+      "kind": "text",
+      "value": "เลือกตัวเลือกลิงก์สาธารณะเพื่อส่ง URL"
+    },
+    "val.notBothHtmlZip": {
+      "kind": "text",
+      "value": "เลือกอย่างใดอย่างหนึ่งระหว่าง HTML ไฟล์เดียวหรือแพ็กเกจ ZIP ห้ามทั้งคู่"
+    },
+    "val.htmlFileOrPaste": {
+      "kind": "text",
+      "value": "เลือกอย่างใดอย่างหนึ่งระหว่างไฟล์ .html หรือโค้ดที่วาง ห้ามทั้งคู่"
+    },
+    "val.oneUploadOption": {
+      "kind": "text",
+      "value": "เลือกวิธีอัปโหลดอย่างใดอย่างหนึ่ง: โฟลเดอร์ ZIP หรือโค้ดที่วาง"
+    },
+    "val.chooseZip": {
+      "kind": "text",
+      "value": "เลือกไฟล์ .zip ที่พร้อมใช้ในเบราว์เซอร์ซึ่งมี index.html"
+    },
+    "val.mustBeZip": {
+      "kind": "text",
+      "value": "เกมหลายไฟล์ต้องอัปโหลดเป็นไฟล์ .zip"
+    },
+    "val.chooseAnyIngest": {
+      "kind": "text",
+      "value": "เลือกโฟลเดอร์ ZIP โค้ดที่วาง หรือ URL ของลิงก์สาธารณะ"
+    },
+    "val.validLicence": {
+      "kind": "text",
+      "value": "เลือกสัญญาอนุญาตที่ใช้งานอยู่และถูกต้อง"
+    },
+    "val.categoriesFromList": {
+      "kind": "text",
+      "value": "เลือกหมวดหมู่จากรายการที่มี"
+    },
+    "val.titleMax120": {
+      "kind": "text",
+      "value": "ชื่อต้องไม่เกิน 120 ตัวอักษร"
+    },
+    "val.titleMin3": {
+      "kind": "text",
+      "value": "ตั้งชื่อเกมให้ชัดเจน (อย่างน้อย 3 ตัวอักษร)"
+    },
+    "val.confirmRights": {
+      "kind": "text",
+      "value": "ยืนยันว่าคุณมีสิทธิเผยแพร่เกมนี้"
+    },
+    "val.creationType": {
+      "kind": "text",
+      "value": "เลือกประเภทผลงานที่รองรับ"
+    },
+    "val.learningObjectiveLen": {
+      "kind": "text",
+      "value": "จุดประสงค์การเรียนรู้ต้องไม่เกิน 600 ตัวอักษร"
+    },
+    "val.ageRange": {
+      "kind": "text",
+      "value": "เลือกทั้งสองอายุตั้งแต่ 0 ถึง 150 อายุสูงสุดต้องไม่ต่ำกว่าอายุต่ำสุด"
+    },
+    "val.publicHttpsUrl": {
+      "kind": "text",
+      "value": "ป้อน URL ผลงานสาธารณะแบบ HTTPS (ไม่เกิน 2,048 ตัวอักษร)"
+    },
+    "val.externalPublicHttps": {
+      "kind": "text",
+      "value": "ใช้ลิงก์ HTTPS สาธารณะภายนอก โดยไม่มีหน้าเข้าสู่ระบบ ไม่มีที่อยู่ในเครื่อง และไม่มีพอร์ตกำหนดเอง"
+    },
+    "val.packageMax50": {
+      "kind": "text",
+      "value": "ขนาดแพ็กเกจเกมสูงสุด 50 MB"
+    },
+    "val.pasteHtml": {
+      "kind": "text",
+      "value": "วางเอกสาร HTML ที่สมบูรณ์"
+    },
+    "val.htmlUnicode": {
+      "kind": "text",
+      "value": "HTML มี Unicode ที่ไม่ถูกต้อง จึงเผยแพร่ไม่ได้"
+    },
+    "val.htmlNull": {
+      "kind": "text",
+      "value": "HTML มีไบต์ null จึงเผยแพร่ไม่ได้"
+    },
+    "val.htmlComplete": {
+      "kind": "text",
+      "value": "อัปโหลดเอกสาร HTML ที่สมบูรณ์ซึ่งมี <!DOCTYPE html> หรือองค์ประกอบ <html>"
+    },
+    "val.htmlSecret": {
+      "kind": "text",
+      "value": "HTML ดูเหมือนมีกุญแจส่วนตัวหรือข้อมูลเข้า API นำข้อมูลลับออกก่อนเผยแพร่"
+    },
+    "val.warn.noScripts": {
+      "kind": "text",
+      "value": "ไม่พบสคริปต์ ใช้ได้ถ้าเกมเป็น HTML/CSS ล้วน"
+    },
+    "val.warn.popups": {
+      "kind": "text",
+      "value": "ตัวเล่นห้องเรียนบล็อกหน้าต่างป๊อปอัป"
+    },
+    "val.warn.navigation": {
+      "kind": "text",
+      "value": "ตัวเล่นห้องเรียนบล็อกการนำทางออกนอกเฟรมเกม"
+    },
+    "val.warn.network": {
+      "kind": "text",
+      "value": "ตัวเล่นห้องเรียนบล็อกคำขอเครือข่าย เว้นแต่เป็นการโหลดสคริปต์ สไตล์ชีต ภาพ ฟอนต์ หรือสื่อตามปกติ"
+    },
+    "val.warn.httpsDeps": {
+      "kind": "text",
+      "value": "พบส่วนพึ่งพาแบบ HTTPS จากระยะไกล การเล่นที่เผยแพร่แล้วรองรับ แต่ความพร้อมใช้งานและแนวปฏิบัติด้านความเป็นส่วนตัวยังอยู่กับผู้ให้บริการภายนอก ตัวอย่างฉบับร่างจะบล็อกส่วนพึ่งพาเหล่านี้เพื่อปกป้องความสามารถของตัวอย่าง"
+    },
+    "val.httpsOnly": {
+      "kind": "text",
+      "value": "ส่วนพึ่งพาระยะไกลต้องใช้ URL แบบ HTTPS ที่ระบุชัด ไม่อนุญาต HTTP และ URL แบบไม่ระบุโปรโตคอล"
+    },
+    "val.relativePaths": {
+      "kind": "text",
+      "value": "ไฟล์ในแพ็กเกจเกมต้องใช้เส้นทางสัมพัทธ์ ให้บิลด์เกมใหม่ด้วยเส้นทางฐานแบบสัมพัทธ์"
+    },
+    "val.noRemoteApi": {
+      "kind": "text",
+      "value": "ตัวเล่นห้องเรียนไม่รองรับ API ระยะไกลและคำขอข้อมูลสด ใส่ข้อมูลที่จำเป็นไว้ในแพ็กเกจเกม"
+    },
+    "val.noRefresh": {
+      "kind": "text",
+      "value": "ไม่อนุญาตการเปลี่ยนทางหน้าอัตโนมัติ"
+    },
+    "val.noJavascriptUrl": {
+      "kind": "text",
+      "value": "ไม่อนุญาต URL แบบ javascript:"
+    },
+    "val.noDataHtml": {
+      "kind": "text",
+      "value": "ไม่อนุญาต URL แบบ data:text/html"
+    },
+    "val.noDataExec": {
+      "kind": "text",
+      "value": "ไม่อนุญาต URL แบบ data: ที่สั่งทำงานได้"
+    },
+    "val.formScheme": {
+      "kind": "text",
+      "value": "URL ของการกระทำฟอร์มต้องเป็นแบบสัมพัทธ์หรือ HTTPS ไม่อนุญาตโปรโตคอลแบบอื่น"
+    },
+    "val.noIframe": {
+      "kind": "text",
+      "value": "ไม่อนุญาตองค์ประกอบ <iframe> ที่ฝังไว้"
+    },
+    "val.noObject": {
+      "kind": "text",
+      "value": "ไม่อนุญาตองค์ประกอบ <object> ที่ฝังไว้"
+    },
+    "val.noEmbed": {
+      "kind": "text",
+      "value": "ไม่อนุญาตองค์ประกอบ <embed> ที่ฝังไว้"
+    },
+    "val.noBase": {
+      "kind": "text",
+      "value": "ไม่อนุญาตแท็ก <base>"
+    },
+    "val.htmlParse": {
+      "kind": "text",
+      "value": "แยกวิเคราะห์ HTML อย่างปลอดภัยไม่ได้"
+    },
+    "val.zip.unsafePath": {
+      "kind": "text",
+      "value": "เส้นทางไม่ปลอดภัยหรือต้องห้าม: {filename}"
+    },
+    "val.zip.duplicate": {
+      "kind": "text",
+      "value": "ไม่อนุญาตเส้นทางซ้ำในไฟล์บีบอัด: {path}"
+    },
+    "val.zip.collision": {
+      "kind": "text",
+      "value": "ไม่อนุญาตเส้นทางไฟล์และโฟลเดอร์ที่ชนกัน: {path}"
+    },
+    "val.zip.encrypted": {
+      "kind": "text",
+      "value": "ไม่รองรับรายการที่เข้ารหัสในไฟล์บีบอัด: {filename}"
+    },
+    "val.zip.compression": {
+      "kind": "text",
+      "value": "ไม่รองรับวิธีบีบอัด ZIP: {filename}"
+    },
+    "val.zip.zip64": {
+      "kind": "text",
+      "value": "ไม่รองรับไฟล์บีบอัด ZIP64 สำหรับเกมที่พร้อมใช้ในเบราว์เซอร์"
+    },
+    "val.zip.needIndex": {
+      "kind": "text",
+      "value": "ใส่หน้าเริ่มต้น index.html ที่รากของ ZIP หรือในโฟลเดอร์ชั้นบนสุดหนึ่งโฟลเดอร์"
+    },
+    "val.zip.integrity": {
+      "kind": "text",
+      "value": "ตรวจความสมบูรณ์ของ ZIP ไม่ผ่าน ให้อัปโหลดไฟล์บีบอัดที่สร้างใหม่"
+    },
+    "val.zip.tooLargeUncompressed": {
+      "kind": "text",
+      "value": "ไฟล์บีบอัดเมื่อคลายแล้วใหญ่เกินไป (อาจเป็น zip bomb)"
+    },
+    "val.zip.suspiciousRatio": {
+      "kind": "text",
+      "value": "อัตราการบีบอัดน่าสงสัย (อาจเป็น zip bomb)"
+    },
+    "val.zip.fileType": {
+      "kind": "text",
+      "value": "ชนิดไฟล์นี้ใช้ใน ZIP ที่พร้อมใช้ในเบราว์เซอร์ไม่ได้: {path}"
+    },
+    "val.zip.nested": {
+      "kind": "text",
+      "value": "{path}: ไม่อนุญาตไฟล์บีบอัดที่ซ้อนกัน"
+    },
+    "val.zip.executable": {
+      "kind": "text",
+      "value": "{path}: ไม่อนุญาตไฟล์โปรแกรม"
+    },
+    "val.zip.secretInFile": {
+      "kind": "text",
+      "value": "{path}: ไฟล์ดูเหมือนมีกุญแจส่วนตัวหรือข้อมูลเข้า API"
+    },
+    "val.thumb.empty": {
+      "kind": "text",
+      "value": "ไฟล์ภาพว่างเปล่า"
+    },
+    "val.thumb.tooLarge": {
+      "kind": "text",
+      "value": "ภาพใหญ่เกินไป (สูงสุด {max_mb} MB)"
+    },
+    "val.thumb.type": {
+      "kind": "text",
+      "value": "ภาพขนาดย่อต้องเป็นภาพ PNG, JPEG, WebP หรือ GIF"
+    },
+    "val.folder.empty": {
+      "kind": "text",
+      "value": "เลือกโฟลเดอร์ที่มีเกมและไฟล์ของเกม"
+    },
+    "val.folder.tooManyFiles": {
+      "kind": "text",
+      "value": "เลือกโฟลเดอร์ที่มีไฟล์ไม่เกิน {max_files} ไฟล์"
+    },
+    "val.folder.listTooLarge": {
+      "kind": "text",
+      "value": "รายชื่อไฟล์ของโฟลเดอร์ใหญ่เกินไป"
+    },
+    "val.folder.listUnreadable": {
+      "kind": "text",
+      "value": "เลือกโฟลเดอร์อีกครั้ง อ่านรายชื่อไฟล์ไม่ได้"
+    },
+    "val.folder.listIncomplete": {
+      "kind": "text",
+      "value": "เลือกโฟลเดอร์อีกครั้ง รายชื่อไฟล์ไม่ครบ"
+    },
+    "val.folder.unsafePath": {
+      "kind": "text",
+      "value": "โฟลเดอร์มีเส้นทางไฟล์ที่ไม่ปลอดภัยหรือไม่ตรงกัน เลือกโฟลเดอร์เกมที่ส่งออกมา"
+    },
+    "val.folder.file25": {
+      "kind": "text",
+      "value": "มีไฟล์ในโฟลเดอร์นี้เกินขีดจำกัด 25 MB ต่อไฟล์"
+    },
+    "val.folder.smaller50": {
+      "kind": "text",
+      "value": "เลือกโฟลเดอร์เกมที่เล็กกว่า 50 MB หรือใช้ ZIP ที่พร้อมใช้ในเบราว์เซอร์"
+    },
+    "val.folder.names50": {
+      "kind": "text",
+      "value": "โฟลเดอร์นี้เกิน 50 MB รวมชื่อไฟล์ ใช้โฟลเดอร์ที่เล็กลงหรือ ZIP ที่พร้อมใช้ในเบราว์เซอร์"
+    },
+    "val.avatar.cover5": {
+      "kind": "text",
+      "value": "ภาพปกต้องไม่เกิน 5 MB"
+    },
+    "val.avatar.pic2": {
+      "kind": "text",
+      "value": "รูปโปรไฟล์ต้องไม่เกิน 2 MB"
+    },
+    "val.avatar.chooseImage": {
+      "kind": "text",
+      "value": "เลือกภาพ JPEG, PNG หรือ WebP"
+    },
+    "val.avatar.typeMismatch": {
+      "kind": "text",
+      "value": "ชนิดไฟล์ไม่ตรงกับเนื้อไฟล์ ใช้ภาพ JPEG, PNG หรือ WebP"
+    },
+    "val.avatar.pixels": {
+      "kind": "text",
+      "value": "เลือกภาพไม่เกิน 12 เมกะพิกเซล และไม่เกิน 8,192 พิกเซลต่อด้าน"
+    },
+    "val.avatar.still": {
+      "kind": "text",
+      "value": "เลือกภาพนิ่ง ไม่รองรับรูปโปรไฟล์แบบเคลื่อนไหว"
+    },
+    "val.avatar.unreadable": {
+      "kind": "text",
+      "value": "อ่านภาพนี้ไม่ได้ ส่งออกเป็น JPEG, PNG หรือ WebP แล้วลองอีกครั้ง"
+    },
+    "val.avatar.nameBioLen": {
+      "kind": "text",
+      "value": "ใช้ชื่อไม่เกิน 80 ตัวอักษร และประวัติไม่เกิน 800 ตัวอักษร"
+    },
+    "val.avatar.pictureOption": {
+      "kind": "text",
+      "value": "เลือกตัวเลือกรูปโปรไฟล์"
+    },
+    "val.avatar.chooseCharacter": {
+      "kind": "text",
+      "value": "เลือกอวตาร Teachers.games หนึ่งแบบ"
+    },
+    "val.avatar.coverOption": {
+      "kind": "text",
+      "value": "เลือกตัวเลือกภาพปก"
+    },
+    "val.avatar.boardLen": {
+      "kind": "text",
+      "value": "คำแนะนำบนกระดานต้องไม่เกิน 240 ตัวอักษรและห้าบรรทัด"
+    },
+    "val.avatar.plainText": {
+      "kind": "text",
+      "value": "ใช้ข้อความธรรมดาสำหรับคำแนะนำบนกระดาน"
+    },
+    "val.avatar.chooseCoverPhoto": {
+      "kind": "text",
+      "value": "เลือกภาพปกที่จะอัปโหลด"
+    },
+    "val.avatar.chooseUpload": {
+      "kind": "text",
+      "value": "เลือกภาพที่จะอัปโหลด"
+    },
+    "val.avatar.signInAgain": {
+      "kind": "text",
+      "value": "เข้าสู่ระบบอีกครั้งเพื่ออัปเดตโปรไฟล์"
+    },
+    "val.avatar.needPhotoOrBoard": {
+      "kind": "text",
+      "value": "อัปโหลดภาพกระดานห้องเรียนก่อน หรือใช้กระดานเขียว"
+    },
+    "val.profile.tooMany": {
+      "kind": "text",
+      "value": "อัปเดตโปรไฟล์มากเกินไป โปรดลองอีกครั้งในอีกไม่กี่นาที"
+    },
+    "val.profile.pictureSave": {
+      "kind": "text",
+      "value": "บันทึกรูปไม่ได้ โปรดลองอีกครั้ง"
+    },
+    "val.theme.hexField": {
+      "kind": "text",
+      "value": "ใช้สี HEX หกหลักสำหรับ {field} เช่น #18324A"
+    },
+    "common.language.apply": {
+      "kind": "text",
+      "value": "เปลี่ยนภาษา"
+    },
+    "common.language.unsavedChanges": {
+      "kind": "text",
+      "value": "การเปลี่ยนภาษาจะออกจากหน้านี้ บันทึกการเปลี่ยนแปลงหรือไฟล์ที่เลือกไว้ก่อน ดำเนินการต่อหรือไม่"
+    },
+    "common.language.ready": {
+      "kind": "text",
+      "value": "อัปเดตภาษาแล้ว"
+    },
+    "js.code.size": {
+      "kind": "text",
+      "value": "{size} KB"
+    },
+    "js.code.overLimit": {
+      "kind": "text",
+      "value": "{size} KB — เกินขีดจำกัดแพ็กเกจเกม 50 MB"
+    },
+    "source.metaTitle": {
+      "kind": "text",
+      "value": "ซอร์ส · {title}"
+    },
+    "play.metaTitle": {
+      "kind": "text",
+      "value": "เล่น · {title}"
+    },
+    "edit.metaTitle": {
+      "kind": "text",
+      "value": "แก้ไข · {title}"
+    },
+    "admin.reports.resolvedBy": {
+      "kind": "text",
+      "value": "โดย @{username}"
+    },
+    "creator.htmlDocumentHint": {
+      "kind": "text",
+      "value": "— เอกสารทั้งไฟล์ ตั้งแต่ <!DOCTYPE html> ถึง </html>"
+    },
+    "edit.ownership": {
+      "kind": "text",
+      "value": "ฉันยืนยันว่ามีสิทธิเผยแพร่เกมนี้และไฟล์ประกอบ และไม่มีข้อมูลส่วนตัวของนักเรียนหรือกุญแจลับ"
+    },
+    "edit.htmlHint": {
+      "kind": "text",
+      "value": "เกมที่เผยแพร่รองรับสคริปต์และสไตล์แบบ HTTPS API ระยะไกลถูกบล็อก ห้ามการติดตาม การเข้าสู่ระบบ การเก็บข้อมูลส่วนบุคคล และกุญแจลับ การตรวจสอบพิสูจน์ไม่ได้ว่าโค้ดของบุคคลที่สามไม่ติดตาม และผู้ให้บริการภายนอกได้รับคำขอทรัพยากรของตนเอง สูงสุด {max_size}"
+    },
+    "profile.theme.popularAria": {
+      "kind": "text",
+      "value": "สียอดนิยมสำหรับ {label}"
+    },
+    "profile.theme.setAria": {
+      "kind": "text",
+      "value": "ตั้ง {label} เป็น {colour}"
+    },
+    "profile.theme.pickerAria": {
+      "kind": "text",
+      "value": "ตัวเลือกสีของ {label}"
+    },
+    "profile.theme.hexAria": {
+      "kind": "text",
+      "value": "ค่า HEX ของ {label}"
+    },
+    "status.active": {
+      "kind": "text",
+      "value": "ใช้งานอยู่"
+    },
+    "status.pending": {
+      "kind": "text",
+      "value": "รอดำเนินการ"
+    },
+    "status.suspended": {
+      "kind": "text",
+      "value": "ถูกระงับ"
+    },
+    "role.teacher": {
+      "kind": "text",
+      "value": "ครู"
+    },
+    "role.admin": {
+      "kind": "text",
+      "value": "ผู้ดูแล"
+    },
+    "role.moderator": {
+      "kind": "text",
+      "value": "ผู้ดูแลเนื้อหา"
+    },
+    "creationType.creation": {
+      "kind": "text",
+      "value": "ผลงาน"
+    },
+    "game.remixCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} รีมิกซ์",
+        "other": "{count} รีมิกซ์"
+      }
+    },
+    "play.exitFullscreen": {
+      "kind": "text",
+      "value": "⛶ ออกจากเต็มจอ"
+    },
+    "val.folder.needIndex": {
+      "kind": "text",
+      "value": "ใส่หน้าเริ่มต้น index.html ที่รากของโฟลเดอร์เกมหรือในโฟลเดอร์ชั้นบนสุดหนึ่งโฟลเดอร์"
+    },
+    "admin.nav.ratings": {
+      "kind": "text",
+      "value": "คะแนน"
+    },
+    "admin.ratings.heading": {
+      "kind": "text",
+      "value": "คะแนนจากครู"
+    },
+    "admin.ratings.lede": {
+      "kind": "text",
+      "value": "ตรวจความคิดเห็นก่อนที่ครูคนอื่นจะเห็น"
+    },
+    "admin.ratings.pending": {
+      "kind": "text",
+      "value": "ความคิดเห็นที่รอการตรวจ"
+    },
+    "admin.ratings.visible": {
+      "kind": "text",
+      "value": "ความคิดเห็นล่าสุด"
+    },
+    "admin.ratings.hidden": {
+      "kind": "text",
+      "value": "คะแนนที่ถูกซ่อน"
+    },
+    "admin.ratings.approve": {
+      "kind": "text",
+      "value": "อนุมัติ"
+    },
+    "admin.ratings.hideComment": {
+      "kind": "text",
+      "value": "ซ่อนความคิดเห็น"
+    },
+    "admin.ratings.hideRating": {
+      "kind": "text",
+      "value": "ซ่อนคะแนน"
+    },
+    "admin.ratings.restore": {
+      "kind": "text",
+      "value": "คืนค่า"
+    },
+    "admin.ratings.empty": {
+      "kind": "text",
+      "value": "ไม่มีรายการที่รออยู่"
+    },
+    "admin.ratings.updated": {
+      "kind": "text",
+      "value": "อัปเดตคะแนนแล้ว"
+    },
+    "admin.ratings.teacher": {
+      "kind": "text",
+      "value": "ครู"
+    },
+    "admin.nav.feedback": {
+      "kind": "text",
+      "value": "ความคิดเห็นและคำชมเชย"
+    },
+    "admin.feedback.heading": {
+      "kind": "text",
+      "value": "ความคิดเห็นและคำชมเชย"
+    },
+    "admin.feedback.lede": {
+      "kind": "text",
+      "value": "ตรวจความคิดเห็นใหม่ก่อนแสดง ความคิดเห็นที่ถูกรายงานจะกลับมาที่นี่ ซ่อนคำชมเชยของผู้เข้าชมหากเกมถูกโจมตี"
+    },
+    "admin.feedback.pending": {
+      "kind": "text",
+      "value": "รอการตรวจ"
+    },
+    "admin.feedback.visible": {
+      "kind": "text",
+      "value": "แสดงในหน้าเกมแล้ว"
+    },
+    "admin.feedback.hidden": {
+      "kind": "text",
+      "value": "ซ่อนแล้ว"
+    },
+    "admin.feedback.empty": {
+      "kind": "text",
+      "value": "ไม่มีรายการ"
+    },
+    "admin.feedback.comment": {
+      "kind": "text",
+      "value": "ความคิดเห็น"
+    },
+    "admin.feedback.teacher": {
+      "kind": "text",
+      "value": "ครู"
+    },
+    "admin.feedback.reports": {
+      "kind": "text",
+      "value": "รายงาน: {count}"
+    },
+    "admin.feedback.reasonNew": {
+      "kind": "text",
+      "value": "ความคิดเห็นใหม่"
+    },
+    "admin.feedback.reasonReported": {
+      "kind": "text",
+      "value": "ถูกรายงาน"
+    },
+    "admin.feedback.approve": {
+      "kind": "text",
+      "value": "อนุมัติ"
+    },
+    "admin.feedback.hide": {
+      "kind": "text",
+      "value": "ซ่อน"
+    },
+    "admin.feedback.delete": {
+      "kind": "text",
+      "value": "ลบ"
+    },
+    "admin.feedback.updated": {
+      "kind": "text",
+      "value": "อัปเดตแล้ว"
+    },
+    "admin.feedback.starsHeading": {
+      "kind": "text",
+      "value": "คำชมเชย"
+    },
+    "admin.feedback.starsLede": {
+      "kind": "text",
+      "value": "คำชมเชยของแต่ละเกม คำชมเชยจากผู้เข้าชมมาจากเบราว์เซอร์ที่ไม่มีบัญชี คำชมเชยที่ซ่อนจะไม่นับรวม"
+    },
+    "admin.feedback.votes": {
+      "kind": "text",
+      "value": "จำนวนคำชมเชย"
+    },
+    "admin.feedback.visitorVotes": {
+      "kind": "text",
+      "value": "คำชมเชยจากผู้เข้าชม"
+    },
+    "admin.feedback.hiddenVotes": {
+      "kind": "text",
+      "value": "คำชมเชยที่ซ่อน"
+    },
+    "admin.feedback.since": {
+      "kind": "text",
+      "value": "ตั้งแต่วันที่ (ไม่บังคับ)"
+    },
+    "admin.feedback.hideVisitors": {
+      "kind": "text",
+      "value": "ซ่อนคำชมเชยของผู้เข้าชม"
+    },
+    "admin.feedback.restoreVotes": {
+      "kind": "text",
+      "value": "กู้คืนคำชมเชยที่ซ่อน"
+    },
+    "admin.feedback.noVotes": {
+      "kind": "text",
+      "value": "ยังไม่มีคำชมเชย"
+    },
+    "admin.col.carousel": {
+      "kind": "text",
+      "value": "ม้าหมุนเกม"
+    },
+    "admin.inCarousel": {
+      "kind": "text",
+      "value": "อยู่ในม้าหมุน"
+    },
+    "admin.notInCarousel": {
+      "kind": "text",
+      "value": "ไม่อยู่ในม้าหมุน"
+    },
+    "admin.carouselOnlyGames": {
+      "kind": "text",
+      "value": "ใส่ในม้าหมุนได้เฉพาะเกมที่เล่นบน Teachers.games โดยตรงเท่านั้น"
+    },
+    "game.signInToDownload": {
+      "kind": "text",
+      "value": "เข้าสู่ระบบเพื่อดาวน์โหลด"
+    },
+    "play.signInTitle": {
+      "kind": "text",
+      "value": "เข้าสู่ระบบเพื่อเล่น"
+    },
+    "play.signInBody": {
+      "kind": "text",
+      "value": "ครูที่มีบัญชี Teachers.games เล่นเกมนี้ได้ฟรี"
+    },
+    "edit.carouselHostedOnly": {
+      "kind": "text",
+      "value": "เกมนี้อยู่ในม้าหมุนเกม ซึ่งใส่ได้เฉพาะเกมที่เล่นบน Teachers.games โดยตรง โปรดให้ผู้ดูแลระบบนำเกมออกจากม้าหมุนก่อน"
+    },
+    "creator.field.moments": {
+      "kind": "text",
+      "value": "ช่วงของบทเรียน"
+    },
+    "creator.moments.hint": {
+      "kind": "text",
+      "value": "เลือกช่วงของบทเรียนที่เกมของคุณเหมาะ ครูจะพบเกมได้ใน “เริ่มเร็ว” บนหน้าแรก"
+    },
+    "creator.moment.warmup": {
+      "kind": "text",
+      "value": "วอร์มอัพ"
+    },
+    "creator.moment.team": {
+      "kind": "text",
+      "value": "เกมแบบทีม"
+    },
+    "creator.moment.moving": {
+      "kind": "text",
+      "value": "ขยับร่างกาย"
+    },
+    "creator.moment.review": {
+      "kind": "text",
+      "value": "ทบทวน"
+    }
+  }
+}

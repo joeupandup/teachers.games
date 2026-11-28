@@ -1,0 +1,10 @@
+# Place names a lesson may use (never pupils' names): continents, countries, Taiwan's cities and counties, big cities.
+africa antarctica asia australia europe oceania america americas arctic atlantic pacific indian
+taiwan japan korea china thailand vietnam malaysia singapore indonesia philippines india canada mexico brazil
+argentina france germany italy spain portugal england britain scotland wales ireland russia egypt kenya
+nigeria turkey greece sweden norway finland denmark holland netherlands switzerland austria poland
+taipei taichung tainan kaohsiung keelung hsinchu taoyuan miaoli changhua nantou yunlin chiayi pingtung
+yilan hualien taitung penghu kinmen matsu tamsui jiufen kenting sunmoon alishan yangmingshan
+tokyo osaka kyoto seoul busan beijing shanghai shenzhen guangzhou hongkong macau bangkok hanoi manila
+london paris rome berlin madrid moscow cairo sydney melbourne toronto vancouver newyork york chicago boston
+washington california texas florida hawaii alaska

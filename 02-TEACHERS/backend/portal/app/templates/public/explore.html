@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "_macros.html" import catalog_card, pagination %}
+{% block title %}{{ t('catalog.title') }}{% endblock %}
+{% block content %}
+<div class="catalog-page">
+  <header class="section-head catalog-heading"><div>
+    <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>{{ t('catalog.shelfCount', count=total) }}</div>
+    <h1>{{ t('catalog.title') }}</h1>
+    <p class="lede">{{ t('catalog.lede') }}</p>
+  </div></header>
+
+  <form class="catalogue-search panel" method="get" action="{{ url_for('public.explore') }}" role="search">
+    {% if filters.sort == 'discover' %}<input type="hidden" name="seed" value="{{ filters.seed }}">{% endif %}
+    <div class="catalog-toolbar">
+      <div class="catalog-search-row"><label for="q">{{ t('common.actions.search') }}</label><input id="q" type="search" name="q" value="{{ q }}" maxlength="200" placeholder="{{ t('catalog.search.placeholder') }}"><button class="btn btn-primary" type="submit">{{ t('common.actions.search') }}</button></div>
+      <div class="catalog-sort-row"><label for="sort">{{ t('catalog.filter.sortBy') }}</label><select id="sort" name="sort">
+        <option value="discover" {% if filters.sort=='discover' %}selected{% endif %}>{{ t('catalog.sort.discover') }}</option>
+        {% for sort in ['newest','updated','popular','remixed','title'] %}<option value="{{ sort }}" {% if filters.sort==sort %}selected{% endif %}>{{ t('catalog.sort.' ~ sort) }}</option>{% endfor %}
+      </select>{% if shuffle_seed %}<a class="btn btn-secondary catalog-shuffle" href="{{ url_for('public.explore', **dict(filters, seed=shuffle_seed)) }}" aria-label="{{ t('catalog.discover.shuffleAria') }}">{{ t('catalog.discover.shuffle') }}</a>{% endif %}</div>
+    </div>
+    <div class="catalog-filter-row">
+      <details class="catalog-filter-disclosure" id="catalog-filters"><summary aria-label="{{ t('catalog.filter.activeAria', count=active_count) }}">{{ t('catalog.filter.short') }}{% if active_count %} · {{ active_count }}{% endif %}</summary>
+        <div class="catalogue-filters">
+          <label>{{ t('catalog.filter.creationType') }}<select name="type"><option value="">{{ t('catalog.filter.allCreationTypes') }}</option>{% for key, label in creation_types.items() %}<option value="{{ key }}" {% if filters.type == key %}selected{% endif %}>{{ system_text(label) }}</option>{% endfor %}</select></label>
+          <label>{{ t('catalog.filter.category') }}<select name="category"><option value="">{{ t('catalog.filter.allCategories') }}</option>{% for c in categories %}<option value="{{ c.slug }}" {% if filters.category == c.slug %}selected{% endif %}>{{ category_text(c) }}</option>{% endfor %}</select></label>
+          <label>{{ t('catalog.filter.ageLevel') }}<select name="age"><option value="">{{ t('catalog.filter.allAgeLevels') }}</option>{% if filters.age and filters.age not in ages %}<option selected value="{{ filters.age }}">{{ filters.age }}</option>{% endif %}{% for age in ages %}<option value="{{ age }}" {% if filters.age == age %}selected{% endif %}>{{ age }}</option>{% endfor %}</select></label>
+          <label>{{ t('catalog.filter.classroomMode') }}<select name="mode"><option value="">{{ t('catalog.filter.allClassroomModes') }}</option>{% if filters.mode and filters.mode not in classroom_modes %}<option selected value="{{ filters.mode }}">{{ filters.mode }}</option>{% endif %}{% for mode in classroom_modes %}<option value="{{ mode }}" {% if filters.mode == mode %}selected{% endif %}>{{ system_text(mode) }}</option>{% endfor %}</select></label>
+          <label>{{ t('catalog.filter.subject') }}<input name="subject" value="{{ filters.subject }}" maxlength="180" placeholder="{{ t('catalog.filter.subjectPlaceholder') }}"></label>
+          <label>{{ t('catalog.filter.creator') }}<input name="creator" value="{{ filters.creator }}" maxlength="30" placeholder="{{ t('catalog.filter.creatorPlaceholder') }}"></label>
+          <div class="catalog-filter-actions"><button class="btn btn-secondary" type="submit">{{ t('catalog.filter.apply') }}</button><a href="{{ url_for('public.explore') }}">{{ t('catalog.filter.clear') }}</a></div>
+        </div>
+      </details>
+      {% for chip in active_chips %}<a class="catalog-active-chip" href="{{ url_for('public.explore', **chip.args) }}" aria-label="{{ chip.aria }}">{{ chip.label }} · {{ t('catalog.filter.clearShort') }}</a>{% endfor %}
+    </div>
+  </form>
+
+  {% if games %}
+  <div class="catalog-content">
+    <div class="catalog-after-first">
+      {% if filters.sort == 'discover' %}<p class="catalog-mix-note">{{ t('catalog.discover.note') }}</p>{% endif %}
+      <p class="catalog-result-count" role="status">{{ t('catalog.results.showing', first=first, last=last, count=total) }} · <a href="{{ url_for('public.explore', sort='newest') }}">{{ t('catalog.results.seeNewest') }}</a></p>
+      <nav class="catalog-categories" aria-label="{{ t('catalog.categoriesAria') }}">{% for c in categories %}<a href="{{ url_for('public.explore', **dict(filters, category=c.slug)) }}" {% if filters.category==c.slug %}aria-current="true"{% endif %}>{{ category_text(c) }}</a>{% endfor %}</nav>
+    </div>
+    <div class="catalog-grid">{% for game in games %}{{ catalog_card(game) }}{% endfor %}</div>
+  </div>
+  {{ pagination(page, pages, 'public.explore', filters) }}
+  {% else %}
+  <div class="empty-state"><img src="{{ url_for('static', filename='revival/assets/teachers-games-book.svg') }}" alt=""><h3>{{ t('catalog.empty.title') }}</h3><p class="muted">{{ t('catalog.empty.body') }}</p><a class="btn btn-secondary" href="{{ url_for('public.explore') }}">{{ t('catalog.empty.showAll') }}</a>{% if current_user or not signup_closed %}<a class="btn btn-primary" href="{{ url_for('dashboard.games_new') if current_user else url_for('auth.register') }}">{{ t('common.actions.addCreation') }}</a>{% endif %}</div>
+  {% endif %}
+</div>
+{% endblock %}

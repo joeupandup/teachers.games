@@ -1,0 +1,4478 @@
+{
+  "schema_version": 1,
+  "locale": "ru",
+  "html_lang": "ru",
+  "messages": {
+    "common.language.label": {
+      "kind": "accessibility",
+      "value": "Язык"
+    },
+    "common.language.option.en": {
+      "kind": "text",
+      "value": "English"
+    },
+    "common.language.option.zhTW": {
+      "kind": "text",
+      "value": "繁體中文（台灣）"
+    },
+    "common.language.option.es": {
+      "kind": "text",
+      "value": "Español"
+    },
+    "common.language.option.ru": {
+      "kind": "text",
+      "value": "Русский"
+    },
+    "brand.name.classboardGames": {
+      "kind": "text",
+      "value": "Teachers.games"
+    },
+    "brand.name.classroomBoardGames": {
+      "kind": "text",
+      "value": "Teachers.games"
+    },
+    "brand.tag.creatorPortal": {
+      "kind": "text",
+      "value": "Портал авторов"
+    },
+    "brand.slogan": {
+      "kind": "slogan",
+      "value": "Геймифицируйте класс с помощью ИИ",
+      "emphasis": "с помощью ИИ"
+    },
+    "common.skipToContent": {
+      "kind": "accessibility",
+      "value": "Перейти к содержимому"
+    },
+    "common.nav.primary": {
+      "kind": "accessibility",
+      "value": "Основная навигация"
+    },
+    "common.nav.mobilePrimary": {
+      "kind": "accessibility",
+      "value": "Основная навигация на телефоне"
+    },
+    "common.nav.openMenu": {
+      "kind": "accessibility",
+      "value": "Открыть меню"
+    },
+    "common.nav.menu": {
+      "kind": "text",
+      "value": "Меню"
+    },
+    "common.nav.allGames": {
+      "kind": "text",
+      "value": "Все игры"
+    },
+    "common.nav.howItWorks": {
+      "kind": "text",
+      "value": "Как это работает"
+    },
+    "common.nav.publishGuide": {
+      "kind": "text",
+      "value": "Руководство по публикации"
+    },
+    "common.nav.dashboard": {
+      "kind": "text",
+      "value": "Панель управления"
+    },
+    "common.nav.admin": {
+      "kind": "text",
+      "value": "Админ"
+    },
+    "common.nav.whyItWorks": {
+      "kind": "text",
+      "value": "Почему это работает"
+    },
+    "common.nav.creatorStudio": {
+      "kind": "text",
+      "value": "Студия авторов"
+    },
+    "common.actions.addCreation": {
+      "kind": "text",
+      "value": "Добавить работу"
+    },
+    "common.actions.signIn": {
+      "kind": "text",
+      "value": "Войти"
+    },
+    "common.actions.signOut": {
+      "kind": "text",
+      "value": "Выйти"
+    },
+    "common.actions.joinFree": {
+      "kind": "text",
+      "value": "Присоединиться бесплатно"
+    },
+    "common.actions.save": {
+      "kind": "text",
+      "value": "Сохранить изменения"
+    },
+    "common.actions.search": {
+      "kind": "text",
+      "value": "Поиск"
+    },
+    "common.pagination.aria": {
+      "kind": "accessibility",
+      "value": "Страницы"
+    },
+    "common.aria.creatorPortalBrand": {
+      "kind": "accessibility",
+      "value": "Портал авторов Teachers.games"
+    },
+    "common.header.yourCreatorSpace": {
+      "kind": "text",
+      "value": "Ваше портфолио учителя: @{username}"
+    },
+    "common.footer.portal": {
+      "kind": "text",
+      "value": "Портал"
+    },
+    "common.footer.aboutPortal": {
+      "kind": "text",
+      "value": "О портале"
+    },
+    "common.footer.communityGuidelines": {
+      "kind": "text",
+      "value": "Правила сообщества"
+    },
+    "common.footer.terms": {
+      "kind": "text",
+      "value": "Условия"
+    },
+    "common.footer.privacy": {
+      "kind": "text",
+      "value": "Конфиденциальность"
+    },
+    "common.footer.copyright": {
+      "kind": "text",
+      "value": "© {year} Teachers.games · Портал авторов v{version}"
+    },
+    "common.meta.defaultDescription": {
+      "kind": "metadata",
+      "value": "Геймифицируйте класс с помощью ИИ. Создавайте где угодно, публикуйте через Teachers.games и открывайте работы других педагогов."
+    },
+    "common.title.creatorPortalSuffix": {
+      "kind": "metadata",
+      "value": "{page} · Teachers.games"
+    },
+    "common.title.default": {
+      "kind": "metadata",
+      "value": "Портал авторов"
+    },
+    "site.meta.title": {
+      "kind": "metadata",
+      "value": "Teachers.games | Геймифицируйте класс с помощью ИИ"
+    },
+    "site.meta.description": {
+      "kind": "metadata",
+      "value": "Геймифицируйте класс с помощью ИИ. Создавайте, публикуйте, играйте, делитесь и делайте ремиксы учительских игр для класса."
+    },
+    "site.meta.layoutTitleDefault": {
+      "kind": "metadata",
+      "value": "Teachers.games"
+    },
+    "site.meta.layoutTitleTemplate": {
+      "kind": "metadata",
+      "value": "{title} — Teachers.games"
+    },
+    "site.meta.layoutDescription": {
+      "kind": "metadata",
+      "value": "Геймифицируйте класс с помощью ИИ. Учительские игры для класса — играйте, делитесь и делайте ремиксы."
+    },
+    "site.meta.ogDescription": {
+      "kind": "metadata",
+      "value": "Геймифицируйте класс с помощью ИИ"
+    },
+    "site.wellesley.entryAria": {
+      "kind": "accessibility",
+      "value": "Открыть Wellesley Portal"
+    },
+    "site.wellesley.entryAlt": {
+      "kind": "accessibility",
+      "value": "Wellesley Portal"
+    },
+    "site.wellesley.entryCta": {
+      "kind": "text",
+      "value": "Нажмите здесь за вдохновением"
+    },
+    "site.hero.kicker": {
+      "kind": "text",
+      "value": "Живая студия классных игр"
+    },
+    "site.hero.lede": {
+      "kind": "text",
+      "value": "Игры, созданные учителями, наполняют класс энергией — это не очередной лист заданий на экране. Создайте свою, опубликуйте её для других и превратите следующий урок в то, во что может играть весь класс."
+    },
+    "site.hero.browseAllGames": {
+      "kind": "text",
+      "value": "Смотреть все игры"
+    },
+    "site.hero.openCreatorStudio": {
+      "kind": "text",
+      "value": "Открыть студию авторов"
+    },
+    "site.hero.proofAria": {
+      "kind": "accessibility",
+      "value": "Возможности платформы"
+    },
+    "site.hero.proof.teacherBuilt": {
+      "kind": "text",
+      "value": "Сделано учителями"
+    },
+    "site.hero.proof.classroomTested": {
+      "kind": "text",
+      "value": "Проверено в классе"
+    },
+    "site.hero.proof.openToRemix": {
+      "kind": "text",
+      "value": "Открыто для ремиксов"
+    },
+    "site.hero.artworkAria": {
+      "kind": "accessibility",
+      "value": "Иллюстрация Teachers.games"
+    },
+    "site.hero.windowTagline": {
+      "kind": "text",
+      "value": "Создавайте. Делитесь. Играйте."
+    },
+    "site.hero.chip.create": {
+      "kind": "text",
+      "value": "Создать"
+    },
+    "site.hero.chip.remix": {
+      "kind": "text",
+      "value": "Ремикс"
+    },
+    "site.marquee.aria": {
+      "kind": "accessibility",
+      "value": "Обещание платформы"
+    },
+    "site.marquee.createAnywhere": {
+      "kind": "text",
+      "value": "Создавайте где угодно"
+    },
+    "site.marquee.publishHere": {
+      "kind": "text",
+      "value": "Публикуйте здесь"
+    },
+    "site.marquee.playInstantly": {
+      "kind": "text",
+      "value": "Играйте сразу"
+    },
+    "site.marquee.remixTogether": {
+      "kind": "text",
+      "value": "Делайте ремиксы вместе"
+    },
+    "site.manifesto.kicker": {
+      "kind": "text",
+      "value": "Задумано для класса"
+    },
+    "site.manifesto.headline": {
+      "kind": "text",
+      "value": "Экран — не пункт назначения. Это стартовая площадка."
+    },
+    "site.manifesto.emphasis": {
+      "kind": "text",
+      "value": "Это стартовая площадка."
+    },
+    "site.manifesto.body": {
+      "kind": "text",
+      "value": "Лучшие классные технологии растворяются в уроке. Один общий экран становится поводом говорить, искать, соревноваться, строить, смеяться и работать вместе."
+    },
+    "site.manifesto.seePublishing": {
+      "kind": "text",
+      "value": "Как устроена публикация"
+    },
+    "site.principle.01.title": {
+      "kind": "text",
+      "value": "Сделано учителями"
+    },
+    "site.principle.01.body": {
+      "kind": "text",
+      "value": "Практичные занятия, выстроенные вокруг ритма, реалий и радости настоящего класса."
+    },
+    "site.principle.02.title": {
+      "kind": "text",
+      "value": "Готово за минуту"
+    },
+    "site.principle.02.body": {
+      "kind": "text",
+      "value": "Откройте игру, выведите её на доску и превратите весь класс в контроллер."
+    },
+    "site.principle.03.title": {
+      "kind": "text",
+      "value": "Создано, чтобы передаваться"
+    },
+    "site.principle.03.body": {
+      "kind": "text",
+      "value": "Делитесь тем, что работает, адаптируйте для своих учеников и позволяйте хорошим идеям выходить за пределы одного кабинета."
+    },
+    "site.callout.kicker": {
+      "kind": "text",
+      "value": "Ваша игра тоже здесь уместна"
+    },
+    "site.callout.headline": {
+      "kind": "text",
+      "value": "Начните с идеи. Уйдите с тем, во что можно играть."
+    },
+    "site.callout.codeLives": {
+      "kind": "text",
+      "value": "Код вашей игры живёт здесь — и запускается где угодно."
+    },
+    "site.callout.buildAndPublish": {
+      "kind": "text",
+      "value": "Создать и опубликовать"
+    },
+    "site.notFound.title": {
+      "kind": "text",
+      "value": "Страница не найдена"
+    },
+    "site.notFound.body": {
+      "kind": "text",
+      "value": "Эта дверь ведёт в другое место."
+    },
+    "site.notFound.return": {
+      "kind": "text",
+      "value": "Вернуться на Teachers.games"
+    },
+    "asset.og.badge": {
+      "kind": "asset",
+      "value": "СДЕЛАНО УЧИТЕЛЯМИ"
+    },
+    "asset.og.headline": {
+      "kind": "asset",
+      "value": "Создайте. Поделитесь. Сделайте ремикс."
+    },
+    "asset.og.subhead": {
+      "kind": "asset",
+      "value": "Красивые классные игры, готовые к игре."
+    },
+    "portal.home.title": {
+      "kind": "metadata",
+      "value": "Главная"
+    },
+    "portal.home.kicker": {
+      "kind": "text",
+      "value": "Открывайте работы для уроков и делитесь своими"
+    },
+    "portal.home.lede": {
+      "kind": "text",
+      "value": "Изучайте игры и занятия для уроков и делитесь своими работами. Когда будете готовы, добавьте готовые файлы или общедоступную ссылку."
+    },
+    "portal.home.joinPublish": {
+      "kind": "text",
+      "value": "Поделиться работой"
+    },
+    "portal.home.exploreLibrary": {
+      "kind": "text",
+      "value": "Смотреть работы"
+    },
+    "portal.home.spotlight": {
+      "kind": "text",
+      "value": "Откройте опубликованную работу"
+    },
+    "portal.home.stat.creations": {
+      "kind": "text",
+      "value": "опубликованных работ"
+    },
+    "portal.home.stat.creators": {
+      "kind": "text",
+      "value": "авторов"
+    },
+    "portal.home.stat.plays": {
+      "kind": "text",
+      "value": "открытий страниц игр"
+    },
+    "portal.home.step1.title": {
+      "kind": "text",
+      "value": "Создайте что-то для урока"
+    },
+    "portal.home.step1.body": {
+      "kind": "text",
+      "value": "Сделайте игру, рассказ, викторину или инструмент для класса в удобном вам ИИ-сервисе или редакторе."
+    },
+    "portal.home.step2.title": {
+      "kind": "text",
+      "value": "Добавьте работу в Teachers.games"
+    },
+    "portal.home.step2.body": {
+      "kind": "text",
+      "value": "Загрузите готовую папку или ZIP-архив, вставьте полную HTML-страницу или добавьте общедоступную ссылку. Укажите краткое описание и учебную цель."
+    },
+    "portal.home.step3.title": {
+      "kind": "text",
+      "value": "Поделитесь с учителями"
+    },
+    "portal.home.step3.body": {
+      "kind": "text",
+      "value": "Опубликованные работы появляются в библиотеке и в вашем портфолио учителя. Загруженные работы можно скачивать или перерабатывать, если разрешает лицензия; работы по ссылке открываются на исходном сайте."
+    },
+    "portal.home.featuredTitle": {
+      "kind": "text",
+      "value": "Работы для класса"
+    },
+    "portal.home.featuredLede": {
+      "kind": "text",
+      "value": "Изучайте опубликованные работы в библиотеке Teachers.games."
+    },
+    "portal.home.viewAll": {
+      "kind": "text",
+      "value": "Смотреть все →"
+    },
+    "portal.home.emptyTitle": {
+      "kind": "text",
+      "value": "Полки готовы и ждут"
+    },
+    "portal.home.emptyBody": {
+      "kind": "text",
+      "value": "Поделитесь первой работой. Загрузите готовую папку или ZIP-архив, вставьте HTML-страницу или добавьте общедоступную ссылку."
+    },
+    "portal.home.publishFirst": {
+      "kind": "text",
+      "value": "Поделиться первой работой"
+    },
+    "portal.home.mostPlayed": {
+      "kind": "text",
+      "value": "Чаще открывают"
+    },
+    "portal.home.mostPlayedLede": {
+      "kind": "text",
+      "value": "Сортировка по числу открытий страницы каждой работы."
+    },
+    "portal.home.browseNeed": {
+      "kind": "text",
+      "value": "Смотреть по задачам класса"
+    },
+    "portal.home.openDefault.title": {
+      "kind": "text",
+      "value": "По умолчанию открыто"
+    },
+    "portal.home.openDefault.body": {
+      "kind": "text",
+      "value": "У каждой опубликованной игры есть выбранная вами лицензия. Мы рекомендуем открытые лицензии вроде CC BY 4.0, чтобы другие учителя могли копировать код, адаптировать его для своих учеников и публиковать ремиксы с указанием авторства. Одна хорошая идея становится сотней лучших уроков. Ваше имя всегда остаётся на работе; при желании можно выбрать лицензию «только просмотр и игра»."
+    },
+    "portal.home.howSharingWorks": {
+      "kind": "text",
+      "value": "Как устроен обмен"
+    },
+    "catalog.title": {
+      "kind": "metadata",
+      "value": "Все игры"
+    },
+    "catalog.shelfCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} работа на полках",
+        "few": "{count} работы на полках",
+        "many": "{count} работ на полках",
+        "other": "{count} работы на полках"
+      }
+    },
+    "catalog.lede": {
+      "kind": "text",
+      "value": "Игры, истории, викторины и классные инструменты от педагогов. Создавайте где угодно и открывайте их здесь вместе."
+    },
+    "catalog.search.label": {
+      "kind": "text",
+      "value": "Найдите следующую классную игру"
+    },
+    "catalog.search.placeholder": {
+      "kind": "text",
+      "value": "Ищите игры, навыки, учебные цели или учителей…"
+    },
+    "catalog.filter.creationType": {
+      "kind": "text",
+      "value": "Тип работы"
+    },
+    "catalog.filter.allCreationTypes": {
+      "kind": "text",
+      "value": "Все типы работ"
+    },
+    "catalog.filter.category": {
+      "kind": "text",
+      "value": "Категория"
+    },
+    "catalog.filter.allCategories": {
+      "kind": "text",
+      "value": "Все категории"
+    },
+    "catalog.filter.ageLevel": {
+      "kind": "text",
+      "value": "Возраст"
+    },
+    "catalog.filter.allAgeLevels": {
+      "kind": "text",
+      "value": "Все возрасты"
+    },
+    "catalog.filter.sortBy": {
+      "kind": "text",
+      "value": "Сортировка"
+    },
+    "catalog.sort.discover": {
+      "kind": "text",
+      "value": "Случайный порядок"
+    },
+    "catalog.discover.note": {
+      "kind": "text",
+      "value": "Общий случайный порядок для этой ссылки. Перемешайте ещё раз, чтобы увидеть другой. Это не личная рекомендация."
+    },
+    "catalog.discover.shuffle": {
+      "kind": "text",
+      "value": "Перемешать"
+    },
+    "catalog.discover.shuffleAria": {
+      "kind": "text",
+      "value": "Показать другой порядок, сохранив поиск и фильтры"
+    },
+    "catalog.creatorAria": {
+      "kind": "text",
+      "value": "Работы автора {name}"
+    },
+    "catalog.filter.short": {
+      "kind": "text",
+      "value": "Фильтры"
+    },
+    "catalog.filter.activeAria": {
+      "kind": "text",
+      "value": "Фильтры, активно: {count}"
+    },
+    "catalog.filter.clearShort": {
+      "kind": "text",
+      "value": "Убрать"
+    },
+    "catalog.categoriesAria": {
+      "kind": "text",
+      "value": "Категории"
+    },
+    "catalog.sort.newest": {
+      "kind": "text",
+      "value": "Новые загрузки"
+    },
+    "catalog.sort.updated": {
+      "kind": "text",
+      "value": "Недавно обновлённые"
+    },
+    "catalog.sort.popular": {
+      "kind": "text",
+      "value": "Чаще открываемые"
+    },
+    "catalog.sort.remixed": {
+      "kind": "text",
+      "value": "Чаще всего ремикшируемые"
+    },
+    "catalog.sort.title": {
+      "kind": "text",
+      "value": "Название А–Я"
+    },
+    "catalog.filter.more": {
+      "kind": "text",
+      "value": "Режим класса, предмет и автор"
+    },
+    "catalog.filter.classroomMode": {
+      "kind": "text",
+      "value": "Режим класса"
+    },
+    "catalog.filter.allClassroomModes": {
+      "kind": "text",
+      "value": "Все режимы класса"
+    },
+    "catalog.filter.subject": {
+      "kind": "text",
+      "value": "Предмет или язык"
+    },
+    "catalog.filter.subjectPlaceholder": {
+      "kind": "text",
+      "value": "напр. fractions, phonics, English"
+    },
+    "catalog.filter.creator": {
+      "kind": "text",
+      "value": "Имя пользователя автора"
+    },
+    "catalog.filter.creatorPlaceholder": {
+      "kind": "text",
+      "value": "напр. mrsmith"
+    },
+    "catalog.filter.apply": {
+      "kind": "text",
+      "value": "Применить фильтры"
+    },
+    "catalog.filter.clear": {
+      "kind": "text",
+      "value": "Сбросить все фильтры"
+    },
+    "catalog.results.showing": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "Показаны {first}–{last} из {count} работы",
+        "few": "Показаны {first}–{last} из {count} работ",
+        "many": "Показаны {first}–{last} из {count} работ",
+        "other": "Показаны {first}–{last} из {count} работы"
+      }
+    },
+    "catalog.results.none": {
+      "kind": "text",
+      "value": "Нет подходящих работ"
+    },
+    "catalog.results.seeNewest": {
+      "kind": "text",
+      "value": "Смотреть новые загрузки"
+    },
+    "catalog.empty.title": {
+      "kind": "text",
+      "value": "Нет работ по этим фильтрам"
+    },
+    "catalog.empty.body": {
+      "kind": "text",
+      "value": "Расширьте поиск или сбросьте фильтры. Черновики и игры, ожидающие проверки, видны в панели автора, пока их не опубликуют."
+    },
+    "catalog.empty.showAll": {
+      "kind": "text",
+      "value": "Показать все игры"
+    },
+    "catalog.filterChip.search": {
+      "kind": "text",
+      "value": "Поиск"
+    },
+    "catalog.filterChip.type": {
+      "kind": "text",
+      "value": "Тип"
+    },
+    "catalog.filterChip.age": {
+      "kind": "text",
+      "value": "Возраст"
+    },
+    "catalog.filterChip.mode": {
+      "kind": "text",
+      "value": "Режим"
+    },
+    "catalog.filterChip.subject": {
+      "kind": "text",
+      "value": "Предмет"
+    },
+    "catalog.filterChip.creator": {
+      "kind": "text",
+      "value": "Автор"
+    },
+    "catalog.currentFiltersAria": {
+      "kind": "accessibility",
+      "value": "Текущие фильтры"
+    },
+    "creationType.game": {
+      "kind": "text",
+      "value": "Игра"
+    },
+    "creationType.storybook": {
+      "kind": "text",
+      "value": "Книжка с историями"
+    },
+    "creationType.questionSet": {
+      "kind": "text",
+      "value": "Набор вопросов"
+    },
+    "creationType.flashcards": {
+      "kind": "text",
+      "value": "Карточки"
+    },
+    "creationType.classroomTool": {
+      "kind": "text",
+      "value": "Классный инструмент"
+    },
+    "creationType.activity": {
+      "kind": "text",
+      "value": "Интерактивное занятие"
+    },
+    "creationType.presentation": {
+      "kind": "text",
+      "value": "Презентация"
+    },
+    "creationType.simulation": {
+      "kind": "text",
+      "value": "Симуляция"
+    },
+    "creationType.quiz": {
+      "kind": "text",
+      "value": "Викторина"
+    },
+    "creationType.reading": {
+      "kind": "text",
+      "value": "Задание на чтение"
+    },
+    "creationType.teacherUtility": {
+      "kind": "text",
+      "value": "Учительская утилита"
+    },
+    "creationSection.games": {
+      "kind": "text",
+      "value": "Игры"
+    },
+    "creationSection.storybooks": {
+      "kind": "text",
+      "value": "Книжки с историями"
+    },
+    "creationSection.questionSets": {
+      "kind": "text",
+      "value": "Наборы вопросов"
+    },
+    "creationSection.classroomTools": {
+      "kind": "text",
+      "value": "Классные инструменты"
+    },
+    "creationSection.activities": {
+      "kind": "text",
+      "value": "Интерактивные занятия"
+    },
+    "creationSection.presentations": {
+      "kind": "text",
+      "value": "Презентации"
+    },
+    "creationSection.simulations": {
+      "kind": "text",
+      "value": "Симуляции"
+    },
+    "creationSection.quizzes": {
+      "kind": "text",
+      "value": "Викторины"
+    },
+    "creationSection.reading": {
+      "kind": "text",
+      "value": "Задания на чтение"
+    },
+    "creationSection.teacherUtilities": {
+      "kind": "text",
+      "value": "Учительские утилиты"
+    },
+    "classroomMode.wholeClass": {
+      "kind": "text",
+      "value": "Весь класс (один игрок)"
+    },
+    "classroomMode.teams": {
+      "kind": "text",
+      "value": "Команды"
+    },
+    "classroomMode.hybridMovement": {
+      "kind": "text",
+      "value": "Гибрид с движением"
+    },
+    "status.published": {
+      "kind": "text",
+      "value": "Опубликовано"
+    },
+    "status.pendingReview": {
+      "kind": "text",
+      "value": "На проверке"
+    },
+    "status.draft": {
+      "kind": "text",
+      "value": "Черновик"
+    },
+    "status.quarantined": {
+      "kind": "text",
+      "value": "На карантине"
+    },
+    "status.unpublished": {
+      "kind": "text",
+      "value": "Снято с публикации"
+    },
+    "status.archived": {
+      "kind": "text",
+      "value": "В архиве"
+    },
+    "licence.ccBy.name": {
+      "kind": "text",
+      "value": "CC BY 4.0"
+    },
+    "licence.ccBy.summary": {
+      "kind": "text",
+      "value": "Копируйте, делайте ремиксы и делитесь с указанием авторства."
+    },
+    "licence.ccBySa.name": {
+      "kind": "text",
+      "value": "CC BY-SA 4.0"
+    },
+    "licence.ccBySa.summary": {
+      "kind": "text",
+      "value": "Ремикс на тех же условиях с указанием авторства."
+    },
+    "licence.cc0.name": {
+      "kind": "text",
+      "value": "CC0 1.0"
+    },
+    "licence.cc0.summary": {
+      "kind": "text",
+      "value": "Передача в общественное достояние — можно свободно использовать."
+    },
+    "licence.mit.name": {
+      "kind": "text",
+      "value": "Лицензия MIT"
+    },
+    "licence.mit.summary": {
+      "kind": "text",
+      "value": "Разрешительная открытая лицензия с указанием авторства."
+    },
+    "licence.viewOnly.name": {
+      "kind": "text",
+      "value": "Только просмотр и игра"
+    },
+    "licence.viewOnly.summary": {
+      "kind": "text",
+      "value": "Играть можно; копирование исходного кода отключено."
+    },
+    "category.esl.name": {
+      "kind": "text",
+      "value": "ESL / EFL"
+    },
+    "category.esl.description": {
+      "kind": "text",
+      "value": "Игры для изучения английского"
+    },
+    "category.kindergarten.name": {
+      "kind": "text",
+      "value": "Детский сад"
+    },
+    "category.kindergarten.description": {
+      "kind": "text",
+      "value": "Игры для младших групп"
+    },
+    "category.primary.name": {
+      "kind": "text",
+      "value": "Начальная школа"
+    },
+    "category.primary.description": {
+      "kind": "text",
+      "value": "Занятия для начальной школы"
+    },
+    "category.vocabulary.name": {
+      "kind": "text",
+      "value": "Лексика"
+    },
+    "category.vocabulary.description": {
+      "kind": "text",
+      "value": "Слова, карточки, орфография"
+    },
+    "category.grammar.name": {
+      "kind": "text",
+      "value": "Грамматика"
+    },
+    "category.grammar.description": {
+      "kind": "text",
+      "value": "Структуры и модели"
+    },
+    "category.phonics.name": {
+      "kind": "text",
+      "value": "Фонетика"
+    },
+    "category.phonics.description": {
+      "kind": "text",
+      "value": "Звуки и декодирование"
+    },
+    "category.maths.name": {
+      "kind": "text",
+      "value": "Математика"
+    },
+    "category.maths.description": {
+      "kind": "text",
+      "value": "Числа и решение задач"
+    },
+    "category.science.name": {
+      "kind": "text",
+      "value": "Естествознание"
+    },
+    "category.science.description": {
+      "kind": "text",
+      "value": "Научные исследования"
+    },
+    "category.teamGames.name": {
+      "kind": "text",
+      "value": "Командные игры"
+    },
+    "category.teamGames.description": {
+      "kind": "text",
+      "value": "Соревнование всего класса"
+    },
+    "category.hybrid.name": {
+      "kind": "text",
+      "value": "Гибрид / движение"
+    },
+    "category.hybrid.description": {
+      "kind": "text",
+      "value": "Участие с экраном и в пространстве класса"
+    },
+    "category.warmup.name": {
+      "kind": "text",
+      "value": "Разминки"
+    },
+    "category.warmup.description": {
+      "kind": "text",
+      "value": "Начало урока"
+    },
+    "category.review.name": {
+      "kind": "text",
+      "value": "Повторение"
+    },
+    "category.review.description": {
+      "kind": "text",
+      "value": "Повторение и практика"
+    },
+    "category.iwb.name": {
+      "kind": "text",
+      "value": "Интерактивная доска"
+    },
+    "category.iwb.description": {
+      "kind": "text",
+      "value": "Занятия, рассчитанные на доску"
+    },
+    "about.title": {
+      "kind": "metadata",
+      "value": "О проекте"
+    },
+    "about.kicker": {
+      "kind": "text",
+      "value": "Учителями для учителей"
+    },
+    "about.heading": {
+      "kind": "text",
+      "value": "О портале авторов"
+    },
+    "about.lede": {
+      "kind": "text",
+      "value": "Teachers.games — дом для классных игр, которые ведут учителя, особенно для интерактивных досок, проекторов и участия всего класса."
+    },
+    "about.body": {
+      "kind": "text",
+      "value": "Учителя могут создавать привычными инструментами, собирать код, файлы или публичные ссылки в одной библиотеке и оформлять пространство вокруг своих работ. Размещение, ограниченный плеер, загрузки и ремиксы с указанием авторства по-прежнему доступны для загруженных проектов."
+    },
+    "about.exploreGames": {
+      "kind": "text",
+      "value": "Смотреть игры"
+    },
+    "about.visitMain": {
+      "kind": "text",
+      "value": "Перейти на classboardgames.com"
+    },
+    "about.point1.title": {
+      "kind": "text",
+      "value": "Код живёт здесь"
+    },
+    "about.point1.body": {
+      "kind": "text",
+      "value": "У загруженных проектов код, ресурсы и сохранённые версии остаются на Teachers.games. Внешние работы остаются на исходном хостинге."
+    },
+    "about.point2.title": {
+      "kind": "text",
+      "value": "Безопасно по замыслу"
+    },
+    "about.point2.body": {
+      "kind": "text",
+      "value": "Загруженные игры и встроенные просмотры идут в ограниченных фреймах. Ссылки внешнего запуска явно указывают назначение. Загруженный код никогда не выполняется на наших серверах."
+    },
+    "about.point3.title": {
+      "kind": "text",
+      "value": "По умолчанию открыто"
+    },
+    "about.point3.body": {
+      "kind": "text",
+      "value": "Мы рекомендуем открытые лицензии, чтобы идея одного учителя вырастала в сотню лучших уроков."
+    },
+    "about.ethos.kicker": {
+      "kind": "text",
+      "value": "Наши принципы"
+    },
+    "about.ethos.heading": {
+      "kind": "text",
+      "value": "Творчество учителей — бесплатно для каждого класса."
+    },
+    "about.ethos.body": {
+      "kind": "text",
+      "value": "Учителя уже создают замечательные вещи на многих платформах, в том числе платных, но слишком многое из этого творчества остаётся в одном классе. Современные инструменты помогают придать идеям больше формы, характера и души. Teachers.games помогает этой работе пойти дальше: быстро найти, показать на доске и бесплатно встроить в свои плейлисты."
+    },
+    "about.ethos.free": {
+      "kind": "text",
+      "value": "Бесплатно искать и играть"
+    },
+    "about.ethos.credit": {
+      "kind": "text",
+      "value": "Авторство всегда за создателем"
+    },
+    "about.ethos.fast": {
+      "kind": "text",
+      "value": "Быстрый поиск без бесконечных плиток"
+    },
+    "about.ethos.lessons": {
+      "kind": "text",
+      "value": "Собирается в плейлисты, а не теряется в папках"
+    },
+    "about.ethos.agents": {
+      "kind": "text",
+      "value": "Совсем скоро: ИИ-агенты бесплатно доставят нужное туда, где оно нужно"
+    },
+    "about.ethos.link": {
+      "kind": "text",
+      "value": "Соберите плейлист из нескольких игр"
+    },
+    "how.title": {
+      "kind": "metadata",
+      "value": "Как это работает"
+    },
+    "how.kicker": {
+      "kind": "text",
+      "value": "От чата с ИИ к экрану класса"
+    },
+    "how.heading": {
+      "kind": "text",
+      "value": "Как устроен Teachers.games"
+    },
+    "how.lede": {
+      "kind": "text",
+      "value": "Принесите код, файлы проекта или публичный URL. Любой путь ведёт на страницу Teachers.games с вашей идентичностью и классным контекстом."
+    },
+    "how.step1.title": {
+      "kind": "text",
+      "value": "Создавайте где угодно"
+    },
+    "how.step1.body": {
+      "kind": "text",
+      "value": "Соберите игру в ChatGPT, Claude, Gemini, Grok, Codex — или напишите вручную. Подойдёт любой инструмент, который выдаёт HTML."
+    },
+    "how.step2.title": {
+      "kind": "text",
+      "value": "Регистрация и подтверждение"
+    },
+    "how.step2.body": {
+      "kind": "text",
+      "value": "Создайте бесплатный аккаунт и подтвердите почту. Вход сразу ведёт на панель загрузки."
+    },
+    "how.step3.title": {
+      "kind": "text",
+      "value": "Загрузка и публикация"
+    },
+    "how.step3.body": {
+      "kind": "text",
+      "value": "Выберите папку игры, загрузите ZIP, вставьте полный HTML или добавьте публичный HTTPS-URL. Укажите краткое описание, возраст и учебную цель."
+    },
+    "how.step4.title": {
+      "kind": "text",
+      "value": "Играет весь мир"
+    },
+    "how.step4.body": {
+      "kind": "text",
+      "value": "Учителя находят работу в библиотеке или в вашем пространстве. Загруженный код играет в ограниченном плеере. Внешние ссылки открываются на исходном сайте или, если поддерживается, во фрейме."
+    },
+    "how.formats.title": {
+      "kind": "text",
+      "value": "Два надёжных формата для браузера"
+    },
+    "how.formats.body": {
+      "kind": "text",
+      "value": "Используйте один полный HTML-документ или ZIP готовой папки ровно с одним HTML по имени index.html и относительными не-HTML ресурсами. Проекты на React, Vite и подобных сначала нужно собрать: загружайте готовый dist, никогда исходные зависимости или node_modules. Для опубликованных игр поддерживаются явные HTTPS-скрипты и таблицы стилей; удалённые API, серверные языки и загруженные команды сборки — нет."
+    },
+    "how.uploaded.title": {
+      "kind": "text",
+      "value": "Что происходит с загруженным кодом"
+    },
+    "how.uploaded.li1": {
+      "kind": "text",
+      "value": "Хранится на серверах Teachers.games с версиями: обновление создаёт v2, v3…, старые версии остаются."
+    },
+    "how.uploaded.li2": {
+      "kind": "text",
+      "value": "Запускается в изолированном песочном плеере, который не может трогать ничей аккаунт."
+    },
+    "how.uploaded.li3": {
+      "kind": "text",
+      "value": "Можно скачать как играемый HTML или полный ZIP: вам — всегда, всем — если лицензия позволяет."
+    },
+    "how.uploaded.li4": {
+      "kind": "text",
+      "value": "Можно делать ремиксы с автоматическим указанием авторства при открытой лицензии (рекомендуем CC BY 4.0)."
+    },
+    "how.external.title": {
+      "kind": "text",
+      "value": "Внешним работам тоже есть место"
+    },
+    "how.external.body": {
+      "kind": "text",
+      "value": "Принесите публичную ссылку с удобной платформы или сайта. Teachers.games хранит карточку и историю URL; исходный сайт управляет содержимым и доступностью. Во встроенном просмотре всегда есть кнопка «Открыть оригинал». Ссылка не даёт скачиваемых исходников и нативного ремикса."
+    },
+    "how.ready.title": {
+      "kind": "text",
+      "value": "Готовы?"
+    },
+    "how.ready.body": {
+      "kind": "text",
+      "value": "Две минуты от вставки до игры."
+    },
+    "publishGuide.title": {
+      "kind": "metadata",
+      "value": "Руководство по публикации"
+    },
+    "publishGuide.kicker": {
+      "kind": "text",
+      "value": "Сделайте это отличным для класса"
+    },
+    "publishGuide.lede": {
+      "kind": "text",
+      "value": "Делайте игры простыми, удобными для доски и без личных данных учеников. Ниже — готовый чеклист для ИИ-инструмента."
+    },
+    "publishGuide.tips.title": {
+      "kind": "text",
+      "value": "Советы для класса"
+    },
+    "publishGuide.tips.li1": {
+      "kind": "text",
+      "value": "Крупные кнопки и текст, читаемый с задних парт"
+    },
+    "publishGuide.tips.li2": {
+      "kind": "text",
+      "value": "Сначала альбомная ориентация — для интерактивных досок и проекторов"
+    },
+    "publishGuide.tips.li3": {
+      "kind": "text",
+      "value": "Без входа и сбора личных данных внутри игры"
+    },
+    "publishGuide.tips.li4": {
+      "kind": "text",
+      "value": "В однофайловых играх встраивайте стили, скрипты и данные для надёжности"
+    },
+    "publishGuide.tips.li5": {
+      "kind": "text",
+      "value": "Для многофайловых игр загружайте собранную папку ZIP ровно с одним HTML по имени index.html"
+    },
+    "publishGuide.tips.li6": {
+      "kind": "text",
+      "value": "В опубликованных играх поддерживаются HTTPS-скрипты и стили. Удалённые API блокируются; слежение, вход и сбор личных данных запрещены. Проверка не доказывает, что сторонний код не следит; внешние поставщики получают свои запросы ресурсов."
+    },
+    "publishGuide.tips.li7": {
+      "kind": "text",
+      "value": "Крупные зоны нажатия — многие доски это огромные сенсорные экраны"
+    },
+    "publishGuide.tips.li8": {
+      "kind": "text",
+      "value": "Выберите лицензию, которая отражает, насколько открытым должен быть ремикс"
+    },
+    "publishGuide.prompt.label": {
+      "kind": "text",
+      "value": "Вставьте это в ИИ-инструмент перед генерацией"
+    },
+    "common.actions.copy": {
+      "kind": "text",
+      "value": "Копировать"
+    },
+    "publishGuide.prompt.body": {
+      "kind": "text",
+      "value": "Create a classroom game as ONE complete self-contained HTML file.\nRequirements:\n- Everything inline: CSS in <style>, JavaScript in <script>, data embedded.\n- Prefer embedded assets. If needed, use HTTPS scripts/styles only; no API calls. No server needed.\n- Landscape layout for an interactive whiteboard; big touch-friendly buttons.\n- Text readable from the back of a classroom.\n- Do not add logins, tracking, or personal-data collection.\n- Start from <!DOCTYPE html> and end with </html>."
+    },
+    "publishGuide.accept.title": {
+      "kind": "text",
+      "value": "Что мы принимаем"
+    },
+    "publishGuide.accept.html": {
+      "kind": "text",
+      "value": "Один HTML-документ — вставьте или загрузите локальный .html, до {max_size}."
+    },
+    "publishGuide.accept.folder": {
+      "kind": "text",
+      "value": "Обычная папка игры — выберите её напрямую, включая изображения, звуки и прочие файлы. ZIP или RAR не нужен. Выберите готовую папку со стартовой страницей index.html; до {max_size} включая имена файлов."
+    },
+    "publishGuide.accept.zip": {
+      "kind": "text",
+      "value": "ZIP, готовый для браузера: ровно один HTML по имени index.html и относительные не-HTML ресурсы в корне или в одной папке верхнего уровня."
+    },
+    "publishGuide.accept.https": {
+      "kind": "text",
+      "value": "HTTPS-зависимости — удалённые скрипты, стили, изображения, шрифты и медиа можно загружать; удалённые API, секретные ключи, внешние вставки и серверные среды — нельзя."
+    },
+    "publishGuide.accept.safety": {
+      "kind": "text",
+      "value": "Безопасное для класса содержимое — запрещены слежение, сбор учётных данных, личные данные учеников, принудительные загрузки и попытки выйти из плеера. Статические проверки не доказывают, что произвольный сторонний JavaScript не следит."
+    },
+    "publishGuide.startPublishing": {
+      "kind": "text",
+      "value": "Начать публикацию"
+    },
+    "publishGuide.external.title": {
+      "kind": "text",
+      "value": "Импортировать внешнюю работу"
+    },
+    "publishGuide.external.body": {
+      "kind": "text",
+      "value": "На странице «Добавить работу» выберите «Импортировать внешнюю работу». Вставьте публичный HTTPS-URL, выберите способ открытия и укажите название, тип и учебную цель. Перед публикацией проверьте ссылку, выйдя из аккаунта. Экспорт исходного кода не нужен."
+    },
+    "publishGuide.external.hint": {
+      "kind": "text",
+      "value": "Исходный поставщик управляет доступностью и может блокировать встраивание. «Открыть оригинал» остаётся. URL-версии хранят адреса, а не копии удалённого содержимого; загрузка и нативный ремикс требуют загруженных исходников."
+    },
+    "publishGuide.preview.title": {
+      "kind": "text",
+      "value": "Предпросмотр вашей игры"
+    },
+    "publishGuide.preview.autoOn": {
+      "kind": "text",
+      "value": "После сохранения Teachers.games безопасно открывает игру на сервере и автоматически делает снимок. Страницу загрузки можно покинуть, когда игра сохранена. У некоторых работ до нажатия Play показывается титульный экран — он и станет предпросмотром. Можно загрузить свой снимок."
+    },
+    "publishGuide.preview.autoOff": {
+      "kind": "text",
+      "value": "Автоматические предпросмотры на этом развёртывании пока недоступны. Можно загрузить свой снимок."
+    },
+    "legal.policyEyebrow": {
+      "kind": "text",
+      "value": "Политика платформы"
+    },
+    "legal.terms.title": {
+      "kind": "metadata",
+      "value": "Условия использования"
+    },
+    "legal.terms.heading": {
+      "kind": "text",
+      "value": "Условия использования"
+    },
+    "legal.terms.lede": {
+      "kind": "text",
+      "value": "Действует с 9 августа 2026 г. · Версия 2026-08-09"
+    },
+    "legal.terms.s1.heading": {
+      "kind": "text",
+      "value": "1. Сервис"
+    },
+    "legal.terms.s1.body": {
+      "kind": "text",
+      "value": "Teachers.games позволяет педагогам публиковать классные игры в HTML и ZIP, готовом для браузера, играть в изолированном плеере и делиться ими или делать ремиксы согласно выбранной лицензии. Для публичного просмотра и игры аккаунт автора не нужен."
+    },
+    "legal.terms.s2.heading": {
+      "kind": "text",
+      "value": "2. Аккаунты авторов"
+    },
+    "legal.terms.s2.body": {
+      "kind": "text",
+      "value": "Аккаунты авторов предназначены для учителей и специалистов образования. Вы отвечаете за аккаунт, опубликованные материалы и сохранность данных для входа. Ученики не должны создавать аккаунты авторов и передавать личные данные через игры."
+    },
+    "legal.terms.s3.heading": {
+      "kind": "text",
+      "value": "3. Ваш контент и лицензия"
+    },
+    "legal.terms.s3.body": {
+      "kind": "text",
+      "value": "Вы сохраняете права на контент, который вправе публиковать. Публикуя, вы подтверждаете, что создали работу или имеете разрешение на каждый включённый элемент. Выбранная лицензия сообщает другим, можно ли просматривать, копировать, скачивать или делать ремикс. Вы также даёте Teachers.games ограниченное разрешение хранить, воспроизводить, защищать, показывать, резервировать и доставлять игру в рамках сервиса."
+    },
+    "legal.terms.s4.heading": {
+      "kind": "text",
+      "value": "4. Безопасная публикация"
+    },
+    "legal.terms.s4.body": {
+      "kind": "text",
+      "value": "Не загружайте вредоносный код, слежение для идентификации учеников, сбор учётных данных, незаконный контент, преследование, ненависть, откровенные материалы или контент, нарушающий чужие права. Не пытайтесь выйти из песочницы плеера, зондировать аккаунты, перегружать сервис или мешать модерации."
+    },
+    "legal.terms.s5.heading": {
+      "kind": "text",
+      "value": "5. Модерация и доступность"
+    },
+    "legal.terms.s5.body": {
+      "kind": "text",
+      "value": "Мы можем проверять, помещать на карантин, снимать с публикации или удалять материалы и приостанавливать аккаунты, когда это разумно необходимо для безопасности, прав, надёжности или соблюдения закона. Сервис развивается, непрерывная доступность не гарантируется. Авторам следует хранить собственную скачанную копию каждой игры."
+    },
+    "legal.terms.s6.heading": {
+      "kind": "text",
+      "value": "6. Педагогическая оценка"
+    },
+    "legal.terms.s6.body": {
+      "kind": "text",
+      "value": "Игры публикуют независимые авторы. Учителя по-прежнему обязаны перед использованием в классе проверить, что игра точна, соответствует возрасту, доступна и подходит их ученикам."
+    },
+    "legal.terms.s7.heading": {
+      "kind": "text",
+      "value": "7. Изменения"
+    },
+    "legal.terms.s7.body": {
+      "kind": "text",
+      "value": "Существенные изменения отражаются новой версией условий. Продолжение публикации может потребовать принятия обновлённой версии."
+    },
+    "legal.privacy.title": {
+      "kind": "metadata",
+      "value": "Конфиденциальность"
+    },
+    "legal.privacy.heading": {
+      "kind": "text",
+      "value": "Уведомление о конфиденциальности"
+    },
+    "legal.privacy.lede": {
+      "kind": "text",
+      "value": "Действует с 9 августа 2026 г."
+    },
+    "legal.privacy.stores.heading": {
+      "kind": "text",
+      "value": "Что хранит портал"
+    },
+    "legal.privacy.stores.body": {
+      "kind": "text",
+      "value": "Для аккаунтов авторов портал хранит имя пользователя, адрес электронной почты, хеш пароля, данные профиля, статус аккаунта, записи о согласии, метки времени входа и безопасности, а также публикуемые игры и метаданные. Также хранятся записи модерации и аудита, нужные для безопасной работы сервиса."
+    },
+    "legal.privacy.technical.heading": {
+      "kind": "text",
+      "value": "Техническая информация"
+    },
+    "legal.privacy.technical.body": {
+      "kind": "text",
+      "value": "Сервис обрабатывает IP-адреса, время запросов, сведения о браузере, события безопасности и краткоживущие сессионные cookie для входа, защиты от злоупотреблений, диагностики и надёжности. Пароли хранятся только как односторонние хеши. Токены подтверждения и сброса хранятся в хешированном виде."
+    },
+    "legal.privacy.hosting.heading": {
+      "kind": "text",
+      "value": "Хостинг и поставщики услуг"
+    },
+    "legal.privacy.hosting.body": {
+      "kind": "text",
+      "value": "Исходное приложение и база данных размещены в Сингапуре на инфраструктуре Spaceship. Cloudflare может обрабатывать веб-трафик для DNS, безопасности, кэширования и доставки. Почтовые провайдеры обрабатывают письма подтверждения аккаунта и сброса пароля. Эти поставщики обрабатывают данные только в объёме, нужном для своих услуг."
+    },
+    "legal.privacy.thirdParty.heading": {
+      "kind": "text",
+      "value": "Сторонние зависимости игр"
+    },
+    "legal.privacy.thirdParty.body": {
+      "kind": "text",
+      "value": "Опубликованные игры могут загружать явно объявленные HTTPS-скрипты, таблицы стилей, изображения, шрифты или медиа у сторонних поставщиков. Эти поставщики получают свои запросы ресурсов и могут обрабатывать сетевые сведения, например IP и данные браузера, по своим политикам. Слежение и сбор личных данных внутри игр запрещены, но статическая проверка не доказывает, что произвольный сторонний код не следит. Предпросмотр черновиков блокирует сторонние ресурсы; доверенная загрузка владельца обменивается до загрузки кода ради краткоживущей подписанной возможности ресурса и отдельной cookie предпросмотра HttpOnly только для хоста."
+    },
+    "legal.privacy.children.heading": {
+      "kind": "text",
+      "value": "Ученики и дети"
+    },
+    "legal.privacy.children.body": {
+      "kind": "text",
+      "value": "Аккаунты авторов — для педагогов, не для учеников. Игры не должны просить вводить имена, адреса почты, фотографии, голосовые записи, точные местоположения, учётные данные или иные идентифицирующие сведения. Учителя должны сообщать о любой такой игре."
+    },
+    "legal.privacy.retention.heading": {
+      "kind": "text",
+      "value": "Хранение и выбор"
+    },
+    "legal.privacy.retention.body": {
+      "kind": "text",
+      "value": "Записи об аккаунтах, играх, аудите и модерации хранятся, пока нужны для работы, защиты и документирования платформы. Авторы могут снимать игры с публикации и запрашивать помощь по аккаунту через канал связи на основном сайте Teachers.games. Некоторые записи безопасности, прав или резервных копий могут храниться, когда это разумно необходимо."
+    },
+    "legal.privacy.cookies.heading": {
+      "kind": "text",
+      "value": "Cookie"
+    },
+    "legal.privacy.cookies.body": {
+      "kind": "text",
+      "value": "Портал авторов использует защищённую сессионную cookie и токен защиты от подделки. Код игры в песочнице не может читать эту cookie. Рекомендуемое отдельное имя хоста плеера настроено без учётных данных портала — это отдельная граница источника. Рекламные cookie для первого выпуска не требуются."
+    },
+    "legal.privacy.external.heading": {
+      "kind": "text",
+      "value": "Ссылки на внешние работы"
+    },
+    "legal.privacy.external.body": {
+      "kind": "text",
+      "value": "Открытие внешней работы, включая встроенный просмотр, соединяет ваш браузер с исходным поставщиком. Он может получать сведения о сети и браузере и применять свои файлы cookie, правила входа и политику конфиденциальности. Teachers.games не запрашивает и не копирует внешнюю работу при отправке её URL. Внешняя ссылка и выбранные автором цвета страницы сохраняются в карточке работы и портфолио учителя."
+    },
+    "legal.community.title": {
+      "kind": "metadata",
+      "value": "Правила сообщества"
+    },
+    "legal.community.eyebrow": {
+      "kind": "text",
+      "value": "Публикуйте ответственно"
+    },
+    "legal.community.heading": {
+      "kind": "text",
+      "value": "Правила сообщества"
+    },
+    "legal.community.lede": {
+      "kind": "text",
+      "value": "Teachers.games — для игровых, практических учебных занятий, созданных учителями."
+    },
+    "legal.community.share.heading": {
+      "kind": "text",
+      "value": "Публикуйте то, чем вправе делиться"
+    },
+    "legal.community.share.li1": {
+      "kind": "text",
+      "value": "Загружайте игры, которые вы создали или имеете право публиковать."
+    },
+    "legal.community.share.li2": {
+      "kind": "text",
+      "value": "Указывайте исходные материалы и предыдущие игры, если этого требует лицензия."
+    },
+    "legal.community.share.li3": {
+      "kind": "text",
+      "value": "Выбирайте лицензию, которая точно отражает, что другие могут копировать или ремикшировать."
+    },
+    "legal.community.protect.heading": {
+      "kind": "text",
+      "value": "Защищайте обучающихся"
+    },
+    "legal.community.protect.li1": {
+      "kind": "text",
+      "value": "Не собирайте имена учеников, контакты, учётные данные, изображения, записи или точные местоположения."
+    },
+    "legal.community.protect.li2": {
+      "kind": "text",
+      "value": "Не включайте слежение, поведенческую рекламу, скрытые сетевые запросы или снятие отпечатков."
+    },
+    "legal.community.protect.li3": {
+      "kind": "text",
+      "value": "Проверяйте возрастную уместность, доступность, точность и безопасность для класса."
+    },
+    "legal.community.code.heading": {
+      "kind": "text",
+      "value": "Держите код безопасным"
+    },
+    "legal.community.code.li1": {
+      "kind": "text",
+      "value": "Игры должны быть HTML или ZIP, готовыми для браузера и предназначенными только для песочницы плеера."
+    },
+    "legal.community.code.li2": {
+      "kind": "text",
+      "value": "Без вредоносного ПО, фишинга, криптомайнинга, принудительных загрузок, злоупотребления всплывающими окнами, попыток выхода из песочницы и атак на платформу."
+    },
+    "legal.community.code.li3": {
+      "kind": "text",
+      "value": "Не выдавайте себя за другого автора и не скрывайте настоящую цель игры."
+    },
+    "legal.community.moderation.heading": {
+      "kind": "text",
+      "value": "Модерация"
+    },
+    "legal.community.moderation.body": {
+      "kind": "text",
+      "value": "Для вопросов безопасности, конфиденциальности, прав или надёжности используйте кнопку жалобы на странице игры. Модераторы могут помещать контент на карантин на время проверки. Серьёзные или повторные нарушения могут привести к приостановке аккаунта."
+    },
+    "game.meta.description": {
+      "kind": "metadata",
+      "value": "{title_or_summary} — учительская классная работа на Teachers.games."
+    },
+    "game.badge.featured": {
+      "kind": "text",
+      "value": "★ Избранное"
+    },
+    "game.byline.playsRemixes": {
+      "kind": "text",
+      "value": "▶ {plays} открытий · ⑂ {remixes} ремиксов"
+    },
+    "game.by": {
+      "kind": "text",
+      "value": "автор"
+    },
+    "game.playNow": {
+      "kind": "text",
+      "value": "▶ Играть"
+    },
+    "game.shareLink": {
+      "kind": "text",
+      "value": "Поделиться игрой"
+    },
+    "game.copyLink": {
+      "kind": "text",
+      "value": "Скопировать ссылку"
+    },
+    "game.shareHint": {
+      "kind": "text",
+      "value": "Любой, у кого есть эта ссылка, может открыть опубликованную игру."
+    },
+    "game.viewPackageSource": {
+      "kind": "text",
+      "value": "Смотреть исходники пакета"
+    },
+    "game.viewCopyCode": {
+      "kind": "text",
+      "value": "Смотреть и копировать код"
+    },
+    "game.downloadEntryHtml": {
+      "kind": "text",
+      "value": "⬇ Скачать входной HTML"
+    },
+    "game.downloadHtml": {
+      "kind": "text",
+      "value": "⬇ Скачать HTML"
+    },
+    "game.downloadCompletePackage": {
+      "kind": "text",
+      "value": "⬇ Скачать полный пакет"
+    },
+    "game.downloadZip": {
+      "kind": "text",
+      "value": "⬇ Скачать ZIP"
+    },
+    "game.remixThis": {
+      "kind": "text",
+      "value": "⑂ Сделать ремикс"
+    },
+    "game.signInToRemix": {
+      "kind": "text",
+      "value": "Войдите, чтобы сделать ремикс"
+    },
+    "game.editGame": {
+      "kind": "text",
+      "value": "Изменить игру"
+    },
+    "game.remixedFrom": {
+      "kind": "text",
+      "value": "⑂ Ремикс работы {title}, автор @{username}"
+    },
+    "game.originalGame": {
+      "kind": "text",
+      "value": "Исходная игра: {title}, автор @{username}"
+    },
+    "game.thumbnailAlt": {
+      "kind": "accessibility",
+      "value": "Миниатюра: {title}"
+    },
+    "game.classroomFit": {
+      "kind": "text",
+      "value": "Для класса"
+    },
+    "game.meta.ageLevel": {
+      "kind": "text",
+      "value": "Возраст / уровень"
+    },
+    "game.meta.subjectFocus": {
+      "kind": "text",
+      "value": "Предметный фокус"
+    },
+    "game.meta.classroomMode": {
+      "kind": "text",
+      "value": "Режим класса"
+    },
+    "game.meta.licence": {
+      "kind": "text",
+      "value": "Лицензия"
+    },
+    "game.meta.currentVersion": {
+      "kind": "text",
+      "value": "Текущая версия"
+    },
+    "game.attributionRequired": {
+      "kind": "text",
+      "value": "При повторном использовании этой игры требуется указание авторства."
+    },
+    "game.createdWith": {
+      "kind": "text",
+      "value": "Создано с помощью {tool}"
+    },
+    "game.hostedExternally": {
+      "kind": "text",
+      "value": "Размещено внешне · {provider}. Доступность и содержимое зависят от исходного сайта. Исходные файлы здесь не хранятся."
+    },
+    "game.hostedExternallyNoProvider": {
+      "kind": "text",
+      "value": "Размещено внешне. Доступность и содержимое зависят от исходного сайта. Исходные файлы здесь не хранятся."
+    },
+    "game.hostedOnClassboard": {
+      "kind": "text",
+      "value": "Размещено на Teachers.games с сохранённым кодом и историей версий."
+    },
+    "game.createdUpdated": {
+      "kind": "text",
+      "value": "Создано {created} · Обновлено {updated}"
+    },
+    "game.learningObjective": {
+      "kind": "text",
+      "value": "Учебная цель"
+    },
+    "game.aboutThisCreation": {
+      "kind": "text",
+      "value": "Об этой работе"
+    },
+    "game.remixesHeading": {
+      "kind": "text",
+      "value": "Ремиксы этой игры"
+    },
+    "game.report.heading": {
+      "kind": "text",
+      "value": "Сообщить о проблеме с этой игрой"
+    },
+    "game.report.reason": {
+      "kind": "text",
+      "value": "Причина"
+    },
+    "game.report.chooseReason": {
+      "kind": "text",
+      "value": "Выберите причину"
+    },
+    "game.report.unsafe": {
+      "kind": "text",
+      "value": "Небезопасное или неуместное содержимое"
+    },
+    "game.report.copyright": {
+      "kind": "text",
+      "value": "Вопрос авторского права или лицензии"
+    },
+    "game.report.privacy": {
+      "kind": "text",
+      "value": "Конфиденциальность или личные данные"
+    },
+    "game.report.broken": {
+      "kind": "text",
+      "value": "Сломанная или вводящая в заблуждение игра"
+    },
+    "game.report.other": {
+      "kind": "text",
+      "value": "Другая проблема"
+    },
+    "game.report.details": {
+      "kind": "text",
+      "value": "Подробности"
+    },
+    "game.report.noStudentInfo": {
+      "kind": "text",
+      "value": "Не включайте личные данные учеников."
+    },
+    "game.report.placeholder": {
+      "kind": "text",
+      "value": "Помогите команде модерации понять, что нужно проверить."
+    },
+    "game.report.send": {
+      "kind": "text",
+      "value": "Отправить жалобу"
+    },
+    "game.report.signIn": {
+      "kind": "text",
+      "value": "Войдите, чтобы отправить жалобу модерации."
+    },
+    "game.report.signInLink": {
+      "kind": "text",
+      "value": "войти"
+    },
+    "play.lede.hosted": {
+      "kind": "text",
+      "value": "автор @{username} · в изолированном плеере Teachers.games"
+    },
+    "play.lede.external": {
+      "kind": "text",
+      "value": "автор @{username} · внешняя работа Teachers.games"
+    },
+    "play.backToDetails": {
+      "kind": "text",
+      "value": "← Сведения об игре"
+    },
+    "play.embedFallbackTitle": {
+      "kind": "text",
+      "value": "Откройте оригинал, если встроенный просмотр не работает"
+    },
+    "play.readyTitle": {
+      "kind": "text",
+      "value": "Готово к игре"
+    },
+    "play.opensOn": {
+      "kind": "text",
+      "value": "Эта работа открывается на {host}. Страница Teachers.games остаётся здесь."
+    },
+    "play.openOriginal": {
+      "kind": "text",
+      "value": "Открыть оригинал ↗"
+    },
+    "play.playOnOriginal": {
+      "kind": "text",
+      "value": "Играть на исходном сайте ↗"
+    },
+    "play.linkUnavailable.title": {
+      "kind": "text",
+      "value": "Эта ссылка недоступна"
+    },
+    "play.linkUnavailable.body": {
+      "kind": "text",
+      "value": "Автору нужно обновить внешний URL. О сломанной ссылке можно сообщить на странице работы."
+    },
+    "play.iframeTitle": {
+      "kind": "accessibility",
+      "value": "Играть: {title}"
+    },
+    "play.bar.external": {
+      "kind": "text",
+      "value": "Teachers.games · Внешняя работа"
+    },
+    "play.bar.player": {
+      "kind": "text",
+      "value": "Плеер Teachers.games"
+    },
+    "play.fullscreen": {
+      "kind": "text",
+      "value": "⛶ На весь экран"
+    },
+    "play.details": {
+      "kind": "text",
+      "value": "Сведения"
+    },
+    "play.embedHint": {
+      "kind": "text",
+      "value": "Некоторые сайты блокируют встраивание. Если просмотр пустой, заблокирован или просит войти, используйте «Открыть оригинал» выше."
+    },
+    "play.soundHint": {
+      "kind": "text",
+      "value": "Если в игре есть звук, нажмите внутри неё. Браузер может блокировать звук до вашего нажатия."
+    },
+    "play.sandboxHint": {
+      "kind": "text",
+      "value": "Игры запускаются в песочном фрейме на наших серверах. Их код не может читать ваш аккаунт Teachers.games и не захватывает окружающую страницу портала."
+    },
+    "source.packageTitle": {
+      "kind": "text",
+      "value": "Исходники пакета · {title}"
+    },
+    "source.codeTitle": {
+      "kind": "text",
+      "value": "Код · {title}"
+    },
+    "source.credit": {
+      "kind": "text",
+      "value": "укажите @{username}"
+    },
+    "source.takeIt.title": {
+      "kind": "text",
+      "value": "Берите, делайте ремикс, учите с ним"
+    },
+    "source.takeIt.package": {
+      "kind": "text",
+      "value": "Код ниже — только играемый входной HTML пакета. Скачайте полный ZIP, чтобы править или ремикшировать игру со всеми относительными ресурсами."
+    },
+    "source.takeIt.html": {
+      "kind": "text",
+      "value": "Скопируйте код ниже в ChatGPT, Claude, Gemini, Grok — любой удобный инструмент — адаптируйте для своего класса и опубликуйте ремикс здесь с указанием авторства."
+    },
+    "source.copyEntryHtml": {
+      "kind": "text",
+      "value": "Копировать входной HTML"
+    },
+    "source.copyFullCode": {
+      "kind": "text",
+      "value": "Копировать весь код"
+    },
+    "source.copyAiPrompt": {
+      "kind": "text",
+      "value": "Копировать подсказку для ИИ"
+    },
+    "source.aiPromptLabel": {
+      "kind": "text",
+      "value": "Заготовка подсказки для ИИ"
+    },
+    "source.aiPrompt.package": {
+      "kind": "text",
+      "value": "Edit this classroom game for interactive whiteboards. Keep large touch targets and whole-class play. Tracking, logins, personal-data collection, and remote API calls are prohibited. Use the downloaded complete ZIP—not only the entry HTML shown below—and preserve its browser-ready folder structure. Preserve the educational goal. Original creator: @{username} on Teachers.games ({licence})."
+    },
+    "source.aiPrompt.html": {
+      "kind": "text",
+      "value": "Edit this classroom game for interactive whiteboards. Keep large touch targets and whole-class play. Tracking, logins, personal-data collection, and remote API calls are prohibited. Preserve its single-HTML structure. Preserve the educational goal. Original creator: @{username} on Teachers.games ({licence})."
+    },
+    "source.entryHtmlOnly": {
+      "kind": "text",
+      "value": "Только входной HTML · {entry}"
+    },
+    "teacher.spaceTitle": {
+      "kind": "metadata",
+      "value": "{name} · Портфолио учителя"
+    },
+    "teacher.coverAria": {
+      "kind": "accessibility",
+      "value": "Обложка класса"
+    },
+    "teacher.editCover": {
+      "kind": "text",
+      "value": "Изменить обложку"
+    },
+    "teacher.profilePictureAlt": {
+      "kind": "accessibility",
+      "value": "Фото профиля: {name}"
+    },
+    "teacher.joined": {
+      "kind": "text",
+      "value": "С {date}"
+    },
+    "teacher.statsAria": {
+      "kind": "accessibility",
+      "value": "Статистика автора"
+    },
+    "teacher.creationsCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} работа",
+        "few": "{count} работы",
+        "many": "{count} работ",
+        "other": "{count} работы"
+      }
+    },
+    "teacher.playsCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} открытие",
+        "few": "{count} открытия",
+        "many": "{count} открытий",
+        "other": "{count} открытия"
+      }
+    },
+    "teacher.personalise": {
+      "kind": "text",
+      "value": "Оформить моё портфолио"
+    },
+    "teacher.about": {
+      "kind": "text",
+      "value": "О себе"
+    },
+    "teacher.emptyBio": {
+      "kind": "text",
+      "value": "Описание пока не добавлено."
+    },
+    "teacher.sectionsAria": {
+      "kind": "accessibility",
+      "value": "Разделы работ"
+    },
+    "teacher.allCreations": {
+      "kind": "text",
+      "value": "Все работы"
+    },
+    "teacher.showingRange": {
+      "kind": "text",
+      "value": "Показаны {first}–{last} из {total} подходящих работ"
+    },
+    "teacher.searchThisCreator": {
+      "kind": "text",
+      "value": "Искать работы этого автора"
+    },
+    "teacher.noMatch": {
+      "kind": "text",
+      "value": "Нет работ по этим фильтрам."
+    },
+    "teacher.showAll": {
+      "kind": "text",
+      "value": "Показать все работы"
+    },
+    "teacher.emptyTitle": {
+      "kind": "text",
+      "value": "Пока нет опубликованных работ"
+    },
+    "teacher.emptyBody": {
+      "kind": "text",
+      "value": "Их классные работы появятся здесь."
+    },
+    "category.eyebrow": {
+      "kind": "text",
+      "value": "Категория"
+    },
+    "category.backAll": {
+      "kind": "text",
+      "value": "← Все игры"
+    },
+    "category.showing": {
+      "kind": "text",
+      "value": "Показаны {first}–{last} из {total} работ"
+    },
+    "category.searchFilter": {
+      "kind": "text",
+      "value": "Искать и фильтровать эту категорию"
+    },
+    "category.emptyTitle": {
+      "kind": "text",
+      "value": "В этой категории пока нет игр"
+    },
+    "category.emptyBody": {
+      "kind": "text",
+      "value": "Ваша может стать первой на этой полке."
+    },
+    "category.publishAGame": {
+      "kind": "text",
+      "value": "Опубликовать игру"
+    },
+    "cover.defaultHello": {
+      "kind": "text",
+      "value": "Здравствуйте, меня зовут {name}.\nДобро пожаловать в мой класс."
+    },
+    "auth.login.title": {
+      "kind": "metadata",
+      "value": "Вход"
+    },
+    "auth.login.heading": {
+      "kind": "text",
+      "value": "С возвращением"
+    },
+    "auth.login.lede": {
+      "kind": "text",
+      "value": "Войдите и сразу перейдите на страницу загрузки."
+    },
+    "auth.login.usernameOrEmail": {
+      "kind": "text",
+      "value": "Имя пользователя или почта"
+    },
+    "auth.field.password": {
+      "kind": "text",
+      "value": "Пароль"
+    },
+    "auth.toggle.show": {
+      "kind": "text",
+      "value": "Показать"
+    },
+    "auth.toggle.hide": {
+      "kind": "text",
+      "value": "Скрыть"
+    },
+    "auth.login.submit": {
+      "kind": "text",
+      "value": "Войти"
+    },
+    "auth.login.forgot": {
+      "kind": "text",
+      "value": "Забыли пароль?"
+    },
+    "auth.login.resend": {
+      "kind": "text",
+      "value": "Отправить подтверждение ещё раз"
+    },
+    "auth.login.newHere": {
+      "kind": "text",
+      "value": "Впервые здесь? Создайте бесплатный аккаунт"
+    },
+    "auth.register.title": {
+      "kind": "metadata",
+      "value": "Присоединиться бесплатно"
+    },
+    "auth.register.heading": {
+      "kind": "text",
+      "value": "Создайте аккаунт"
+    },
+    "auth.register.lede": {
+      "kind": "text",
+      "value": "Публикуйте игры, делитесь кодом, делайте ремиксы с указанием авторства."
+    },
+    "auth.field.username": {
+      "kind": "text",
+      "value": "Имя пользователя"
+    },
+    "auth.username.hint": {
+      "kind": "text",
+      "value": "3–30 символов. Буквы, цифры, подчёркивание. Начинается с буквы."
+    },
+    "auth.field.displayName": {
+      "kind": "text",
+      "value": "Отображаемое имя"
+    },
+    "auth.displayName.hint": {
+      "kind": "text",
+      "value": "показывается на ваших играх"
+    },
+    "auth.field.email": {
+      "kind": "text",
+      "value": "Электронная почта"
+    },
+    "auth.email.hint": {
+      "kind": "text",
+      "value": "Мы отправим одну ссылку подтверждения. Рассылок не будет, пока вы не попросите."
+    },
+    "auth.password.hint": {
+      "kind": "text",
+      "value": "Не менее 10 символов: заглавная, строчная, цифра и знак. Менеджеры паролей приветствуются."
+    },
+    "auth.field.confirmPassword": {
+      "kind": "text",
+      "value": "Подтвердите пароль"
+    },
+    "auth.register.accept": {
+      "kind": "text",
+      "value": "Я принимаю условия и правила сообщества Teachers.games и подтверждаю, что буду публиковать только оригинальный или разрешённый контент. Соглашение {terms_version}"
+    },
+    "auth.register.submit": {
+      "kind": "text",
+      "value": "Создать аккаунт"
+    },
+    "auth.register.already": {
+      "kind": "text",
+      "value": "Уже есть аккаунт? Войдите"
+    },
+    "auth.forgot.title": {
+      "kind": "metadata",
+      "value": "Забыли пароль"
+    },
+    "auth.forgot.heading": {
+      "kind": "text",
+      "value": "Забыли пароль"
+    },
+    "auth.forgot.mailUnavailable": {
+      "kind": "text",
+      "value": "Письмо для сброса пароля временно недоступно. Попробуйте позже."
+    },
+    "auth.backToSignIn": {
+      "kind": "text",
+      "value": "Назад ко входу"
+    },
+    "auth.forgot.genericSent": {
+      "kind": "text",
+      "value": "Если для этой почты есть аккаунт, ссылка для сброса пароля отправлена."
+    },
+    "auth.forgot.linkHint": {
+      "kind": "text",
+      "value": "Ссылка действует 1 час. Проверьте входящие и спам. Работает только самая новая ссылка."
+    },
+    "auth.forgot.submit": {
+      "kind": "text",
+      "value": "Отправить ссылку для сброса"
+    },
+    "auth.reset.title": {
+      "kind": "metadata",
+      "value": "Сброс пароля"
+    },
+    "auth.reset.invalid": {
+      "kind": "text",
+      "value": "Эта ссылка сброса недействительна, истекла или уже использована."
+    },
+    "auth.reset.requestNew": {
+      "kind": "text",
+      "value": "Запросить новую ссылку сброса"
+    },
+    "auth.reset.lede": {
+      "kind": "text",
+      "value": "Выберите новый пароль из 10–256 символов. В других браузерах сеанс будет завершён."
+    },
+    "auth.field.newPassword": {
+      "kind": "text",
+      "value": "Новый пароль"
+    },
+    "auth.field.confirm": {
+      "kind": "text",
+      "value": "Подтвердить"
+    },
+    "auth.reset.submit": {
+      "kind": "text",
+      "value": "Обновить пароль"
+    },
+    "auth.verify.title": {
+      "kind": "metadata",
+      "value": "Подтверждение почты"
+    },
+    "auth.verify.heading": {
+      "kind": "text",
+      "value": "Подтверждение электронной почты"
+    },
+    "auth.verify.ok": {
+      "kind": "text",
+      "value": "Почта подтверждена. Теперь можно войти."
+    },
+    "auth.home": {
+      "kind": "text",
+      "value": "Главная"
+    },
+    "auth.resend.title": {
+      "kind": "metadata",
+      "value": "Повторная отправка подтверждения"
+    },
+    "auth.resend.heading": {
+      "kind": "text",
+      "value": "Отправить письмо подтверждения ещё раз"
+    },
+    "auth.resend.hint": {
+      "kind": "text",
+      "value": "Введите почту или имя пользователя, указанные при регистрации. Если есть неподтверждённый аккаунт, мы отправим новую ссылку."
+    },
+    "auth.field.emailOrUsername": {
+      "kind": "text",
+      "value": "Почта или имя пользователя"
+    },
+    "auth.resend.submit": {
+      "kind": "text",
+      "value": "Отправить письмо подтверждения"
+    },
+    "auth.resend.generic": {
+      "kind": "text",
+      "value": "Если есть неподтверждённый аккаунт с этими данными, новое письмо подтверждения отправлено."
+    },
+    "auth.flash.welcomeBack": {
+      "kind": "text",
+      "value": "С возвращением, {username}."
+    },
+    "auth.flash.signedOut": {
+      "kind": "text",
+      "value": "Вы вышли."
+    },
+    "auth.flash.pleaseSignInContinue": {
+      "kind": "text",
+      "value": "Войдите, чтобы продолжить."
+    },
+    "auth.flash.pleaseSignIn": {
+      "kind": "text",
+      "value": "Войдите."
+    },
+    "auth.flash.passwordUpdated": {
+      "kind": "text",
+      "value": "Пароль обновлён. Теперь можно войти."
+    },
+    "auth.flash.registerGeneric": {
+      "kind": "text",
+      "value": "Если регистрацию можно продолжить, письмо подтверждения отправлено. Проверьте входящие и спам. Если аккаунт уже есть, войдите."
+    },
+    "auth.error.passwordsDoNotMatch": {
+      "kind": "text",
+      "value": "Пароли не совпадают."
+    },
+    "auth.error.acceptTerms": {
+      "kind": "text",
+      "value": "Примите правила сообщества и условия, чтобы продолжить."
+    },
+    "auth.error.usernameFormat": {
+      "kind": "text",
+      "value": "Имя пользователя должно начинаться с буквы и содержать 3–30 букв, цифр или подчёркиваний."
+    },
+    "auth.error.validEmail": {
+      "kind": "text",
+      "value": "Введите действительный адрес электронной почты."
+    },
+    "auth.error.tooManyRegister": {
+      "kind": "text",
+      "value": "Слишком много попыток регистрации. Попробуйте позже."
+    },
+    "auth.error.mailNotConfigured": {
+      "kind": "text",
+      "value": "Регистрация временно недоступна: доставка почты не настроена. Попробуйте позже."
+    },
+    "auth.error.mailSendFailed": {
+      "kind": "text",
+      "value": "Регистрация временно недоступна: не удалось отправить письмо подтверждения. Попробуйте позже."
+    },
+    "auth.error.verifyInvalid": {
+      "kind": "text",
+      "value": "Эта ссылка подтверждения недействительна или уже использована."
+    },
+    "auth.error.verifyExpired": {
+      "kind": "text",
+      "value": "Срок этой ссылки подтверждения истёк. Можно запросить новую."
+    },
+    "auth.error.cannotActivate": {
+      "kind": "text",
+      "value": "Этот аккаунт нельзя активировать."
+    },
+    "auth.error.incorrectCredentials": {
+      "kind": "text",
+      "value": "Неверное имя пользователя/почта или пароль."
+    },
+    "auth.error.tooManySignIn": {
+      "kind": "text",
+      "value": "Слишком много попыток входа. Попробуйте позже."
+    },
+    "auth.error.suspended": {
+      "kind": "text",
+      "value": "Этот аккаунт приостановлен."
+    },
+    "auth.error.verifyBeforeSignIn": {
+      "kind": "text",
+      "value": "Подтвердите почту перед входом. Проверьте входящие и спам или запросите новое письмо."
+    },
+    "auth.error.newPasswordsDoNotMatch": {
+      "kind": "text",
+      "value": "Новые пароли не совпадают."
+    },
+    "auth.error.currentPasswordIncorrect": {
+      "kind": "text",
+      "value": "Текущий пароль неверен."
+    },
+    "auth.error.resetInvalid": {
+      "kind": "text",
+      "value": "Эта ссылка сброса недействительна или истекла."
+    },
+    "auth.error.resetFailed": {
+      "kind": "text",
+      "value": "Сброс не выполнен."
+    },
+    "auth.password.max256": {
+      "kind": "text",
+      "value": "Не больше 256 символов."
+    },
+    "auth.password.min10": {
+      "kind": "text",
+      "value": "Не меньше 10 символов."
+    },
+    "auth.password.uppercase": {
+      "kind": "text",
+      "value": "Добавьте заглавную букву."
+    },
+    "auth.password.lowercase": {
+      "kind": "text",
+      "value": "Добавьте строчную букву."
+    },
+    "auth.password.number": {
+      "kind": "text",
+      "value": "Добавьте цифру."
+    },
+    "auth.password.symbol": {
+      "kind": "text",
+      "value": "Добавьте символ (например ! ? #)."
+    },
+    "auth.password.common": {
+      "kind": "text",
+      "value": "Выберите менее распространённый пароль."
+    },
+    "auth.strength.prefix": {
+      "kind": "text",
+      "value": "Надёжность: {label}"
+    },
+    "auth.strength.tooShort": {
+      "kind": "text",
+      "value": "слишком короткий"
+    },
+    "auth.strength.weak": {
+      "kind": "text",
+      "value": "слабый"
+    },
+    "auth.strength.fair": {
+      "kind": "text",
+      "value": "средний"
+    },
+    "auth.strength.good": {
+      "kind": "text",
+      "value": "хороший"
+    },
+    "auth.strength.strong": {
+      "kind": "text",
+      "value": "надёжный"
+    },
+    "auth.strength.excellent": {
+      "kind": "text",
+      "value": "отличный"
+    },
+    "auth.capsLock": {
+      "kind": "text",
+      "value": "Включён Caps Lock"
+    },
+    "email.verify.subject": {
+      "kind": "email",
+      "value": "Подтвердите учительский аккаунт Teachers.games"
+    },
+    "email.verify.body": {
+      "kind": "email",
+      "value": "Здравствуйте, {username}!\n\nПодтвердите почту для портала авторов Teachers.games:\n\n{link}\n\nСсылка действует 24 часа и используется только один раз.\n\nЕсли вы не создавали аккаунт, это сообщение можно проигнорировать.\n\n— Teachers.games\n"
+    },
+    "email.reset.subject": {
+      "kind": "email",
+      "value": "Сброс пароля Teachers.games"
+    },
+    "email.reset.body": {
+      "kind": "email",
+      "value": "Здравствуйте, {username}!\n\nМы получили запрос на сброс пароля Teachers.games.\n\n{link}\n\nСсылка действует 1 час и используется только один раз.\nЕсли вы не запрашивали сброс, это сообщение можно проигнорировать.\n\n— Teachers.games\n"
+    },
+    "dash.title": {
+      "kind": "metadata",
+      "value": "Панель управления"
+    },
+    "dash.hello": {
+      "kind": "text",
+      "value": "Здравствуйте, {name}"
+    },
+    "dash.lede": {
+      "kind": "text",
+      "value": "Публикуйте новые игры, обновляйте код и следите за открытиями в классе."
+    },
+    "dash.stat.yourGames": {
+      "kind": "text",
+      "value": "Ваши игры"
+    },
+    "dash.stat.published": {
+      "kind": "text",
+      "value": "Опубликовано"
+    },
+    "dash.stat.drafts": {
+      "kind": "text",
+      "value": "Черновики"
+    },
+    "dash.stat.totalPlays": {
+      "kind": "text",
+      "value": "Всего открытий"
+    },
+    "dash.recentGames": {
+      "kind": "text",
+      "value": "Недавние игры"
+    },
+    "dash.col.title": {
+      "kind": "text",
+      "value": "Название"
+    },
+    "dash.col.status": {
+      "kind": "text",
+      "value": "Статус"
+    },
+    "dash.col.plays": {
+      "kind": "text",
+      "value": "Открытия"
+    },
+    "dash.col.updated": {
+      "kind": "text",
+      "value": "Обновлено"
+    },
+    "dash.col.actions": {
+      "kind": "text",
+      "value": "Действия"
+    },
+    "dash.action.edit": {
+      "kind": "text",
+      "value": "Изменить"
+    },
+    "dash.action.play": {
+      "kind": "text",
+      "value": "Играть"
+    },
+    "dash.emptyFixThat": {
+      "kind": "text",
+      "value": "Здесь начинается ваша страница автора"
+    },
+    "dash.emptyPaste": {
+      "kind": "text",
+      "value": "Загрузите готовую папку или ZIP-архив, вставьте полную HTML-страницу или добавьте общедоступную ссылку. Перед публикацией можно сохранить черновик."
+    },
+    "dash.publishFirst": {
+      "kind": "text",
+      "value": "Добавить первую работу"
+    },
+    "dash.account": {
+      "kind": "text",
+      "value": "Аккаунт"
+    },
+    "dash.editProfile": {
+      "kind": "text",
+      "value": "Оформить моё портфолио"
+    },
+    "dash.changePassword": {
+      "kind": "text",
+      "value": "Сменить пароль"
+    },
+    "dash.viewPublicProfile": {
+      "kind": "text",
+      "value": "Моё портфолио"
+    },
+    "dash.games.title": {
+      "kind": "metadata",
+      "value": "Мои игры"
+    },
+    "dash.games.heading": {
+      "kind": "text",
+      "value": "Мои игры"
+    },
+    "dash.col.version": {
+      "kind": "text",
+      "value": "Версия"
+    },
+    "dash.col.remixes": {
+      "kind": "text",
+      "value": "Ремиксы"
+    },
+    "dash.action.download": {
+      "kind": "text",
+      "value": "Скачать"
+    },
+    "dash.games.empty": {
+      "kind": "text",
+      "value": "Игр пока нет"
+    },
+    "creator.new.title": {
+      "kind": "metadata",
+      "value": "Добавить работу"
+    },
+    "creator.new.noscript": {
+      "kind": "text",
+      "value": "Выберите формат и заполните его поля ниже. Поля других форматов оставьте пустыми."
+    },
+    "creator.new.heading": {
+      "kind": "text",
+      "value": "Добавить классную работу"
+    },
+    "creator.new.lede": {
+      "kind": "text",
+      "value": "Загрузите проект, вставьте код или принесите публичную ссылку. Дайте работе место в библиотеке Teachers.games и поделитесь с другими педагогами."
+    },
+    "creator.aboutGame": {
+      "kind": "text",
+      "value": "Расскажите об игре"
+    },
+    "creator.addYourGame": {
+      "kind": "text",
+      "value": "Добавьте игру"
+    },
+    "creator.formatAria": {
+      "kind": "accessibility",
+      "value": "Выберите формат игры"
+    },
+    "creator.ingest.folder.title": {
+      "kind": "text",
+      "value": "Загрузить обычную папку напрямую"
+    },
+    "creator.ingest.folder.desc": {
+      "kind": "text",
+      "value": "Выберите папку игры. Файлы обработаем мы."
+    },
+    "creator.ingest.zip.title": {
+      "kind": "text",
+      "value": "Загрузить ZIP, готовый для браузера"
+    },
+    "creator.ingest.zip.desc": {
+      "kind": "text",
+      "value": "Выберите уже готовый ZIP с игрой и вспомогательными файлами."
+    },
+    "creator.ingest.paste.title": {
+      "kind": "text",
+      "value": "Вставить код"
+    },
+    "creator.ingest.paste.desc": {
+      "kind": "text",
+      "value": "Вставьте полный документ или загрузите .html. Поддерживаются встроенный код и HTTPS-скрипты/стили."
+    },
+    "creator.ingest.external.title": {
+      "kind": "text",
+      "value": "Импортировать внешнюю работу"
+    },
+    "creator.ingest.external.platforms": {
+      "kind": "text",
+      "value": "Принесите публичную ссылку с ChatGPT Sites, Claude Artifacts, Gemini Canvas, Canva Code, Lovable, Base44, Replit, v0 или своего сайта."
+    },
+    "creator.field.gameHtml": {
+      "kind": "text",
+      "value": "HTML игры"
+    },
+    "creator.field.gameHtmlHint": {
+      "kind": "text",
+      "value": "полный документ, от <!DOCTYPE html> до </html>"
+    },
+    "creator.loadHtmlFile": {
+      "kind": "text",
+      "value": "Загрузить .html"
+    },
+    "creator.htmlPlaceholder": {
+      "kind": "text",
+      "value": "<!DOCTYPE html>\n<html>\n  …вставьте всю игру сюда…\n</html>\n\nПодсказка: файл .html можно перетащить прямо в это поле."
+    },
+    "creator.htmlHint": {
+      "kind": "text",
+      "value": "В опубликованных играх могут удалённо загружаться HTTPS-скрипты, стили, изображения, шрифты и медиа. Удалённые API блокируются; слежение, вход, сбор личных данных, серверный код и секретные ключи запрещены. Проверка не доказывает, что сторонний код не следит; внешние поставщики получают свои запросы. Максимум: {max_size}."
+    },
+    "creator.htmlNotKept": {
+      "kind": "text",
+      "value": "После ошибки ваш HTML не сохраняется. Выберите файл или вставьте код ещё раз."
+    },
+    "creator.publishingOptions": {
+      "kind": "text",
+      "value": "Параметры публикации"
+    },
+    "creator.categoriesOptional": {
+      "kind": "text",
+      "value": "Категории и дополнительные сведения (необязательно)"
+    },
+    "creator.field.languageFocus": {
+      "kind": "text",
+      "value": "Язык / предметный фокус"
+    },
+    "creator.languageFocus.placeholder": {
+      "kind": "text",
+      "value": "напр. Phonics: long vowels"
+    },
+    "creator.field.categories": {
+      "kind": "text",
+      "value": "Категории"
+    },
+    "creator.licence.heart": {
+      "kind": "text",
+      "value": "Открытые лицензии — сердце Teachers.games: другие учителя могут копировать код и публиковать ремиксы с указанием авторства. CC BY 4.0 — рекомендуемый вариант по умолчанию. Хотите оставить код закрытым? Выберите «Только просмотр и игра»."
+    },
+    "creator.licence.openBadge": {
+      "kind": "text",
+      "value": "Открытая"
+    },
+    "creator.licence.recommended": {
+      "kind": "text",
+      "value": "Рекомендуется"
+    },
+    "creator.ownership": {
+      "kind": "text",
+      "value": "Подтверждаю, что имею право публиковать эту игру и включённые ресурсы, и что в ней нет личных данных учеников и секретных ключей."
+    },
+    "creator.classroomNotes": {
+      "kind": "text",
+      "value": "Заметки для класса"
+    },
+    "creator.saveDraft": {
+      "kind": "text",
+      "value": "Сохранить черновик"
+    },
+    "creator.publishCreation": {
+      "kind": "text",
+      "value": "Опубликовать работу"
+    },
+    "creator.field.title": {
+      "kind": "text",
+      "value": "Название игры"
+    },
+    "creator.title.placeholder": {
+      "kind": "text",
+      "value": "напр. Phonics Rocket Race"
+    },
+    "creator.field.madeWith": {
+      "kind": "text",
+      "value": "Сделано в"
+    },
+    "creator.optional": {
+      "kind": "text",
+      "value": "необязательно"
+    },
+    "creator.madeWith.placeholder": {
+      "kind": "text",
+      "value": "ChatGPT Sites, Claude Artifacts, Canva…"
+    },
+    "creator.field.summary": {
+      "kind": "text",
+      "value": "Краткое описание"
+    },
+    "creator.summary.placeholder": {
+      "kind": "text",
+      "value": "Одно предложение, чтобы другому учителю было проще выбрать игру."
+    },
+    "creator.summary.hint": {
+      "kind": "text",
+      "value": "Это видно на карточке игры."
+    },
+    "creator.field.ageLevel": {
+      "kind": "text",
+      "value": "Возраст"
+    },
+    "creator.field.minAge": {
+      "kind": "text",
+      "value": "Минимальный возраст"
+    },
+    "creator.field.maxAge": {
+      "kind": "text",
+      "value": "Максимальный возраст"
+    },
+    "creator.chooseAge": {
+      "kind": "text",
+      "value": "Выберите возраст"
+    },
+    "creator.ageTo": {
+      "kind": "text",
+      "value": "—"
+    },
+    "creator.ageHelp": {
+      "kind": "text",
+      "value": "Возраст в годах, от 0 до 150."
+    },
+    "creator.ageLegacy": {
+      "kind": "text",
+      "value": "Текущий уровень возраста: {band}. Сохранится, пока вы не выберете диапазон."
+    },
+    "creator.field.classroomMode": {
+      "kind": "text",
+      "value": "Режим класса"
+    },
+    "creator.chooseClassroomMode": {
+      "kind": "text",
+      "value": "Выберите режим класса"
+    },
+    "creator.existingMode": {
+      "kind": "text",
+      "value": "{mode} (текущий)"
+    },
+    "creator.field.creationType": {
+      "kind": "text",
+      "value": "Тип работы"
+    },
+    "creator.field.howToPlay": {
+      "kind": "text",
+      "value": "Как играть"
+    },
+    "creator.howToPlay.placeholder": {
+      "kind": "text",
+      "value": "Несколько простых указаний для учителя и учеников."
+    },
+    "creator.field.learningObjective": {
+      "kind": "text",
+      "value": "Учебная цель"
+    },
+    "creator.learningObjective.placeholder": {
+      "kind": "text",
+      "value": "Что будут практиковать ученики и чему научатся?"
+    },
+    "creator.external.url": {
+      "kind": "text",
+      "value": "Публичный URL работы"
+    },
+    "creator.external.urlHelp": {
+      "kind": "text",
+      "value": "Воспользуйтесь Publish или Share на своей платформе и вставьте публичную HTTPS-ссылку на играемую работу. Проверьте, что она открывается без входа. Teachers.games добавит её в библиотеку; исходная платформа размещает работу и может изменить или удалить её."
+    },
+    "creator.external.howOpen": {
+      "kind": "text",
+      "value": "Как открывать?"
+    },
+    "creator.external.launch": {
+      "kind": "text",
+      "value": "Открывать на исходном сайте (рекомендуется)"
+    },
+    "creator.external.embed": {
+      "kind": "text",
+      "value": "Попробовать на странице Teachers.games"
+    },
+    "creator.external.openHint": {
+      "kind": "text",
+      "value": "Некоторые платформы блокируют встраивание или требуют возможностей, которых нет у фрейма. Кнопка «Открыть оригинал» всегда есть. URL не импортирует исходники для скачивания или ремикса."
+    },
+    "creator.folder.choose": {
+      "kind": "text",
+      "value": "Выберите папку игры"
+    },
+    "creator.folder.hint": {
+      "kind": "text",
+      "value": "Выберите обычную папку с игрой. Включите изображения, звуки и прочие файлы. ZIP или RAR не нужны."
+    },
+    "creator.folder.none": {
+      "kind": "text",
+      "value": "Папка ещё не выбрана."
+    },
+    "creator.folder.limit": {
+      "kind": "text",
+      "value": "Выберите папку, которая открывает игру в браузере, со стартовой страницей index.html. До {max_size} включая имена файлов."
+    },
+    "creator.zip.choose": {
+      "kind": "text",
+      "value": "Загрузить ZIP, готовый для браузера"
+    },
+    "creator.zip.hint": {
+      "kind": "text",
+      "value": "Игра уже в ZIP? Выберите его здесь со всеми изображениями, звуками и прочими файлами."
+    },
+    "creator.zip.limit": {
+      "kind": "text",
+      "value": "В ZIP нужна стартовая страница index.html и вспомогательные файлы. Максимум: {max_size} в сжатом виде."
+    },
+    "creator.screenshot.title": {
+      "kind": "text",
+      "value": "Предпросмотр игры"
+    },
+    "creator.screenshot.autoOn": {
+      "kind": "text",
+      "value": "После сохранения Teachers.games безопасно открывает игру на сервере и автоматически делает снимок. Страницу можно закрыть, когда игра сохранена."
+    },
+    "creator.screenshot.checking": {
+      "kind": "text",
+      "value": "Проверяем автоматический предпросмотр…"
+    },
+    "creator.screenshot.retry": {
+      "kind": "text",
+      "value": "Повторить автоматический предпросмотр"
+    },
+    "creator.screenshot.autoOff": {
+      "kind": "text",
+      "value": "Автопредпросмотр сейчас недоступен. Игру всё равно можно сохранить. Добавьте изображение ниже или вернитесь позже."
+    },
+    "creator.screenshot.alt": {
+      "kind": "accessibility",
+      "value": "Снимок карточки игры"
+    },
+    "creator.screenshot.uploadOptional": {
+      "kind": "text",
+      "value": "Загрузить свой снимок (необязательно)"
+    },
+    "creator.screenshot.uploadLabel": {
+      "kind": "text",
+      "value": "Загрузить снимок — PNG, JPEG, WebP или GIF · до 2 МБ"
+    },
+    "creator.screenshot.priorityHint": {
+      "kind": "text",
+      "value": "Выбранное изображение важнее автоматического предпросмотра. Некоторые внешние сайты требуют вход или блокируют предпросмотр — для них можно использовать своё изображение."
+    },
+    "edit.lede": {
+      "kind": "text",
+      "value": "Обновите сведения, добавьте новую версию кода или URL или управляйте прежними версиями."
+    },
+    "edit.preview": {
+      "kind": "text",
+      "value": "▶ Предпросмотр"
+    },
+    "edit.publicPage": {
+      "kind": "text",
+      "value": "Публичная страница"
+    },
+    "edit.notice.published.title": {
+      "kind": "text",
+      "value": "Опубликовано · видно во «Все игры»"
+    },
+    "edit.notice.published.body": {
+      "kind": "text",
+      "value": "Игра уже в каталоге. Снимок может дорисоваться отдельно."
+    },
+    "edit.notice.findInAllGames": {
+      "kind": "text",
+      "value": "Найти эту игру во «Все игры» →"
+    },
+    "edit.notice.pending.title": {
+      "kind": "text",
+      "value": "Загружено · ожидает проверки"
+    },
+    "edit.notice.pending.body": {
+      "kind": "text",
+      "value": "Ваша игра сохранена. После одобрения модератором она появится в разделе «Все игры», категориях и вашем портфолио учителя."
+    },
+    "edit.notice.draft.title": {
+      "kind": "text",
+      "value": "Сохранено как закрытый черновик"
+    },
+    "edit.notice.draft.body": {
+      "kind": "text",
+      "value": "Когда будете готовы, нажмите «Опубликовать» ниже. Черновики видны в панели, но не во «Все игры»."
+    },
+    "edit.notice.quarantined.title": {
+      "kind": "text",
+      "value": "Ограничено модератором"
+    },
+    "edit.notice.quarantined.body": {
+      "kind": "text",
+      "value": "Игра скрыта из публичного каталога, пока модератор её не снимет с ограничения."
+    },
+    "edit.notice.hidden.title": {
+      "kind": "text",
+      "value": "Скрыто из «Все игры» · {status}"
+    },
+    "edit.notice.hidden.body": {
+      "kind": "text",
+      "value": "Сохранённая игра и прежние версии остаются в панели."
+    },
+    "edit.openStagingTerminal": {
+      "kind": "text",
+      "value": "Открыть промежуточный терминал"
+    },
+    "edit.quarantineNotice": {
+      "kind": "text",
+      "value": "Модератор ограничил эту игру. Можно править и сохранять исправленный код; повторная публикация возможна после снятия ограничения модератором."
+    },
+    "edit.details": {
+      "kind": "text",
+      "value": "Сведения"
+    },
+    "edit.categoriesExtra": {
+      "kind": "text",
+      "value": "Категории и дополнительные сведения"
+    },
+    "edit.field.licence": {
+      "kind": "text",
+      "value": "Лицензия"
+    },
+    "edit.publish": {
+      "kind": "text",
+      "value": "Опубликовать"
+    },
+    "edit.unpublish": {
+      "kind": "text",
+      "value": "Снять с публикации"
+    },
+    "edit.archive": {
+      "kind": "text",
+      "value": "В архив"
+    },
+    "edit.archiveConfirm": {
+      "kind": "text",
+      "value": "Отправить игру в архив? Она исчезнет из публичной библиотеки, но ничего не удаляется."
+    },
+    "edit.deleteGame": {
+      "kind": "text",
+      "value": "Удалить игру навсегда"
+    },
+    "edit.deleteZoneTitle": {
+      "kind": "text",
+      "value": "Безвозвратное удаление"
+    },
+    "edit.deleteZoneHint": {
+      "kind": "text",
+      "value": "Архив сохраняет игру и её версии. После подтверждения удаления они исчезнут из действующего портала."
+    },
+    "delete.metaTitle": {
+      "kind": "text",
+      "value": "Удалить {title}"
+    },
+    "delete.eyebrow": {
+      "kind": "text",
+      "value": "Безвозвратное удаление"
+    },
+    "delete.title": {
+      "kind": "text",
+      "value": "Удалить эту игру?"
+    },
+    "delete.intro": {
+      "kind": "text",
+      "value": "Вы собираетесь удалить «{title}» из Teachers.games."
+    },
+    "delete.consequences": {
+      "kind": "text",
+      "value": "Игра и все её версии будут удалены из действующего портала, а публичные ссылки перестанут работать. Загруженные файлы удаляются при очистке; при сбое они остаются закрытыми до завершения очистки оператором. Резервные копии, записи аудита и отправленные жалобы на контент могут сохраняться. Внешний сайт по ссылке не удаляется."
+    },
+    "delete.typeLabel": {
+      "kind": "text",
+      "value": "Для подтверждения введите точное название игры:"
+    },
+    "delete.submit": {
+      "kind": "text",
+      "value": "Удалить игру навсегда"
+    },
+    "delete.cancel": {
+      "kind": "text",
+      "value": "Оставить игру"
+    },
+    "delete.blocked.remixes": {
+      "kind": "text",
+      "value": "От этой игры зависят другие работы. Пока они существуют, удаление заблокировано ради сохранения их содержимого и указания авторства."
+    },
+    "delete.blocked.terminal": {
+      "kind": "text",
+      "value": "С этой игрой связана работа в изолированной среде. Сначала нужно завершить её."
+    },
+    "delete.blocked.storage": {
+      "kind": "text",
+      "value": "Не удалось безопасно проверить файлы игры. Удаление заблокировано."
+    },
+    "delete.blocked.busy": {
+      "kind": "text",
+      "value": "Снимок экрана этой игры ещё обрабатывается. Попробуйте удалить её немного позже."
+    },
+    "edit.newVersion.title": {
+      "kind": "text",
+      "value": "Добавить новую версию — будет версия {next}, прежний код и URL сохраняются"
+    },
+    "edit.replaceFormatAria": {
+      "kind": "accessibility",
+      "value": "Выберите формат замены"
+    },
+    "edit.ingest.folder.desc": {
+      "kind": "text",
+      "value": "Выберите папку с обновлённой игрой."
+    },
+    "edit.ingest.zip.desc": {
+      "kind": "text",
+      "value": "Загрузите ZIP, готовый для браузера, ровно с одним HTML по имени index.html."
+    },
+    "edit.ingest.paste.title": {
+      "kind": "text",
+      "value": "Один HTML"
+    },
+    "edit.ingest.paste.desc": {
+      "kind": "text",
+      "value": "Вставьте новый полный HTML или загрузите .html."
+    },
+    "edit.ingest.external.title": {
+      "kind": "text",
+      "value": "Внешняя работа"
+    },
+    "edit.newHtml": {
+      "kind": "text",
+      "value": "Новый HTML игры"
+    },
+    "edit.newHtmlPlaceholder": {
+      "kind": "text",
+      "value": "Вставьте обновлённый HTML сюда — или перетащите файл."
+    },
+    "edit.changelog": {
+      "kind": "text",
+      "value": "Что изменилось?"
+    },
+    "edit.changelogHint": {
+      "kind": "text",
+      "value": "показывается в истории версий"
+    },
+    "edit.changelogPlaceholder": {
+      "kind": "text",
+      "value": "напр. Крупнее кнопки, исправлен таймер, добавлен 3-й уровень"
+    },
+    "edit.ownershipVersion": {
+      "kind": "text",
+      "value": "Подтверждаю право публиковать эту новую версию игры и включённые ресурсы, и что в ней нет личных данных учеников и секретных ключей."
+    },
+    "edit.saveNewVersion": {
+      "kind": "text",
+      "value": "Сохранить как новую версию"
+    },
+    "edit.versionHistory": {
+      "kind": "text",
+      "value": "История версий"
+    },
+    "edit.live": {
+      "kind": "text",
+      "value": "текущая"
+    },
+    "edit.noNotes": {
+      "kind": "text",
+      "value": "Без заметок"
+    },
+    "edit.externalEmbedded": {
+      "kind": "text",
+      "value": "Внешняя ссылка · встроенный просмотр"
+    },
+    "edit.externalOpensOriginal": {
+      "kind": "text",
+      "value": "Внешняя ссылка · открывает оригинал"
+    },
+    "edit.makeLive": {
+      "kind": "text",
+      "value": "Сделать текущей"
+    },
+    "edit.yourDownloads": {
+      "kind": "text",
+      "value": "Ваши загрузки"
+    },
+    "edit.downloadsHint": {
+      "kind": "text",
+      "value": "Как автор вы всегда можете скачать свою игру независимо от статуса и лицензии."
+    },
+    "edit.viewCode": {
+      "kind": "text",
+      "value": "Смотреть код"
+    },
+    "edit.externalNoSource": {
+      "kind": "text",
+      "value": "Эта версия ссылается на внешнюю работу. Исходники размещает исходная платформа. Выберите более раннюю размещённую версию, чтобы скачать её."
+    },
+    "profile.title": {
+      "kind": "metadata",
+      "value": "Оформить моё портфолио"
+    },
+    "profile.eyebrow": {
+      "kind": "text",
+      "value": "Ваша идентичность Teachers.games"
+    },
+    "profile.heading": {
+      "kind": "text",
+      "value": "Оформить моё портфолио"
+    },
+    "profile.cover.kicker": {
+      "kind": "text",
+      "value": "Ваш класс, ваше приветствие"
+    },
+    "profile.cover.title": {
+      "kind": "text",
+      "value": "Доска-обложка"
+    },
+    "profile.cover.lede": {
+      "kind": "text",
+      "value": "Напишите короткое представление на белой, чёрной, зелёной или электронной доске и сфотографируйте. Кусочек настоящего класса делает это пространство вашим."
+    },
+    "profile.cover.choose": {
+      "kind": "text",
+      "value": "Выберите обложку"
+    },
+    "profile.cover.keep": {
+      "kind": "text",
+      "value": "Оставить текущую обложку"
+    },
+    "profile.cover.uploadPhoto": {
+      "kind": "text",
+      "value": "Загрузить фото доски"
+    },
+    "profile.cover.boardPhoto": {
+      "kind": "text",
+      "value": "Фото доски"
+    },
+    "profile.cover.photoHint": {
+      "kind": "text",
+      "value": "JPEG, PNG или WebP · до 5 МБ и 12 мегапикселей. Широкое фото; обрежем до 1600 × 520. Текст держите ближе к центру."
+    },
+    "profile.cover.useSaved": {
+      "kind": "text",
+      "value": "Использовать сохранённое фото доски"
+    },
+    "profile.cover.greenBoard": {
+      "kind": "text",
+      "value": "Сделать зелёную доску с белыми буквами"
+    },
+    "profile.cover.introduction": {
+      "kind": "text",
+      "value": "Текст на доске"
+    },
+    "profile.cover.introHint": {
+      "kind": "text",
+      "value": "Короткий привет, что вы преподаёте или что любите изучать. До пяти строк. С фото это также текстовое описание."
+    },
+    "profile.cover.charCount": {
+      "kind": "text",
+      "value": "{count} / 240 символов"
+    },
+    "profile.cover.createBoard": {
+      "kind": "text",
+      "value": "Создать обложку-доску"
+    },
+    "profile.cover.previewHint": {
+      "kind": "text",
+      "value": "Предпросмотр обложки · Нажмите «Сохранить моё портфолио» для публикации"
+    },
+    "profile.cover.previewAlt": {
+      "kind": "accessibility",
+      "value": "Предпросмотр обложки-доски"
+    },
+    "profile.cover.arialHint": {
+      "kind": "text",
+      "value": "На зелёной доске шрифт Arial. Фото профиля перекрывает нижний край обложки."
+    },
+    "profile.aboutYou": {
+      "kind": "text",
+      "value": "О вас"
+    },
+    "profile.aboutLede": {
+      "kind": "text",
+      "value": "Имя, описание и фото публичны. Расскажите о педагогических интересах и играх, которые любите создавать."
+    },
+    "profile.nameHint": {
+      "kind": "text",
+      "value": "До 80 символов. Оставьте пустым, чтобы использовать имя пользователя."
+    },
+    "profile.bio": {
+      "kind": "text",
+      "value": "О себе"
+    },
+    "profile.bioHint": {
+      "kind": "text",
+      "value": "Коротко расскажите о себе другим учителям. Не указывайте личные контакты."
+    },
+    "profile.bioCount": {
+      "kind": "text",
+      "value": "{count} / 800 символов"
+    },
+    "profile.pictureTitle": {
+      "kind": "text",
+      "value": "Фото профиля"
+    },
+    "profile.pictureAlt": {
+      "kind": "accessibility",
+      "value": "Ваше фото профиля"
+    },
+    "profile.pictureLede": {
+      "kind": "text",
+      "value": "Выберите фото или одного из персонажей Teachers.games."
+    },
+    "profile.pictureOptions": {
+      "kind": "text",
+      "value": "Варианты фото"
+    },
+    "profile.picture.keep": {
+      "kind": "text",
+      "value": "Оставить текущее фото"
+    },
+    "profile.picture.upload": {
+      "kind": "text",
+      "value": "Загрузить фото"
+    },
+    "profile.picture.chooseImage": {
+      "kind": "text",
+      "value": "Выбрать изображение"
+    },
+    "profile.picture.uploadHint": {
+      "kind": "text",
+      "value": "JPEG, PNG или WebP · максимум 2 МБ. Обрежем по центру и оптимизируем. Только статичные изображения, до 12 мегапикселей."
+    },
+    "profile.picture.chooseAvatar": {
+      "kind": "text",
+      "value": "Выбрать аватар Teachers.games"
+    },
+    "profile.picture.surprise": {
+      "kind": "text",
+      "value": "Удивите другим аватаром Teachers.games"
+    },
+    "profile.picture.replaceHint": {
+      "kind": "text",
+      "value": "Выбор персонажа при сохранении заменит загруженное фото."
+    },
+    "profile.theme.kicker": {
+      "kind": "text",
+      "value": "Сделайте это пространство своим"
+    },
+    "profile.theme.title": {
+      "kind": "text",
+      "value": "Цвета страницы"
+    },
+    "profile.theme.lede": {
+      "kind": "text",
+      "value": "Возьмите пресет или откройте полный выбор цвета. Любой цвет — ваш."
+    },
+    "profile.theme.background": {
+      "kind": "text",
+      "value": "Фон"
+    },
+    "profile.theme.accent": {
+      "kind": "text",
+      "value": "Акцент и кнопки"
+    },
+    "profile.theme.card": {
+      "kind": "text",
+      "value": "Карточки"
+    },
+    "profile.theme.text": {
+      "kind": "text",
+      "value": "Текст"
+    },
+    "profile.theme.customColour": {
+      "kind": "text",
+      "value": "Свой цвет"
+    },
+    "profile.theme.hex": {
+      "kind": "text",
+      "value": "HEX"
+    },
+    "profile.theme.livePreview": {
+      "kind": "text",
+      "value": "Предпросмотр · Нажмите «Сохранить моё портфолио» для публикации цветов"
+    },
+    "profile.theme.previewEyebrow": {
+      "kind": "text",
+      "value": "Портфолио учителя"
+    },
+    "profile.theme.previewKind": {
+      "kind": "text",
+      "value": "Классная работа"
+    },
+    "profile.theme.previewCardTitle": {
+      "kind": "text",
+      "value": "Чему-то прекрасному учиться"
+    },
+    "profile.theme.previewCardBody": {
+      "kind": "text",
+      "value": "Игры, истории и яркие идеи — всё в вашем пространстве."
+    },
+    "profile.theme.playCreation": {
+      "kind": "text",
+      "value": "Играть"
+    },
+    "profile.theme.suggest": {
+      "kind": "text",
+      "value": "Предложить читаемый цвет текста"
+    },
+    "profile.theme.contrastHint": {
+      "kind": "text",
+      "value": "Мы предупреждаем о низком контрасте текста и автоматически выбираем читаемый цвет кнопок. Выбранные цвета остаются под вашим контролем."
+    },
+    "profile.theme.noscript": {
+      "kind": "text",
+      "value": "Живой предпросмотр и подсказки контраста требуют JavaScript. HEX-цвета всё равно можно ввести и сохранить."
+    },
+    "profile.save": {
+      "kind": "text",
+      "value": "Сохранить моё портфолио"
+    },
+    "profile.saveHint": {
+      "kind": "text",
+      "value": "Изменения появятся в вашем портфолио и играх."
+    },
+    "security.title": {
+      "kind": "metadata",
+      "value": "Безопасность"
+    },
+    "security.heading": {
+      "kind": "text",
+      "value": "Безопасность"
+    },
+    "security.hint": {
+      "kind": "text",
+      "value": "Смена пароля оставляет этот браузер в системе и завершает сеанс во всех остальных."
+    },
+    "security.currentPassword": {
+      "kind": "text",
+      "value": "Текущий пароль"
+    },
+    "security.passwordHint": {
+      "kind": "text",
+      "value": "Не менее 10 символов: заглавная, строчная, цифра и знак. Длинная фраза-пароль тоже подходит."
+    },
+    "security.confirmNew": {
+      "kind": "text",
+      "value": "Подтвердите новый пароль"
+    },
+    "flash.gameDraft": {
+      "kind": "text",
+      "value": "Игра сохранена как черновик. Она закрыта, пока вы её не опубликуете."
+    },
+    "flash.gamePending": {
+      "kind": "text",
+      "value": "Игра загружена и отправлена на проверку. После одобрения появится во «Все игры»."
+    },
+    "flash.gamePublished": {
+      "kind": "text",
+      "value": "Игра опубликована! Теперь она видна в разделе «Все игры» и в вашем портфолио учителя."
+    },
+    "flash.gameUpdated": {
+      "kind": "text",
+      "value": "Игра обновлена."
+    },
+    "flash.gameDeleted": {
+      "kind": "text",
+      "value": "Игра навсегда удалена из действующего портала."
+    },
+    "flash.gameDeleteCleanupPending": {
+      "kind": "text",
+      "value": "Игра удалена из портала, но администратору нужно завершить очистку файлов."
+    },
+    "flash.deleteTitleMismatch": {
+      "kind": "text",
+      "value": "Название не совпадает. Для подтверждения удаления введите точное название игры."
+    },
+    "flash.deleteBlocked": {
+      "kind": "text",
+      "value": "Эту игру пока нельзя удалить. Данные игры не были удалены."
+    },
+    "flash.gameSubmittedReview": {
+      "kind": "text",
+      "value": "Игра отправлена на проверку. После одобрения появится во «Все игры»."
+    },
+    "flash.versionSelected": {
+      "kind": "text",
+      "value": "Выбрана версия {version}."
+    },
+    "flash.versionSelectedReview": {
+      "kind": "text",
+      "value": "Выбрана версия {version}. Ожидает проверки модератором."
+    },
+    "flash.versionMissing": {
+      "kind": "text",
+      "value": "Такой версии нет."
+    },
+    "flash.versionSaved": {
+      "kind": "text",
+      "value": "Версия {version} сохранена."
+    },
+    "flash.versionSavedReview": {
+      "kind": "text",
+      "value": "Версия {version} сохранена. Ожидает проверки модератором."
+    },
+    "flash.remixDraft": {
+      "kind": "text",
+      "value": "Черновик ремикса создан. Правите код, сделайте его своим и опубликуйте, когда будете готовы."
+    },
+    "flash.profileUpdated": {
+      "kind": "text",
+      "value": "Ваше портфолио сохранено."
+    },
+    "flash.passwordChanged": {
+      "kind": "text",
+      "value": "Пароль изменён. В других браузерах сеанс завершён."
+    },
+    "flash.reportDuplicate": {
+      "kind": "text",
+      "value": "У вас уже есть открытая жалоба по этой игре."
+    },
+    "flash.reportReceived": {
+      "kind": "text",
+      "value": "Жалоба получена. Модератор может её рассмотреть."
+    },
+    "admin.title": {
+      "kind": "metadata",
+      "value": "Админ"
+    },
+    "admin.heading": {
+      "kind": "text",
+      "value": "Администрирование"
+    },
+    "admin.stat.users": {
+      "kind": "text",
+      "value": "Пользователи"
+    },
+    "admin.stat.pending": {
+      "kind": "text",
+      "value": "На проверке"
+    },
+    "admin.stat.quarantined": {
+      "kind": "text",
+      "value": "На карантине"
+    },
+    "admin.stat.openReports": {
+      "kind": "text",
+      "value": "Открытые жалобы"
+    },
+    "admin.nav.users": {
+      "kind": "text",
+      "value": "Пользователи"
+    },
+    "admin.nav.games": {
+      "kind": "text",
+      "value": "Игры"
+    },
+    "admin.nav.categories": {
+      "kind": "text",
+      "value": "Категории"
+    },
+    "admin.nav.reports": {
+      "kind": "text",
+      "value": "Жалобы"
+    },
+    "admin.nav.audit": {
+      "kind": "text",
+      "value": "Журнал аудита"
+    },
+    "admin.recentActivity": {
+      "kind": "text",
+      "value": "Недавние действия администраторов"
+    },
+    "admin.col.when": {
+      "kind": "text",
+      "value": "Когда"
+    },
+    "admin.col.who": {
+      "kind": "text",
+      "value": "Кто"
+    },
+    "admin.col.action": {
+      "kind": "text",
+      "value": "Действие"
+    },
+    "admin.col.entity": {
+      "kind": "text",
+      "value": "Объект"
+    },
+    "admin.noEvents": {
+      "kind": "text",
+      "value": "Событий пока нет."
+    },
+    "admin.homeLink": {
+      "kind": "text",
+      "value": "Главная админки"
+    },
+    "admin.users.heading": {
+      "kind": "text",
+      "value": "Пользователи"
+    },
+    "admin.col.id": {
+      "kind": "text",
+      "value": "ID"
+    },
+    "admin.col.user": {
+      "kind": "text",
+      "value": "Пользователь"
+    },
+    "admin.col.email": {
+      "kind": "text",
+      "value": "Почта"
+    },
+    "admin.col.role": {
+      "kind": "text",
+      "value": "Роль"
+    },
+    "admin.suspend": {
+      "kind": "text",
+      "value": "Приостановить"
+    },
+    "admin.reactivate": {
+      "kind": "text",
+      "value": "Восстановить"
+    },
+    "admin.games.heading": {
+      "kind": "text",
+      "value": "Игры"
+    },
+    "admin.col.owner": {
+      "kind": "text",
+      "value": "Владелец"
+    },
+    "admin.col.featured": {
+      "kind": "text",
+      "value": "Избранное"
+    },
+    "admin.yes": {
+      "kind": "text",
+      "value": "да"
+    },
+    "admin.no": {
+      "kind": "text",
+      "value": "нет"
+    },
+    "admin.notFeatured": {
+      "kind": "text",
+      "value": "не избранное"
+    },
+    "admin.featured": {
+      "kind": "text",
+      "value": "избранное"
+    },
+    "admin.update": {
+      "kind": "text",
+      "value": "Обновить"
+    },
+    "admin.categories.heading": {
+      "kind": "text",
+      "value": "Категории"
+    },
+    "admin.col.name": {
+      "kind": "text",
+      "value": "Название"
+    },
+    "admin.col.slug": {
+      "kind": "text",
+      "value": "Slug"
+    },
+    "admin.col.order": {
+      "kind": "text",
+      "value": "Порядок"
+    },
+    "admin.addCategory": {
+      "kind": "text",
+      "value": "Добавить категорию"
+    },
+    "admin.field.description": {
+      "kind": "text",
+      "value": "Описание"
+    },
+    "admin.field.sortOrder": {
+      "kind": "text",
+      "value": "Порядок сортировки"
+    },
+    "admin.add": {
+      "kind": "text",
+      "value": "Добавить"
+    },
+    "admin.reports.heading": {
+      "kind": "text",
+      "value": "Жалобы"
+    },
+    "admin.reports.lede": {
+      "kind": "text",
+      "value": "Рассматривайте обращения сообщества и фиксируйте понятный итог."
+    },
+    "admin.col.game": {
+      "kind": "text",
+      "value": "Игра"
+    },
+    "admin.col.report": {
+      "kind": "text",
+      "value": "Жалоба"
+    },
+    "admin.col.reporter": {
+      "kind": "text",
+      "value": "Кто сообщил"
+    },
+    "admin.removedGame": {
+      "kind": "text",
+      "value": "Удалённая игра #{id}"
+    },
+    "admin.removedGameUnknown": {
+      "kind": "text",
+      "value": "Удалённая игра"
+    },
+    "admin.accountRemoved": {
+      "kind": "text",
+      "value": "Аккаунт удалён"
+    },
+    "admin.reportStatusAria": {
+      "kind": "accessibility",
+      "value": "Статус жалобы {id}"
+    },
+    "admin.reportStatus.open": {
+      "kind": "text",
+      "value": "Открыта"
+    },
+    "admin.reportStatus.reviewing": {
+      "kind": "text",
+      "value": "На рассмотрении"
+    },
+    "admin.reportStatus.resolved": {
+      "kind": "text",
+      "value": "Решена"
+    },
+    "admin.reportStatus.dismissed": {
+      "kind": "text",
+      "value": "Отклонена"
+    },
+    "admin.noReports": {
+      "kind": "text",
+      "value": "Жалоб пока нет."
+    },
+    "admin.audit.heading": {
+      "kind": "text",
+      "value": "Журнал аудита"
+    },
+    "flash.userUpdated": {
+      "kind": "text",
+      "value": "Пользователь обновлён."
+    },
+    "flash.adminGameUpdated": {
+      "kind": "text",
+      "value": "Игра обновлена."
+    },
+    "flash.categoryAdded": {
+      "kind": "text",
+      "value": "Категория добавлена."
+    },
+    "flash.reportStatusUpdated": {
+      "kind": "text",
+      "value": "Статус жалобы обновлён."
+    },
+    "errors.400.title": {
+      "kind": "metadata",
+      "value": "Неверный запрос"
+    },
+    "errors.400.heading": {
+      "kind": "text",
+      "value": "Запрос не удалось обработать"
+    },
+    "errors.400.default": {
+      "kind": "text",
+      "value": "Недействительный или отсутствующий токен безопасности. Вернитесь и попробуйте снова."
+    },
+    "errors.csrf": {
+      "kind": "text",
+      "value": "Недействительный или отсутствующий CSRF-токен."
+    },
+    "errors.403.title": {
+      "kind": "metadata",
+      "value": "Запрещено"
+    },
+    "errors.403.heading": {
+      "kind": "text",
+      "value": "Доступ запрещён"
+    },
+    "errors.403.body": {
+      "kind": "text",
+      "value": "У вас нет права просматривать эту страницу."
+    },
+    "errors.404.title": {
+      "kind": "metadata",
+      "value": "Не найдено"
+    },
+    "errors.404.heading": {
+      "kind": "text",
+      "value": "Страница не найдена"
+    },
+    "errors.404.body": {
+      "kind": "text",
+      "value": "Такой страницы портала нет."
+    },
+    "errors.404.home": {
+      "kind": "text",
+      "value": "Главная портала авторов"
+    },
+    "errors.429.title": {
+      "kind": "metadata",
+      "value": "Пожалуйста, подождите"
+    },
+    "errors.429.eyebrow": {
+      "kind": "text",
+      "value": "Достигнут лимит запросов"
+    },
+    "errors.429.body": {
+      "kind": "text",
+      "value": "За короткое время было слишком много запросов. Подождите немного и повторите."
+    },
+    "errors.429.return": {
+      "kind": "text",
+      "value": "Вернуться на Teachers.games"
+    },
+    "errors.500.title": {
+      "kind": "metadata",
+      "value": "Ошибка сервера"
+    },
+    "errors.500.heading": {
+      "kind": "text",
+      "value": "Что-то пошло не так"
+    },
+    "errors.500.body": {
+      "kind": "text",
+      "value": "Попробуйте снова. Секреты здесь намеренно не показываются."
+    },
+    "errors.methodNotAllowed": {
+      "kind": "text",
+      "value": "Этот метод запроса не разрешён."
+    },
+    "errors.uploadTooLargeProfile": {
+      "kind": "text",
+      "value": "Фото профиля — не больше 2 МБ, фото обложки — не больше 5 МБ."
+    },
+    "errors.uploadTooLargeGame": {
+      "kind": "text",
+      "value": "Загрузка слишком большая. Максимум пакета игры — 50 МБ; необязательная миниатюра — до 2 МБ."
+    },
+    "errors.requestTooLarge": {
+      "kind": "text",
+      "value": "Этот запрос слишком большой."
+    },
+    "errors.unsupportedMedia": {
+      "kind": "text",
+      "value": "Этот тип данных не поддерживается."
+    },
+    "errors.conflict": {
+      "kind": "text",
+      "value": "Этот запрос не удалось выполнить."
+    },
+    "errors.reportReason": {
+      "kind": "text",
+      "value": "Выберите допустимую причину жалобы."
+    },
+    "errors.reportDetails": {
+      "kind": "text",
+      "value": "Кратко опишите проблему."
+    },
+    "errors.tooManyReports": {
+      "kind": "text",
+      "value": "Слишком много жалоб. Повторите примерно через {minutes} мин."
+    },
+    "player.unavailable": {
+      "kind": "text",
+      "value": "Ресурс плеера недоступен."
+    },
+    "player.worker.method": {
+      "kind": "text",
+      "value": "Метод не разрешён"
+    },
+    "player.worker.mount": {
+      "kind": "text",
+      "value": "Точка монтирования плеера настроена неверно"
+    },
+    "player.worker.activeBlocked": {
+      "kind": "text",
+      "value": "Активный тип ресурса заблокирован"
+    },
+    "router.notConfigured": {
+      "kind": "text",
+      "value": "Маршрутизация сайта не настроена."
+    },
+    "router.unknownSite": {
+      "kind": "text",
+      "value": "Неизвестный сайт."
+    },
+    "router.invalidPath": {
+      "kind": "text",
+      "value": "Недопустимый путь."
+    },
+    "router.portalMoved": {
+      "kind": "text",
+      "value": "Портал авторов переехал. Откройте https://portal.classboardgames.com и войдите, затем повторите."
+    },
+    "router.notFound": {
+      "kind": "text",
+      "value": "Не найдено."
+    },
+    "upload.placeholder.title": {
+      "kind": "metadata",
+      "value": "Teachers.games · Портал авторов"
+    },
+    "upload.placeholder.heading": {
+      "kind": "text",
+      "value": "Портал авторов"
+    },
+    "upload.placeholder.body1": {
+      "kind": "text",
+      "value": "Портал авторов обслуживается Python-приложением, смонтированным на /upload."
+    },
+    "upload.placeholder.body2": {
+      "kind": "text",
+      "value": "Если вы видите эту страницу, показывается статическая заглушка вместо Flask. Настройте cPanel Setup Python App для папки portal и перезапустите."
+    },
+    "upload.placeholder.return": {
+      "kind": "text",
+      "value": "Вернуться на classboardgames.com"
+    },
+    "js.copy.copied": {
+      "kind": "text",
+      "value": "Скопировано!"
+    },
+    "js.copy.manual": {
+      "kind": "text",
+      "value": "Выделите и скопируйте вручную"
+    },
+    "js.screenshot.queued": {
+      "kind": "text",
+      "value": "Снимок в очереди. Он появится автоматически — страницу можно покинуть."
+    },
+    "js.screenshot.processing": {
+      "kind": "text",
+      "value": "Classboard делает снимок. Он появится здесь и на карточке игры."
+    },
+    "js.screenshot.failed": {
+      "kind": "text",
+      "value": "Classboard не смог сделать снимок. Можно повторить или загрузить свой."
+    },
+    "js.screenshot.unavailable": {
+      "kind": "text",
+      "value": "Автоснимки временно недоступны. Игра сохранена; загрузите изображение или зайдите позже."
+    },
+    "js.screenshot.paused": {
+      "kind": "text",
+      "value": "Автоснимки приостановлены, пока эта работа ограничена или в архиве."
+    },
+    "js.screenshot.autoReady": {
+      "kind": "text",
+      "value": "Автоснимок готов. Его можно в любой момент заменить своим изображением."
+    },
+    "js.screenshot.chosenSaved": {
+      "kind": "text",
+      "value": "Выбранный снимок сохранён. Classboard его сохранит."
+    },
+    "js.screenshot.statusUnavailable": {
+      "kind": "text",
+      "value": "Игра сохранена. Статус снимка временно недоступен."
+    },
+    "js.screenshot.tryAgain": {
+      "kind": "text",
+      "value": "Попробуйте чуть позже. Текущий снимок не изменился."
+    },
+    "js.cover.fileType": {
+      "kind": "text",
+      "value": "Выберите фото JPEG, PNG или WebP до 5 МБ."
+    },
+    "js.cover.defaultText": {
+      "kind": "text",
+      "value": "Здравствуйте!\nДобро пожаловать в мой класс."
+    },
+    "js.cover.fiveLines": {
+      "kind": "text",
+      "value": "Для представления — не больше пяти строк."
+    },
+    "js.cover.boardReady": {
+      "kind": "text",
+      "value": "Доска готова. Сохраните профиль, чтобы она появилась на странице."
+    },
+    "js.thumb.fileType": {
+      "kind": "text",
+      "value": "Выберите PNG, JPEG, WebP или GIF до 2 МБ."
+    },
+    "js.thumb.selected": {
+      "kind": "text",
+      "value": "Снимок выбран. Сохраните работу, чтобы он появился на карточке."
+    },
+    "js.folder.noSupport": {
+      "kind": "text",
+      "value": "Этот браузер не умеет выбирать папки. Обновите браузер или выберите ZIP либо вставку кода."
+    },
+    "js.folder.noStructure": {
+      "kind": "text",
+      "value": "Браузер не передал структуру папки. Выберите папку снова или загрузите ZIP."
+    },
+    "js.folder.fileTooBig": {
+      "kind": "text",
+      "value": "Один из файлов превышает лимит 25 МБ на файл."
+    },
+    "js.folder.folderTooBig": {
+      "kind": "text",
+      "value": "Эта папка больше 50 МБ вместе с именами файлов. Выберите папку меньше или ZIP, готовый для браузера."
+    },
+    "js.folder.ready": {
+      "kind": "text",
+      "value": "{name} · {files} файлов · {size_mb} МБ. Готово к загрузке."
+    },
+    "js.folder.uploading": {
+      "kind": "text",
+      "value": "Загружаем папку. Не закрывайте страницу, пока игра не сохранится."
+    },
+    "js.age.both": {
+      "kind": "text",
+      "value": "Выберите и минимальный, и максимальный возраст."
+    },
+    "js.age.order": {
+      "kind": "text",
+      "value": "Максимальный возраст не меньше минимального."
+    },
+    "js.theme.hex": {
+      "kind": "text",
+      "value": "Введите шестизначный HEX-цвет, например #18324A."
+    },
+    "js.theme.contrastLow": {
+      "kind": "text",
+      "value": "⚠ Низкий контраст текста. Фон {bg}:1 · карточки {card}:1. Цель — не меньше 4,5:1."
+    },
+    "js.theme.contrastGood": {
+      "kind": "text",
+      "value": "Контраст текста выглядит хорошо. Фон {bg}:1 · карточки {card}:1. Цель — не меньше 4,5:1."
+    },
+    "js.theme.previewName": {
+      "kind": "text",
+      "value": "Ваше пространство автора"
+    },
+    "js.avatar.fileType": {
+      "kind": "text",
+      "value": "Выберите изображение JPEG, PNG или WebP не больше 2 МБ."
+    },
+    "terminal.title": {
+      "kind": "metadata",
+      "value": "Открытие терминала · Teachers.games"
+    },
+    "terminal.eyebrow": {
+      "kind": "text",
+      "value": "Временная рабочая область"
+    },
+    "terminal.heading": {
+      "kind": "text",
+      "value": "Открываем {project}…"
+    },
+    "terminal.expiry": {
+      "kind": "text",
+      "value": "Подписанное разрешение на запуск действует несколько минут и принимается только один раз."
+    },
+    "terminal.continue": {
+      "kind": "text",
+      "value": "Перейти к терминалу"
+    },
+    "terminal.hint": {
+      "kind": "text",
+      "value": "Если рабочая область не открылась сама, нажмите кнопку выше."
+    },
+    "terminal.activeExists": {
+      "kind": "text",
+      "value": "Для этого аккаунта уже есть активная рабочая область."
+    },
+    "val.chooseFolderOption": {
+      "kind": "text",
+      "value": "Выберите «Загрузить обычную папку напрямую», чтобы отправить папку."
+    },
+    "val.chooseOnePayload": {
+      "kind": "text",
+      "value": "Для этой версии выберите URL, вставленный код или ZIP."
+    },
+    "val.chooseHowOpen": {
+      "kind": "text",
+      "value": "Выберите, как открывать внешнюю работу."
+    },
+    "val.chooseExternalOption": {
+      "kind": "text",
+      "value": "Чтобы отправить URL, выберите вариант внешней работы."
+    },
+    "val.notBothHtmlZip": {
+      "kind": "text",
+      "value": "Выберите либо один HTML, либо ZIP, но не оба."
+    },
+    "val.htmlFileOrPaste": {
+      "kind": "text",
+      "value": "Выберите либо файл .html, либо вставленный код, но не оба."
+    },
+    "val.oneUploadOption": {
+      "kind": "text",
+      "value": "Выберите один способ загрузки: папка, ZIP или вставленный код."
+    },
+    "val.chooseZip": {
+      "kind": "text",
+      "value": "Выберите ZIP, готовый для браузера, с index.html."
+    },
+    "val.mustBeZip": {
+      "kind": "text",
+      "value": "Многофайловую игру нужно загружать как .zip."
+    },
+    "val.chooseAnyIngest": {
+      "kind": "text",
+      "value": "Выберите папку, ZIP, вставленный код или URL внешней работы."
+    },
+    "val.validLicence": {
+      "kind": "text",
+      "value": "Выберите действующую лицензию."
+    },
+    "val.categoriesFromList": {
+      "kind": "text",
+      "value": "Выберите категории из доступного списка."
+    },
+    "val.titleMax120": {
+      "kind": "text",
+      "value": "Название должно содержать не более 120 символов."
+    },
+    "val.titleMin3": {
+      "kind": "text",
+      "value": "Дайте игре понятное название (не меньше 3 символов)."
+    },
+    "val.confirmRights": {
+      "kind": "text",
+      "value": "Подтвердите, что имеете право публиковать эту игру."
+    },
+    "val.creationType": {
+      "kind": "text",
+      "value": "Выберите поддерживаемый тип работы."
+    },
+    "val.learningObjectiveLen": {
+      "kind": "text",
+      "value": "Учебная цель — не больше 600 символов."
+    },
+    "val.ageRange": {
+      "kind": "text",
+      "value": "Выберите оба возраста от 0 до 150. Максимум не меньше минимума."
+    },
+    "val.publicHttpsUrl": {
+      "kind": "text",
+      "value": "Введите публичный HTTPS-URL работы (до 2048 символов)."
+    },
+    "val.externalPublicHttps": {
+      "kind": "text",
+      "value": "Используйте внешнюю публичную HTTPS-ссылку без входа, локального адреса и своего порта."
+    },
+    "val.packageMax50": {
+      "kind": "text",
+      "value": "Максимальный размер пакета игры — 50 МБ."
+    },
+    "val.pasteHtml": {
+      "kind": "text",
+      "value": "Вставьте полный HTML-документ."
+    },
+    "val.htmlUnicode": {
+      "kind": "text",
+      "value": "В HTML недопустимый Unicode, публиковать нельзя."
+    },
+    "val.htmlNull": {
+      "kind": "text",
+      "value": "В HTML есть нулевые байты, публиковать нельзя."
+    },
+    "val.htmlComplete": {
+      "kind": "text",
+      "value": "Загрузите полный HTML с <!DOCTYPE html> или элементом <html>."
+    },
+    "val.htmlSecret": {
+      "kind": "text",
+      "value": "Похоже, в HTML есть закрытый ключ или учётные данные API. Удалите секреты перед публикацией."
+    },
+    "val.warn.noScripts": {
+      "kind": "text",
+      "value": "Скрипты не найдены — это нормально, если игра чистый HTML/CSS."
+    },
+    "val.warn.popups": {
+      "kind": "text",
+      "value": "Всплывающие окна блокируются классным плеером."
+    },
+    "val.warn.navigation": {
+      "kind": "text",
+      "value": "Навигация за пределы игрового фрейма блокируется классным плеером."
+    },
+    "val.warn.network": {
+      "kind": "text",
+      "value": "Сетевые запросы блокируются классным плеером, кроме обычной загрузки скриптов, стилей, изображений, шрифтов или медиа."
+    },
+    "val.warn.httpsDeps": {
+      "kind": "text",
+      "value": "Обнаружены удалённые HTTPS-зависимости. В опубликованном воспроизведении они поддерживаются, но доступность и конфиденциальность остаются у внешнего поставщика; предпросмотр черновиков блокирует их ради защиты возможности предпросмотра."
+    },
+    "val.httpsOnly": {
+      "kind": "text",
+      "value": "Удалённые зависимости должны использовать явные HTTPS-URL; HTTP и протокольно-относительные URL запрещены."
+    },
+    "val.relativePaths": {
+      "kind": "text",
+      "value": "Ресурсы пакета игры должны использовать относительные пути; пересоберите игру с относительным базовым путём."
+    },
+    "val.noRemoteApi": {
+      "kind": "text",
+      "value": "Удалённые API и живые данные в классном плеере не поддерживаются. Включите нужные данные в пакет игры."
+    },
+    "val.noRefresh": {
+      "kind": "text",
+      "value": "Автоматические перенаправления страницы запрещены."
+    },
+    "val.noJavascriptUrl": {
+      "kind": "text",
+      "value": "URL javascript: запрещены."
+    },
+    "val.noDataHtml": {
+      "kind": "text",
+      "value": "URL data:text/html запрещены."
+    },
+    "val.noDataExec": {
+      "kind": "text",
+      "value": "Исполняемые URL data: запрещены."
+    },
+    "val.formScheme": {
+      "kind": "text",
+      "value": "URL действия формы должны быть относительными или HTTPS; другие схемы запрещены."
+    },
+    "val.noIframe": {
+      "kind": "text",
+      "value": "Встроенные элементы <iframe> запрещены."
+    },
+    "val.noObject": {
+      "kind": "text",
+      "value": "Встроенные элементы <object> запрещены."
+    },
+    "val.noEmbed": {
+      "kind": "text",
+      "value": "Встроенные элементы <embed> запрещены."
+    },
+    "val.noBase": {
+      "kind": "text",
+      "value": "Теги <base> запрещены."
+    },
+    "val.htmlParse": {
+      "kind": "text",
+      "value": "HTML не удалось безопасно разобрать."
+    },
+    "val.zip.unsafePath": {
+      "kind": "text",
+      "value": "Небезопасный или запрещённый путь: {filename}"
+    },
+    "val.zip.duplicate": {
+      "kind": "text",
+      "value": "Повтор пути в архиве запрещён: {path}"
+    },
+    "val.zip.collision": {
+      "kind": "text",
+      "value": "Столкновение пути файла и каталога в архиве запрещено: {path}"
+    },
+    "val.zip.encrypted": {
+      "kind": "text",
+      "value": "Зашифрованные записи архива не поддерживаются: {filename}"
+    },
+    "val.zip.compression": {
+      "kind": "text",
+      "value": "Неподдерживаемый метод сжатия ZIP: {filename}"
+    },
+    "val.zip.zip64": {
+      "kind": "text",
+      "value": "Архивы ZIP64 для игр, готовых к браузеру, не поддерживаются."
+    },
+    "val.zip.needIndex": {
+      "kind": "text",
+      "value": "Добавьте стартовую страницу index.html в корень ZIP-архива или в одну папку верхнего уровня."
+    },
+    "val.zip.integrity": {
+      "kind": "text",
+      "value": "Проверка целостности ZIP не прошла; загрузите заново созданный архив."
+    },
+    "val.zip.tooLargeUncompressed": {
+      "kind": "text",
+      "value": "Распакованный архив слишком большой (возможен zip-бомба)."
+    },
+    "val.zip.suspiciousRatio": {
+      "kind": "text",
+      "value": "Подозрительное сжатие архива (возможен zip-бомба)."
+    },
+    "val.zip.fileType": {
+      "kind": "text",
+      "value": "Тип файла не допускается в ZIP, готовом для браузера: {path}"
+    },
+    "val.zip.nested": {
+      "kind": "text",
+      "value": "{path}: вложенные архивы запрещены."
+    },
+    "val.zip.executable": {
+      "kind": "text",
+      "value": "{path}: нативные исполняемые файлы запрещены."
+    },
+    "val.zip.secretInFile": {
+      "kind": "text",
+      "value": "{path}: похоже, в файле закрытый ключ или учётные данные API."
+    },
+    "val.thumb.empty": {
+      "kind": "text",
+      "value": "Файл изображения пуст."
+    },
+    "val.thumb.tooLarge": {
+      "kind": "text",
+      "value": "Изображение слишком большое (макс. {max_mb} МБ)."
+    },
+    "val.thumb.type": {
+      "kind": "text",
+      "value": "Миниатюры должны быть PNG, JPEG, WebP или GIF."
+    },
+    "val.folder.empty": {
+      "kind": "text",
+      "value": "Выберите папку с игрой и её файлами."
+    },
+    "val.folder.tooManyFiles": {
+      "kind": "text",
+      "value": "Выберите папку не больше чем с {max_files} файлами."
+    },
+    "val.folder.listTooLarge": {
+      "kind": "text",
+      "value": "Список файлов папки слишком большой."
+    },
+    "val.folder.listUnreadable": {
+      "kind": "text",
+      "value": "Выберите папку снова; список файлов не удалось прочитать."
+    },
+    "val.folder.listIncomplete": {
+      "kind": "text",
+      "value": "Выберите папку снова; список файлов неполный."
+    },
+    "val.folder.unsafePath": {
+      "kind": "text",
+      "value": "В папке небезопасный или несовпадающий путь. Выберите экспортированную папку игры."
+    },
+    "val.folder.file25": {
+      "kind": "text",
+      "value": "Файл в этой папке превышает лимит 25 МБ на файл."
+    },
+    "val.folder.smaller50": {
+      "kind": "text",
+      "value": "Выберите папку игры меньше 50 МБ или ZIP, готовый для браузера."
+    },
+    "val.folder.names50": {
+      "kind": "text",
+      "value": "Эта папка больше 50 МБ вместе с именами файлов. Возьмите папку меньше или ZIP, готовый для браузера."
+    },
+    "val.avatar.cover5": {
+      "kind": "text",
+      "value": "Фото обложки — не больше 5 МБ."
+    },
+    "val.avatar.pic2": {
+      "kind": "text",
+      "value": "Фото профиля — не больше 2 МБ."
+    },
+    "val.avatar.chooseImage": {
+      "kind": "text",
+      "value": "Выберите изображение JPEG, PNG или WebP."
+    },
+    "val.avatar.typeMismatch": {
+      "kind": "text",
+      "value": "Тип файла не совпадает с содержимым. Используйте JPEG, PNG или WebP."
+    },
+    "val.avatar.pixels": {
+      "kind": "text",
+      "value": "Выберите изображение до 12 мегапикселей и не больше 8192 пикселей по стороне."
+    },
+    "val.avatar.still": {
+      "kind": "text",
+      "value": "Выберите статичное изображение. Анимированные фото профиля не поддерживаются."
+    },
+    "val.avatar.unreadable": {
+      "kind": "text",
+      "value": "Это изображение не удалось прочитать. Экспортируйте как JPEG, PNG или WebP и повторите."
+    },
+    "val.avatar.nameBioLen": {
+      "kind": "text",
+      "value": "Имя — до 80 символов, описание — до 800."
+    },
+    "val.avatar.pictureOption": {
+      "kind": "text",
+      "value": "Выберите вариант фото профиля."
+    },
+    "val.avatar.chooseCharacter": {
+      "kind": "text",
+      "value": "Выберите один из аватаров Teachers.games."
+    },
+    "val.avatar.coverOption": {
+      "kind": "text",
+      "value": "Выберите вариант обложки."
+    },
+    "val.avatar.boardLen": {
+      "kind": "text",
+      "value": "Текст на доске — до 240 символов и пяти строк."
+    },
+    "val.avatar.plainText": {
+      "kind": "text",
+      "value": "Для текста на доске используйте обычный текст."
+    },
+    "val.avatar.chooseCoverPhoto": {
+      "kind": "text",
+      "value": "Выберите фото обложки для загрузки."
+    },
+    "val.avatar.chooseUpload": {
+      "kind": "text",
+      "value": "Выберите изображение для загрузки."
+    },
+    "val.avatar.signInAgain": {
+      "kind": "text",
+      "value": "Войдите снова, чтобы обновить профиль."
+    },
+    "val.avatar.needPhotoOrBoard": {
+      "kind": "text",
+      "value": "Сначала загрузите фото классной доски или используйте зелёную доску."
+    },
+    "val.profile.tooMany": {
+      "kind": "text",
+      "value": "Слишком много обновлений профиля. Попробуйте через несколько минут."
+    },
+    "val.profile.pictureSave": {
+      "kind": "text",
+      "value": "Фото не удалось сохранить. Попробуйте снова."
+    },
+    "val.theme.hexField": {
+      "kind": "text",
+      "value": "Для поля «{field}» используйте шестизначный HEX, например #18324A."
+    },
+    "common.language.apply": {
+      "kind": "text",
+      "value": "Сменить язык"
+    },
+    "common.language.unsavedChanges": {
+      "kind": "text",
+      "value": "При смене языка вы покинете эту страницу. Сначала сохраните изменения или выбранные файлы. Продолжить?"
+    },
+    "common.language.ready": {
+      "kind": "text",
+      "value": "Язык изменён."
+    },
+    "js.code.size": {
+      "kind": "text",
+      "value": "{size} КБ"
+    },
+    "js.code.overLimit": {
+      "kind": "text",
+      "value": "{size} КБ — превышен лимит пакета игры в 50 МБ"
+    },
+    "source.metaTitle": {
+      "kind": "text",
+      "value": "Исходный код · {title}"
+    },
+    "play.metaTitle": {
+      "kind": "text",
+      "value": "Играть · {title}"
+    },
+    "edit.metaTitle": {
+      "kind": "text",
+      "value": "Редактировать · {title}"
+    },
+    "admin.reports.resolvedBy": {
+      "kind": "text",
+      "value": "обработал(а) @{username}"
+    },
+    "creator.htmlDocumentHint": {
+      "kind": "text",
+      "value": "— весь документ, от <!DOCTYPE html> до </html>"
+    },
+    "edit.ownership": {
+      "kind": "text",
+      "value": "Я подтверждаю, что имею право публиковать эту игру и все включённые материалы и что в ней нет личных данных учащихся или секретных ключей."
+    },
+    "edit.htmlHint": {
+      "kind": "text",
+      "value": "В опубликованных играх поддерживаются скрипты и стили по HTTPS. Удалённые API заблокированы; отслеживание, вход в аккаунты, сбор личных данных и секретные ключи запрещены. Проверка не гарантирует отсутствие отслеживания в стороннем коде, а внешние поставщики получают запросы к своим ресурсам. Максимум: {max_size}."
+    },
+    "profile.theme.popularAria": {
+      "kind": "text",
+      "value": "Популярные цвета: {label}"
+    },
+    "profile.theme.setAria": {
+      "kind": "text",
+      "value": "Установить {colour} для {label}"
+    },
+    "profile.theme.pickerAria": {
+      "kind": "text",
+      "value": "Выбор цвета: {label}"
+    },
+    "profile.theme.hexAria": {
+      "kind": "text",
+      "value": "Значение HEX: {label}"
+    },
+    "status.active": {
+      "kind": "text",
+      "value": "Активен"
+    },
+    "status.pending": {
+      "kind": "text",
+      "value": "Ожидает подтверждения"
+    },
+    "status.suspended": {
+      "kind": "text",
+      "value": "Заблокирован"
+    },
+    "role.teacher": {
+      "kind": "text",
+      "value": "Учитель"
+    },
+    "role.admin": {
+      "kind": "text",
+      "value": "Администратор"
+    },
+    "role.moderator": {
+      "kind": "text",
+      "value": "Модератор"
+    },
+    "creationType.creation": {
+      "kind": "text",
+      "value": "Работа"
+    },
+    "game.remixCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} ремикс",
+        "few": "{count} ремикса",
+        "many": "{count} ремиксов",
+        "other": "{count} ремикса"
+      }
+    },
+    "play.exitFullscreen": {
+      "kind": "text",
+      "value": "⛶ Выйти из полноэкранного режима"
+    },
+    "val.folder.needIndex": {
+      "kind": "text",
+      "value": "Добавьте стартовую страницу index.html в корень папки игры или в одну папку верхнего уровня."
+    },
+    "admin.nav.ratings": {
+      "kind": "text",
+      "value": "Оценки"
+    },
+    "admin.ratings.heading": {
+      "kind": "text",
+      "value": "Оценки учителей"
+    },
+    "admin.ratings.lede": {
+      "kind": "text",
+      "value": "Проверьте комментарии, прежде чем их увидят другие учителя."
+    },
+    "admin.ratings.pending": {
+      "kind": "text",
+      "value": "Комментарии ждут проверки"
+    },
+    "admin.ratings.visible": {
+      "kind": "text",
+      "value": "Недавние комментарии"
+    },
+    "admin.ratings.hidden": {
+      "kind": "text",
+      "value": "Скрытые оценки"
+    },
+    "admin.ratings.approve": {
+      "kind": "text",
+      "value": "Одобрить"
+    },
+    "admin.ratings.hideComment": {
+      "kind": "text",
+      "value": "Скрыть комментарий"
+    },
+    "admin.ratings.hideRating": {
+      "kind": "text",
+      "value": "Скрыть оценку"
+    },
+    "admin.ratings.restore": {
+      "kind": "text",
+      "value": "Вернуть"
+    },
+    "admin.ratings.empty": {
+      "kind": "text",
+      "value": "Ничего не ждёт проверки."
+    },
+    "admin.ratings.updated": {
+      "kind": "text",
+      "value": "Оценка обновлена."
+    },
+    "admin.ratings.teacher": {
+      "kind": "text",
+      "value": "Учитель"
+    },
+    "admin.nav.feedback": {
+      "kind": "text",
+      "value": "Комментарии и похвалы"
+    },
+    "admin.feedback.heading": {
+      "kind": "text",
+      "value": "Комментарии и похвалы"
+    },
+    "admin.feedback.lede": {
+      "kind": "text",
+      "value": "Проверяйте новые комментарии до публикации. Комментарии с жалобами возвращаются сюда. Скройте похвалы посетителей, если игру атакуют."
+    },
+    "admin.feedback.pending": {
+      "kind": "text",
+      "value": "Ждут проверки"
+    },
+    "admin.feedback.visible": {
+      "kind": "text",
+      "value": "Показаны в играх"
+    },
+    "admin.feedback.hidden": {
+      "kind": "text",
+      "value": "Скрытые"
+    },
+    "admin.feedback.empty": {
+      "kind": "text",
+      "value": "Здесь ничего нет."
+    },
+    "admin.feedback.comment": {
+      "kind": "text",
+      "value": "Комментарий"
+    },
+    "admin.feedback.teacher": {
+      "kind": "text",
+      "value": "Учитель"
+    },
+    "admin.feedback.reports": {
+      "kind": "text",
+      "value": "Жалобы: {count}"
+    },
+    "admin.feedback.reasonNew": {
+      "kind": "text",
+      "value": "Новый комментарий"
+    },
+    "admin.feedback.reasonReported": {
+      "kind": "text",
+      "value": "С жалобами"
+    },
+    "admin.feedback.approve": {
+      "kind": "text",
+      "value": "Одобрить"
+    },
+    "admin.feedback.hide": {
+      "kind": "text",
+      "value": "Скрыть"
+    },
+    "admin.feedback.delete": {
+      "kind": "text",
+      "value": "Удалить"
+    },
+    "admin.feedback.updated": {
+      "kind": "text",
+      "value": "Обновлено."
+    },
+    "admin.feedback.starsHeading": {
+      "kind": "text",
+      "value": "Похвалы"
+    },
+    "admin.feedback.starsLede": {
+      "kind": "text",
+      "value": "Похвалы по играм. Похвалы посетителей приходят из браузеров без входа в аккаунт; скрытые похвалы не учитываются."
+    },
+    "admin.feedback.votes": {
+      "kind": "text",
+      "value": "Похвалы"
+    },
+    "admin.feedback.visitorVotes": {
+      "kind": "text",
+      "value": "Похвалы посетителей"
+    },
+    "admin.feedback.hiddenVotes": {
+      "kind": "text",
+      "value": "Скрытые похвалы"
+    },
+    "admin.feedback.since": {
+      "kind": "text",
+      "value": "С даты (необязательно)"
+    },
+    "admin.feedback.hideVisitors": {
+      "kind": "text",
+      "value": "Скрыть похвалы посетителей"
+    },
+    "admin.feedback.restoreVotes": {
+      "kind": "text",
+      "value": "Вернуть скрытые похвалы"
+    },
+    "admin.feedback.noVotes": {
+      "kind": "text",
+      "value": "Похвал пока нет."
+    },
+    "admin.col.carousel": {
+      "kind": "text",
+      "value": "Карусель игр"
+    },
+    "admin.inCarousel": {
+      "kind": "text",
+      "value": "В карусели"
+    },
+    "admin.notInCarousel": {
+      "kind": "text",
+      "value": "Не в карусели"
+    },
+    "admin.carouselOnlyGames": {
+      "kind": "text",
+      "value": "В карусель можно добавить только игры, которые запускаются прямо на Teachers.games."
+    },
+    "game.signInToDownload": {
+      "kind": "text",
+      "value": "Войдите, чтобы скачать"
+    },
+    "play.signInTitle": {
+      "kind": "text",
+      "value": "Войдите, чтобы играть"
+    },
+    "play.signInBody": {
+      "kind": "text",
+      "value": "Учителя с аккаунтом Teachers.games играют в эту игру бесплатно."
+    },
+    "edit.carouselHostedOnly": {
+      "kind": "text",
+      "value": "Эта игра входит в карусель игр, а в карусели могут быть только игры, которые запускаются прямо на Teachers.games. Сначала попросите администратора убрать её из карусели."
+    },
+    "creator.field.moments": {
+      "kind": "text",
+      "value": "Этапы урока"
+    },
+    "creator.moments.hint": {
+      "kind": "text",
+      "value": "Отметьте этапы урока, для которых подходит игра. Учителя найдут её в «Быстром старте» на главной."
+    },
+    "creator.moment.warmup": {
+      "kind": "text",
+      "value": "Разминка"
+    },
+    "creator.moment.team": {
+      "kind": "text",
+      "value": "Командная игра"
+    },
+    "creator.moment.moving": {
+      "kind": "text",
+      "value": "Подвигаемся"
+    },
+    "creator.moment.review": {
+      "kind": "text",
+      "value": "Повторение"
+    }
+  }
+}

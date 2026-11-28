@@ -1,0 +1,25 @@
+<dialog class="lesson-send-review" data-lesson-board-review
+        data-untitled="{{ rt('Lesson in your Playlist') }}"
+        data-unknown-section="{{ rt('Lesson') }}"
+        data-unknown-reason="{{ rt('Review this line') }}"
+        aria-labelledby="lesson-send-review-title">
+  <h2 id="lesson-send-review-title">{{ rt('Review before sending') }}</h2>
+  <template data-board-review-labels>
+    {% for field, label in {
+      'title':'Title', 'cards':'Words', 'questions':'Questions', 'sentences':'Sentences',
+      'true_false':'True or false', 'pairs':'Pairs', 'sorts':'Sort', 'orders':'Order',
+      'values':'Values', 'opinions':'Opinions', 'stories':'Story', 'magnets':'Word magnets',
+      'prompts':'Speaking questions', 'groups':'Groups'
+    }.items() %}
+    <span data-review-section="{{ field }}">{{ rt(label) }}</span>
+    {% endfor %}
+    <span data-review-reason="phone-number">{{ rt('Possible phone number') }}</span>
+    <span data-review-reason="contact-handle">{{ rt('Possible contact details') }}</span>
+    <span data-review-reason="term-review">{{ rt('Check the words on this line.') }}</span>
+  </template>
+  <div data-board-review-marks></div>
+  <form method="dialog" class="row" data-board-review-form>
+    <button type="submit" class="btn btn-primary" value="confirm">{{ rt('Play it on my board anyway') }}</button>
+    <button type="submit" class="btn btn-outline" value="cancel">{{ rt('Cancel') }}</button>
+  </form>
+</dialog>

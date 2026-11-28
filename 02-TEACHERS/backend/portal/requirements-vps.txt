@@ -1,0 +1,6 @@
+# The app server for Teachers.games on its own VPS (D96). Keep the portal's pins as they are.
+-r requirements.txt
+
+gunicorn==27.0.1
+# Automatic pictures of games during play (the owner, 27 Nov 2026): the picture worker's browser driver.
+playwright==1.65.2

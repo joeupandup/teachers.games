@@ -1,0 +1,10 @@
+{
+ "about": "Real-word slips (search_word_rules rule='slip'): a correctly spelled word that, in a teacher's search box, nearly always means another word. The reader changes a real word only through a row here; each fix shows as a pill with 'Search for <typed> instead'. Editors add rows from the weekly zero-result list. Seeded on 14 Nov 2026 with four classic confusables. Disclosure: 'wether' is also a query in the tuned split of search-test-set.json (Q038); no row comes from the held-out, fresh, challenge or fresh-2 queries.",
+ "en": {
+  "wether": "weather",
+  "lightening": "lightning",
+  "cloths": "clothes",
+  "dinning": "dining"
+ },
+ "zh": {}
+}

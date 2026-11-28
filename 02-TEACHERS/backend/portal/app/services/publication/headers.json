@@ -1,0 +1,32 @@
+{
+  "board_origins": ["https://classboardgames.com", "https://www.classboardgames.com"],
+  "teacher_origins": ["https://teachers.games", "https://portal.classboardgames.com"],
+  "common": {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "X-Robots-Tag": "noindex, nofollow",
+    "Strict-Transport-Security": "max-age=31536000",
+    "X-DNS-Prefetch-Control": "off"
+  },
+  "permissions": "geolocation=(), microphone=(), camera=(), payment=(), usb=(), serial=(), bluetooth=(), clipboard-read=(), clipboard-write=(), display-capture=()",
+  "document": "sandbox allow-scripts; default-src 'none'; img-src {package} data: blob:; media-src {package} data: blob:; style-src 'unsafe-inline' {package}; script-src 'unsafe-inline' {package} 'unsafe-eval'; font-src {package} data:; worker-src {package} blob:; connect-src {package} blob:; manifest-src {package}; form-action 'none'; frame-src {package}inner/; child-src {package}inner/; base-uri 'none'; object-src 'none'; webrtc 'block'",
+  "svg": "sandbox; default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'",
+  "inert": "sandbox; default-src 'none'",
+  "home": {"Cache-Control": "no-cache", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'"},
+  "cache": {"html": "private, no-cache", "asset": "private, max-age=31536000, immutable", "voice": "private, no-store", "catalogue": "no-store"},
+  "mime": {
+    "text/html": ["html", "htm"],
+    "text/javascript": ["js", "mjs"],
+    "text/css": ["css"],
+    "application/json": ["json"],
+    "application/manifest+json": ["webmanifest"],
+    "text/plain": ["glsl", "vert", "frag"],
+    "image/svg+xml": ["svg"], "image/png": ["png"], "image/jpeg": ["jpeg", "jpg"],
+    "image/webp": ["webp"], "image/gif": ["gif"], "image/x-icon": ["ico"],
+    "audio/mpeg": ["mp3"], "audio/wav": ["wav"], "audio/ogg": ["ogg"], "audio/mp4": ["m4a"],
+    "audio/aac": ["aac"], "audio/flac": ["flac"], "video/mp4": ["mp4"], "video/webm": ["webm"],
+    "font/woff": ["woff"], "font/woff2": ["woff2"], "font/ttf": ["ttf"], "font/otf": ["otf"],
+    "application/wasm": ["wasm"], "application/octet-stream": ["bin"], "model/gltf-binary": ["glb"],
+    "model/gltf+json": ["gltf"]
+  }
+}

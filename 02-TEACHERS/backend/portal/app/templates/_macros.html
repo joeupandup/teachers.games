@@ -1,0 +1,76 @@
+{# Shared UI pieces. The game card is the platform's core visual unit —
+   thumbnail if the creator uploaded one, otherwise a deterministic gradient
+   chosen from the slug so every game still looks intentional. #}
+
+{% macro game_picture(game, alt='', tag='div', eager=false) -%}
+  {% set fallback %}
+  <{{ tag }} class="game-thumb-fallback f{{ (game.slug|length + game.title|length) % 6 }}">{{ game.title[:2]|upper }}</{{ tag }}>
+  {% endset %}
+  {% if game.thumbnail_path %}
+    <img src="{{ url_for('play_api.game_thumb', slug=game.slug) }}" alt="{{ alt }}" data-game-cover{% if not eager %} loading="lazy"{% endif %}>
+    <template>{{ fallback }}</template>
+  {% else %}{{ fallback }}{% endif %}
+{%- endmacro %}
+
+{% macro game_card(game, show_status=false) -%}
+<a class="game-card" href="{{ url_for('public.game_detail', slug=game.slug) }}">
+  <div class="game-thumb">
+    {{ game_picture(game) }}
+    <div class="play-glyph" aria-hidden="true"><span>▶</span></div>
+  </div>
+  <div class="game-card-body">
+    <span class="creation-kind">{{ system_text(creation_types.get(game.creation_type, t('creationType.game'))) }}</span>
+    <span class="game-card-title">{{ game.title }}</span>
+    {% if game.summary %}<p class="game-card-summary">{{ game.summary }}</p>{% endif %}
+    <div class="game-card-meta">
+      <span class="by creator-byline"><img class="avatar avatar-small" src="{{ avatar_url(game) }}" width="26" height="26" alt="" loading="lazy"> {{ game.display_name or game.username or '' }}</span>
+      <span>
+        {% if show_status %}
+          <span class="status-pill status-{{ game.status }}">{{ status_label(game.status) }}</span>
+        {% else %}
+          {{ t('teacher.playsCount', count=game.play_count) }}
+        {% endif %}
+      </span>
+    </div>
+  </div>
+</a>
+{%- endmacro %}
+
+{% macro catalog_card(game) -%}
+<article class="catalog-card">
+  <a class="catalog-card-main" href="{{ url_for('public.game_detail', slug=game.slug) }}" aria-label="{{ game.title }}">
+    <span class="catalog-thumb game-thumb">
+      {{ game_picture(game, tag='span') }}
+    </span>
+    <span class="catalog-card-title">{{ game.title }}</span>
+  </a>
+  <a class="catalog-card-creator" href="{{ public_profile_url(username=game.username) }}" aria-label="{{ t('catalog.creatorAria', name=(game.display_name or game.username)) }}">{{ game.display_name or game.username }}</a>
+  <span class="catalog-card-kind">{{ system_text(creation_types.get(game.creation_type, t('creationType.game'))) }}{% if game.age_band %} · {{ game.age_band }}{% endif %}{% if game.language_focus %} · {{ game.language_focus }}{% endif %}</span>
+  {% if game.learning_objective or game.summary %}<p class="catalog-card-learning">{{ game.learning_objective or game.summary }}</p>{% endif %}
+</article>
+{%- endmacro %}
+
+{% macro pagination(page, pages, endpoint, args={}) -%}
+{% if pages > 1 %}
+<nav class="pagination" aria-label="{{ t('common.pagination.aria') }}">
+  {% if page > 1 %}
+    <a href="{{ public_profile_url(page=page-1, **args) if endpoint == 'public.teacher_profile' else url_for(endpoint, page=page-1, **args) }}" rel="prev">‹</a>
+  {% endif %}
+  {% set nearby = range([1, page-2]|max, [pages, page+2]|min + 1)|list %}
+  {% set window = ([1,2,pages-1,pages] + nearby)|unique|sort %}
+  {% set previous = namespace(page=0) %}
+  {% for p in window if p >= 1 and p <= pages %}
+    {% if previous.page and p > previous.page + 1 %}<span aria-hidden="true">…</span>{% endif %}
+    {% if p == page %}
+      <span class="current" aria-current="page">{{ p }}</span>
+    {% else %}
+      <a href="{{ public_profile_url(page=p, **args) if endpoint == 'public.teacher_profile' else url_for(endpoint, page=p, **args) }}">{{ p }}</a>
+    {% endif %}
+    {% set previous.page = p %}
+  {% endfor %}
+  {% if page < pages %}
+    <a href="{{ public_profile_url(page=page+1, **args) if endpoint == 'public.teacher_profile' else url_for(endpoint, page=page+1, **args) }}" rel="next">›</a>
+  {% endif %}
+</nav>
+{% endif %}
+{%- endmacro %}

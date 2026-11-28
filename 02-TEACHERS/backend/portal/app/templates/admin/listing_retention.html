@@ -1,0 +1,11 @@
+<fieldset><legend>{{ rt('Retention') }}</legend>
+  <label>{{ rt('Release') }} <select name="retention_release">
+    {% for digest, release in releases.items() %}
+      <option value="{{ digest }}"{% if digest == retention_default %} selected{% endif %}>{{ rt('Version') }} {{ release.version_number }} · {{ digest }}{% if digest in held %} · {{ rt('Legal hold') }}{% endif %}</option>
+    {% endfor %}
+  </select></label>
+  <label>{{ rt('Written reason') }} <input name="retention_reason" maxlength="1000"></label>
+  {% if held %}<button class="mod-btn mod-approve" name="action" value="release_hold">{{ rt('Release legal hold') }}</button>{% endif %}
+  <button class="mod-btn" name="action" value="hold">{{ rt('Set legal hold') }}</button>
+  <button class="mod-btn mod-delete" name="action" value="purge">{{ rt('Request purge everywhere') }}</button>
+</fieldset>

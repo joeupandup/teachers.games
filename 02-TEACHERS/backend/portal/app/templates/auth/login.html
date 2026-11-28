@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ t('auth.login.title') }}{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-panel">
+    <div class="brand-mini">
+      {% from 'revival/_brand.html' import brand with context %}{{ brand() }}
+    </div>
+    <p class="brand-slogan brand-slogan-auth">{% include "_brand_slogan.html" %}</p>
+    <h1 class="center" style="font-size:1.6rem">{{ t('auth.login.heading') }}</h1>
+    <p class="muted center" style="margin-bottom:1.4rem">{{ t('auth.login.lede') }}</p>
+    {% if error %}<div class="flash error">{{ error|platform_message }}</div>{% endif %}
+    <form method="post" class="form-grid">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="form-row">
+        <label for="login">{{ t('auth.login.usernameOrEmail') }}</label>
+        <input id="login" name="login" required autocomplete="username">
+      </div>
+      <div class="form-row">
+        <label for="password">{{ t('auth.field.password') }}</label>
+        <div class="input-wrap">
+          <input id="password" type="password" name="password" required autocomplete="current-password">
+          <button type="button" class="toggle-pw" data-toggle-password="password">{{ t('auth.toggle.show') }}</button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-lg" type="submit" style="width:100%">{{ t('auth.login.title') }}</button>
+    </form>
+    <p class="auth-alt">
+      <a href="{{ url_for('auth.forgot_password') }}">{{ t('auth.login.forgot') }}</a>
+      · <a href="{{ url_for('auth.resend_verification') }}">{{ t('auth.login.resend') }}</a>{% if not signup_closed %}<br>
+      <a href="{{ url_for('auth.register') }}">{{ t('auth.login.newHere') }}</a>{% endif %}
+    </p>
+  </div>
+</div>
+{% endblock %}

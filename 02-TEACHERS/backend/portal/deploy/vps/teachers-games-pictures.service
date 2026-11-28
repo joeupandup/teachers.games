@@ -1,0 +1,33 @@
+# Teachers.games automatic pictures (the owner, 27 Nov 2026): one round of the picture worker, started by its timer.
+# Installed by "setup-server.sh pictures". The worker's browser runs teachers' games, so a round runs as the site's
+# own user, with the site's file protections and a memory and processor limit of its own. Chromium's own sandbox
+# stays on (screenshot_browser.py); its AppArmor profile is apparmor-teachers-games-chromium.
+[Unit]
+Description=Teachers.games automatic pictures (one worker round)
+After=mariadb.service teachers-games.service
+Requires=mariadb.service
+
+[Service]
+Type=oneshot
+User=teachers
+Group=teachers
+WorkingDirectory=/srv/teachers-games/release/02-TEACHERS/backend/portal
+Environment=CBG_ENV_FILE=/srv/teachers-games/data/teachers.games.env
+Environment=AUTO_SCREENSHOT_BROWSERS_PATH=/srv/teachers-games/browsers
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/srv/teachers-games/release/.venv/bin/python -B scripts/run_screenshots.py
+# Longer than the worker's own last exit: its 240 s tick, 60 s to unwind and a 15 s watchdog.
+TimeoutStartSec=330
+Nice=10
+MemoryMax=1536M
+CPUQuota=200%
+TasksMax=512
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/srv/teachers-games/data
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes

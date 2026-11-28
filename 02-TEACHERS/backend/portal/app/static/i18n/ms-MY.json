@@ -1,0 +1,4468 @@
+{
+  "schema_version": 1,
+  "locale": "ms-MY",
+  "html_lang": "ms-MY",
+  "messages": {
+    "common.language.label": {
+      "kind": "accessibility",
+      "value": "Bahasa"
+    },
+    "common.language.option.en": {
+      "kind": "text",
+      "value": "English"
+    },
+    "common.language.option.zhTW": {
+      "kind": "text",
+      "value": "國語"
+    },
+    "common.language.option.es": {
+      "kind": "text",
+      "value": "Español"
+    },
+    "common.language.option.ru": {
+      "kind": "text",
+      "value": "Русский"
+    },
+    "brand.name.classboardGames": {
+      "kind": "text",
+      "value": "Teachers.games"
+    },
+    "brand.name.classroomBoardGames": {
+      "kind": "text",
+      "value": "Teachers.games"
+    },
+    "brand.tag.creatorPortal": {
+      "kind": "text",
+      "value": "Portal pencipta"
+    },
+    "brand.slogan": {
+      "kind": "slogan",
+      "value": "Gamifikasi bilik darjah dengan AI",
+      "emphasis": "dengan AI"
+    },
+    "common.skipToContent": {
+      "kind": "accessibility",
+      "value": "Langkau ke kandungan"
+    },
+    "common.nav.primary": {
+      "kind": "accessibility",
+      "value": "Navigasi utama"
+    },
+    "common.nav.mobilePrimary": {
+      "kind": "accessibility",
+      "value": "Navigasi utama mudah alih"
+    },
+    "common.nav.openMenu": {
+      "kind": "accessibility",
+      "value": "Buka menu"
+    },
+    "common.nav.menu": {
+      "kind": "text",
+      "value": "Menu"
+    },
+    "common.nav.allGames": {
+      "kind": "text",
+      "value": "Semua permainan"
+    },
+    "common.nav.howItWorks": {
+      "kind": "text",
+      "value": "Cara ia berfungsi"
+    },
+    "common.nav.publishGuide": {
+      "kind": "text",
+      "value": "Panduan terbit"
+    },
+    "common.nav.dashboard": {
+      "kind": "text",
+      "value": "Papan pemuka"
+    },
+    "common.nav.admin": {
+      "kind": "text",
+      "value": "Pentadbir"
+    },
+    "common.nav.whyItWorks": {
+      "kind": "text",
+      "value": "Mengapa ia berkesan"
+    },
+    "common.nav.creatorStudio": {
+      "kind": "text",
+      "value": "Studio pencipta"
+    },
+    "common.actions.addCreation": {
+      "kind": "text",
+      "value": "Tambah ciptaan"
+    },
+    "common.actions.signIn": {
+      "kind": "text",
+      "value": "Log masuk"
+    },
+    "common.actions.signOut": {
+      "kind": "text",
+      "value": "Log keluar"
+    },
+    "common.actions.joinFree": {
+      "kind": "text",
+      "value": "Sertai percuma"
+    },
+    "common.actions.save": {
+      "kind": "text",
+      "value": "Simpan perubahan"
+    },
+    "common.actions.search": {
+      "kind": "text",
+      "value": "Cari"
+    },
+    "common.pagination.aria": {
+      "kind": "accessibility",
+      "value": "Halaman"
+    },
+    "common.aria.creatorPortalBrand": {
+      "kind": "accessibility",
+      "value": "Portal Pencipta Teachers.games"
+    },
+    "common.header.yourCreatorSpace": {
+      "kind": "text",
+      "value": "Portfolio pengajaran anda: @{username}"
+    },
+    "common.footer.portal": {
+      "kind": "text",
+      "value": "Portal"
+    },
+    "common.footer.aboutPortal": {
+      "kind": "text",
+      "value": "Perihal portal"
+    },
+    "common.footer.communityGuidelines": {
+      "kind": "text",
+      "value": "Garis panduan komuniti"
+    },
+    "common.footer.terms": {
+      "kind": "text",
+      "value": "Terma"
+    },
+    "common.footer.privacy": {
+      "kind": "text",
+      "value": "Privasi"
+    },
+    "common.footer.copyright": {
+      "kind": "text",
+      "value": "© {year} Teachers.games · Portal pencipta v{version}"
+    },
+    "common.meta.defaultDescription": {
+      "kind": "metadata",
+      "value": "Gamifikasi bilik darjah dengan AI. Cipta di mana-mana sahaja, terbitkan melalui Teachers.games, dan terokai hasil pendidik lain."
+    },
+    "common.title.creatorPortalSuffix": {
+      "kind": "metadata",
+      "value": "{page} · Teachers.games"
+    },
+    "common.title.default": {
+      "kind": "metadata",
+      "value": "Portal pencipta"
+    },
+    "site.meta.title": {
+      "kind": "metadata",
+      "value": "Teachers.games | Gamifikasi bilik darjah dengan AI"
+    },
+    "site.meta.description": {
+      "kind": "metadata",
+      "value": "Gamifikasi bilik darjah dengan AI. Cipta, terbitkan, main, kongsi dan olah semula permainan bilik darjah buatan guru."
+    },
+    "site.meta.layoutTitleDefault": {
+      "kind": "metadata",
+      "value": "Teachers.games"
+    },
+    "site.meta.layoutTitleTemplate": {
+      "kind": "metadata",
+      "value": "{title} — Teachers.games"
+    },
+    "site.meta.layoutDescription": {
+      "kind": "metadata",
+      "value": "Gamifikasi bilik darjah dengan AI. Permainan bilik darjah buatan guru, sedia dimainkan, dikongsi dan diolah semula."
+    },
+    "site.meta.ogDescription": {
+      "kind": "metadata",
+      "value": "Gamifikasi bilik darjah dengan AI"
+    },
+    "site.wellesley.entryAria": {
+      "kind": "accessibility",
+      "value": "Buka Portal Wellesley"
+    },
+    "site.wellesley.entryAlt": {
+      "kind": "accessibility",
+      "value": "Portal Wellesley"
+    },
+    "site.wellesley.entryCta": {
+      "kind": "text",
+      "value": "Klik di sini untuk ilham"
+    },
+    "site.hero.kicker": {
+      "kind": "text",
+      "value": "Studio permainan bilik darjah yang hidup"
+    },
+    "site.hero.lede": {
+      "kind": "text",
+      "value": "Permainan buatan guru yang memenuhi bilik dengan tenaga—bukan satu lagi lembaran kerja pada skrin. Cipta sendiri, terbitkan untuk orang lain dan jadikan pelajaran seterusnya sesuatu yang semua orang boleh main."
+    },
+    "site.hero.browseAllGames": {
+      "kind": "text",
+      "value": "Layari semua permainan"
+    },
+    "site.hero.openCreatorStudio": {
+      "kind": "text",
+      "value": "Buka studio pencipta"
+    },
+    "site.hero.proofAria": {
+      "kind": "accessibility",
+      "value": "Keupayaan platform"
+    },
+    "site.hero.proof.teacherBuilt": {
+      "kind": "text",
+      "value": "Dibina guru"
+    },
+    "site.hero.proof.classroomTested": {
+      "kind": "text",
+      "value": "Diuji dalam bilik darjah"
+    },
+    "site.hero.proof.openToRemix": {
+      "kind": "text",
+      "value": "Terbuka untuk diolah semula"
+    },
+    "site.hero.artworkAria": {
+      "kind": "accessibility",
+      "value": "Karya seni Teachers.games"
+    },
+    "site.hero.windowTagline": {
+      "kind": "text",
+      "value": "Cipta. Kongsi. Main."
+    },
+    "site.hero.chip.create": {
+      "kind": "text",
+      "value": "Cipta"
+    },
+    "site.hero.chip.remix": {
+      "kind": "text",
+      "value": "Olah semula"
+    },
+    "site.marquee.aria": {
+      "kind": "accessibility",
+      "value": "Janji platform"
+    },
+    "site.marquee.createAnywhere": {
+      "kind": "text",
+      "value": "Cipta di mana-mana"
+    },
+    "site.marquee.publishHere": {
+      "kind": "text",
+      "value": "Terbit di sini"
+    },
+    "site.marquee.playInstantly": {
+      "kind": "text",
+      "value": "Main serta-merta"
+    },
+    "site.marquee.remixTogether": {
+      "kind": "text",
+      "value": "Olah semula bersama-sama"
+    },
+    "site.manifesto.kicker": {
+      "kind": "text",
+      "value": "Direka untuk bilik"
+    },
+    "site.manifesto.headline": {
+      "kind": "text",
+      "value": "Skrin bukan destinasi. Ia pelancar."
+    },
+    "site.manifesto.emphasis": {
+      "kind": "text",
+      "value": "Ia pelancar."
+    },
+    "site.manifesto.body": {
+      "kind": "text",
+      "value": "Teknologi bilik darjah yang terbaik sebati dalam pelajaran. Satu skrin yang dikongsi menjadi sebab untuk bercakap, mencari, berlumba, membina, ketawa dan bekerja bersama."
+    },
+    "site.manifesto.seePublishing": {
+      "kind": "text",
+      "value": "Lihat cara penerbitan berfungsi"
+    },
+    "site.principle.01.title": {
+      "kind": "text",
+      "value": "Dibuat oleh guru"
+    },
+    "site.principle.01.body": {
+      "kind": "text",
+      "value": "Pengalaman praktikal yang dibentuk mengikut rentak, realiti dan kegembiraan kelas yang sebenar."
+    },
+    "site.principle.02.title": {
+      "kind": "text",
+      "value": "Sedia dalam seketika"
+    },
+    "site.principle.02.body": {
+      "kind": "text",
+      "value": "Buka permainan, letakkannya pada papan dan jadikan seluruh bilik sebagai alat kawal."
+    },
+    "site.principle.03.title": {
+      "kind": "text",
+      "value": "Dibina untuk dibawa pergi"
+    },
+    "site.principle.03.body": {
+      "kind": "text",
+      "value": "Kongsi apa yang berkesan, sesuaikan untuk murid anda dan biarkan idea yang baik berkembang melampaui satu bilik."
+    },
+    "site.callout.kicker": {
+      "kind": "text",
+      "value": "Permainan anda juga ada tempat di sini"
+    },
+    "site.callout.headline": {
+      "kind": "text",
+      "value": "Mulakan dengan idea. Pergi dengan sesuatu yang boleh dimainkan."
+    },
+    "site.callout.codeLives": {
+      "kind": "text",
+      "value": "Kod permainan anda tinggal di sini—dan dimainkan di mana-mana."
+    },
+    "site.callout.buildAndPublish": {
+      "kind": "text",
+      "value": "Bina dan terbitkan"
+    },
+    "site.notFound.title": {
+      "kind": "text",
+      "value": "Halaman tidak dijumpai"
+    },
+    "site.notFound.body": {
+      "kind": "text",
+      "value": "Pintu itu menuju ke tempat lain."
+    },
+    "site.notFound.return": {
+      "kind": "text",
+      "value": "Kembali ke Teachers.games"
+    },
+    "asset.og.badge": {
+      "kind": "asset",
+      "value": "BUATAN GURU"
+    },
+    "asset.og.headline": {
+      "kind": "asset",
+      "value": "Cipta. Kongsi. Olah semula."
+    },
+    "asset.og.subhead": {
+      "kind": "asset",
+      "value": "Permainan bilik darjah yang kemas, sedia dimainkan."
+    },
+    "portal.home.title": {
+      "kind": "metadata",
+      "value": "Laman utama"
+    },
+    "portal.home.kicker": {
+      "kind": "text",
+      "value": "Terokai dan kongsi ciptaan bilik darjah"
+    },
+    "portal.home.lede": {
+      "kind": "text",
+      "value": "Terokai permainan dan aktiviti bilik darjah, kemudian kongsi apa yang anda telah buat. Tambah fail yang siap atau pautan awam apabila anda bersedia."
+    },
+    "portal.home.joinPublish": {
+      "kind": "text",
+      "value": "Kongsi karya anda"
+    },
+    "portal.home.exploreLibrary": {
+      "kind": "text",
+      "value": "Terokai ciptaan"
+    },
+    "portal.home.spotlight": {
+      "kind": "text",
+      "value": "Terokai ciptaan yang diterbitkan"
+    },
+    "portal.home.stat.creations": {
+      "kind": "text",
+      "value": "ciptaan diterbitkan"
+    },
+    "portal.home.stat.creators": {
+      "kind": "text",
+      "value": "pencipta"
+    },
+    "portal.home.stat.plays": {
+      "kind": "text",
+      "value": "kali halaman main dibuka"
+    },
+    "portal.home.step1.title": {
+      "kind": "text",
+      "value": "Cipta untuk kelas anda"
+    },
+    "portal.home.step1.body": {
+      "kind": "text",
+      "value": "Buat permainan, cerita, kuiz atau alat bilik darjah dengan alat AI atau editor yang anda suka."
+    },
+    "portal.home.step2.title": {
+      "kind": "text",
+      "value": "Tambahkannya ke Teachers.games"
+    },
+    "portal.home.step2.body": {
+      "kind": "text",
+      "value": "Muat naik folder atau ZIP yang siap, tampal halaman HTML yang lengkap, atau tambah pautan awam. Tambah ringkasan pendek dan matlamat pembelajaran."
+    },
+    "portal.home.step3.title": {
+      "kind": "text",
+      "value": "Kongsikannya dengan guru"
+    },
+    "portal.home.step3.body": {
+      "kind": "text",
+      "value": "Karya yang diterbitkan muncul dalam perpustakaan dan portfolio pengajaran anda. Karya yang dimuat naik boleh dimuat turun atau diolah semula jika lesen membenarkannya; karya berpautan dibuka di laman asal."
+    },
+    "portal.home.featuredTitle": {
+      "kind": "text",
+      "value": "Dari bilik darjah"
+    },
+    "portal.home.featuredLede": {
+      "kind": "text",
+      "value": "Terokai ciptaan yang diterbitkan dalam pustaka Teachers.games."
+    },
+    "portal.home.viewAll": {
+      "kind": "text",
+      "value": "Lihat semua →"
+    },
+    "portal.home.emptyTitle": {
+      "kind": "text",
+      "value": "Rak sudah sedia dan menunggu"
+    },
+    "portal.home.emptyBody": {
+      "kind": "text",
+      "value": "Kongsi ciptaan yang pertama. Muat naik folder atau ZIP yang siap, tampal halaman HTML, atau tambah pautan awam."
+    },
+    "portal.home.publishFirst": {
+      "kind": "text",
+      "value": "Kongsi ciptaan yang pertama"
+    },
+    "portal.home.mostPlayed": {
+      "kind": "text",
+      "value": "Paling kerap dibuka"
+    },
+    "portal.home.mostPlayedLede": {
+      "kind": "text",
+      "value": "Disusun mengikut kekerapan setiap halaman main dibuka."
+    },
+    "portal.home.browseNeed": {
+      "kind": "text",
+      "value": "Layari mengikut keperluan bilik darjah"
+    },
+    "portal.home.openDefault.title": {
+      "kind": "text",
+      "value": "Terbuka secara lalai"
+    },
+    "portal.home.openDefault.body": {
+      "kind": "text",
+      "value": "Setiap permainan yang anda terbitkan membawa lesen yang anda pilih — dan kami mengesyorkan lesen terbuka seperti CC BY 4.0 supaya guru lain boleh menyalin kod anda, menyesuaikannya untuk murid mereka, dan menerbitkan olahan semula yang diberi kredit. Satu idea yang baik menjadi seratus pelajaran yang lebih baik. Nama anda sentiasa kekal pada karya anda, dan anda boleh memilih lesen Lihat & Main Sahaja jika mahu."
+    },
+    "portal.home.howSharingWorks": {
+      "kind": "text",
+      "value": "Cara perkongsian berfungsi"
+    },
+    "catalog.title": {
+      "kind": "metadata",
+      "value": "Semua permainan"
+    },
+    "catalog.shelfCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} ciptaan di rak",
+        "other": "{count} ciptaan di rak"
+      }
+    },
+    "catalog.lede": {
+      "kind": "text",
+      "value": "Permainan, cerita, kuiz dan alat bilik darjah daripada pendidik. Cipta di mana-mana dan temuinya bersama-sama di sini."
+    },
+    "catalog.search.label": {
+      "kind": "text",
+      "value": "Cari permainan bilik darjah anda yang seterusnya"
+    },
+    "catalog.search.placeholder": {
+      "kind": "text",
+      "value": "Cari permainan, kemahiran, objektif pembelajaran atau guru…"
+    },
+    "catalog.filter.creationType": {
+      "kind": "text",
+      "value": "Jenis ciptaan"
+    },
+    "catalog.filter.allCreationTypes": {
+      "kind": "text",
+      "value": "Semua jenis ciptaan"
+    },
+    "catalog.filter.category": {
+      "kind": "text",
+      "value": "Kategori"
+    },
+    "catalog.filter.allCategories": {
+      "kind": "text",
+      "value": "Semua kategori"
+    },
+    "catalog.filter.ageLevel": {
+      "kind": "text",
+      "value": "Tahap umur"
+    },
+    "catalog.filter.allAgeLevels": {
+      "kind": "text",
+      "value": "Semua tahap umur"
+    },
+    "catalog.filter.sortBy": {
+      "kind": "text",
+      "value": "Susun mengikut"
+    },
+    "catalog.sort.discover": {
+      "kind": "text",
+      "value": "Campuran terokaan"
+    },
+    "catalog.discover.note": {
+      "kind": "text",
+      "value": "Satu susunan rawak yang dikongsi untuk pautan ini. Tukar susunan untuk melihat yang lain. Bukan cadangan peribadi."
+    },
+    "catalog.discover.shuffle": {
+      "kind": "text",
+      "value": "Tukar susunan"
+    },
+    "catalog.discover.shuffleAria": {
+      "kind": "text",
+      "value": "Tunjukkan susunan rawak yang lain dan kekalkan carian serta tapisan semasa"
+    },
+    "catalog.creatorAria": {
+      "kind": "text",
+      "value": "Ciptaan oleh {name}"
+    },
+    "catalog.filter.short": {
+      "kind": "text",
+      "value": "Tapisan"
+    },
+    "catalog.filter.activeAria": {
+      "kind": "text",
+      "value": "Tapisan, {count} aktif"
+    },
+    "catalog.filter.clearShort": {
+      "kind": "text",
+      "value": "Kosongkan"
+    },
+    "catalog.categoriesAria": {
+      "kind": "text",
+      "value": "Kategori"
+    },
+    "catalog.sort.newest": {
+      "kind": "text",
+      "value": "Muat naik terbaharu"
+    },
+    "catalog.sort.updated": {
+      "kind": "text",
+      "value": "Dikemas kini baru-baru ini"
+    },
+    "catalog.sort.popular": {
+      "kind": "text",
+      "value": "Paling kerap dibuka"
+    },
+    "catalog.sort.remixed": {
+      "kind": "text",
+      "value": "Paling banyak diolah semula"
+    },
+    "catalog.sort.title": {
+      "kind": "text",
+      "value": "Tajuk A–Z"
+    },
+    "catalog.filter.more": {
+      "kind": "text",
+      "value": "Mod bilik darjah, subjek dan pencipta"
+    },
+    "catalog.filter.classroomMode": {
+      "kind": "text",
+      "value": "Mod bilik darjah"
+    },
+    "catalog.filter.allClassroomModes": {
+      "kind": "text",
+      "value": "Semua mod bilik darjah"
+    },
+    "catalog.filter.subject": {
+      "kind": "text",
+      "value": "Subjek atau bahasa"
+    },
+    "catalog.filter.subjectPlaceholder": {
+      "kind": "text",
+      "value": "cth. pecahan, fonik, bahasa Inggeris"
+    },
+    "catalog.filter.creator": {
+      "kind": "text",
+      "value": "Nama pengguna pencipta"
+    },
+    "catalog.filter.creatorPlaceholder": {
+      "kind": "text",
+      "value": "cth. mrsmith"
+    },
+    "catalog.filter.apply": {
+      "kind": "text",
+      "value": "Guna tapisan"
+    },
+    "catalog.filter.clear": {
+      "kind": "text",
+      "value": "Kosongkan semua tapisan"
+    },
+    "catalog.results.showing": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "Menunjukkan {first}–{last} daripada {count} ciptaan",
+        "other": "Menunjukkan {first}–{last} daripada {count} ciptaan"
+      }
+    },
+    "catalog.results.none": {
+      "kind": "text",
+      "value": "Tiada ciptaan yang sepadan"
+    },
+    "catalog.results.seeNewest": {
+      "kind": "text",
+      "value": "Lihat muat naik terbaharu"
+    },
+    "catalog.empty.title": {
+      "kind": "text",
+      "value": "Tiada ciptaan sepadan dengan tapisan itu"
+    },
+    "catalog.empty.body": {
+      "kind": "text",
+      "value": "Cuba carian yang lebih luas atau kosongkan tapisan anda. Draf dan permainan yang menunggu semakan muncul di papan pemuka penciptanya sehingga diterbitkan."
+    },
+    "catalog.empty.showAll": {
+      "kind": "text",
+      "value": "Tunjukkan semua permainan"
+    },
+    "catalog.filterChip.search": {
+      "kind": "text",
+      "value": "Cari"
+    },
+    "catalog.filterChip.type": {
+      "kind": "text",
+      "value": "Jenis"
+    },
+    "catalog.filterChip.age": {
+      "kind": "text",
+      "value": "Umur"
+    },
+    "catalog.filterChip.mode": {
+      "kind": "text",
+      "value": "Mod"
+    },
+    "catalog.filterChip.subject": {
+      "kind": "text",
+      "value": "Subjek"
+    },
+    "catalog.filterChip.creator": {
+      "kind": "text",
+      "value": "Pencipta"
+    },
+    "catalog.currentFiltersAria": {
+      "kind": "accessibility",
+      "value": "Tapisan semasa"
+    },
+    "creationType.game": {
+      "kind": "text",
+      "value": "Permainan"
+    },
+    "creationType.storybook": {
+      "kind": "text",
+      "value": "Buku cerita"
+    },
+    "creationType.questionSet": {
+      "kind": "text",
+      "value": "Set soalan"
+    },
+    "creationType.flashcards": {
+      "kind": "text",
+      "value": "Kad imbas"
+    },
+    "creationType.classroomTool": {
+      "kind": "text",
+      "value": "Alat bilik darjah"
+    },
+    "creationType.activity": {
+      "kind": "text",
+      "value": "Aktiviti interaktif"
+    },
+    "creationType.presentation": {
+      "kind": "text",
+      "value": "Pembentangan"
+    },
+    "creationType.simulation": {
+      "kind": "text",
+      "value": "Simulasi"
+    },
+    "creationType.quiz": {
+      "kind": "text",
+      "value": "Kuiz"
+    },
+    "creationType.reading": {
+      "kind": "text",
+      "value": "Aktiviti membaca"
+    },
+    "creationType.teacherUtility": {
+      "kind": "text",
+      "value": "Utiliti guru"
+    },
+    "creationSection.games": {
+      "kind": "text",
+      "value": "Permainan"
+    },
+    "creationSection.storybooks": {
+      "kind": "text",
+      "value": "Buku cerita"
+    },
+    "creationSection.questionSets": {
+      "kind": "text",
+      "value": "Set soalan"
+    },
+    "creationSection.classroomTools": {
+      "kind": "text",
+      "value": "Alat bilik darjah"
+    },
+    "creationSection.activities": {
+      "kind": "text",
+      "value": "Aktiviti interaktif"
+    },
+    "creationSection.presentations": {
+      "kind": "text",
+      "value": "Pembentangan"
+    },
+    "creationSection.simulations": {
+      "kind": "text",
+      "value": "Simulasi"
+    },
+    "creationSection.quizzes": {
+      "kind": "text",
+      "value": "Kuiz"
+    },
+    "creationSection.reading": {
+      "kind": "text",
+      "value": "Aktiviti membaca"
+    },
+    "creationSection.teacherUtilities": {
+      "kind": "text",
+      "value": "Utiliti guru"
+    },
+    "classroomMode.wholeClass": {
+      "kind": "text",
+      "value": "Seluruh kelas (seorang pemain)"
+    },
+    "classroomMode.teams": {
+      "kind": "text",
+      "value": "Pasukan"
+    },
+    "classroomMode.hybridMovement": {
+      "kind": "text",
+      "value": "Pergerakan hibrid"
+    },
+    "status.published": {
+      "kind": "text",
+      "value": "Diterbitkan"
+    },
+    "status.pendingReview": {
+      "kind": "text",
+      "value": "Menunggu semakan"
+    },
+    "status.draft": {
+      "kind": "text",
+      "value": "Draf"
+    },
+    "status.quarantined": {
+      "kind": "text",
+      "value": "Dikuarantin"
+    },
+    "status.unpublished": {
+      "kind": "text",
+      "value": "Dinyahterbit"
+    },
+    "status.archived": {
+      "kind": "text",
+      "value": "Diarkibkan"
+    },
+    "licence.ccBy.name": {
+      "kind": "text",
+      "value": "CC BY 4.0"
+    },
+    "licence.ccBy.summary": {
+      "kind": "text",
+      "value": "Salin, olah semula dan kongsi dengan atribusi."
+    },
+    "licence.ccBySa.name": {
+      "kind": "text",
+      "value": "CC BY-SA 4.0"
+    },
+    "licence.ccBySa.summary": {
+      "kind": "text",
+      "value": "Olah semula secara perkongsian serupa dengan atribusi."
+    },
+    "licence.cc0.name": {
+      "kind": "text",
+      "value": "CC0 1.0"
+    },
+    "licence.cc0.summary": {
+      "kind": "text",
+      "value": "Dedikasi domain awam — bebas digunakan semula."
+    },
+    "licence.mit.name": {
+      "kind": "text",
+      "value": "Lesen MIT"
+    },
+    "licence.mit.summary": {
+      "kind": "text",
+      "value": "Lesen terbuka longgar dengan notis atribusi."
+    },
+    "licence.viewOnly.name": {
+      "kind": "text",
+      "value": "Lihat & Main Sahaja"
+    },
+    "licence.viewOnly.summary": {
+      "kind": "text",
+      "value": "Main dibenarkan; penyalinan sumber dimatikan."
+    },
+    "category.esl.name": {
+      "kind": "text",
+      "value": "ESL / EFL"
+    },
+    "category.esl.description": {
+      "kind": "text",
+      "value": "Permainan pembelajaran bahasa Inggeris"
+    },
+    "category.kindergarten.name": {
+      "kind": "text",
+      "value": "Tadika"
+    },
+    "category.kindergarten.description": {
+      "kind": "text",
+      "value": "Permainan bilik darjah awal"
+    },
+    "category.primary.name": {
+      "kind": "text",
+      "value": "Sekolah rendah"
+    },
+    "category.primary.description": {
+      "kind": "text",
+      "value": "Aktiviti sekolah rendah"
+    },
+    "category.vocabulary.name": {
+      "kind": "text",
+      "value": "Kosa kata"
+    },
+    "category.vocabulary.description": {
+      "kind": "text",
+      "value": "Perkataan, kad imbas, ejaan"
+    },
+    "category.grammar.name": {
+      "kind": "text",
+      "value": "Tatabahasa"
+    },
+    "category.grammar.description": {
+      "kind": "text",
+      "value": "Struktur dan pola"
+    },
+    "category.phonics.name": {
+      "kind": "text",
+      "value": "Fonik"
+    },
+    "category.phonics.description": {
+      "kind": "text",
+      "value": "Bunyi dan penyahkodan"
+    },
+    "category.maths.name": {
+      "kind": "text",
+      "value": "Matematik"
+    },
+    "category.maths.description": {
+      "kind": "text",
+      "value": "Nombor dan penyelesaian masalah"
+    },
+    "category.science.name": {
+      "kind": "text",
+      "value": "Sains"
+    },
+    "category.science.description": {
+      "kind": "text",
+      "value": "Penerokaan sains"
+    },
+    "category.teamGames.name": {
+      "kind": "text",
+      "value": "Permainan pasukan"
+    },
+    "category.teamGames.description": {
+      "kind": "text",
+      "value": "Pertandingan seluruh kelas"
+    },
+    "category.hybrid.name": {
+      "kind": "text",
+      "value": "Hibrid / Pergerakan"
+    },
+    "category.hybrid.description": {
+      "kind": "text",
+      "value": "Skrin + penyertaan bilik"
+    },
+    "category.warmup.name": {
+      "kind": "text",
+      "value": "Pemanasan"
+    },
+    "category.warmup.description": {
+      "kind": "text",
+      "value": "Pembuka pelajaran"
+    },
+    "category.review.name": {
+      "kind": "text",
+      "value": "Ulang kaji"
+    },
+    "category.review.description": {
+      "kind": "text",
+      "value": "Ulang kaji dan latihan"
+    },
+    "category.iwb.name": {
+      "kind": "text",
+      "value": "Papan putih interaktif"
+    },
+    "category.iwb.description": {
+      "kind": "text",
+      "value": "Pengalaman yang mengutamakan papan"
+    },
+    "about.title": {
+      "kind": "metadata",
+      "value": "Perihal"
+    },
+    "about.kicker": {
+      "kind": "text",
+      "value": "Oleh guru, untuk guru"
+    },
+    "about.heading": {
+      "kind": "text",
+      "value": "Perihal Portal pencipta"
+    },
+    "about.lede": {
+      "kind": "text",
+      "value": "Teachers.games ialah tempat untuk permainan bilik darjah yang dipimpin guru — terutamanya untuk papan putih interaktif, projektor dan penyertaan seluruh kelas."
+    },
+    "about.body": {
+      "kind": "text",
+      "value": "Guru boleh mencipta dengan alat pilihan mereka, membawa kod, fail atau pautan awam ke dalam satu pustaka, dan memperibadikan ruang di sekitar karya mereka. Pengehosan sedia ada, pemain terhad, muat turun dan olahan semula yang diberi kredit kekal tersedia untuk projek yang dimuat naik."
+    },
+    "about.exploreGames": {
+      "kind": "text",
+      "value": "Terokai permainan"
+    },
+    "about.visitMain": {
+      "kind": "text",
+      "value": "Lawati classboardgames.com"
+    },
+    "about.point1.title": {
+      "kind": "text",
+      "value": "Kod tinggal di sini"
+    },
+    "about.point1.body": {
+      "kind": "text",
+      "value": "Projek yang dimuat naik mengekalkan kod, aset dan versi tersimpan di Teachers.games. Ciptaan luaran mengekalkan hos asalnya."
+    },
+    "about.point2.title": {
+      "kind": "text",
+      "value": "Selamat dari segi reka bentuk"
+    },
+    "about.point2.body": {
+      "kind": "text",
+      "value": "Permainan yang dimuat naik dan paparan terbenam menggunakan bingkai terhad. Pautan pelancaran luaran mengenal pasti destinasi dengan jelas. Kod yang dimuat naik tidak pernah dilaksanakan pada pelayan kami."
+    },
+    "about.point3.title": {
+      "kind": "text",
+      "value": "Terbuka secara lalai"
+    },
+    "about.point3.body": {
+      "kind": "text",
+      "value": "Kami mengesyorkan lesen terbuka supaya idea seorang guru boleh berkembang menjadi seratus pelajaran yang lebih baik."
+    },
+    "about.ethos.kicker": {
+      "kind": "text",
+      "value": "Pegangan kami"
+    },
+    "about.ethos.heading": {
+      "kind": "text",
+      "value": "Kreativiti guru, percuma untuk setiap bilik darjah."
+    },
+    "about.ethos.body": {
+      "kind": "text",
+      "value": "Guru sudah mencipta pelbagai bahan hebat di banyak platform, sesetengahnya berbayar, namun terlalu banyak kreativiti itu tersembunyi dalam satu bilik darjah. Alat masa kini membolehkan guru memberi idea mereka lebih bentuk, keperibadian dan jiwa. Teachers.games membantu hasil kerja itu pergi lebih jauh: cari dengan pantas, gunakan pada papan anda dan bina ke dalam senarai main anda sendiri, secara percuma."
+    },
+    "about.ethos.free": {
+      "kind": "text",
+      "value": "Percuma untuk dicari dan dimainkan"
+    },
+    "about.ethos.credit": {
+      "kind": "text",
+      "value": "Kredit kekal milik pencipta"
+    },
+    "about.ethos.fast": {
+      "kind": "text",
+      "value": "Carian pantas, bukan jubin yang tidak berkesudahan"
+    },
+    "about.ethos.lessons": {
+      "kind": "text",
+      "value": "Dibina menjadi senarai main, bukan hilang dalam folder"
+    },
+    "about.ethos.agents": {
+      "kind": "text",
+      "value": "Tidak lama lagi: ejen AI membawa apa yang anda perlukan, percuma, ke mana sahaja anda memerlukannya"
+    },
+    "about.ethos.link": {
+      "kind": "text",
+      "value": "Bina senarai main daripada beberapa permainan"
+    },
+    "how.title": {
+      "kind": "metadata",
+      "value": "Cara ia berfungsi"
+    },
+    "how.kicker": {
+      "kind": "text",
+      "value": "Daripada sembang AI ke skrin bilik darjah"
+    },
+    "how.heading": {
+      "kind": "text",
+      "value": "Cara Teachers.games berfungsi"
+    },
+    "how.lede": {
+      "kind": "text",
+      "value": "Bawa kod, fail projek atau URL ciptaan awam. Setiap laluan menuju ke halaman Teachers.games, dengan identiti anda dan konteks bilik darjah."
+    },
+    "how.step1.title": {
+      "kind": "text",
+      "value": "Cipta di mana-mana"
+    },
+    "how.step1.body": {
+      "kind": "text",
+      "value": "Hasilkan permainan dengan ChatGPT, Claude, Gemini, Grok, Codex — atau tulis sendiri. Mana-mana alat yang menghasilkan HTML boleh digunakan."
+    },
+    "how.step2.title": {
+      "kind": "text",
+      "value": "Sertai dan sahkan"
+    },
+    "how.step2.body": {
+      "kind": "text",
+      "value": "Buat akaun percuma anda dan sahkan e-mel anda. Log masuk membawa anda terus ke papan pemuka muat naik."
+    },
+    "how.step3.title": {
+      "kind": "text",
+      "value": "Muat naik dan terbitkan"
+    },
+    "how.step3.body": {
+      "kind": "text",
+      "value": "Pilih folder permainan anda secara terus, muat naik ZIP, tampal dokumen HTML yang lengkap, atau tambah URL ciptaan HTTPS yang awam. Tambah ringkasan pendek, julat umur dan objektif pembelajaran."
+    },
+    "how.step4.title": {
+      "kind": "text",
+      "value": "Dunia bermain"
+    },
+    "how.step4.body": {
+      "kind": "text",
+      "value": "Guru menemui ciptaan anda dalam pustaka atau ruang peribadi anda. Kod yang dimuat naik dimainkan dalam pemain terpencil kami. Pautan luaran dibuka di tapak asal atau, jika disokong, di dalam bingkai."
+    },
+    "how.formats.title": {
+      "kind": "text",
+      "value": "Dua format pelayar yang boleh diharap"
+    },
+    "how.formats.body": {
+      "kind": "text",
+      "value": "Gunakan satu dokumen HTML yang lengkap, atau ZIP folder yang sedia dijalankan dan mengandungi tepat satu dokumen HTML bernama index.html serta aset bukan HTML yang relatif. Projek React, Vite dan yang serupa mesti dibina dahulu: muat naik output dist yang boleh digunakan, jangan sekali-kali kebergantungan sumber atau node_modules. Skrip dan lembaran gaya HTTPS yang dinyatakan secara jelas disokong untuk permainan yang diterbitkan; API jauh, bahasa sisi pelayan dan perintah binaan yang dimuat naik tidak disokong."
+    },
+    "how.uploaded.title": {
+      "kind": "text",
+      "value": "Apa yang berlaku kepada kod yang dimuat naik"
+    },
+    "how.uploaded.li1": {
+      "kind": "text",
+      "value": "Disimpan pada pelayan Teachers.games dan diberi versi — mengemas kini permainan anda menghasilkan v2, v3… dan versi lama kekal disimpan."
+    },
+    "how.uploaded.li2": {
+      "kind": "text",
+      "value": "Dimainkan di dalam pemain yang terpencil dan tidak boleh menyentuh akaun sesiapa."
+    },
+    "how.uploaded.li3": {
+      "kind": "text",
+      "value": "Boleh dimuat turun sebagai HTML masuk yang boleh dimainkan atau ZIP penuh, oleh anda sentiasa — dan oleh semua orang apabila lesen anda membenarkannya."
+    },
+    "how.uploaded.li4": {
+      "kind": "text",
+      "value": "Boleh diolah semula dengan kredit automatik apabila anda memilih lesen terbuka (kami mengesyorkan CC BY 4.0)."
+    },
+    "how.external.title": {
+      "kind": "text",
+      "value": "Ciptaan luaran juga ada tempat"
+    },
+    "how.external.body": {
+      "kind": "text",
+      "value": "Bawa pautan awam daripada platform ciptaan atau laman web pilihan anda. Teachers.games menyimpan senarai dan sejarah URL; tapak asal mengawal kandungan dan ketersediaan. Paparan terbenam sentiasa menyertakan butang Buka asal. Pautan tidak menyediakan fail sumber yang boleh dimuat turun atau olah semula dalam portal."
+    },
+    "how.ready.title": {
+      "kind": "text",
+      "value": "Sedia?"
+    },
+    "how.ready.body": {
+      "kind": "text",
+      "value": "Dua minit daripada tampal hingga boleh dimainkan."
+    },
+    "publishGuide.title": {
+      "kind": "metadata",
+      "value": "Panduan terbit"
+    },
+    "publishGuide.kicker": {
+      "kind": "text",
+      "value": "Jadikan ia hebat untuk bilik darjah"
+    },
+    "publishGuide.lede": {
+      "kind": "text",
+      "value": "Pastikan permainan ringkas, sesuai untuk papan, dan bebas daripada data peribadi murid. Senarai semak yang sedia untuk gesaan alat AI anda ada di bawah."
+    },
+    "publishGuide.tips.title": {
+      "kind": "text",
+      "value": "Petua sedia untuk bilik darjah"
+    },
+    "publishGuide.tips.li1": {
+      "kind": "text",
+      "value": "Butang dan teks yang besar, boleh dibaca dari belakang bilik"
+    },
+    "publishGuide.tips.li2": {
+      "kind": "text",
+      "value": "Reka bentuk landskap dahulu untuk papan putih interaktif dan projektor"
+    },
+    "publishGuide.tips.li3": {
+      "kind": "text",
+      "value": "Tiada log masuk atau pengumpulan data peribadi di dalam permainan"
+    },
+    "publishGuide.tips.li4": {
+      "kind": "text",
+      "value": "Untuk permainan satu fail, benamkan gaya, skrip dan data untuk kebolehpercayaan maksimum"
+    },
+    "publishGuide.tips.li5": {
+      "kind": "text",
+      "value": "Untuk permainan berbilang fail, muat naik folder yang telah dibina sebagai ZIP dengan tepat satu dokumen HTML bernama index.html"
+    },
+    "publishGuide.tips.li6": {
+      "kind": "text",
+      "value": "Skrip dan gaya HTTPS disokong dalam permainan yang diterbitkan. API jauh disekat; penjejakan, log masuk dan pengumpulan data peribadi adalah dilarang. Pengesahan tidak dapat membuktikan kod pihak ketiga bebas daripada penjejakan, dan pembekal luaran menerima permintaan sumber mereka sendiri."
+    },
+    "publishGuide.tips.li7": {
+      "kind": "text",
+      "value": "Sasaran mesra sentuhan — banyak papan ialah skrin sentuh yang besar"
+    },
+    "publishGuide.tips.li8": {
+      "kind": "text",
+      "value": "Pilih lesen yang sepadan dengan sejauh mana anda mahu olah semula dibenarkan"
+    },
+    "publishGuide.prompt.label": {
+      "kind": "text",
+      "value": "Tampal ini ke dalam alat AI anda sebelum menjana"
+    },
+    "common.actions.copy": {
+      "kind": "text",
+      "value": "Salin"
+    },
+    "publishGuide.prompt.body": {
+      "kind": "text",
+      "value": "Cipta permainan bilik darjah sebagai SATU fail HTML yang lengkap dan berdiri sendiri.\nKeperluan:\n- Semua kandungan dalam fail yang sama: CSS dalam <style>, JavaScript dalam <script>, dan data dibenamkan.\n- Utamakan aset terbenam. Jika perlu, gunakan skrip/gaya HTTPS sahaja; tiada panggilan API. Pelayan tidak diperlukan.\n- Susun atur landskap untuk papan putih interaktif; butang besar yang mesra sentuhan.\n- Teks boleh dibaca dari belakang bilik darjah.\n- Jangan tambah log masuk, penjejakan atau pengumpulan data peribadi.\n- Mulakan daripada <!DOCTYPE html> dan akhiri dengan </html>."
+    },
+    "publishGuide.accept.title": {
+      "kind": "text",
+      "value": "Apa yang kami terima"
+    },
+    "publishGuide.accept.html": {
+      "kind": "text",
+      "value": "Satu dokumen HTML — tampal atau muatkan fail .html tempatan, sehingga {max_size}."
+    },
+    "publishGuide.accept.folder": {
+      "kind": "text",
+      "value": "Folder permainan biasa — pilih folder anda secara terus, termasuk imej, bunyi dan fail lain. Anda tidak perlu membuat ZIP atau RAR. Pilih folder permainan yang siap dengan halaman mula index.html; sehingga {max_size} termasuk nama fail."
+    },
+    "publishGuide.accept.zip": {
+      "kind": "text",
+      "value": "ZIP sedia untuk pelayar — sertakan tepat satu dokumen HTML bernama index.html dan aset bukan HTML yang relatif di akar atau dalam satu folder peringkat atas."
+    },
+    "publishGuide.accept.https": {
+      "kind": "text",
+      "value": "Kebergantungan HTTPS — skrip, gaya, imej, fon dan media jauh boleh dimuatkan; API jauh, kunci rahsia, benaman luaran dan masa jalan pelayan tidak boleh."
+    },
+    "publishGuide.accept.safety": {
+      "kind": "text",
+      "value": "Kandungan selamat untuk bilik darjah — dilarang menjejak, mengumpul kelayakan log masuk, mengumpul data peribadi murid, memaksa muat turun, dan cuba keluar dari pemain. Semakan statik tidak dapat membuktikan bahawa sebarang JavaScript pihak ketiga bebas daripada penjejakan."
+    },
+    "publishGuide.startPublishing": {
+      "kind": "text",
+      "value": "Mula menerbit"
+    },
+    "publishGuide.external.title": {
+      "kind": "text",
+      "value": "Bawa masuk ciptaan luaran"
+    },
+    "publishGuide.external.body": {
+      "kind": "text",
+      "value": "Pilih “Bawa masuk ciptaan luaran” pada Tambah ciptaan. Tampal URL HTTPS awam, pilih cara ia perlu dibuka, dan tambah tajuk, jenis ciptaan serta objektif pembelajaran anda. Semak pautan semasa log keluar sebelum menerbitkan. Eksport kod sumber tidak diperlukan."
+    },
+    "publishGuide.external.hint": {
+      "kind": "text",
+      "value": "Pembekal asal mengawal ketersediaan dan mungkin menyekat pembenaman. Buka asal kekal tersedia. Versi URL menyimpan alamat, bukan salinan kandungan jauh; tindakan muat turun dan olah semula dalam portal memerlukan fail sumber yang dimuat naik."
+    },
+    "publishGuide.preview.title": {
+      "kind": "text",
+      "value": "Pratonton permainan anda"
+    },
+    "publishGuide.preview.autoOn": {
+      "kind": "text",
+      "value": "Selepas anda simpan, Teachers.games membuka permainan anda dengan selamat pada pelayan dan mencipta imej pratonton secara automatik. Anda boleh meninggalkan halaman muat naik setelah permainan disimpan. Sesetengah ciptaan memaparkan skrin tajuk sehingga seseorang menekan Main; skrin pembukaan itu menjadi pratonton. Anda juga boleh muat naik tangkapan skrin sendiri jika mahu."
+    },
+    "publishGuide.preview.autoOff": {
+      "kind": "text",
+      "value": "Pratonton permainan automatik belum tersedia pada pemasangan ini. Anda juga boleh muat naik tangkapan skrin sendiri jika mahu."
+    },
+    "legal.policyEyebrow": {
+      "kind": "text",
+      "value": "Dasar platform"
+    },
+    "legal.terms.title": {
+      "kind": "metadata",
+      "value": "Terma penggunaan"
+    },
+    "legal.terms.heading": {
+      "kind": "text",
+      "value": "Terma penggunaan"
+    },
+    "legal.terms.lede": {
+      "kind": "text",
+      "value": "Berkuat kuasa 9 Ogos 2026 · Versi 2026-08-09"
+    },
+    "legal.terms.s1.heading": {
+      "kind": "text",
+      "value": "1. Perkhidmatan"
+    },
+    "legal.terms.s1.body": {
+      "kind": "text",
+      "value": "Teachers.games membolehkan pendidik menerbitkan permainan bilik darjah HTML dan ZIP yang sedia untuk pelayar, memainkannya dalam pemain pelayar yang terpencil, serta berkongsi atau mengolahnya semula mengikut lesen yang dipilih. Melayari dan bermain secara awam tidak memerlukan akaun pencipta."
+    },
+    "legal.terms.s2.heading": {
+      "kind": "text",
+      "value": "2. Akaun pencipta"
+    },
+    "legal.terms.s2.body": {
+      "kind": "text",
+      "value": "Akaun pencipta ditujukan untuk guru dan profesional pendidikan. Anda bertanggungjawab terhadap akaun anda, bahan yang anda terbitkan, dan menjaga butiran log masuk anda supaya kekal peribadi. Murid tidak seharusnya membuat akaun pencipta atau menghantar maklumat peribadi melalui permainan."
+    },
+    "legal.terms.s3.heading": {
+      "kind": "text",
+      "value": "3. Kandungan dan lesen anda"
+    },
+    "legal.terms.s3.body": {
+      "kind": "text",
+      "value": "Anda kekal memiliki kandungan yang anda berhak terbitkan. Apabila menerbitkan, anda mengesahkan bahawa anda mencipta karya itu atau mempunyai kebenaran untuk menggunakan setiap elemen yang disertakan. Lesen yang anda pilih memberitahu pengguna lain sama ada mereka boleh melihat, menyalin, memuat turun atau mengolahnya semula. Anda juga memberi Teachers.games kebenaran terhad yang diperlukan untuk menyimpan, menghasilkan semula, melindungi, memaparkan, membuat sandaran dan menyampaikan permainan sebagai sebahagian daripada perkhidmatan."
+    },
+    "legal.terms.s4.heading": {
+      "kind": "text",
+      "value": "4. Penerbitan yang selamat"
+    },
+    "legal.terms.s4.body": {
+      "kind": "text",
+      "value": "Jangan muat naik kod berniat jahat, penjejakan yang bertujuan mengenal pasti murid, pengumpulan maklumat log masuk, kandungan haram, gangguan, kebencian, bahan eksplisit, atau kandungan yang melanggar hak orang lain. Jangan cuba keluar dari persekitaran terpencil pemain, menyiasat akaun, membebankan perkhidmatan, atau mengganggu moderasi."
+    },
+    "legal.terms.s5.heading": {
+      "kind": "text",
+      "value": "5. Moderasi dan ketersediaan"
+    },
+    "legal.terms.s5.body": {
+      "kind": "text",
+      "value": "Kami boleh menyemak, mengkuarantin, menyahterbit atau mengalih keluar bahan, serta menggantung akaun, apabila perlu secara munasabah untuk keselamatan, hak, kebolehpercayaan atau pematuhan undang-undang. Perkhidmatan ini masih berkembang, jadi ketersediaan tanpa gangguan tidak dijamin. Pencipta perlu menyimpan salinan yang dimuat turun bagi setiap permainan."
+    },
+    "legal.terms.s6.heading": {
+      "kind": "text",
+      "value": "6. Pertimbangan pendidikan"
+    },
+    "legal.terms.s6.body": {
+      "kind": "text",
+      "value": "Permainan disumbangkan oleh pencipta bebas. Guru tetap bertanggungjawab untuk menyemak bahawa permainan itu tepat, sesuai dengan umur, mudah diakses dan sesuai untuk murid mereka sebelum digunakan dalam bilik darjah."
+    },
+    "legal.terms.s7.heading": {
+      "kind": "text",
+      "value": "7. Perubahan"
+    },
+    "legal.terms.s7.body": {
+      "kind": "text",
+      "value": "Perubahan penting akan ditunjukkan melalui versi terma yang baharu. Penerbitan yang berterusan mungkin memerlukan penerimaan versi yang dikemas kini."
+    },
+    "legal.privacy.title": {
+      "kind": "metadata",
+      "value": "Privasi"
+    },
+    "legal.privacy.heading": {
+      "kind": "text",
+      "value": "Notis privasi"
+    },
+    "legal.privacy.lede": {
+      "kind": "text",
+      "value": "Berkuat kuasa 9 Ogos 2026"
+    },
+    "legal.privacy.stores.heading": {
+      "kind": "text",
+      "value": "Apa yang portal simpan"
+    },
+    "legal.privacy.stores.body": {
+      "kind": "text",
+      "value": "Bagi akaun pencipta, portal menyimpan nama pengguna, alamat e-mel, hash kata laluan, maklumat profil, status akaun, rekod penerimaan, cap masa log masuk dan keselamatan, serta permainan dan metadata yang anda terbitkan. Portal juga menyimpan rekod moderasi dan audit yang diperlukan untuk mengendalikan perkhidmatan dengan selamat."
+    },
+    "legal.privacy.technical.heading": {
+      "kind": "text",
+      "value": "Maklumat teknikal"
+    },
+    "legal.privacy.technical.body": {
+      "kind": "text",
+      "value": "Perkhidmatan memproses alamat IP, masa permintaan, maklumat pelayar, peristiwa keselamatan dan kuki sesi yang singkat untuk log masuk, pencegahan penyalahgunaan, penyelesaian masalah dan kebolehpercayaan. Kata laluan disimpan hanya sebagai hash sehala. Token pengesahan dan set semula disimpan dalam bentuk hash."
+    },
+    "legal.privacy.hosting.heading": {
+      "kind": "text",
+      "value": "Pengehosan dan pembekal perkhidmatan"
+    },
+    "legal.privacy.hosting.body": {
+      "kind": "text",
+      "value": "Aplikasi dan pangkalan data awal dihoskan di Singapura menggunakan infrastruktur Spaceship. Cloudflare boleh memproses trafik web untuk DNS, keselamatan, cache dan penghantaran. Pembekal e-mel memproses mesej pengesahan akaun dan set semula kata laluan. Pembekal ini mengendalikan data hanya setakat yang diperlukan untuk menyampaikan perkhidmatan mereka."
+    },
+    "legal.privacy.thirdParty.heading": {
+      "kind": "text",
+      "value": "Kebergantungan permainan pihak ketiga"
+    },
+    "legal.privacy.thirdParty.body": {
+      "kind": "text",
+      "value": "Permainan yang diterbitkan boleh memuatkan skrip HTTPS, lembaran gaya, imej, fon atau media yang diisytiharkan secara jelas daripada pembekal pihak ketiga. Pembekal itu menerima permintaan sumber mereka sendiri dan boleh memproses maklumat rangkaian seperti alamat IP dan butiran pelayar di bawah dasar mereka sendiri. Penjejakan dan pengumpulan data peribadi di dalam permainan adalah dilarang, tetapi pengesahan statik tidak dapat membuktikan bahawa sebarang kod pihak ketiga bebas daripada penjejakan. Pratonton draf menyekat sumber pihak ketiga. Sebelum kod yang dimuat naik dimuatkan, data permulaan pemilik yang dipercayai dihantar dahulu, untuk mendapat keupayaan aset yang ditandatangani dan hanya sah seketika, serta kuki pratonton HttpOnly yang berasingan untuk hos itu sahaja."
+    },
+    "legal.privacy.children.heading": {
+      "kind": "text",
+      "value": "Murid dan kanak-kanak"
+    },
+    "legal.privacy.children.body": {
+      "kind": "text",
+      "value": "Akaun pencipta adalah untuk pendidik, bukan murid. Permainan tidak boleh meminta murid memasukkan nama, alamat e-mel, gambar, rakaman suara, lokasi tepat, maklumat log masuk akaun atau maklumat pengenalan yang lain. Guru perlu melaporkan mana-mana permainan yang berbuat demikian."
+    },
+    "legal.privacy.retention.heading": {
+      "kind": "text",
+      "value": "Penyimpanan dan pilihan"
+    },
+    "legal.privacy.retention.body": {
+      "kind": "text",
+      "value": "Rekod akaun, permainan, audit dan moderasi disimpan selagi diperlukan untuk mengendalikan, melindungi dan mendokumentasikan platform. Pencipta boleh menyahterbit permainan mereka dan meminta bantuan akaun melalui saluran hubungan di laman web utama Teachers.games. Sesetengah rekod keselamatan, hak atau sandaran boleh dikekalkan apabila diperlukan secara munasabah."
+    },
+    "legal.privacy.cookies.heading": {
+      "kind": "text",
+      "value": "Kuki"
+    },
+    "legal.privacy.cookies.body": {
+      "kind": "text",
+      "value": "Portal pencipta menggunakan kuki sesi yang selamat dan token anti-pemalsuan. Kod permainan dalam persekitaran terpencil tidak dapat membaca kuki itu. Nama hos pemain khusus yang disyorkan juga dikonfigurasi tanpa maklumat log masuk portal, sekali gus menambah sempadan origin yang berasingan. Kuki pengiklanan tidak diperlukan untuk keluaran awal."
+    },
+    "legal.privacy.external.heading": {
+      "kind": "text",
+      "value": "Pautan ciptaan luaran"
+    },
+    "legal.privacy.external.body": {
+      "kind": "text",
+      "value": "Membuka karya luaran, termasuk paparan terbenam, menghubungkan pelayar anda kepada penyedia asal. Penyedia itu boleh menerima maklumat rangkaian dan pelayar serta menggunakan kuki, syarat log masuk dan dasar privasinya sendiri. Teachers.games tidak mengambil atau menyalin karya jauh apabila URL dihantar. Pautan luaran dan warna halaman pilihan pencipta disimpan sebagai sebahagian daripada penyenaraian dan portfolio pengajaran."
+    },
+    "legal.community.title": {
+      "kind": "metadata",
+      "value": "Garis panduan komuniti"
+    },
+    "legal.community.eyebrow": {
+      "kind": "text",
+      "value": "Terbitkan dengan bertanggungjawab"
+    },
+    "legal.community.heading": {
+      "kind": "text",
+      "value": "Garis panduan komuniti"
+    },
+    "legal.community.lede": {
+      "kind": "text",
+      "value": "Teachers.games adalah untuk pengalaman pembelajaran buatan guru yang menyeronokkan dan praktikal."
+    },
+    "legal.community.share.heading": {
+      "kind": "text",
+      "value": "Terbitkan apa yang anda boleh kongsi"
+    },
+    "legal.community.share.li1": {
+      "kind": "text",
+      "value": "Muat naik permainan yang anda cipta atau yang anda mempunyai kebenaran untuk terbitkan."
+    },
+    "legal.community.share.li2": {
+      "kind": "text",
+      "value": "Beri kredit bahan sumber dan permainan terdahulu apabila lesen memerlukannya."
+    },
+    "legal.community.share.li3": {
+      "kind": "text",
+      "value": "Pilih lesen yang menggambarkan dengan tepat apa yang orang lain boleh salin atau olah semula."
+    },
+    "legal.community.protect.heading": {
+      "kind": "text",
+      "value": "Lindungi murid"
+    },
+    "legal.community.protect.li1": {
+      "kind": "text",
+      "value": "Jangan kumpulkan nama murid, butiran hubungan, maklumat log masuk, imej, rakaman atau lokasi tepat."
+    },
+    "legal.community.protect.li2": {
+      "kind": "text",
+      "value": "Jangan sertakan penjejakan, pengiklanan tingkah laku, permintaan rangkaian tersembunyi atau cap jari pelayar."
+    },
+    "legal.community.protect.li3": {
+      "kind": "text",
+      "value": "Semak kandungan dari segi kesesuaian umur, kebolehcapaian, ketepatan dan keselamatan bilik darjah."
+    },
+    "legal.community.code.heading": {
+      "kind": "text",
+      "value": "Pastikan kod selamat"
+    },
+    "legal.community.code.li1": {
+      "kind": "text",
+      "value": "Permainan mestilah HTML atau pakej ZIP yang sedia untuk pelayar dan bertujuan dijalankan hanya di dalam persekitaran terpencil pemain."
+    },
+    "legal.community.code.li2": {
+      "kind": "text",
+      "value": "Tiada perisian hasad, pancingan data, perlombongan kripto, muat turun paksa, penyalahgunaan tetingkap timbul, percubaan melepasi persekitaran terpencil atau serangan terhadap platform."
+    },
+    "legal.community.code.li3": {
+      "kind": "text",
+      "value": "Jangan menyamar sebagai pencipta lain atau menyembunyikan tujuan sebenar sesuatu permainan."
+    },
+    "legal.community.moderation.heading": {
+      "kind": "text",
+      "value": "Moderasi"
+    },
+    "legal.community.moderation.body": {
+      "kind": "text",
+      "value": "Gunakan kawalan laporan pada halaman permainan untuk kebimbangan tentang keselamatan, privasi, hak atau kebolehpercayaan. Moderator boleh mengkuarantin kandungan semasa menyemaknya. Pelanggaran yang serius atau berulang boleh menyebabkan akaun digantung."
+    },
+    "game.meta.description": {
+      "kind": "metadata",
+      "value": "{title_or_summary} — ciptaan bilik darjah buatan guru di Teachers.games."
+    },
+    "game.badge.featured": {
+      "kind": "text",
+      "value": "★ Pilihan"
+    },
+    "game.byline.playsRemixes": {
+      "kind": "text",
+      "value": "▶ {plays} kali dibuka · ⑂ {remixes} olahan semula"
+    },
+    "game.by": {
+      "kind": "text",
+      "value": "oleh"
+    },
+    "game.playNow": {
+      "kind": "text",
+      "value": "▶ Main sekarang"
+    },
+    "game.shareLink": {
+      "kind": "text",
+      "value": "Kongsi permainan ini"
+    },
+    "game.copyLink": {
+      "kind": "text",
+      "value": "Salin pautan"
+    },
+    "game.shareHint": {
+      "kind": "text",
+      "value": "Sesiapa yang mempunyai pautan ini boleh membuka permainan yang diterbitkan ini."
+    },
+    "game.viewPackageSource": {
+      "kind": "text",
+      "value": "Lihat sumber pakej"
+    },
+    "game.viewCopyCode": {
+      "kind": "text",
+      "value": "Lihat dan salin kod"
+    },
+    "game.downloadEntryHtml": {
+      "kind": "text",
+      "value": "⬇ Muat turun HTML masuk"
+    },
+    "game.downloadHtml": {
+      "kind": "text",
+      "value": "⬇ Muat turun HTML"
+    },
+    "game.downloadCompletePackage": {
+      "kind": "text",
+      "value": "⬇ Muat turun pakej lengkap"
+    },
+    "game.downloadZip": {
+      "kind": "text",
+      "value": "⬇ Muat turun ZIP"
+    },
+    "game.remixThis": {
+      "kind": "text",
+      "value": "⑂ Olah semula permainan ini"
+    },
+    "game.signInToRemix": {
+      "kind": "text",
+      "value": "Log masuk untuk olah semula"
+    },
+    "game.editGame": {
+      "kind": "text",
+      "value": "Sunting permainan"
+    },
+    "game.remixedFrom": {
+      "kind": "text",
+      "value": "⑂ Diolah semula daripada {title} oleh @{username}"
+    },
+    "game.originalGame": {
+      "kind": "text",
+      "value": "Permainan asal: {title} oleh @{username}"
+    },
+    "game.thumbnailAlt": {
+      "kind": "accessibility",
+      "value": "Imej kecil {title}"
+    },
+    "game.classroomFit": {
+      "kind": "text",
+      "value": "Kesesuaian bilik darjah"
+    },
+    "game.meta.ageLevel": {
+      "kind": "text",
+      "value": "Umur / tahap"
+    },
+    "game.meta.subjectFocus": {
+      "kind": "text",
+      "value": "Fokus subjek"
+    },
+    "game.meta.classroomMode": {
+      "kind": "text",
+      "value": "Mod bilik darjah"
+    },
+    "game.meta.licence": {
+      "kind": "text",
+      "value": "Lesen"
+    },
+    "game.meta.currentVersion": {
+      "kind": "text",
+      "value": "Versi semasa"
+    },
+    "game.attributionRequired": {
+      "kind": "text",
+      "value": "Atribusi diperlukan apabila menggunakan semula permainan ini."
+    },
+    "game.createdWith": {
+      "kind": "text",
+      "value": "Dicipta dengan {tool}"
+    },
+    "game.hostedExternally": {
+      "kind": "text",
+      "value": "Dihoskan di luar · {provider}. Ketersediaan dan kandungan bergantung pada tapak asal. Fail sumber tidak disimpan di sini."
+    },
+    "game.hostedExternallyNoProvider": {
+      "kind": "text",
+      "value": "Dihoskan di luar. Ketersediaan dan kandungan bergantung pada tapak asal. Fail sumber tidak disimpan di sini."
+    },
+    "game.hostedOnClassboard": {
+      "kind": "text",
+      "value": "Dihoskan di Teachers.games, dengan kod tersimpan dan sejarah versi."
+    },
+    "game.createdUpdated": {
+      "kind": "text",
+      "value": "Dicipta {created} · Dikemas kini {updated}"
+    },
+    "game.learningObjective": {
+      "kind": "text",
+      "value": "Objektif pembelajaran"
+    },
+    "game.aboutThisCreation": {
+      "kind": "text",
+      "value": "Perihal ciptaan ini"
+    },
+    "game.remixesHeading": {
+      "kind": "text",
+      "value": "Olahan semula permainan ini"
+    },
+    "game.report.heading": {
+      "kind": "text",
+      "value": "Laporkan kebimbangan tentang permainan ini"
+    },
+    "game.report.reason": {
+      "kind": "text",
+      "value": "Sebab"
+    },
+    "game.report.chooseReason": {
+      "kind": "text",
+      "value": "Pilih sebab"
+    },
+    "game.report.unsafe": {
+      "kind": "text",
+      "value": "Kandungan tidak selamat atau tidak sesuai"
+    },
+    "game.report.copyright": {
+      "kind": "text",
+      "value": "Kebimbangan hak cipta atau lesen"
+    },
+    "game.report.privacy": {
+      "kind": "text",
+      "value": "Privasi atau maklumat peribadi"
+    },
+    "game.report.broken": {
+      "kind": "text",
+      "value": "Permainan rosak atau mengelirukan"
+    },
+    "game.report.other": {
+      "kind": "text",
+      "value": "Kebimbangan lain"
+    },
+    "game.report.details": {
+      "kind": "text",
+      "value": "Butiran"
+    },
+    "game.report.noStudentInfo": {
+      "kind": "text",
+      "value": "Jangan sertakan maklumat peribadi murid."
+    },
+    "game.report.placeholder": {
+      "kind": "text",
+      "value": "Bantu pasukan moderasi memahami apa yang perlu disemak."
+    },
+    "game.report.send": {
+      "kind": "text",
+      "value": "Hantar laporan"
+    },
+    "game.report.signIn": {
+      "kind": "text",
+      "value": "Sila log masuk untuk menghantar laporan moderasi."
+    },
+    "game.report.signInLink": {
+      "kind": "text",
+      "value": "log masuk"
+    },
+    "play.lede.hosted": {
+      "kind": "text",
+      "value": "oleh @{username} · dijalankan dalam pemain terpencil Teachers.games"
+    },
+    "play.lede.external": {
+      "kind": "text",
+      "value": "oleh @{username} · ciptaan luaran Teachers.games"
+    },
+    "play.backToDetails": {
+      "kind": "text",
+      "value": "← Butiran permainan"
+    },
+    "play.embedFallbackTitle": {
+      "kind": "text",
+      "value": "Buka yang asal jika paparan terbenam tidak berfungsi"
+    },
+    "play.readyTitle": {
+      "kind": "text",
+      "value": "Sedia untuk dimainkan"
+    },
+    "play.opensOn": {
+      "kind": "text",
+      "value": "Ciptaan ini dibuka di {host}. Halaman Teachers.games anda kekal terbuka di sini."
+    },
+    "play.openOriginal": {
+      "kind": "text",
+      "value": "Buka asal ↗"
+    },
+    "play.playOnOriginal": {
+      "kind": "text",
+      "value": "Main di tapak asal ↗"
+    },
+    "play.linkUnavailable.title": {
+      "kind": "text",
+      "value": "Pautan ini tidak tersedia"
+    },
+    "play.linkUnavailable.body": {
+      "kind": "text",
+      "value": "Pencipta perlu mengemas kini URL luaran. Anda boleh melaporkan pautan rosak pada halaman ciptaan."
+    },
+    "play.iframeTitle": {
+      "kind": "accessibility",
+      "value": "Main {title}"
+    },
+    "play.bar.external": {
+      "kind": "text",
+      "value": "Teachers.games · Ciptaan luaran"
+    },
+    "play.bar.player": {
+      "kind": "text",
+      "value": "Pemain Teachers.games"
+    },
+    "play.fullscreen": {
+      "kind": "text",
+      "value": "⛶ Skrin penuh"
+    },
+    "play.details": {
+      "kind": "text",
+      "value": "Butiran"
+    },
+    "play.embedHint": {
+      "kind": "text",
+      "value": "Sesetengah tapak menyekat pembenaman. Jika paparan kosong, disekat atau meminta anda log masuk, gunakan Buka asal di atas."
+    },
+    "play.soundHint": {
+      "kind": "text",
+      "value": "Jika permainan ini ada bunyi, klik atau sentuh di dalamnya. Pelayar anda mungkin menyekat bunyi sehingga anda berbuat demikian."
+    },
+    "play.sandboxHint": {
+      "kind": "text",
+      "value": "Permainan dijalankan dalam bingkai terpencil pada pelayan kami. Kodnya tidak dapat membaca akaun Teachers.games anda atau mengambil alih halaman portal di sekelilingnya."
+    },
+    "source.packageTitle": {
+      "kind": "text",
+      "value": "Sumber pakej · {title}"
+    },
+    "source.codeTitle": {
+      "kind": "text",
+      "value": "Kod · {title}"
+    },
+    "source.credit": {
+      "kind": "text",
+      "value": "sila beri kredit @{username}"
+    },
+    "source.takeIt.title": {
+      "kind": "text",
+      "value": "Ambil, olah semula, ajar dengannya"
+    },
+    "source.takeIt.package": {
+      "kind": "text",
+      "value": "Kod di bawah hanyalah HTML masuk pakej yang boleh dimainkan. Muat turun ZIP yang lengkap untuk menyunting atau mengolah semula permainan bersama semua aset relatifnya."
+    },
+    "source.takeIt.html": {
+      "kind": "text",
+      "value": "Salin kod di bawah ke dalam ChatGPT, Claude, Gemini, Grok — mana-mana alat yang anda suka — ubah untuk kelas anda, kemudian terbitkan olahan semula anda di sini dengan kredit."
+    },
+    "source.copyEntryHtml": {
+      "kind": "text",
+      "value": "Salin HTML masuk"
+    },
+    "source.copyFullCode": {
+      "kind": "text",
+      "value": "Salin kod penuh"
+    },
+    "source.copyAiPrompt": {
+      "kind": "text",
+      "value": "Salin gesaan suntingan AI"
+    },
+    "source.aiPromptLabel": {
+      "kind": "text",
+      "value": "Pemula gesaan suntingan AI"
+    },
+    "source.aiPrompt.package": {
+      "kind": "text",
+      "value": "Sunting permainan bilik darjah ini untuk papan putih interaktif. Kekalkan sasaran sentuhan yang besar dan permainan seluruh kelas. Penjejakan, log masuk, pengumpulan data peribadi dan panggilan API jauh adalah dilarang. Gunakan ZIP lengkap yang dimuat turun—bukan hanya HTML masuk yang ditunjukkan di bawah—dan kekalkan struktur foldernya yang sedia untuk pelayar. Kekalkan matlamat pendidikan. Pencipta asal: @{username} di Teachers.games ({licence})."
+    },
+    "source.aiPrompt.html": {
+      "kind": "text",
+      "value": "Sunting permainan bilik darjah ini untuk papan putih interaktif. Kekalkan sasaran sentuhan yang besar dan permainan seluruh kelas. Penjejakan, log masuk, pengumpulan data peribadi dan panggilan API jauh adalah dilarang. Kekalkan struktur HTML tunggalnya. Kekalkan matlamat pendidikan. Pencipta asal: @{username} di Teachers.games ({licence})."
+    },
+    "source.entryHtmlOnly": {
+      "kind": "text",
+      "value": "HTML masuk sahaja · {entry}"
+    },
+    "teacher.spaceTitle": {
+      "kind": "metadata",
+      "value": "{name} · Portfolio pengajaran"
+    },
+    "teacher.coverAria": {
+      "kind": "accessibility",
+      "value": "Kulit bilik darjah"
+    },
+    "teacher.editCover": {
+      "kind": "text",
+      "value": "Sunting kulit"
+    },
+    "teacher.profilePictureAlt": {
+      "kind": "accessibility",
+      "value": "Gambar profil {name}"
+    },
+    "teacher.joined": {
+      "kind": "text",
+      "value": "Menyertai {date}"
+    },
+    "teacher.statsAria": {
+      "kind": "accessibility",
+      "value": "Statistik pencipta"
+    },
+    "teacher.creationsCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} ciptaan",
+        "other": "{count} ciptaan"
+      }
+    },
+    "teacher.playsCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} kali dibuka",
+        "other": "{count} kali dibuka"
+      }
+    },
+    "teacher.personalise": {
+      "kind": "text",
+      "value": "Peribadikan portfolio saya"
+    },
+    "teacher.about": {
+      "kind": "text",
+      "value": "Perihal"
+    },
+    "teacher.emptyBio": {
+      "kind": "text",
+      "value": "Guru ini belum menambah biodata lagi."
+    },
+    "teacher.sectionsAria": {
+      "kind": "accessibility",
+      "value": "Bahagian ciptaan"
+    },
+    "teacher.allCreations": {
+      "kind": "text",
+      "value": "Semua ciptaan"
+    },
+    "teacher.showingRange": {
+      "kind": "text",
+      "value": "Menunjukkan {first}–{last} daripada {total} ciptaan yang sepadan"
+    },
+    "teacher.searchThisCreator": {
+      "kind": "text",
+      "value": "Cari karya pencipta ini"
+    },
+    "teacher.noMatch": {
+      "kind": "text",
+      "value": "Tiada ciptaan sepadan dengan tapisan ini."
+    },
+    "teacher.showAll": {
+      "kind": "text",
+      "value": "Tunjukkan semua ciptaan"
+    },
+    "teacher.emptyTitle": {
+      "kind": "text",
+      "value": "Belum ada ciptaan yang diterbitkan"
+    },
+    "teacher.emptyBody": {
+      "kind": "text",
+      "value": "Ciptaan bilik darjah mereka akan muncul di sini."
+    },
+    "category.eyebrow": {
+      "kind": "text",
+      "value": "Kategori"
+    },
+    "category.backAll": {
+      "kind": "text",
+      "value": "← Semua permainan"
+    },
+    "category.showing": {
+      "kind": "text",
+      "value": "Menunjukkan {first}–{last} daripada {total} ciptaan"
+    },
+    "category.searchFilter": {
+      "kind": "text",
+      "value": "Cari dan tapis kategori ini"
+    },
+    "category.emptyTitle": {
+      "kind": "text",
+      "value": "Belum ada permainan dalam kategori ini"
+    },
+    "category.emptyBody": {
+      "kind": "text",
+      "value": "Permainan anda boleh menjadi yang pertama di rak ini."
+    },
+    "category.publishAGame": {
+      "kind": "text",
+      "value": "Terbitkan permainan"
+    },
+    "cover.defaultHello": {
+      "kind": "text",
+      "value": "Helo, saya {name}.\nSelamat datang ke bilik darjah saya."
+    },
+    "auth.login.title": {
+      "kind": "metadata",
+      "value": "Log masuk"
+    },
+    "auth.login.heading": {
+      "kind": "text",
+      "value": "Selamat kembali"
+    },
+    "auth.login.lede": {
+      "kind": "text",
+      "value": "Log masuk dan terus ke halaman muat naik anda."
+    },
+    "auth.login.usernameOrEmail": {
+      "kind": "text",
+      "value": "Nama pengguna atau e-mel"
+    },
+    "auth.field.password": {
+      "kind": "text",
+      "value": "Kata laluan"
+    },
+    "auth.toggle.show": {
+      "kind": "text",
+      "value": "Tunjuk"
+    },
+    "auth.toggle.hide": {
+      "kind": "text",
+      "value": "Sembunyi"
+    },
+    "auth.login.submit": {
+      "kind": "text",
+      "value": "Log masuk"
+    },
+    "auth.login.forgot": {
+      "kind": "text",
+      "value": "Lupa kata laluan?"
+    },
+    "auth.login.resend": {
+      "kind": "text",
+      "value": "Hantar semula pengesahan"
+    },
+    "auth.login.newHere": {
+      "kind": "text",
+      "value": "Baharu di sini? Buat akaun percuma"
+    },
+    "auth.register.title": {
+      "kind": "metadata",
+      "value": "Sertai percuma"
+    },
+    "auth.register.heading": {
+      "kind": "text",
+      "value": "Buat akaun anda"
+    },
+    "auth.register.lede": {
+      "kind": "text",
+      "value": "Terbitkan permainan, kongsi kod, olah semula dengan kredit."
+    },
+    "auth.field.username": {
+      "kind": "text",
+      "value": "Nama pengguna"
+    },
+    "auth.username.hint": {
+      "kind": "text",
+      "value": "3–30 aksara. Huruf, nombor, garis bawah. Bermula dengan huruf."
+    },
+    "auth.field.displayName": {
+      "kind": "text",
+      "value": "Nama paparan"
+    },
+    "auth.displayName.hint": {
+      "kind": "text",
+      "value": "ditunjukkan pada permainan anda"
+    },
+    "auth.field.email": {
+      "kind": "text",
+      "value": "E-mel"
+    },
+    "auth.email.hint": {
+      "kind": "text",
+      "value": "Kami menghantar satu pautan pengesahan. Tiada surat berita melainkan anda memintanya."
+    },
+    "auth.password.hint": {
+      "kind": "text",
+      "value": "Sekurang-kurangnya 10 aksara dengan huruf besar, huruf kecil, nombor dan simbol. Pengurus kata laluan dialu-alukan."
+    },
+    "auth.field.confirmPassword": {
+      "kind": "text",
+      "value": "Sahkan kata laluan"
+    },
+    "auth.register.accept": {
+      "kind": "text",
+      "value": "Saya menerima terma dan garis panduan komuniti Teachers.games, dan mengesahkan saya hanya akan menerbitkan kandungan asli atau yang dibenarkan. Persetujuan {terms_version}"
+    },
+    "auth.register.submit": {
+      "kind": "text",
+      "value": "Buat akaun"
+    },
+    "auth.register.already": {
+      "kind": "text",
+      "value": "Sudah berdaftar? Log masuk"
+    },
+    "auth.forgot.title": {
+      "kind": "metadata",
+      "value": "Lupa kata laluan"
+    },
+    "auth.forgot.heading": {
+      "kind": "text",
+      "value": "Lupa kata laluan"
+    },
+    "auth.forgot.mailUnavailable": {
+      "kind": "text",
+      "value": "E-mel set semula kata laluan tidak tersedia buat sementara waktu. Sila cuba lagi nanti."
+    },
+    "auth.backToSignIn": {
+      "kind": "text",
+      "value": "Kembali ke log masuk"
+    },
+    "auth.forgot.genericSent": {
+      "kind": "text",
+      "value": "Jika akaun wujud untuk e-mel itu, pautan set semula kata laluan telah dihantar."
+    },
+    "auth.forgot.linkHint": {
+      "kind": "text",
+      "value": "Pautan sah selama 1 jam. Semak peti masuk dan folder spam anda. Hanya pautan terbaharu yang berfungsi."
+    },
+    "auth.forgot.submit": {
+      "kind": "text",
+      "value": "Hantar pautan set semula"
+    },
+    "auth.reset.title": {
+      "kind": "metadata",
+      "value": "Set semula kata laluan"
+    },
+    "auth.reset.invalid": {
+      "kind": "text",
+      "value": "Pautan set semula ini tidak sah, telah tamat tempoh atau sudah digunakan."
+    },
+    "auth.reset.requestNew": {
+      "kind": "text",
+      "value": "Minta pautan set semula yang baharu"
+    },
+    "auth.reset.lede": {
+      "kind": "text",
+      "value": "Pilih kata laluan baharu sepanjang 10–256 aksara. Pelayar lain yang telah log masuk akan dilog keluar."
+    },
+    "auth.field.newPassword": {
+      "kind": "text",
+      "value": "Kata laluan baharu"
+    },
+    "auth.field.confirm": {
+      "kind": "text",
+      "value": "Sahkan"
+    },
+    "auth.reset.submit": {
+      "kind": "text",
+      "value": "Kemas kini kata laluan"
+    },
+    "auth.verify.title": {
+      "kind": "metadata",
+      "value": "Sahkan e-mel"
+    },
+    "auth.verify.heading": {
+      "kind": "text",
+      "value": "Pengesahan e-mel"
+    },
+    "auth.verify.ok": {
+      "kind": "text",
+      "value": "E-mel anda telah disahkan. Anda boleh log masuk sekarang."
+    },
+    "auth.home": {
+      "kind": "text",
+      "value": "Laman utama"
+    },
+    "auth.resend.title": {
+      "kind": "metadata",
+      "value": "Hantar semula pengesahan"
+    },
+    "auth.resend.heading": {
+      "kind": "text",
+      "value": "Hantar semula e-mel pengesahan"
+    },
+    "auth.resend.hint": {
+      "kind": "text",
+      "value": "Masukkan e-mel atau nama pengguna yang anda gunakan semasa mendaftar. Jika akaun yang belum disahkan sepadan, kami akan menghantar pautan baharu."
+    },
+    "auth.field.emailOrUsername": {
+      "kind": "text",
+      "value": "E-mel atau nama pengguna"
+    },
+    "auth.resend.submit": {
+      "kind": "text",
+      "value": "Hantar e-mel pengesahan"
+    },
+    "auth.resend.generic": {
+      "kind": "text",
+      "value": "Jika akaun yang belum disahkan sepadan dengan maklumat itu, e-mel pengesahan baharu telah dihantar."
+    },
+    "auth.flash.welcomeBack": {
+      "kind": "text",
+      "value": "Selamat kembali, {username}."
+    },
+    "auth.flash.signedOut": {
+      "kind": "text",
+      "value": "Anda telah log keluar."
+    },
+    "auth.flash.pleaseSignInContinue": {
+      "kind": "text",
+      "value": "Sila log masuk untuk meneruskan."
+    },
+    "auth.flash.pleaseSignIn": {
+      "kind": "text",
+      "value": "Sila log masuk."
+    },
+    "auth.flash.passwordUpdated": {
+      "kind": "text",
+      "value": "Kata laluan dikemas kini. Anda boleh log masuk sekarang."
+    },
+    "auth.flash.registerGeneric": {
+      "kind": "text",
+      "value": "Jika pendaftaran ini boleh diteruskan, e-mel pengesahan telah dihantar. Semak peti masuk dan folder spam anda. Jika anda sudah mempunyai akaun, log masuk sahaja."
+    },
+    "auth.error.passwordsDoNotMatch": {
+      "kind": "text",
+      "value": "Kata laluan tidak sepadan."
+    },
+    "auth.error.acceptTerms": {
+      "kind": "text",
+      "value": "Sila terima garis panduan komuniti dan terma untuk meneruskan."
+    },
+    "auth.error.usernameFormat": {
+      "kind": "text",
+      "value": "Nama pengguna mesti bermula dengan huruf dan menggunakan 3–30 huruf, nombor atau garis bawah."
+    },
+    "auth.error.validEmail": {
+      "kind": "text",
+      "value": "Masukkan alamat e-mel yang sah."
+    },
+    "auth.error.tooManyRegister": {
+      "kind": "text",
+      "value": "Terlalu banyak percubaan pendaftaran. Sila cuba lagi nanti."
+    },
+    "auth.error.mailNotConfigured": {
+      "kind": "text",
+      "value": "Pendaftaran tidak tersedia buat sementara waktu kerana penghantaran e-mel tidak dikonfigurasi. Sila cuba lagi nanti."
+    },
+    "auth.error.mailSendFailed": {
+      "kind": "text",
+      "value": "Pendaftaran tidak tersedia buat sementara waktu kerana kami tidak dapat menghantar e-mel pengesahan. Sila cuba lagi nanti."
+    },
+    "auth.error.verifyInvalid": {
+      "kind": "text",
+      "value": "Pautan pengesahan ini tidak sah atau sudah digunakan."
+    },
+    "auth.error.verifyExpired": {
+      "kind": "text",
+      "value": "Pautan pengesahan ini telah tamat tempoh. Anda boleh meminta yang baharu."
+    },
+    "auth.error.cannotActivate": {
+      "kind": "text",
+      "value": "Akaun ini tidak dapat diaktifkan."
+    },
+    "auth.error.incorrectCredentials": {
+      "kind": "text",
+      "value": "Nama pengguna/e-mel atau kata laluan tidak betul."
+    },
+    "auth.error.tooManySignIn": {
+      "kind": "text",
+      "value": "Terlalu banyak percubaan log masuk. Sila cuba lagi nanti."
+    },
+    "auth.error.suspended": {
+      "kind": "text",
+      "value": "Akaun ini digantung."
+    },
+    "auth.error.verifyBeforeSignIn": {
+      "kind": "text",
+      "value": "Sila sahkan e-mel anda sebelum log masuk. Semak peti masuk dan folder spam anda, atau minta e-mel pengesahan baharu."
+    },
+    "auth.error.newPasswordsDoNotMatch": {
+      "kind": "text",
+      "value": "Kata laluan baharu tidak sepadan."
+    },
+    "auth.error.currentPasswordIncorrect": {
+      "kind": "text",
+      "value": "Kata laluan semasa tidak betul."
+    },
+    "auth.error.resetInvalid": {
+      "kind": "text",
+      "value": "Pautan set semula ini tidak sah atau telah tamat tempoh."
+    },
+    "auth.error.resetFailed": {
+      "kind": "text",
+      "value": "Set semula gagal."
+    },
+    "auth.password.max256": {
+      "kind": "text",
+      "value": "Gunakan tidak lebih daripada 256 aksara."
+    },
+    "auth.password.min10": {
+      "kind": "text",
+      "value": "Gunakan sekurang-kurangnya 10 aksara."
+    },
+    "auth.password.uppercase": {
+      "kind": "text",
+      "value": "Tambah huruf besar."
+    },
+    "auth.password.lowercase": {
+      "kind": "text",
+      "value": "Tambah huruf kecil."
+    },
+    "auth.password.number": {
+      "kind": "text",
+      "value": "Tambah nombor."
+    },
+    "auth.password.symbol": {
+      "kind": "text",
+      "value": "Tambah simbol (contohnya ! ? #)."
+    },
+    "auth.password.common": {
+      "kind": "text",
+      "value": "Pilih sesuatu yang kurang biasa."
+    },
+    "auth.strength.prefix": {
+      "kind": "text",
+      "value": "Kekuatan: {label}"
+    },
+    "auth.strength.tooShort": {
+      "kind": "text",
+      "value": "terlalu pendek"
+    },
+    "auth.strength.weak": {
+      "kind": "text",
+      "value": "lemah"
+    },
+    "auth.strength.fair": {
+      "kind": "text",
+      "value": "sederhana"
+    },
+    "auth.strength.good": {
+      "kind": "text",
+      "value": "baik"
+    },
+    "auth.strength.strong": {
+      "kind": "text",
+      "value": "kuat"
+    },
+    "auth.strength.excellent": {
+      "kind": "text",
+      "value": "cemerlang"
+    },
+    "auth.capsLock": {
+      "kind": "text",
+      "value": "Caps Lock dihidupkan"
+    },
+    "email.verify.subject": {
+      "kind": "email",
+      "value": "Sahkan akaun guru Teachers.games anda"
+    },
+    "email.verify.body": {
+      "kind": "email",
+      "value": "Helo {username},\n\nSila sahkan e-mel anda untuk Portal pencipta Teachers.games:\n\n{link}\n\nPautan ini tamat tempoh dalam 24 jam dan hanya boleh digunakan sekali.\n\nJika anda tidak membuat akaun, anda boleh abaikan mesej ini.\n\n— Teachers.games\n"
+    },
+    "email.reset.subject": {
+      "kind": "email",
+      "value": "Set semula kata laluan Teachers.games anda"
+    },
+    "email.reset.body": {
+      "kind": "email",
+      "value": "Helo {username},\n\nKami menerima permintaan untuk set semula kata laluan Teachers.games anda.\n\n{link}\n\nPautan ini tamat tempoh dalam 1 jam dan hanya boleh digunakan sekali.\nJika anda tidak meminta set semula, anda boleh abaikan mesej ini.\n\n— Teachers.games\n"
+    },
+    "dash.title": {
+      "kind": "metadata",
+      "value": "Papan pemuka"
+    },
+    "dash.hello": {
+      "kind": "text",
+      "value": "Helo, {name}"
+    },
+    "dash.lede": {
+      "kind": "text",
+      "value": "Terbitkan permainan baharu, kemas kini kod, dan lihat bilangan kali dibuka bilik darjah anda bertambah."
+    },
+    "dash.stat.yourGames": {
+      "kind": "text",
+      "value": "Permainan anda"
+    },
+    "dash.stat.published": {
+      "kind": "text",
+      "value": "Diterbitkan"
+    },
+    "dash.stat.drafts": {
+      "kind": "text",
+      "value": "Draf"
+    },
+    "dash.stat.totalPlays": {
+      "kind": "text",
+      "value": "Jumlah kali dibuka"
+    },
+    "dash.recentGames": {
+      "kind": "text",
+      "value": "Permainan terkini"
+    },
+    "dash.col.title": {
+      "kind": "text",
+      "value": "Tajuk"
+    },
+    "dash.col.status": {
+      "kind": "text",
+      "value": "Status"
+    },
+    "dash.col.plays": {
+      "kind": "text",
+      "value": "Kali dibuka"
+    },
+    "dash.col.updated": {
+      "kind": "text",
+      "value": "Dikemas kini"
+    },
+    "dash.col.actions": {
+      "kind": "text",
+      "value": "Tindakan"
+    },
+    "dash.action.edit": {
+      "kind": "text",
+      "value": "Sunting"
+    },
+    "dash.action.play": {
+      "kind": "text",
+      "value": "Main"
+    },
+    "dash.emptyFixThat": {
+      "kind": "text",
+      "value": "Ruang pencipta anda bermula di sini"
+    },
+    "dash.emptyPaste": {
+      "kind": "text",
+      "value": "Muat naik folder atau ZIP yang siap, tampal halaman HTML yang lengkap, atau tambah pautan awam. Anda boleh menyimpan draf sebelum menerbitkan."
+    },
+    "dash.publishFirst": {
+      "kind": "text",
+      "value": "Tambah ciptaan pertama anda"
+    },
+    "dash.account": {
+      "kind": "text",
+      "value": "Akaun"
+    },
+    "dash.editProfile": {
+      "kind": "text",
+      "value": "Peribadikan portfolio saya"
+    },
+    "dash.changePassword": {
+      "kind": "text",
+      "value": "Tukar kata laluan"
+    },
+    "dash.viewPublicProfile": {
+      "kind": "text",
+      "value": "Lihat portfolio saya"
+    },
+    "dash.games.title": {
+      "kind": "metadata",
+      "value": "Permainan saya"
+    },
+    "dash.games.heading": {
+      "kind": "text",
+      "value": "Permainan saya"
+    },
+    "dash.col.version": {
+      "kind": "text",
+      "value": "Versi"
+    },
+    "dash.col.remixes": {
+      "kind": "text",
+      "value": "Olahan semula"
+    },
+    "dash.action.download": {
+      "kind": "text",
+      "value": "Muat turun"
+    },
+    "dash.games.empty": {
+      "kind": "text",
+      "value": "Belum ada permainan"
+    },
+    "creator.new.title": {
+      "kind": "metadata",
+      "value": "Tambah ciptaan"
+    },
+    "creator.new.noscript": {
+      "kind": "text",
+      "value": "Pilih format, kemudian isi medan di bawah. Biarkan medan format lain kosong."
+    },
+    "creator.new.heading": {
+      "kind": "text",
+      "value": "Tambah ciptaan bilik darjah"
+    },
+    "creator.new.lede": {
+      "kind": "text",
+      "value": "Muat naik projek, tampal kod anda, atau bawa pautan ciptaan awam. Beri ia tempat dalam pustaka Teachers.games anda dan kongsikannya dengan pendidik lain."
+    },
+    "creator.aboutGame": {
+      "kind": "text",
+      "value": "Beritahu kami tentang permainan anda"
+    },
+    "creator.addYourGame": {
+      "kind": "text",
+      "value": "Tambah permainan anda"
+    },
+    "creator.formatAria": {
+      "kind": "accessibility",
+      "value": "Pilih format permainan"
+    },
+    "creator.ingest.folder.title": {
+      "kind": "text",
+      "value": "Muat naik folder biasa secara terus"
+    },
+    "creator.ingest.folder.desc": {
+      "kind": "text",
+      "value": "Pilih folder permainan anda. Kami menguruskan fail untuk anda."
+    },
+    "creator.ingest.zip.title": {
+      "kind": "text",
+      "value": "Muat naik ZIP sedia untuk pelayar"
+    },
+    "creator.ingest.zip.desc": {
+      "kind": "text",
+      "value": "Pilih ZIP yang sudah anda ada, bersama permainan dan fail sokongannya."
+    },
+    "creator.ingest.paste.title": {
+      "kind": "text",
+      "value": "Tampal kod"
+    },
+    "creator.ingest.paste.desc": {
+      "kind": "text",
+      "value": "Tampal satu dokumen yang lengkap atau muatkan fail .html. Kod sebaris dan skrip/gaya HTTPS disokong."
+    },
+    "creator.ingest.external.title": {
+      "kind": "text",
+      "value": "Bawa masuk ciptaan luaran"
+    },
+    "creator.ingest.external.platforms": {
+      "kind": "text",
+      "value": "Bawa pautan awam daripada ChatGPT Sites, Claude Artifacts, Gemini Canvas, Canva Code, Lovable, Base44, Replit, v0 atau laman web anda sendiri."
+    },
+    "creator.field.gameHtml": {
+      "kind": "text",
+      "value": "HTML permainan"
+    },
+    "creator.field.gameHtmlHint": {
+      "kind": "text",
+      "value": "dokumen penuh, daripada <!DOCTYPE html> hingga </html>"
+    },
+    "creator.loadHtmlFile": {
+      "kind": "text",
+      "value": "Muatkan fail .html"
+    },
+    "creator.htmlPlaceholder": {
+      "kind": "text",
+      "value": "<!DOCTYPE html>\n<html>\n  …tampal seluruh permainan anda di sini…\n</html>\n\nPetua: anda juga boleh seret fail .html terus ke dalam kotak ini."
+    },
+    "creator.htmlHint": {
+      "kind": "text",
+      "value": "Skrip, lembaran gaya, imej, fon dan media HTTPS boleh dimuatkan dari jauh dalam permainan yang diterbitkan. API jauh disekat; penjejakan, log masuk, pengumpulan data peribadi, kod pelayan dan kunci rahsia adalah dilarang. Pengesahan tidak dapat membuktikan bahawa kod pihak ketiga bebas daripada penjejakan, dan pembekal luaran menerima permintaan sumber mereka sendiri. Maksimum: {max_size}."
+    },
+    "creator.htmlNotKept": {
+      "kind": "text",
+      "value": "HTML anda tidak disimpan selepas ralat. Pilih fail atau tampal kod sekali lagi."
+    },
+    "creator.publishingOptions": {
+      "kind": "text",
+      "value": "Pilihan penerbitan"
+    },
+    "creator.categoriesOptional": {
+      "kind": "text",
+      "value": "Kategori dan butiran tambahan (tidak wajib)"
+    },
+    "creator.field.languageFocus": {
+      "kind": "text",
+      "value": "Fokus bahasa / subjek"
+    },
+    "creator.languageFocus.placeholder": {
+      "kind": "text",
+      "value": "cth. Fonik: vokal panjang"
+    },
+    "creator.field.categories": {
+      "kind": "text",
+      "value": "Kategori"
+    },
+    "creator.licence.heart": {
+      "kind": "text",
+      "value": "Lesen terbuka ialah nadi Teachers.games — ia membolehkan guru lain menyalin kod anda dan menerbitkan olahan semula yang diberi kredit. CC BY 4.0 ialah lalai yang kami syorkan. Mahu kod anda kekal peribadi? Pilih Lihat & Main Sahaja."
+    },
+    "creator.licence.openBadge": {
+      "kind": "text",
+      "value": "Terbuka"
+    },
+    "creator.licence.recommended": {
+      "kind": "text",
+      "value": "Disyorkan"
+    },
+    "creator.ownership": {
+      "kind": "text",
+      "value": "Saya mengesahkan saya mempunyai hak untuk menerbitkan permainan ini dan sebarang aset yang disertakan, dan bahawa ia tidak mengandungi data peribadi murid atau kunci rahsia."
+    },
+    "creator.classroomNotes": {
+      "kind": "text",
+      "value": "Nota bilik darjah"
+    },
+    "creator.saveDraft": {
+      "kind": "text",
+      "value": "Simpan draf"
+    },
+    "creator.publishCreation": {
+      "kind": "text",
+      "value": "Terbitkan ciptaan"
+    },
+    "creator.field.title": {
+      "kind": "text",
+      "value": "Tajuk permainan"
+    },
+    "creator.title.placeholder": {
+      "kind": "text",
+      "value": "cth. Lumba Roket Fonik"
+    },
+    "creator.field.madeWith": {
+      "kind": "text",
+      "value": "Dibuat dengan"
+    },
+    "creator.optional": {
+      "kind": "text",
+      "value": "tidak wajib"
+    },
+    "creator.madeWith.placeholder": {
+      "kind": "text",
+      "value": "ChatGPT Sites, Claude Artifacts, Canva…"
+    },
+    "creator.field.summary": {
+      "kind": "text",
+      "value": "Ringkasan pendek"
+    },
+    "creator.summary.placeholder": {
+      "kind": "text",
+      "value": "Satu ayat untuk membantu guru lain memilih permainan anda."
+    },
+    "creator.summary.hint": {
+      "kind": "text",
+      "value": "Ini muncul pada kad permainan anda."
+    },
+    "creator.field.ageLevel": {
+      "kind": "text",
+      "value": "Tahap umur"
+    },
+    "creator.field.minAge": {
+      "kind": "text",
+      "value": "Umur minimum"
+    },
+    "creator.field.maxAge": {
+      "kind": "text",
+      "value": "Umur maksimum"
+    },
+    "creator.chooseAge": {
+      "kind": "text",
+      "value": "Pilih umur"
+    },
+    "creator.ageTo": {
+      "kind": "text",
+      "value": "hingga"
+    },
+    "creator.ageHelp": {
+      "kind": "text",
+      "value": "Umur dalam tahun, dari 0 hingga 150."
+    },
+    "creator.ageLegacy": {
+      "kind": "text",
+      "value": "Tahap umur semasa: {band}. Ini kekal disimpan sehingga anda memilih julat."
+    },
+    "creator.field.classroomMode": {
+      "kind": "text",
+      "value": "Mod bilik darjah"
+    },
+    "creator.chooseClassroomMode": {
+      "kind": "text",
+      "value": "Pilih mod bilik darjah"
+    },
+    "creator.existingMode": {
+      "kind": "text",
+      "value": "{mode} (sedia ada)"
+    },
+    "creator.field.creationType": {
+      "kind": "text",
+      "value": "Jenis ciptaan"
+    },
+    "creator.field.howToPlay": {
+      "kind": "text",
+      "value": "Cara bermain"
+    },
+    "creator.howToPlay.placeholder": {
+      "kind": "text",
+      "value": "Beberapa arahan mudah untuk guru dan murid."
+    },
+    "creator.field.learningObjective": {
+      "kind": "text",
+      "value": "Objektif pembelajaran"
+    },
+    "creator.learningObjective.placeholder": {
+      "kind": "text",
+      "value": "Apa yang akan murid latih atau dapat lakukan?"
+    },
+    "creator.external.url": {
+      "kind": "text",
+      "value": "URL ciptaan awam"
+    },
+    "creator.external.urlHelp": {
+      "kind": "text",
+      "value": "Gunakan pilihan Terbit atau Kongsi pada platform anda, kemudian tampal pautan HTTPS awam ke ciptaan yang boleh dimainkan. Uji bahawa ia terbuka semasa log keluar. Teachers.games menambahkannya ke pustaka anda; platform asal menghoskannya dan boleh mengubah atau mengalih keluarnya."
+    },
+    "creator.external.howOpen": {
+      "kind": "text",
+      "value": "Bagaimana ia perlu dibuka?"
+    },
+    "creator.external.launch": {
+      "kind": "text",
+      "value": "Buka di tapak asal (disyorkan)"
+    },
+    "creator.external.embed": {
+      "kind": "text",
+      "value": "Cuba di dalam halaman Teachers.games"
+    },
+    "creator.external.openHint": {
+      "kind": "text",
+      "value": "Sesetengah platform menyekat paparan terbenam atau memerlukan ciri yang bingkai tidak dapat sediakan. Butang “Buka asal” sentiasa tersedia. URL tidak mengimport fail sumber untuk muat turun atau olah semula."
+    },
+    "creator.folder.choose": {
+      "kind": "text",
+      "value": "Pilih folder permainan anda"
+    },
+    "creator.folder.hint": {
+      "kind": "text",
+      "value": "Pilih folder biasa yang mengandungi permainan anda. Sertakan imej, bunyi dan fail lain. ZIP atau RAR tidak diperlukan."
+    },
+    "creator.folder.none": {
+      "kind": "text",
+      "value": "Belum ada folder dipilih."
+    },
+    "creator.folder.limit": {
+      "kind": "text",
+      "value": "Pilih folder yang membuka permainan anda dalam pelayar, dengan halaman mula index.html. Sehingga {max_size} termasuk nama fail."
+    },
+    "creator.zip.choose": {
+      "kind": "text",
+      "value": "Muat naik ZIP sedia untuk pelayar"
+    },
+    "creator.zip.hint": {
+      "kind": "text",
+      "value": "Sudah ada permainan anda sebagai ZIP? Pilih di sini bersama semua imej, bunyi dan fail lain."
+    },
+    "creator.zip.limit": {
+      "kind": "text",
+      "value": "ZIP memerlukan halaman mula index.html dan fail sokongannya. Maksimum: {max_size} termampat."
+    },
+    "creator.screenshot.title": {
+      "kind": "text",
+      "value": "Pratonton permainan"
+    },
+    "creator.screenshot.autoOn": {
+      "kind": "text",
+      "value": "Selepas anda simpan, Teachers.games membuka permainan anda dengan selamat pada pelayan dan mencipta imej pratontonnya secara automatik. Anda boleh menutup halaman ini setelah permainan disimpan."
+    },
+    "creator.screenshot.checking": {
+      "kind": "text",
+      "value": "Menyemak pratonton automatik anda…"
+    },
+    "creator.screenshot.retry": {
+      "kind": "text",
+      "value": "Cuba semula pratonton automatik"
+    },
+    "creator.screenshot.autoOff": {
+      "kind": "text",
+      "value": "Pratonton automatik tidak tersedia buat masa ini. Permainan anda masih boleh disimpan. Anda boleh menambah imej di bawah atau kembali kemudian."
+    },
+    "creator.screenshot.alt": {
+      "kind": "accessibility",
+      "value": "Tangkapan skrin kad permainan"
+    },
+    "creator.screenshot.uploadOptional": {
+      "kind": "text",
+      "value": "Muat naik tangkapan skrin anda sendiri (tidak wajib)"
+    },
+    "creator.screenshot.uploadLabel": {
+      "kind": "text",
+      "value": "Muat naik tangkapan skrin — PNG, JPEG, WebP atau GIF · sehingga 2 MB"
+    },
+    "creator.screenshot.priorityHint": {
+      "kind": "text",
+      "value": "Imej pilihan anda diutamakan berbanding pratonton automatik. Sesetengah tapak luaran memerlukan log masuk atau menyekat pratonton; anda boleh menggunakan imej sendiri untuk itu."
+    },
+    "edit.lede": {
+      "kind": "text",
+      "value": "Kemas kini butiran, tambah versi kod atau URL baharu, atau urus versi terdahulu."
+    },
+    "edit.preview": {
+      "kind": "text",
+      "value": "▶ Pratonton"
+    },
+    "edit.publicPage": {
+      "kind": "text",
+      "value": "Halaman awam"
+    },
+    "edit.notice.published.title": {
+      "kind": "text",
+      "value": "Diterbitkan · kelihatan dalam Semua permainan"
+    },
+    "edit.notice.published.body": {
+      "kind": "text",
+      "value": "Permainan anda tersenarai sekarang. Tangkapan skrinnya boleh selesai secara berasingan."
+    },
+    "edit.notice.findInAllGames": {
+      "kind": "text",
+      "value": "Cari permainan ini dalam Semua permainan →"
+    },
+    "edit.notice.pending.title": {
+      "kind": "text",
+      "value": "Dimuat naik · menunggu semakan"
+    },
+    "edit.notice.pending.body": {
+      "kind": "text",
+      "value": "Permainan anda disimpan. Ia akan muncul dalam Semua permainan, kategori dan portfolio pengajaran anda selepas diluluskan oleh moderator."
+    },
+    "edit.notice.draft.title": {
+      "kind": "text",
+      "value": "Disimpan sebagai draf peribadi"
+    },
+    "edit.notice.draft.body": {
+      "kind": "text",
+      "value": "Pilih Terbitkan di bawah apabila anda bersedia. Draf kelihatan di papan pemuka anda, bukan dalam Semua permainan."
+    },
+    "edit.notice.quarantined.title": {
+      "kind": "text",
+      "value": "Disekat oleh moderator"
+    },
+    "edit.notice.quarantined.body": {
+      "kind": "text",
+      "value": "Permainan ini disembunyikan daripada katalog awam sehingga moderator melepaskannya."
+    },
+    "edit.notice.hidden.title": {
+      "kind": "text",
+      "value": "Disembunyikan daripada Semua permainan · {status}"
+    },
+    "edit.notice.hidden.body": {
+      "kind": "text",
+      "value": "Permainan tersimpan anda dan versi terdahulu kekal di papan pemuka anda."
+    },
+    "edit.openStagingTerminal": {
+      "kind": "text",
+      "value": "Buka terminal pementasan"
+    },
+    "edit.quarantineNotice": {
+      "kind": "text",
+      "value": "Moderator telah menyekat permainan ini. Anda boleh menyuntingnya dan menyimpan kod yang diperbetulkan; moderator mesti melepaskannya sebelum ia boleh diterbitkan semula."
+    },
+    "edit.details": {
+      "kind": "text",
+      "value": "Butiran"
+    },
+    "edit.categoriesExtra": {
+      "kind": "text",
+      "value": "Kategori dan butiran tambahan"
+    },
+    "edit.field.licence": {
+      "kind": "text",
+      "value": "Lesen"
+    },
+    "edit.publish": {
+      "kind": "text",
+      "value": "Terbitkan"
+    },
+    "edit.unpublish": {
+      "kind": "text",
+      "value": "Nyahterbit"
+    },
+    "edit.archive": {
+      "kind": "text",
+      "value": "Arkibkan"
+    },
+    "edit.archiveConfirm": {
+      "kind": "text",
+      "value": "Arkibkan permainan ini? Ia akan hilang daripada pustaka awam tetapi tiada apa yang dipadam."
+    },
+    "edit.deleteGame": {
+      "kind": "text",
+      "value": "Padam permainan secara kekal"
+    },
+    "edit.deleteZoneTitle": {
+      "kind": "text",
+      "value": "Pengalihan keluar kekal"
+    },
+    "edit.deleteZoneHint": {
+      "kind": "text",
+      "value": "Arkib mengekalkan permainan dan versi anda. Padam mengalih keluarnya daripada portal aktif selepas pengesahan."
+    },
+    "delete.metaTitle": {
+      "kind": "text",
+      "value": "Padam {title}"
+    },
+    "delete.eyebrow": {
+      "kind": "text",
+      "value": "Pemadaman kekal"
+    },
+    "delete.title": {
+      "kind": "text",
+      "value": "Padam permainan ini?"
+    },
+    "delete.intro": {
+      "kind": "text",
+      "value": "Anda akan memadam “{title}” daripada Teachers.games."
+    },
+    "delete.consequences": {
+      "kind": "text",
+      "value": "Ini mengalih keluar permainan dan semua versinya daripada portal aktif, jadi pautan awamnya berhenti berfungsi. Fail yang dimuat naik dialih keluar semasa pembersihan; jika pembersihan gagal, fail kekal peribadi sehingga pengendali menyelesaikannya. Sandaran, rekod audit dan laporan moderasi yang dihantar mungkin kekal. Laman web luaran yang dipautkan tidak dipadam."
+    },
+    "delete.typeLabel": {
+      "kind": "text",
+      "value": "Untuk mengesahkan, taip tajuk permainan yang tepat:"
+    },
+    "delete.submit": {
+      "kind": "text",
+      "value": "Padam permainan secara kekal"
+    },
+    "delete.cancel": {
+      "kind": "text",
+      "value": "Kekalkan permainan ini"
+    },
+    "delete.blocked.remixes": {
+      "kind": "text",
+      "value": "Ciptaan lain bergantung pada permainan ini. Pemadaman disekat selagi ciptaan itu wujud supaya karya dan atribusi mereka kekal utuh."
+    },
+    "delete.blocked.terminal": {
+      "kind": "text",
+      "value": "Permainan ini mempunyai kerja ruang pementasan yang dilampirkan. Pemadaman disekat sehingga kerja itu diselesaikan."
+    },
+    "delete.blocked.storage": {
+      "kind": "text",
+      "value": "Fail permainan tidak dapat disahkan dengan selamat. Pemadaman disekat."
+    },
+    "delete.blocked.busy": {
+      "kind": "text",
+      "value": "Tangkapan skrin sedang diproses untuk permainan ini. Cuba padam semula sebentar lagi."
+    },
+    "edit.newVersion.title": {
+      "kind": "text",
+      "value": "Tambah versi baharu — menghasilkan versi {next}, kod dan versi URL terdahulu kekal disimpan"
+    },
+    "edit.replaceFormatAria": {
+      "kind": "accessibility",
+      "value": "Pilih format gantian"
+    },
+    "edit.ingest.folder.desc": {
+      "kind": "text",
+      "value": "Pilih folder yang mengandungi permainan dikemas kini anda."
+    },
+    "edit.ingest.zip.desc": {
+      "kind": "text",
+      "value": "Muat naik ZIP sedia untuk pelayar dengan tepat satu dokumen HTML bernama index.html."
+    },
+    "edit.ingest.paste.title": {
+      "kind": "text",
+      "value": "HTML tunggal"
+    },
+    "edit.ingest.paste.desc": {
+      "kind": "text",
+      "value": "Tampal dokumen HTML lengkap yang baharu atau muatkan fail .html."
+    },
+    "edit.ingest.external.title": {
+      "kind": "text",
+      "value": "Ciptaan luaran"
+    },
+    "edit.newHtml": {
+      "kind": "text",
+      "value": "HTML permainan baharu"
+    },
+    "edit.newHtmlPlaceholder": {
+      "kind": "text",
+      "value": "Tampal HTML yang dikemas kini di sini — atau seret fail ke dalam."
+    },
+    "edit.changelog": {
+      "kind": "text",
+      "value": "Apa yang berubah?"
+    },
+    "edit.changelogHint": {
+      "kind": "text",
+      "value": "ditunjukkan dalam sejarah versi"
+    },
+    "edit.changelogPlaceholder": {
+      "kind": "text",
+      "value": "cth. Butang lebih besar, pemasa dibetulkan, tahap 3 ditambah"
+    },
+    "edit.ownershipVersion": {
+      "kind": "text",
+      "value": "Saya mengesahkan saya mempunyai hak untuk menerbitkan versi permainan baharu ini dan aset yang disertakan, dan bahawa ia tidak mengandungi data peribadi murid atau kunci rahsia."
+    },
+    "edit.saveNewVersion": {
+      "kind": "text",
+      "value": "Simpan sebagai versi baharu"
+    },
+    "edit.versionHistory": {
+      "kind": "text",
+      "value": "Sejarah versi"
+    },
+    "edit.live": {
+      "kind": "text",
+      "value": "semasa"
+    },
+    "edit.noNotes": {
+      "kind": "text",
+      "value": "Tiada nota"
+    },
+    "edit.externalEmbedded": {
+      "kind": "text",
+      "value": "Pautan luaran · paparan terbenam"
+    },
+    "edit.externalOpensOriginal": {
+      "kind": "text",
+      "value": "Pautan luaran · membuka yang asal"
+    },
+    "edit.makeLive": {
+      "kind": "text",
+      "value": "Jadikan semasa"
+    },
+    "edit.yourDownloads": {
+      "kind": "text",
+      "value": "Muat turun anda"
+    },
+    "edit.downloadsHint": {
+      "kind": "text",
+      "value": "Sebagai pencipta, anda sentiasa boleh memuat turun permainan anda sendiri, apa pun status atau lesennya."
+    },
+    "edit.viewCode": {
+      "kind": "text",
+      "value": "Lihat kod"
+    },
+    "edit.externalNoSource": {
+      "kind": "text",
+      "value": "Versi ini memaut ke ciptaan luaran. Fail sumbernya dihoskan oleh platform asal. Pilih versi dihoskan yang lebih awal untuk mengakses muat turunnya."
+    },
+    "profile.title": {
+      "kind": "metadata",
+      "value": "Peribadikan portfolio saya"
+    },
+    "profile.eyebrow": {
+      "kind": "text",
+      "value": "Identiti Teachers.games anda"
+    },
+    "profile.heading": {
+      "kind": "text",
+      "value": "Peribadikan portfolio saya"
+    },
+    "profile.cover.kicker": {
+      "kind": "text",
+      "value": "Bilik darjah anda, alu-aluan anda"
+    },
+    "profile.cover.title": {
+      "kind": "text",
+      "value": "Kulit papan"
+    },
+    "profile.cover.lede": {
+      "kind": "text",
+      "value": "Tulis perkenalan pendek pada papan putih, papan hitam, papan hijau atau papan elektronik anda, kemudian ambil gambar. Sedikit daripada bilik darjah sebenar anda menjadikan ruang ini milik anda."
+    },
+    "profile.cover.choose": {
+      "kind": "text",
+      "value": "Pilih kulit anda"
+    },
+    "profile.cover.keep": {
+      "kind": "text",
+      "value": "Kekalkan kulit semasa"
+    },
+    "profile.cover.uploadPhoto": {
+      "kind": "text",
+      "value": "Muat naik gambar papan anda"
+    },
+    "profile.cover.boardPhoto": {
+      "kind": "text",
+      "value": "Gambar papan"
+    },
+    "profile.cover.photoHint": {
+      "kind": "text",
+      "value": "JPEG, PNG atau WebP · sehingga 5 MB dan 12 megapiksel. Gunakan gambar lebar; kami memotongnya kepada 1600 × 520. Pastikan tulisan hampir di tengah."
+    },
+    "profile.cover.useSaved": {
+      "kind": "text",
+      "value": "Gunakan gambar papan yang disimpan"
+    },
+    "profile.cover.greenBoard": {
+      "kind": "text",
+      "value": "Buat papan hijau dengan tulisan putih"
+    },
+    "profile.cover.introduction": {
+      "kind": "text",
+      "value": "Perkenalan papan anda"
+    },
+    "profile.cover.introHint": {
+      "kind": "text",
+      "value": "Salam ringkas, apa yang anda ajar, atau apa yang anda suka pelajari. Sehingga lima baris. Dengan gambar, ini juga menjadi huraian teksnya."
+    },
+    "profile.cover.charCount": {
+      "kind": "text",
+      "value": "{count} / 240 aksara"
+    },
+    "profile.cover.createBoard": {
+      "kind": "text",
+      "value": "Cipta kulit papan"
+    },
+    "profile.cover.previewHint": {
+      "kind": "text",
+      "value": "Pratonton muka depan · Tekan Simpan portfolio saya untuk menerbitkan"
+    },
+    "profile.cover.previewAlt": {
+      "kind": "accessibility",
+      "value": "Pratonton kulit papan anda"
+    },
+    "profile.cover.arialHint": {
+      "kind": "text",
+      "value": "Tulisan papan hijau menggunakan Arial. Gambar profil anda berada di atas tepi bawah kulit."
+    },
+    "profile.aboutYou": {
+      "kind": "text",
+      "value": "Perihal anda"
+    },
+    "profile.aboutLede": {
+      "kind": "text",
+      "value": "Nama, biodata dan gambar anda adalah awam. Kongsi minat pengajaran anda dan permainan yang anda suka buat."
+    },
+    "profile.nameHint": {
+      "kind": "text",
+      "value": "Sehingga 80 aksara. Biarkan kosong untuk menggunakan nama pengguna anda."
+    },
+    "profile.bio": {
+      "kind": "text",
+      "value": "Biodata"
+    },
+    "profile.bioHint": {
+      "kind": "text",
+      "value": "Beritahu guru lain sedikit tentang diri anda. Elakkan butiran hubungan peribadi."
+    },
+    "profile.bioCount": {
+      "kind": "text",
+      "value": "{count} / 800 aksara"
+    },
+    "profile.pictureTitle": {
+      "kind": "text",
+      "value": "Gambar profil"
+    },
+    "profile.pictureAlt": {
+      "kind": "accessibility",
+      "value": "Gambar profil anda"
+    },
+    "profile.pictureLede": {
+      "kind": "text",
+      "value": "Pilih gambar atau salah satu watak Teachers.games kami."
+    },
+    "profile.pictureOptions": {
+      "kind": "text",
+      "value": "Pilihan gambar"
+    },
+    "profile.picture.keep": {
+      "kind": "text",
+      "value": "Kekalkan gambar semasa"
+    },
+    "profile.picture.upload": {
+      "kind": "text",
+      "value": "Muat naik gambar"
+    },
+    "profile.picture.chooseImage": {
+      "kind": "text",
+      "value": "Pilih imej"
+    },
+    "profile.picture.uploadHint": {
+      "kind": "text",
+      "value": "JPEG, PNG atau WebP · maksimum 2 MB. Kami memotong di tengah dan mengoptimumkan gambar anda. Imej pegun sahaja, sehingga 12 megapiksel."
+    },
+    "profile.picture.chooseAvatar": {
+      "kind": "text",
+      "value": "Pilih avatar Teachers.games"
+    },
+    "profile.picture.surprise": {
+      "kind": "text",
+      "value": "Kejutkan saya dengan avatar Teachers.games yang lain"
+    },
+    "profile.picture.replaceHint": {
+      "kind": "text",
+      "value": "Memilih watak menggantikan gambar yang dimuat naik apabila anda simpan."
+    },
+    "profile.theme.kicker": {
+      "kind": "text",
+      "value": "Jadikan ruang ini milik anda"
+    },
+    "profile.theme.title": {
+      "kind": "text",
+      "value": "Warna halaman"
+    },
+    "profile.theme.lede": {
+      "kind": "text",
+      "value": "Gunakan pratetap atau buka pemilih warna penuh. Setiap warna milik anda untuk dipilih."
+    },
+    "profile.theme.background": {
+      "kind": "text",
+      "value": "Latar"
+    },
+    "profile.theme.accent": {
+      "kind": "text",
+      "value": "Aksen dan butang"
+    },
+    "profile.theme.card": {
+      "kind": "text",
+      "value": "Kad"
+    },
+    "profile.theme.text": {
+      "kind": "text",
+      "value": "Teks"
+    },
+    "profile.theme.customColour": {
+      "kind": "text",
+      "value": "Warna tersuai"
+    },
+    "profile.theme.hex": {
+      "kind": "text",
+      "value": "HEX"
+    },
+    "profile.theme.livePreview": {
+      "kind": "text",
+      "value": "Pratonton langsung · Tekan Simpan portfolio saya untuk menerbitkan warna anda"
+    },
+    "profile.theme.previewEyebrow": {
+      "kind": "text",
+      "value": "Portfolio pengajaran"
+    },
+    "profile.theme.previewKind": {
+      "kind": "text",
+      "value": "Ciptaan bilik darjah"
+    },
+    "profile.theme.previewCardTitle": {
+      "kind": "text",
+      "value": "Sesuatu yang indah untuk dipelajari"
+    },
+    "profile.theme.previewCardBody": {
+      "kind": "text",
+      "value": "Permainan, cerita dan idea cerah, semuanya dalam ruang anda sendiri."
+    },
+    "profile.theme.playCreation": {
+      "kind": "text",
+      "value": "Main ciptaan"
+    },
+    "profile.theme.suggest": {
+      "kind": "text",
+      "value": "Cadangkan warna teks yang mudah dibaca"
+    },
+    "profile.theme.contrastHint": {
+      "kind": "text",
+      "value": "Kami memberi amaran tentang kontras teks yang rendah dan memilih teks butang yang mudah dibaca secara automatik. Warna pilihan anda kekal di bawah kawalan anda."
+    },
+    "profile.theme.noscript": {
+      "kind": "text",
+      "value": "Pratonton langsung dan cadangan kontras memerlukan JavaScript. Anda masih boleh memasukkan warna HEX dan menyimpan."
+    },
+    "profile.save": {
+      "kind": "text",
+      "value": "Simpan portfolio saya"
+    },
+    "profile.saveHint": {
+      "kind": "text",
+      "value": "Perubahan muncul dalam portfolio dan permainan anda."
+    },
+    "security.title": {
+      "kind": "metadata",
+      "value": "Keselamatan"
+    },
+    "security.heading": {
+      "kind": "text",
+      "value": "Keselamatan"
+    },
+    "security.hint": {
+      "kind": "text",
+      "value": "Menukar kata laluan mengekalkan pelayar ini dalam log masuk dan melog keluar setiap pelayar lain yang menggunakan akaun anda."
+    },
+    "security.currentPassword": {
+      "kind": "text",
+      "value": "Kata laluan semasa"
+    },
+    "security.passwordHint": {
+      "kind": "text",
+      "value": "Sekurang-kurangnya 10 aksara dengan huruf besar, huruf kecil, nombor dan simbol. Frasa laluan yang panjang sesuai digunakan."
+    },
+    "security.confirmNew": {
+      "kind": "text",
+      "value": "Sahkan kata laluan baharu"
+    },
+    "flash.gameDraft": {
+      "kind": "text",
+      "value": "Permainan disimpan sebagai draf. Ia peribadi sehingga anda menerbitkannya."
+    },
+    "flash.gamePending": {
+      "kind": "text",
+      "value": "Permainan dimuat naik dan dihantar untuk semakan. Ia akan muncul dalam Semua permainan selepas diluluskan."
+    },
+    "flash.gamePublished": {
+      "kind": "text",
+      "value": "Permainan diterbitkan! Kini dapat dilihat dalam Semua permainan dan portfolio pengajaran anda."
+    },
+    "flash.gameUpdated": {
+      "kind": "text",
+      "value": "Permainan dikemas kini."
+    },
+    "flash.gameDeleted": {
+      "kind": "text",
+      "value": "Permainan dipadam secara kekal daripada portal aktif."
+    },
+    "flash.gameDeleteCleanupPending": {
+      "kind": "text",
+      "value": "Permainan telah dialih keluar daripada portal, tetapi pembersihan fail memerlukan perhatian pengendali."
+    },
+    "flash.deleteTitleMismatch": {
+      "kind": "text",
+      "value": "Tajuk tidak sepadan. Taip tajuk permainan yang tepat untuk mengesahkan pemadaman."
+    },
+    "flash.deleteBlocked": {
+      "kind": "text",
+      "value": "Permainan ini belum boleh dipadam. Tiada data permainan yang dialih keluar."
+    },
+    "flash.gameSubmittedReview": {
+      "kind": "text",
+      "value": "Permainan dihantar untuk semakan. Ia akan muncul dalam Semua permainan selepas diluluskan."
+    },
+    "flash.versionSelected": {
+      "kind": "text",
+      "value": "Versi {version} dipilih."
+    },
+    "flash.versionSelectedReview": {
+      "kind": "text",
+      "value": "Versi {version} dipilih. Menunggu semakan moderator."
+    },
+    "flash.versionMissing": {
+      "kind": "text",
+      "value": "Versi itu tidak wujud."
+    },
+    "flash.versionSaved": {
+      "kind": "text",
+      "value": "Versi {version} disimpan."
+    },
+    "flash.versionSavedReview": {
+      "kind": "text",
+      "value": "Versi {version} disimpan. Menunggu semakan moderator."
+    },
+    "flash.remixDraft": {
+      "kind": "text",
+      "value": "Draf olahan semula dicipta. Sunting kod, jadikan ia milik anda, dan terbitkan apabila sedia."
+    },
+    "flash.profileUpdated": {
+      "kind": "text",
+      "value": "Portfolio anda telah disimpan."
+    },
+    "flash.passwordChanged": {
+      "kind": "text",
+      "value": "Kata laluan ditukar. Pelayar lain yang telah log masuk telah dilog keluar."
+    },
+    "flash.reportDuplicate": {
+      "kind": "text",
+      "value": "Anda sudah mempunyai laporan terbuka untuk permainan ini."
+    },
+    "flash.reportReceived": {
+      "kind": "text",
+      "value": "Laporan diterima. Moderator kini boleh menyemaknya."
+    },
+    "admin.title": {
+      "kind": "metadata",
+      "value": "Pentadbir"
+    },
+    "admin.heading": {
+      "kind": "text",
+      "value": "Pentadbiran"
+    },
+    "admin.stat.users": {
+      "kind": "text",
+      "value": "Pengguna"
+    },
+    "admin.stat.pending": {
+      "kind": "text",
+      "value": "Menunggu semakan"
+    },
+    "admin.stat.quarantined": {
+      "kind": "text",
+      "value": "Dikuarantin"
+    },
+    "admin.stat.openReports": {
+      "kind": "text",
+      "value": "Laporan terbuka"
+    },
+    "admin.nav.users": {
+      "kind": "text",
+      "value": "Pengguna"
+    },
+    "admin.nav.games": {
+      "kind": "text",
+      "value": "Permainan"
+    },
+    "admin.nav.categories": {
+      "kind": "text",
+      "value": "Kategori"
+    },
+    "admin.nav.reports": {
+      "kind": "text",
+      "value": "Laporan"
+    },
+    "admin.nav.audit": {
+      "kind": "text",
+      "value": "Log audit"
+    },
+    "admin.recentActivity": {
+      "kind": "text",
+      "value": "Aktiviti pentadbir terkini"
+    },
+    "admin.col.when": {
+      "kind": "text",
+      "value": "Bila"
+    },
+    "admin.col.who": {
+      "kind": "text",
+      "value": "Siapa"
+    },
+    "admin.col.action": {
+      "kind": "text",
+      "value": "Tindakan"
+    },
+    "admin.col.entity": {
+      "kind": "text",
+      "value": "Entiti"
+    },
+    "admin.noEvents": {
+      "kind": "text",
+      "value": "Belum ada peristiwa."
+    },
+    "admin.homeLink": {
+      "kind": "text",
+      "value": "Laman utama pentadbir"
+    },
+    "admin.users.heading": {
+      "kind": "text",
+      "value": "Pengguna"
+    },
+    "admin.col.id": {
+      "kind": "text",
+      "value": "ID"
+    },
+    "admin.col.user": {
+      "kind": "text",
+      "value": "Pengguna"
+    },
+    "admin.col.email": {
+      "kind": "text",
+      "value": "E-mel"
+    },
+    "admin.col.role": {
+      "kind": "text",
+      "value": "Peranan"
+    },
+    "admin.suspend": {
+      "kind": "text",
+      "value": "Gantung"
+    },
+    "admin.reactivate": {
+      "kind": "text",
+      "value": "Aktifkan semula"
+    },
+    "admin.games.heading": {
+      "kind": "text",
+      "value": "Permainan"
+    },
+    "admin.col.owner": {
+      "kind": "text",
+      "value": "Pemilik"
+    },
+    "admin.col.featured": {
+      "kind": "text",
+      "value": "Pilihan"
+    },
+    "admin.yes": {
+      "kind": "text",
+      "value": "ya"
+    },
+    "admin.no": {
+      "kind": "text",
+      "value": "tidak"
+    },
+    "admin.notFeatured": {
+      "kind": "text",
+      "value": "bukan pilihan"
+    },
+    "admin.featured": {
+      "kind": "text",
+      "value": "pilihan"
+    },
+    "admin.update": {
+      "kind": "text",
+      "value": "Kemas kini"
+    },
+    "admin.categories.heading": {
+      "kind": "text",
+      "value": "Kategori"
+    },
+    "admin.col.name": {
+      "kind": "text",
+      "value": "Nama"
+    },
+    "admin.col.slug": {
+      "kind": "text",
+      "value": "Slug"
+    },
+    "admin.col.order": {
+      "kind": "text",
+      "value": "Susunan"
+    },
+    "admin.addCategory": {
+      "kind": "text",
+      "value": "Tambah kategori"
+    },
+    "admin.field.description": {
+      "kind": "text",
+      "value": "Huraian"
+    },
+    "admin.field.sortOrder": {
+      "kind": "text",
+      "value": "Turutan susunan"
+    },
+    "admin.add": {
+      "kind": "text",
+      "value": "Tambah"
+    },
+    "admin.reports.heading": {
+      "kind": "text",
+      "value": "Laporan"
+    },
+    "admin.reports.lede": {
+      "kind": "text",
+      "value": "Semak kebimbangan komuniti dan rekod hasil yang jelas."
+    },
+    "admin.col.game": {
+      "kind": "text",
+      "value": "Permainan"
+    },
+    "admin.col.report": {
+      "kind": "text",
+      "value": "Laporan"
+    },
+    "admin.col.reporter": {
+      "kind": "text",
+      "value": "Pelapor"
+    },
+    "admin.removedGame": {
+      "kind": "text",
+      "value": "Permainan dialih keluar #{id}"
+    },
+    "admin.removedGameUnknown": {
+      "kind": "text",
+      "value": "Permainan dialih keluar"
+    },
+    "admin.accountRemoved": {
+      "kind": "text",
+      "value": "Akaun dialih keluar"
+    },
+    "admin.reportStatusAria": {
+      "kind": "accessibility",
+      "value": "Status untuk laporan {id}"
+    },
+    "admin.reportStatus.open": {
+      "kind": "text",
+      "value": "Terbuka"
+    },
+    "admin.reportStatus.reviewing": {
+      "kind": "text",
+      "value": "Sedang disemak"
+    },
+    "admin.reportStatus.resolved": {
+      "kind": "text",
+      "value": "Selesai"
+    },
+    "admin.reportStatus.dismissed": {
+      "kind": "text",
+      "value": "Diketepikan"
+    },
+    "admin.noReports": {
+      "kind": "text",
+      "value": "Belum ada laporan."
+    },
+    "admin.audit.heading": {
+      "kind": "text",
+      "value": "Log audit"
+    },
+    "flash.userUpdated": {
+      "kind": "text",
+      "value": "Pengguna dikemas kini."
+    },
+    "flash.adminGameUpdated": {
+      "kind": "text",
+      "value": "Permainan dikemas kini."
+    },
+    "flash.categoryAdded": {
+      "kind": "text",
+      "value": "Kategori ditambah."
+    },
+    "flash.reportStatusUpdated": {
+      "kind": "text",
+      "value": "Status laporan dikemas kini."
+    },
+    "errors.400.title": {
+      "kind": "metadata",
+      "value": "Permintaan tidak sah"
+    },
+    "errors.400.heading": {
+      "kind": "text",
+      "value": "Permintaan tidak dapat diproses"
+    },
+    "errors.400.default": {
+      "kind": "text",
+      "value": "Token keselamatan tidak sah atau tiada. Sila kembali dan cuba lagi."
+    },
+    "errors.csrf": {
+      "kind": "text",
+      "value": "Token CSRF tidak sah atau tiada."
+    },
+    "errors.403.title": {
+      "kind": "metadata",
+      "value": "Dilarang"
+    },
+    "errors.403.heading": {
+      "kind": "text",
+      "value": "Akses ditolak"
+    },
+    "errors.403.body": {
+      "kind": "text",
+      "value": "Anda tidak mempunyai kebenaran untuk melihat halaman ini."
+    },
+    "errors.404.title": {
+      "kind": "metadata",
+      "value": "Tidak dijumpai"
+    },
+    "errors.404.heading": {
+      "kind": "text",
+      "value": "Halaman tidak dijumpai"
+    },
+    "errors.404.body": {
+      "kind": "text",
+      "value": "Halaman portal itu tidak wujud."
+    },
+    "errors.404.home": {
+      "kind": "text",
+      "value": "Laman utama Portal pencipta"
+    },
+    "errors.429.title": {
+      "kind": "metadata",
+      "value": "Sila perlahan"
+    },
+    "errors.429.eyebrow": {
+      "kind": "text",
+      "value": "Had permintaan dicapai"
+    },
+    "errors.429.body": {
+      "kind": "text",
+      "value": "Anda telah membuat beberapa permintaan dalam masa yang singkat. Tunggu sebentar, kemudian cuba lagi."
+    },
+    "errors.429.return": {
+      "kind": "text",
+      "value": "Kembali ke Teachers.games"
+    },
+    "errors.500.title": {
+      "kind": "metadata",
+      "value": "Ralat pelayan"
+    },
+    "errors.500.heading": {
+      "kind": "text",
+      "value": "Sesuatu telah silap"
+    },
+    "errors.500.body": {
+      "kind": "text",
+      "value": "Sila cuba lagi. Tiada rahsia ditunjukkan di sini dengan sengaja."
+    },
+    "errors.methodNotAllowed": {
+      "kind": "text",
+      "value": "Kaedah permintaan itu tidak dibenarkan."
+    },
+    "errors.uploadTooLargeProfile": {
+      "kind": "text",
+      "value": "Gambar profil mestilah 2 MB atau lebih kecil dan gambar kulit 5 MB atau lebih kecil."
+    },
+    "errors.uploadTooLargeGame": {
+      "kind": "text",
+      "value": "Muat naik itu terlalu besar. Saiz maksimum pakej permainan ialah 50 MB; imej kecil pilihan boleh sehingga 2 MB."
+    },
+    "errors.requestTooLarge": {
+      "kind": "text",
+      "value": "Permintaan itu terlalu besar."
+    },
+    "errors.unsupportedMedia": {
+      "kind": "text",
+      "value": "Jenis media itu tidak disokong."
+    },
+    "errors.conflict": {
+      "kind": "text",
+      "value": "Permintaan itu tidak dapat diselesaikan."
+    },
+    "errors.reportReason": {
+      "kind": "text",
+      "value": "Pilih sebab laporan yang sah."
+    },
+    "errors.reportDetails": {
+      "kind": "text",
+      "value": "Sila terangkan kebimbangan itu secara ringkas."
+    },
+    "errors.tooManyReports": {
+      "kind": "text",
+      "value": "Terlalu banyak laporan. Cuba lagi dalam kira-kira {minutes} minit."
+    },
+    "player.unavailable": {
+      "kind": "text",
+      "value": "Sumber pemain tidak tersedia."
+    },
+    "player.worker.method": {
+      "kind": "text",
+      "value": "Kaedah tidak dibenarkan"
+    },
+    "player.worker.mount": {
+      "kind": "text",
+      "value": "Lekapan pemain salah dikonfigurasi"
+    },
+    "player.worker.activeBlocked": {
+      "kind": "text",
+      "value": "Jenis aset aktif disekat"
+    },
+    "router.notConfigured": {
+      "kind": "text",
+      "value": "Penghalaan tapak tidak dikonfigurasi."
+    },
+    "router.unknownSite": {
+      "kind": "text",
+      "value": "Tapak tidak diketahui."
+    },
+    "router.invalidPath": {
+      "kind": "text",
+      "value": "Laluan tidak sah."
+    },
+    "router.portalMoved": {
+      "kind": "text",
+      "value": "Portal pencipta telah berpindah. Buka https://portal.classboardgames.com dan log masuk sebelum mencuba lagi."
+    },
+    "router.notFound": {
+      "kind": "text",
+      "value": "Tidak dijumpai."
+    },
+    "upload.placeholder.title": {
+      "kind": "metadata",
+      "value": "Teachers.games · Portal pencipta"
+    },
+    "upload.placeholder.heading": {
+      "kind": "text",
+      "value": "Portal pencipta"
+    },
+    "upload.placeholder.body1": {
+      "kind": "text",
+      "value": "Portal pencipta disampaikan oleh aplikasi Python yang dilekapkan di /upload."
+    },
+    "upload.placeholder.body2": {
+      "kind": "text",
+      "value": "Jika anda boleh membaca halaman ini, pemegang tempat statik ditunjukkan dan bukannya aplikasi Flask. Konfigurasikan cPanel Setup Python App untuk folder portal dan mulakan semula."
+    },
+    "upload.placeholder.return": {
+      "kind": "text",
+      "value": "Kembali ke classboardgames.com"
+    },
+    "js.copy.copied": {
+      "kind": "text",
+      "value": "Disalin!"
+    },
+    "js.copy.manual": {
+      "kind": "text",
+      "value": "Pilih dan salin secara manual"
+    },
+    "js.screenshot.queued": {
+      "kind": "text",
+      "value": "Tangkapan skrin anda dalam barisan. Ia akan muncul secara automatik—anda boleh meninggalkan halaman ini."
+    },
+    "js.screenshot.processing": {
+      "kind": "text",
+      "value": "Classboard sedang mengambil tangkapan skrin anda. Ia akan muncul di sini dan pada kad permainan anda."
+    },
+    "js.screenshot.failed": {
+      "kind": "text",
+      "value": "Classboard tidak dapat menangkap permainan ini. Anda boleh cuba semula atau muat naik tangkapan skrin sendiri."
+    },
+    "js.screenshot.unavailable": {
+      "kind": "text",
+      "value": "Tangkapan skrin automatik tidak tersedia buat sementara waktu. Permainan anda disimpan; anda boleh muat naik imej atau semak semula kemudian."
+    },
+    "js.screenshot.paused": {
+      "kind": "text",
+      "value": "Tangkapan skrin automatik dijeda semasa ciptaan ini disekat atau diarkibkan."
+    },
+    "js.screenshot.autoReady": {
+      "kind": "text",
+      "value": "Tangkapan skrin automatik sedia. Anda boleh menggantikannya dengan imej sendiri pada bila-bila masa."
+    },
+    "js.screenshot.chosenSaved": {
+      "kind": "text",
+      "value": "Tangkapan skrin pilihan anda disimpan. Classboard akan mengekalkannya."
+    },
+    "js.screenshot.statusUnavailable": {
+      "kind": "text",
+      "value": "Permainan anda disimpan. Status tangkapan skrin tidak tersedia buat sementara waktu."
+    },
+    "js.screenshot.tryAgain": {
+      "kind": "text",
+      "value": "Sila cuba lagi sebentar lagi. Tangkapan skrin semasa anda tidak berubah."
+    },
+    "js.cover.fileType": {
+      "kind": "text",
+      "value": "Pilih gambar JPEG, PNG atau WebP sehingga 5 MB."
+    },
+    "js.cover.defaultText": {
+      "kind": "text",
+      "value": "Helo!\nSelamat datang ke bilik darjah saya."
+    },
+    "js.cover.fiveLines": {
+      "kind": "text",
+      "value": "Gunakan sehingga lima baris untuk perkenalan anda."
+    },
+    "js.cover.boardReady": {
+      "kind": "text",
+      "value": "Papan anda sedia. Simpan profil untuk menggunakannya pada halaman anda."
+    },
+    "js.thumb.fileType": {
+      "kind": "text",
+      "value": "Pilih PNG, JPEG, WebP atau GIF sehingga 2 MB."
+    },
+    "js.thumb.selected": {
+      "kind": "text",
+      "value": "Tangkapan skrin dipilih. Simpan ciptaan anda untuk menggunakannya pada kad."
+    },
+    "js.folder.noSupport": {
+      "kind": "text",
+      "value": "Pelayar ini tidak dapat memilih folder. Gunakan pelayar yang terkini, atau pilih muat naik ZIP atau Tampal kod."
+    },
+    "js.folder.noStructure": {
+      "kind": "text",
+      "value": "Pelayar ini tidak menyertakan struktur folder. Pilih folder sekali lagi atau gunakan muat naik ZIP."
+    },
+    "js.folder.fileTooBig": {
+      "kind": "text",
+      "value": "Salah satu fail ini melebihi had 25 MB setiap fail."
+    },
+    "js.folder.folderTooBig": {
+      "kind": "text",
+      "value": "Folder ini melebihi 50 MB termasuk nama failnya. Pilih folder yang lebih kecil atau gunakan ZIP sedia untuk pelayar."
+    },
+    "js.folder.ready": {
+      "kind": "text",
+      "value": "{name} · {files} fail · {size_mb} MB. Sedia untuk dimuat naik."
+    },
+    "js.folder.uploading": {
+      "kind": "text",
+      "value": "Memuat naik folder anda. Sila kekalkan halaman ini terbuka sehingga permainan anda disimpan."
+    },
+    "js.age.both": {
+      "kind": "text",
+      "value": "Pilih kedua-dua umur minimum dan maksimum."
+    },
+    "js.age.order": {
+      "kind": "text",
+      "value": "Umur maksimum mestilah sekurang-kurangnya umur minimum."
+    },
+    "js.theme.hex": {
+      "kind": "text",
+      "value": "Masukkan warna HEX enam digit, seperti #18324A."
+    },
+    "js.theme.contrastLow": {
+      "kind": "text",
+      "value": "⚠ Kontras teks rendah. Latar {bg}:1 · Kad {card}:1. Sasarkan sekurang-kurangnya 4.5:1."
+    },
+    "js.theme.contrastGood": {
+      "kind": "text",
+      "value": "Kontras teks kelihatan baik. Latar {bg}:1 · Kad {card}:1. Sasarkan sekurang-kurangnya 4.5:1."
+    },
+    "js.theme.previewName": {
+      "kind": "text",
+      "value": "Ruang pencipta anda"
+    },
+    "js.avatar.fileType": {
+      "kind": "text",
+      "value": "Pilih imej JPEG, PNG atau WebP tidak lebih besar daripada 2 MB."
+    },
+    "terminal.title": {
+      "kind": "metadata",
+      "value": "Membuka terminal · Teachers.games"
+    },
+    "terminal.eyebrow": {
+      "kind": "text",
+      "value": "Ruang kerja sementara"
+    },
+    "terminal.heading": {
+      "kind": "text",
+      "value": "Membuka {project}…"
+    },
+    "terminal.expiry": {
+      "kind": "text",
+      "value": "Kebenaran pelancaran bertanda tangan anda tamat dalam beberapa minit dan hanya diterima sekali."
+    },
+    "terminal.continue": {
+      "kind": "text",
+      "value": "Teruskan ke terminal"
+    },
+    "terminal.hint": {
+      "kind": "text",
+      "value": "Jika ruang kerja tidak terbuka secara automatik, gunakan butang di atas."
+    },
+    "terminal.activeExists": {
+      "kind": "text",
+      "value": "Ruang kerja aktif sudah wujud untuk akaun ini."
+    },
+    "val.chooseFolderOption": {
+      "kind": "text",
+      "value": "Pilih Muat naik folder biasa secara terus untuk menghantar folder."
+    },
+    "val.chooseOnePayload": {
+      "kind": "text",
+      "value": "Pilih URL, kod yang ditampal, atau pakej ZIP untuk versi ini."
+    },
+    "val.chooseHowOpen": {
+      "kind": "text",
+      "value": "Pilih cara membuka ciptaan luaran."
+    },
+    "val.chooseExternalOption": {
+      "kind": "text",
+      "value": "Pilih pilihan ciptaan luaran untuk menghantar URL."
+    },
+    "val.notBothHtmlZip": {
+      "kind": "text",
+      "value": "Pilih sama ada HTML tunggal atau pakej ZIP, bukan kedua-duanya."
+    },
+    "val.htmlFileOrPaste": {
+      "kind": "text",
+      "value": "Pilih sama ada fail .html atau kod yang ditampal, bukan kedua-duanya."
+    },
+    "val.oneUploadOption": {
+      "kind": "text",
+      "value": "Pilih satu pilihan muat naik: folder, ZIP atau kod yang ditampal."
+    },
+    "val.chooseZip": {
+      "kind": "text",
+      "value": "Pilih fail .zip sedia untuk pelayar yang mengandungi index.html."
+    },
+    "val.mustBeZip": {
+      "kind": "text",
+      "value": "Permainan berbilang fail mesti dimuat naik sebagai fail .zip."
+    },
+    "val.chooseAnyIngest": {
+      "kind": "text",
+      "value": "Pilih folder, ZIP, kod yang ditampal, atau URL ciptaan luaran."
+    },
+    "val.validLicence": {
+      "kind": "text",
+      "value": "Pilih lesen aktif yang sah."
+    },
+    "val.categoriesFromList": {
+      "kind": "text",
+      "value": "Pilih kategori daripada senarai yang tersedia."
+    },
+    "val.titleMax120": {
+      "kind": "text",
+      "value": "Tajuk mestilah 120 aksara atau kurang."
+    },
+    "val.titleMin3": {
+      "kind": "text",
+      "value": "Beri permainan anda tajuk yang jelas (sekurang-kurangnya 3 aksara)."
+    },
+    "val.confirmRights": {
+      "kind": "text",
+      "value": "Sahkan anda mempunyai hak untuk menerbitkan permainan ini."
+    },
+    "val.creationType": {
+      "kind": "text",
+      "value": "Pilih jenis ciptaan yang disokong."
+    },
+    "val.learningObjectiveLen": {
+      "kind": "text",
+      "value": "Pastikan objektif pembelajaran dalam 600 aksara."
+    },
+    "val.ageRange": {
+      "kind": "text",
+      "value": "Pilih kedua-dua umur dari 0 hingga 150. Umur maksimum mestilah sekurang-kurangnya umur minimum."
+    },
+    "val.publicHttpsUrl": {
+      "kind": "text",
+      "value": "Masukkan URL ciptaan HTTPS awam (sehingga 2,048 aksara)."
+    },
+    "val.externalPublicHttps": {
+      "kind": "text",
+      "value": "Gunakan pautan HTTPS awam luaran tanpa log masuk, alamat tempatan atau port tersuai."
+    },
+    "val.packageMax50": {
+      "kind": "text",
+      "value": "Saiz maksimum pakej permainan ialah 50 MB."
+    },
+    "val.pasteHtml": {
+      "kind": "text",
+      "value": "Tampal dokumen HTML yang lengkap."
+    },
+    "val.htmlUnicode": {
+      "kind": "text",
+      "value": "HTML mengandungi Unicode yang tidak sah dan tidak dapat diterbitkan."
+    },
+    "val.htmlNull": {
+      "kind": "text",
+      "value": "HTML mengandungi bait nol dan tidak dapat diterbitkan."
+    },
+    "val.htmlComplete": {
+      "kind": "text",
+      "value": "Muat naik dokumen HTML yang lengkap dengan <!DOCTYPE html> atau elemen <html>."
+    },
+    "val.htmlSecret": {
+      "kind": "text",
+      "value": "HTML nampaknya mengandungi kunci peribadi atau bukti kelayakan API. Alih keluar rahsia sebelum menerbitkan."
+    },
+    "val.warn.noScripts": {
+      "kind": "text",
+      "value": "Tiada skrip dikesan — tidak mengapa jika permainan ialah HTML/CSS tulen."
+    },
+    "val.warn.popups": {
+      "kind": "text",
+      "value": "Tetingkap timbul disekat oleh pemain bilik darjah."
+    },
+    "val.warn.navigation": {
+      "kind": "text",
+      "value": "Navigasi ke luar bingkai permainan disekat oleh pemain bilik darjah."
+    },
+    "val.warn.network": {
+      "kind": "text",
+      "value": "Permintaan rangkaian disekat oleh pemain bilik darjah melainkan ia adalah muatan biasa skrip, lembaran gaya, imej, fon atau media."
+    },
+    "val.warn.httpsDeps": {
+      "kind": "text",
+      "value": "Kebergantungan HTTPS jauh dikesan. Main yang diterbitkan menyokongnya, tetapi ketersediaan dan amalan privasi kekal dikawal oleh pembekal luaran; pratonton draf menyekatnya untuk melindungi keupayaan pratonton."
+    },
+    "val.httpsOnly": {
+      "kind": "text",
+      "value": "Kebergantungan jauh mesti menggunakan URL HTTPS yang jelas; HTTP dan URL relatif protokol tidak dibenarkan."
+    },
+    "val.relativePaths": {
+      "kind": "text",
+      "value": "Aset pakej permainan mesti menggunakan laluan relatif; bina semula permainan dengan laluan asas relatif."
+    },
+    "val.noRemoteApi": {
+      "kind": "text",
+      "value": "Permintaan API jauh dan data langsung tidak disokong dalam pemain bilik darjah. Sertakan data yang diperlukan dalam pakej permainan."
+    },
+    "val.noRefresh": {
+      "kind": "text",
+      "value": "Ubah hala halaman automatik tidak dibenarkan."
+    },
+    "val.noJavascriptUrl": {
+      "kind": "text",
+      "value": "URL javascript: tidak dibenarkan."
+    },
+    "val.noDataHtml": {
+      "kind": "text",
+      "value": "URL data:text/html tidak dibenarkan."
+    },
+    "val.noDataExec": {
+      "kind": "text",
+      "value": "URL data: yang boleh dilaksanakan tidak dibenarkan."
+    },
+    "val.formScheme": {
+      "kind": "text",
+      "value": "URL tindakan borang mestilah relatif atau HTTPS; skema lain tidak dibenarkan."
+    },
+    "val.noIframe": {
+      "kind": "text",
+      "value": "Elemen <iframe> terbenam tidak dibenarkan."
+    },
+    "val.noObject": {
+      "kind": "text",
+      "value": "Elemen <object> terbenam tidak dibenarkan."
+    },
+    "val.noEmbed": {
+      "kind": "text",
+      "value": "Elemen <embed> terbenam tidak dibenarkan."
+    },
+    "val.noBase": {
+      "kind": "text",
+      "value": "Tag <base> tidak dibenarkan."
+    },
+    "val.htmlParse": {
+      "kind": "text",
+      "value": "HTML tidak dapat dihuraikan dengan selamat."
+    },
+    "val.zip.unsafePath": {
+      "kind": "text",
+      "value": "Laluan tidak selamat atau dilarang: {filename}"
+    },
+    "val.zip.duplicate": {
+      "kind": "text",
+      "value": "Laluan arkib pendua tidak dibenarkan: {path}"
+    },
+    "val.zip.collision": {
+      "kind": "text",
+      "value": "Pertembungan laluan fail/direktori arkib tidak dibenarkan: {path}"
+    },
+    "val.zip.encrypted": {
+      "kind": "text",
+      "value": "Entri arkib yang disulitkan tidak disokong: {filename}"
+    },
+    "val.zip.compression": {
+      "kind": "text",
+      "value": "Kaedah pemampatan ZIP yang tidak disokong: {filename}"
+    },
+    "val.zip.zip64": {
+      "kind": "text",
+      "value": "Arkib ZIP64 tidak disokong untuk permainan sedia untuk pelayar."
+    },
+    "val.zip.needIndex": {
+      "kind": "text",
+      "value": "Sertakan halaman mula index.html di akar ZIP atau dalam satu folder peringkat atas."
+    },
+    "val.zip.integrity": {
+      "kind": "text",
+      "value": "Semakan integriti ZIP gagal; muat naik arkib yang baru dicipta."
+    },
+    "val.zip.tooLargeUncompressed": {
+      "kind": "text",
+      "value": "Arkib yang tidak dimampatkan terlalu besar (kemungkinan bom zip)."
+    },
+    "val.zip.suspiciousRatio": {
+      "kind": "text",
+      "value": "Nisbah pemampatan arkib mencurigakan (kemungkinan bom zip)."
+    },
+    "val.zip.fileType": {
+      "kind": "text",
+      "value": "Jenis fail tidak dibenarkan dalam ZIP sedia untuk pelayar: {path}"
+    },
+    "val.zip.nested": {
+      "kind": "text",
+      "value": "{path}: arkib bersarang tidak dibenarkan."
+    },
+    "val.zip.executable": {
+      "kind": "text",
+      "value": "{path}: fail boleh laksana natif tidak dibenarkan."
+    },
+    "val.zip.secretInFile": {
+      "kind": "text",
+      "value": "{path}: fail nampaknya mengandungi kunci peribadi atau bukti kelayakan API."
+    },
+    "val.thumb.empty": {
+      "kind": "text",
+      "value": "Fail imej kosong."
+    },
+    "val.thumb.tooLarge": {
+      "kind": "text",
+      "value": "Imej terlalu besar (maksimum {max_mb} MB)."
+    },
+    "val.thumb.type": {
+      "kind": "text",
+      "value": "Imej kecil mestilah imej PNG, JPEG, WebP atau GIF."
+    },
+    "val.folder.empty": {
+      "kind": "text",
+      "value": "Pilih folder yang mengandungi permainan anda dan failnya."
+    },
+    "val.folder.tooManyFiles": {
+      "kind": "text",
+      "value": "Pilih folder dengan tidak lebih daripada {max_files} fail."
+    },
+    "val.folder.listTooLarge": {
+      "kind": "text",
+      "value": "Senarai fail folder terlalu besar."
+    },
+    "val.folder.listUnreadable": {
+      "kind": "text",
+      "value": "Pilih folder anda sekali lagi; senarai failnya tidak dapat dibaca."
+    },
+    "val.folder.listIncomplete": {
+      "kind": "text",
+      "value": "Pilih folder anda sekali lagi; senarai failnya tidak lengkap."
+    },
+    "val.folder.unsafePath": {
+      "kind": "text",
+      "value": "Folder mengandungi laluan fail yang tidak selamat atau tidak sepadan. Pilih folder permainan yang dieksport."
+    },
+    "val.folder.file25": {
+      "kind": "text",
+      "value": "Satu fail dalam folder ini melebihi had 25 MB setiap fail."
+    },
+    "val.folder.smaller50": {
+      "kind": "text",
+      "value": "Pilih folder permainan yang lebih kecil daripada 50 MB, atau gunakan ZIP sedia untuk pelayar."
+    },
+    "val.folder.names50": {
+      "kind": "text",
+      "value": "Folder ini melebihi 50 MB termasuk nama failnya. Gunakan folder yang lebih kecil atau ZIP sedia untuk pelayar."
+    },
+    "val.avatar.cover5": {
+      "kind": "text",
+      "value": "Gambar kulit mestilah 5 MB atau lebih kecil."
+    },
+    "val.avatar.pic2": {
+      "kind": "text",
+      "value": "Gambar profil mestilah 2 MB atau lebih kecil."
+    },
+    "val.avatar.chooseImage": {
+      "kind": "text",
+      "value": "Pilih imej JPEG, PNG atau WebP."
+    },
+    "val.avatar.typeMismatch": {
+      "kind": "text",
+      "value": "Jenis fail tidak sepadan dengan kandungannya. Gunakan imej JPEG, PNG atau WebP."
+    },
+    "val.avatar.pixels": {
+      "kind": "text",
+      "value": "Pilih imej sehingga 12 megapiksel dan 8,192 piksel setiap sisi."
+    },
+    "val.avatar.still": {
+      "kind": "text",
+      "value": "Pilih imej pegun. Gambar profil beranimasi tidak disokong."
+    },
+    "val.avatar.unreadable": {
+      "kind": "text",
+      "value": "Imej ini tidak dapat dibaca. Eksport sebagai JPEG, PNG atau WebP dan cuba lagi."
+    },
+    "val.avatar.nameBioLen": {
+      "kind": "text",
+      "value": "Gunakan sehingga 80 aksara untuk nama anda dan 800 untuk biodata anda."
+    },
+    "val.avatar.pictureOption": {
+      "kind": "text",
+      "value": "Pilih pilihan gambar profil."
+    },
+    "val.avatar.chooseCharacter": {
+      "kind": "text",
+      "value": "Pilih salah satu avatar Teachers.games."
+    },
+    "val.avatar.coverOption": {
+      "kind": "text",
+      "value": "Pilih pilihan kulit."
+    },
+    "val.avatar.boardLen": {
+      "kind": "text",
+      "value": "Pastikan perkenalan papan anda dalam 240 aksara dan lima baris."
+    },
+    "val.avatar.plainText": {
+      "kind": "text",
+      "value": "Gunakan teks biasa untuk perkenalan papan anda."
+    },
+    "val.avatar.chooseCoverPhoto": {
+      "kind": "text",
+      "value": "Pilih gambar kulit untuk dimuat naik."
+    },
+    "val.avatar.chooseUpload": {
+      "kind": "text",
+      "value": "Pilih imej untuk dimuat naik."
+    },
+    "val.avatar.signInAgain": {
+      "kind": "text",
+      "value": "Log masuk semula untuk mengemas kini profil anda."
+    },
+    "val.avatar.needPhotoOrBoard": {
+      "kind": "text",
+      "value": "Muat naik gambar papan bilik darjah dahulu, atau gunakan papan hijau."
+    },
+    "val.profile.tooMany": {
+      "kind": "text",
+      "value": "Terlalu banyak kemas kini profil. Sila cuba lagi dalam beberapa minit."
+    },
+    "val.profile.pictureSave": {
+      "kind": "text",
+      "value": "Gambar anda tidak dapat disimpan. Sila cuba lagi."
+    },
+    "val.theme.hexField": {
+      "kind": "text",
+      "value": "Gunakan warna HEX enam digit untuk {field}, seperti #18324A."
+    },
+    "common.language.apply": {
+      "kind": "text",
+      "value": "Tukar bahasa"
+    },
+    "common.language.unsavedChanges": {
+      "kind": "text",
+      "value": "Menukar bahasa akan meninggalkan halaman ini. Simpan perubahan atau fail yang dipilih dahulu. Teruskan?"
+    },
+    "common.language.ready": {
+      "kind": "text",
+      "value": "Bahasa dikemas kini."
+    },
+    "js.code.size": {
+      "kind": "text",
+      "value": "{size} KB"
+    },
+    "js.code.overLimit": {
+      "kind": "text",
+      "value": "{size} KB — melebihi had pakej permainan 50 MB"
+    },
+    "source.metaTitle": {
+      "kind": "text",
+      "value": "Sumber · {title}"
+    },
+    "play.metaTitle": {
+      "kind": "text",
+      "value": "Main · {title}"
+    },
+    "edit.metaTitle": {
+      "kind": "text",
+      "value": "Sunting · {title}"
+    },
+    "admin.reports.resolvedBy": {
+      "kind": "text",
+      "value": "oleh @{username}"
+    },
+    "creator.htmlDocumentHint": {
+      "kind": "text",
+      "value": "— dokumen penuh, daripada <!DOCTYPE html> hingga </html>"
+    },
+    "edit.ownership": {
+      "kind": "text",
+      "value": "Saya mengesahkan saya mempunyai hak untuk menerbitkan permainan ini dan aset yang disertakan, dan bahawa ia tidak mengandungi data peribadi murid atau kunci rahsia."
+    },
+    "edit.htmlHint": {
+      "kind": "text",
+      "value": "Skrip dan gaya HTTPS disokong dalam permainan yang diterbitkan. API jauh disekat; penjejakan, log masuk, pengumpulan data peribadi dan kunci rahsia adalah dilarang. Pengesahan tidak dapat membuktikan bahawa kod pihak ketiga bebas daripada penjejakan, dan pembekal luaran menerima permintaan sumber mereka sendiri. Maksimum: {max_size}."
+    },
+    "profile.theme.popularAria": {
+      "kind": "text",
+      "value": "Warna popular untuk {label}"
+    },
+    "profile.theme.setAria": {
+      "kind": "text",
+      "value": "Tetapkan {label} kepada {colour}"
+    },
+    "profile.theme.pickerAria": {
+      "kind": "text",
+      "value": "Pemilih warna {label}"
+    },
+    "profile.theme.hexAria": {
+      "kind": "text",
+      "value": "Nilai HEX {label}"
+    },
+    "status.active": {
+      "kind": "text",
+      "value": "Aktif"
+    },
+    "status.pending": {
+      "kind": "text",
+      "value": "Menunggu"
+    },
+    "status.suspended": {
+      "kind": "text",
+      "value": "Digantung"
+    },
+    "role.teacher": {
+      "kind": "text",
+      "value": "Guru"
+    },
+    "role.admin": {
+      "kind": "text",
+      "value": "Pentadbir"
+    },
+    "role.moderator": {
+      "kind": "text",
+      "value": "Penyederhana"
+    },
+    "creationType.creation": {
+      "kind": "text",
+      "value": "Ciptaan"
+    },
+    "game.remixCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} olahan semula",
+        "other": "{count} olahan semula"
+      }
+    },
+    "play.exitFullscreen": {
+      "kind": "text",
+      "value": "⛶ Keluar skrin penuh"
+    },
+    "val.folder.needIndex": {
+      "kind": "text",
+      "value": "Sertakan halaman mula index.html di akar folder permainan atau dalam satu folder peringkat atas."
+    },
+    "admin.nav.ratings": {
+      "kind": "text",
+      "value": "Penilaian"
+    },
+    "admin.ratings.heading": {
+      "kind": "text",
+      "value": "Penilaian guru"
+    },
+    "admin.ratings.lede": {
+      "kind": "text",
+      "value": "Semak komen sebelum guru lain melihatnya."
+    },
+    "admin.ratings.pending": {
+      "kind": "text",
+      "value": "Komen yang menunggu semakan"
+    },
+    "admin.ratings.visible": {
+      "kind": "text",
+      "value": "Komen terbaru"
+    },
+    "admin.ratings.hidden": {
+      "kind": "text",
+      "value": "Penilaian yang disembunyikan"
+    },
+    "admin.ratings.approve": {
+      "kind": "text",
+      "value": "Luluskan"
+    },
+    "admin.ratings.hideComment": {
+      "kind": "text",
+      "value": "Sembunyikan komen"
+    },
+    "admin.ratings.hideRating": {
+      "kind": "text",
+      "value": "Sembunyikan penilaian"
+    },
+    "admin.ratings.restore": {
+      "kind": "text",
+      "value": "Pulihkan"
+    },
+    "admin.ratings.empty": {
+      "kind": "text",
+      "value": "Tiada apa yang menunggu."
+    },
+    "admin.ratings.updated": {
+      "kind": "text",
+      "value": "Penilaian dikemas kini."
+    },
+    "admin.ratings.teacher": {
+      "kind": "text",
+      "value": "Guru"
+    },
+    "admin.nav.feedback": {
+      "kind": "text",
+      "value": "Komen dan merit"
+    },
+    "admin.feedback.heading": {
+      "kind": "text",
+      "value": "Komen dan merit"
+    },
+    "admin.feedback.lede": {
+      "kind": "text",
+      "value": "Semak komen baharu sebelum dipaparkan. Komen yang dilaporkan kembali ke sini. Sembunyikan merit pelawat jika sesuatu permainan disasarkan."
+    },
+    "admin.feedback.pending": {
+      "kind": "text",
+      "value": "Menunggu semakan"
+    },
+    "admin.feedback.visible": {
+      "kind": "text",
+      "value": "Dipaparkan pada permainan"
+    },
+    "admin.feedback.hidden": {
+      "kind": "text",
+      "value": "Disembunyikan"
+    },
+    "admin.feedback.empty": {
+      "kind": "text",
+      "value": "Tiada apa-apa di sini."
+    },
+    "admin.feedback.comment": {
+      "kind": "text",
+      "value": "Komen"
+    },
+    "admin.feedback.teacher": {
+      "kind": "text",
+      "value": "Guru"
+    },
+    "admin.feedback.reports": {
+      "kind": "text",
+      "value": "Laporan: {count}"
+    },
+    "admin.feedback.reasonNew": {
+      "kind": "text",
+      "value": "Komen baharu"
+    },
+    "admin.feedback.reasonReported": {
+      "kind": "text",
+      "value": "Dilaporkan"
+    },
+    "admin.feedback.approve": {
+      "kind": "text",
+      "value": "Luluskan"
+    },
+    "admin.feedback.hide": {
+      "kind": "text",
+      "value": "Sembunyikan"
+    },
+    "admin.feedback.delete": {
+      "kind": "text",
+      "value": "Padam"
+    },
+    "admin.feedback.updated": {
+      "kind": "text",
+      "value": "Dikemas kini."
+    },
+    "admin.feedback.starsHeading": {
+      "kind": "text",
+      "value": "Merit"
+    },
+    "admin.feedback.starsLede": {
+      "kind": "text",
+      "value": "Merit bagi setiap permainan. Merit pelawat datang daripada pelayar tanpa akaun; merit tersembunyi tidak dikira."
+    },
+    "admin.feedback.votes": {
+      "kind": "text",
+      "value": "Merit"
+    },
+    "admin.feedback.visitorVotes": {
+      "kind": "text",
+      "value": "Merit pelawat"
+    },
+    "admin.feedback.hiddenVotes": {
+      "kind": "text",
+      "value": "Merit tersembunyi"
+    },
+    "admin.feedback.since": {
+      "kind": "text",
+      "value": "Sejak (pilihan)"
+    },
+    "admin.feedback.hideVisitors": {
+      "kind": "text",
+      "value": "Sembunyikan merit pelawat"
+    },
+    "admin.feedback.restoreVotes": {
+      "kind": "text",
+      "value": "Pulihkan merit tersembunyi"
+    },
+    "admin.feedback.noVotes": {
+      "kind": "text",
+      "value": "Belum ada merit."
+    },
+    "admin.col.carousel": {
+      "kind": "text",
+      "value": "Karusel permainan"
+    },
+    "admin.inCarousel": {
+      "kind": "text",
+      "value": "Dalam karusel"
+    },
+    "admin.notInCarousel": {
+      "kind": "text",
+      "value": "Tiada dalam karusel"
+    },
+    "admin.carouselOnlyGames": {
+      "kind": "text",
+      "value": "Hanya permainan yang dimainkan terus di Teachers.games boleh dimasukkan ke dalam karusel."
+    },
+    "game.signInToDownload": {
+      "kind": "text",
+      "value": "Log masuk untuk memuat turun"
+    },
+    "play.signInTitle": {
+      "kind": "text",
+      "value": "Log masuk untuk bermain"
+    },
+    "play.signInBody": {
+      "kind": "text",
+      "value": "Permainan ini percuma untuk guru yang mempunyai akaun Teachers.games."
+    },
+    "edit.carouselHostedOnly": {
+      "kind": "text",
+      "value": "Permainan ini berada dalam karusel permainan, yang hanya memuatkan permainan yang dimainkan terus di Teachers.games. Minta pentadbir mengeluarkannya daripada karusel dahulu."
+    },
+    "creator.field.moments": {
+      "kind": "text",
+      "value": "Waktu dalam pelajaran"
+    },
+    "creator.moments.hint": {
+      "kind": "text",
+      "value": "Tandakan waktu dalam pelajaran yang sesuai untuk permainan anda. Guru akan menemuinya di “Mula pantas” pada halaman utama."
+    },
+    "creator.moment.warmup": {
+      "kind": "text",
+      "value": "Memanaskan badan"
+    },
+    "creator.moment.team": {
+      "kind": "text",
+      "value": "Permainan berpasukan"
+    },
+    "creator.moment.moving": {
+      "kind": "text",
+      "value": "Bergerak"
+    },
+    "creator.moment.review": {
+      "kind": "text",
+      "value": "Ulang kaji"
+    }
+  }
+}

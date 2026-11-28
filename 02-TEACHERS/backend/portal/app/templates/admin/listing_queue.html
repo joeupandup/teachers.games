@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ rt('ClassBoardGames.com listing review') }}{% endblock %}
+{% block content %}
+<h1>{{ rt('ClassBoardGames.com listing review') }}</h1>
+<section class="panel">
+  {% for game in games %}
+    <p><a href="{{ url_for('admin.listing_review', game_id=game.id) }}">{{ game.title }}</a> · @{{ game.username }}
+      {% if exclusions.get(game.id) == 'parent_not_listed' %} · {{ rt('Parent game is absent from the catalogue.') }}
+      {% elif exclusions.get(game.id) == 'parent_withdrawn' %} · {{ rt('Parent game was withdrawn. A new approval is required.') }}
+      {% elif exclusions.get(game.id) == 'record_validation_failure' %} · {{ rt('Public record validation failed. Review the revision before approving it again.') }}
+      {% endif %}
+    </p>
+  {% else %}
+    <p>{{ rt('No games are available for review.') }}</p>
+  {% endfor %}
+  {% if more %}<a class="mod-btn" href="{{ url_for('admin.listing_queue', after=games[-1].id) }}">{{ rt('Next') }}</a>{% endif %}
+</section>
+{% endblock %}

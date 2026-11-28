@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ t('play.metaTitle', title=game.title) }}{% endblock %}
+{% block content %}
+<div hidden data-game-activity="{{ url_for('public.record_game_activity',slug=game.slug) if game.status == 'published' and not sign_in_to_play else '' }}" data-csrf="{{ csrf_token }}"></div>
+<script src="{{ url_for('static',filename='js/game-activity.js') }}" defer></script>
+<div class="section-head">
+  <div>
+    <h1>{{ game.title }}</h1>
+    <p class="lede">{{ t('play.lede.external' if external else 'play.lede.hosted', username=game.username) }}</p>
+  </div>
+  <a class="btn btn-ghost" href="{{ url_for('public.game_detail', slug=game.slug) }}">{{ t('play.backToDetails') }}</a>
+</div>
+
+{% if sign_in_to_play %}
+<section class="panel sign-in-to-play" data-sign-in-to-play aria-labelledby="sign-in-to-play-title">
+  <h2 id="sign-in-to-play-title">{{ t('play.signInTitle') }}</h2>
+  <p>{{ t('play.signInBody') }}</p>
+  <div class="pill-row">
+    <a class="btn btn-primary btn-lg" href="{{ url_for('auth.login', next=url_for('public.game_detail', slug=game.slug)) }}">{{ t('common.actions.signIn') }}</a>
+    {% if not signup_closed %}<a class="btn btn-secondary" href="{{ url_for('auth.register') }}">{{ t('auth.login.newHere') }}</a>{% endif %}
+  </div>
+</section>
+{% elif external %}
+<section class="panel external-launch" aria-labelledby="external-launch-title">
+  {% if external.url %}
+  <div><h2 id="external-launch-title">{{ t('play.embedFallbackTitle') if external.type == 'external_embed' else t('play.readyTitle') }}</h2>
+    <p>{{ t('play.opensOn' ,host=(external.host)) }}</p></div>
+  <a class="btn btn-primary btn-lg" data-external-start href="{{ external.url }}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">{{ t('play.openOriginal') if external.type == 'external_embed' else t('play.playOnOriginal') }}</a>
+  {% else %}<h2 id="external-launch-title">{{ t('play.linkUnavailable.title') }}</h2><p>{{ t('play.linkUnavailable.body') }}</p>{% endif %}
+</section>
+{% if external.type == 'external_embed' and external.url %}
+<button class="btn btn-primary btn-lg" type="button" data-start-hosted>{{ t('game.playNow') }}</button>
+<div class="player-shell mt-2" id="player-wrap" hidden>
+  <div class="player-bar"><span class="title">{{ t('play.bar.external') }}</span><button class="btn btn-secondary btn-sm" type="button" id="btn-fullscreen" aria-controls="player-wrap" aria-pressed="false" data-enter-label="{{ t('play.fullscreen') }}" data-exit-label="{{ t('play.exitFullscreen') }}">{{ t('play.fullscreen') }}</button></div>
+  <iframe title="{{ t('play.iframeTitle', title=(game.title)) }}" data-src="{{ external.url }}" sandbox="allow-scripts allow-pointer-lock" referrerpolicy="no-referrer"></iframe>
+</div>
+<p class="hint mt-1">{{ t('play.embedHint') }}</p>
+{% endif %}
+{% else %}
+<button class="btn btn-primary btn-lg" type="button" data-start-hosted>{{ t('game.playNow') }}</button>
+<div class="player-shell" id="player-wrap" hidden>
+  <div class="player-bar">
+    <span class="title">{{ t('play.bar.player') }}</span>
+    <div class="pill-row">
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('public.game_detail', slug=game.slug) }}">{{ t('play.details') }}</a>
+      <button class="btn btn-secondary btn-sm" type="button" id="btn-fullscreen" aria-controls="player-wrap" aria-pressed="false" data-enter-label="{{ t('play.fullscreen') }}" data-exit-label="{{ t('play.exitFullscreen') }}">{{ t('play.fullscreen') }}</button>
+    </div>
+  </div>
+  {# D101: a game on our servers may use its own Submit buttons; its own pages stop every form from sending anything
+     (form-action 'none'), and the site's pages refuse every frame unless they name their framers themselves. A page
+     from another site, above, keeps the stricter box. #}
+  <iframe
+    title="{{ t('play.iframeTitle', title=(game.title)) }}"
+    data-src="{{ frame_url }}"{% if frame_max_age %} data-max-age="{{ frame_max_age }}"{% endif %}
+    sandbox="allow-scripts allow-pointer-lock allow-forms"
+    referrerpolicy="no-referrer"></iframe>
+</div>
+<p class="hint mt-1">{{ t('play.soundHint') }}</p>
+<p class="hint mt-1">{{ t('play.sandboxHint') }}</p>
+{% endif %}
+{% if not sign_in_to_play and (not external or (external.type == 'external_embed' and external.url)) %}
+<noscript><style>[data-start-hosted]{display:none!important}</style>
+  <div class="player-shell"><iframe title="{{ t('play.iframeTitle', title=game.title) }}" src="{{ external.url if external else frame_url }}" sandbox="{{ 'allow-scripts allow-pointer-lock' if external else 'allow-scripts allow-pointer-lock allow-forms' }}" referrerpolicy="no-referrer"></iframe></div>
+</noscript>
+{% endif %}
+{% endblock %}

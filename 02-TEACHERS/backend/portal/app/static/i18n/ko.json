@@ -1,0 +1,4468 @@
+{
+  "schema_version": 1,
+  "locale": "ko",
+  "html_lang": "ko",
+  "messages": {
+    "common.language.label": {
+      "kind": "accessibility",
+      "value": "언어"
+    },
+    "common.language.option.en": {
+      "kind": "text",
+      "value": "English"
+    },
+    "common.language.option.zhTW": {
+      "kind": "text",
+      "value": "國語"
+    },
+    "common.language.option.es": {
+      "kind": "text",
+      "value": "Español"
+    },
+    "common.language.option.ru": {
+      "kind": "text",
+      "value": "Русский"
+    },
+    "brand.name.classboardGames": {
+      "kind": "text",
+      "value": "Teachers.games"
+    },
+    "brand.name.classroomBoardGames": {
+      "kind": "text",
+      "value": "Teachers.games"
+    },
+    "brand.tag.creatorPortal": {
+      "kind": "text",
+      "value": "창작 포털"
+    },
+    "brand.slogan": {
+      "kind": "slogan",
+      "value": "AI로 교실을 게임화하기",
+      "emphasis": "AI로"
+    },
+    "common.skipToContent": {
+      "kind": "accessibility",
+      "value": "본문으로 건너뛰기"
+    },
+    "common.nav.primary": {
+      "kind": "accessibility",
+      "value": "기본 탐색"
+    },
+    "common.nav.mobilePrimary": {
+      "kind": "accessibility",
+      "value": "모바일 기본 탐색"
+    },
+    "common.nav.openMenu": {
+      "kind": "accessibility",
+      "value": "메뉴 열기"
+    },
+    "common.nav.menu": {
+      "kind": "text",
+      "value": "메뉴"
+    },
+    "common.nav.allGames": {
+      "kind": "text",
+      "value": "모든 게임"
+    },
+    "common.nav.howItWorks": {
+      "kind": "text",
+      "value": "이용 방법"
+    },
+    "common.nav.publishGuide": {
+      "kind": "text",
+      "value": "게시 안내"
+    },
+    "common.nav.dashboard": {
+      "kind": "text",
+      "value": "대시보드"
+    },
+    "common.nav.admin": {
+      "kind": "text",
+      "value": "관리"
+    },
+    "common.nav.whyItWorks": {
+      "kind": "text",
+      "value": "효과적인 이유"
+    },
+    "common.nav.creatorStudio": {
+      "kind": "text",
+      "value": "창작 스튜디오"
+    },
+    "common.actions.addCreation": {
+      "kind": "text",
+      "value": "작품 추가"
+    },
+    "common.actions.signIn": {
+      "kind": "text",
+      "value": "로그인"
+    },
+    "common.actions.signOut": {
+      "kind": "text",
+      "value": "로그아웃"
+    },
+    "common.actions.joinFree": {
+      "kind": "text",
+      "value": "무료 가입"
+    },
+    "common.actions.save": {
+      "kind": "text",
+      "value": "변경 사항 저장"
+    },
+    "common.actions.search": {
+      "kind": "text",
+      "value": "검색"
+    },
+    "common.pagination.aria": {
+      "kind": "accessibility",
+      "value": "페이지"
+    },
+    "common.aria.creatorPortalBrand": {
+      "kind": "accessibility",
+      "value": "Teachers.games 창작 포털"
+    },
+    "common.header.yourCreatorSpace": {
+      "kind": "text",
+      "value": "내 교육 포트폴리오: @{username}"
+    },
+    "common.footer.portal": {
+      "kind": "text",
+      "value": "포털"
+    },
+    "common.footer.aboutPortal": {
+      "kind": "text",
+      "value": "포털 소개"
+    },
+    "common.footer.communityGuidelines": {
+      "kind": "text",
+      "value": "커뮤니티 가이드"
+    },
+    "common.footer.terms": {
+      "kind": "text",
+      "value": "약관"
+    },
+    "common.footer.privacy": {
+      "kind": "text",
+      "value": "개인정보"
+    },
+    "common.footer.copyright": {
+      "kind": "text",
+      "value": "© {year} Teachers.games · 창작 포털 v{version}"
+    },
+    "common.meta.defaultDescription": {
+      "kind": "metadata",
+      "value": "AI로 교실을 게임화하세요. 어디서든 만들고, Teachers.games로 게시하고, 다른 교사의 작품을 찾아보세요."
+    },
+    "common.title.creatorPortalSuffix": {
+      "kind": "metadata",
+      "value": "{page} · Teachers.games"
+    },
+    "common.title.default": {
+      "kind": "metadata",
+      "value": "창작 포털"
+    },
+    "site.meta.title": {
+      "kind": "metadata",
+      "value": "Teachers.games | AI로 교실을 게임화하기"
+    },
+    "site.meta.description": {
+      "kind": "metadata",
+      "value": "AI로 교실을 게임화하세요. 교사가 만든 교실 게임을 만들고, 게시하고, 플레이하고, 나누고, 다시 만드세요."
+    },
+    "site.meta.layoutTitleDefault": {
+      "kind": "metadata",
+      "value": "Teachers.games"
+    },
+    "site.meta.layoutTitleTemplate": {
+      "kind": "metadata",
+      "value": "{title} — Teachers.games"
+    },
+    "site.meta.layoutDescription": {
+      "kind": "metadata",
+      "value": "AI로 교실을 게임화하기. 교사가 만든 교실 게임. 바로 플레이하고, 나누고, 다시 만들 수 있습니다."
+    },
+    "site.meta.ogDescription": {
+      "kind": "metadata",
+      "value": "AI로 교실을 게임화하기"
+    },
+    "site.wellesley.entryAria": {
+      "kind": "accessibility",
+      "value": "Wellesley 포털 열기"
+    },
+    "site.wellesley.entryAlt": {
+      "kind": "accessibility",
+      "value": "Wellesley 포털"
+    },
+    "site.wellesley.entryCta": {
+      "kind": "text",
+      "value": "영감을 보려면 여기를 누르세요"
+    },
+    "site.hero.kicker": {
+      "kind": "text",
+      "value": "살아 있는 교실 게임 스튜디오"
+    },
+    "site.hero.lede": {
+      "kind": "text",
+      "value": "교실을 활기로 채우는, 교사가 만든 게임입니다. 화면 위의 또 다른 학습지가 아닙니다. 직접 만들어 다른 사람과 나누고, 다음 수업을 모두가 플레이할 수 있게 하세요."
+    },
+    "site.hero.browseAllGames": {
+      "kind": "text",
+      "value": "모든 게임 둘러보기"
+    },
+    "site.hero.openCreatorStudio": {
+      "kind": "text",
+      "value": "창작 스튜디오 열기"
+    },
+    "site.hero.proofAria": {
+      "kind": "accessibility",
+      "value": "플랫폼 기능"
+    },
+    "site.hero.proof.teacherBuilt": {
+      "kind": "text",
+      "value": "교사 제작"
+    },
+    "site.hero.proof.classroomTested": {
+      "kind": "text",
+      "value": "교실에서 검증"
+    },
+    "site.hero.proof.openToRemix": {
+      "kind": "text",
+      "value": "다시 만들기 가능"
+    },
+    "site.hero.artworkAria": {
+      "kind": "accessibility",
+      "value": "Teachers.games 아트워크"
+    },
+    "site.hero.windowTagline": {
+      "kind": "text",
+      "value": "만들고. 나누고. 플레이."
+    },
+    "site.hero.chip.create": {
+      "kind": "text",
+      "value": "만들기"
+    },
+    "site.hero.chip.remix": {
+      "kind": "text",
+      "value": "다시 만들기"
+    },
+    "site.marquee.aria": {
+      "kind": "accessibility",
+      "value": "플랫폼의 약속"
+    },
+    "site.marquee.createAnywhere": {
+      "kind": "text",
+      "value": "어디서든 만들기"
+    },
+    "site.marquee.publishHere": {
+      "kind": "text",
+      "value": "여기에 게시"
+    },
+    "site.marquee.playInstantly": {
+      "kind": "text",
+      "value": "바로 플레이"
+    },
+    "site.marquee.remixTogether": {
+      "kind": "text",
+      "value": "함께 다시 만들기"
+    },
+    "site.manifesto.kicker": {
+      "kind": "text",
+      "value": "교실을 위해 설계"
+    },
+    "site.manifesto.headline": {
+      "kind": "text",
+      "value": "화면은 목적지가 아닙니다. 그것이 발사대입니다."
+    },
+    "site.manifesto.emphasis": {
+      "kind": "text",
+      "value": "그것이 발사대입니다."
+    },
+    "site.manifesto.body": {
+      "kind": "text",
+      "value": "가장 좋은 교실 기술은 수업 속으로 사라집니다. 함께 보는 화면 하나가 말하고, 찾고, 겨루고, 만들고, 웃고, 협력하는 이유가 됩니다."
+    },
+    "site.manifesto.seePublishing": {
+      "kind": "text",
+      "value": "게시가 어떻게 되는지 보기"
+    },
+    "site.principle.01.title": {
+      "kind": "text",
+      "value": "교사가 만듭니다"
+    },
+    "site.principle.01.body": {
+      "kind": "text",
+      "value": "실제 수업의 흐름과 현실, 즐거움에 맞춘 실용적인 경험입니다."
+    },
+    "site.principle.02.title": {
+      "kind": "text",
+      "value": "금방 준비"
+    },
+    "site.principle.02.body": {
+      "kind": "text",
+      "value": "게임을 열어 칠판에 띄우면, 교실 전체가 컨트롤러가 됩니다."
+    },
+    "site.principle.03.title": {
+      "kind": "text",
+      "value": "교실 너머로"
+    },
+    "site.principle.03.body": {
+      "kind": "text",
+      "value": "잘 되는 활동을 나누고, 학생에게 맞게 고치고, 좋은 아이디어가 한 교실을 넘어 자라게 하세요."
+    },
+    "site.callout.kicker": {
+      "kind": "text",
+      "value": "여러분의 게임도 여기에"
+    },
+    "site.callout.headline": {
+      "kind": "text",
+      "value": "아이디어로 시작해, 플레이할 수 있는 작품을 가지고 가세요."
+    },
+    "site.callout.codeLives": {
+      "kind": "text",
+      "value": "게임 코드는 여기에 있고, 어디서든 플레이됩니다."
+    },
+    "site.callout.buildAndPublish": {
+      "kind": "text",
+      "value": "만들고 게시"
+    },
+    "site.notFound.title": {
+      "kind": "text",
+      "value": "페이지를 찾을 수 없습니다"
+    },
+    "site.notFound.body": {
+      "kind": "text",
+      "value": "그 문은 다른 곳으로 이어집니다."
+    },
+    "site.notFound.return": {
+      "kind": "text",
+      "value": "Teachers.games로 돌아가기"
+    },
+    "asset.og.badge": {
+      "kind": "asset",
+      "value": "교사가 만든"
+    },
+    "asset.og.headline": {
+      "kind": "asset",
+      "value": "만들고. 나누고. 다시 만들기."
+    },
+    "asset.og.subhead": {
+      "kind": "asset",
+      "value": "아름다운 교실 게임, 바로 플레이할 수 있습니다."
+    },
+    "portal.home.title": {
+      "kind": "metadata",
+      "value": "홈"
+    },
+    "portal.home.kicker": {
+      "kind": "text",
+      "value": "교실 작품을 살펴보고 나누기"
+    },
+    "portal.home.lede": {
+      "kind": "text",
+      "value": "교실 게임과 활동을 살펴본 뒤, 만든 작품을 나누세요. 준비되면 완성된 파일이나 공개 링크를 추가하세요."
+    },
+    "portal.home.joinPublish": {
+      "kind": "text",
+      "value": "내 작품 나누기"
+    },
+    "portal.home.exploreLibrary": {
+      "kind": "text",
+      "value": "작품 살펴보기"
+    },
+    "portal.home.spotlight": {
+      "kind": "text",
+      "value": "게시된 작품 살펴보기"
+    },
+    "portal.home.stat.creations": {
+      "kind": "text",
+      "value": "게시된 작품"
+    },
+    "portal.home.stat.creators": {
+      "kind": "text",
+      "value": "창작자"
+    },
+    "portal.home.stat.plays": {
+      "kind": "text",
+      "value": "플레이 페이지 열람"
+    },
+    "portal.home.step1.title": {
+      "kind": "text",
+      "value": "우리 반을 위해 만들기"
+    },
+    "portal.home.step1.body": {
+      "kind": "text",
+      "value": "원하는 AI 도구나 편집기로 게임, 이야기, 퀴즈, 교실 도구를 만드세요."
+    },
+    "portal.home.step2.title": {
+      "kind": "text",
+      "value": "Teachers.games에 추가"
+    },
+    "portal.home.step2.body": {
+      "kind": "text",
+      "value": "완성된 폴더나 ZIP을 업로드하거나, 완성된 HTML 페이지를 붙여 넣거나, 공개 링크를 추가하세요. 짧은 요약과 학습 목표도 적으세요."
+    },
+    "portal.home.step3.title": {
+      "kind": "text",
+      "value": "다른 교사와 나누기"
+    },
+    "portal.home.step3.body": {
+      "kind": "text",
+      "value": "공개된 작품은 라이브러리와 내 교육 포트폴리오에 표시됩니다. 업로드한 작품은 라이선스가 허용할 때 다운로드하거나 수정할 수 있으며, 링크된 작품은 원래 사이트에서 열립니다."
+    },
+    "portal.home.featuredTitle": {
+      "kind": "text",
+      "value": "교실에서"
+    },
+    "portal.home.featuredLede": {
+      "kind": "text",
+      "value": "Teachers.games 라이브러리의 게시된 작품을 살펴보세요."
+    },
+    "portal.home.viewAll": {
+      "kind": "text",
+      "value": "모두 보기 →"
+    },
+    "portal.home.emptyTitle": {
+      "kind": "text",
+      "value": "선반이 준비되어 기다리고 있습니다"
+    },
+    "portal.home.emptyBody": {
+      "kind": "text",
+      "value": "첫 작품을 나누세요. 완성된 폴더나 ZIP을 업로드하거나, HTML 페이지를 붙여 넣거나, 공개 링크를 추가하세요."
+    },
+    "portal.home.publishFirst": {
+      "kind": "text",
+      "value": "첫 작품 나누기"
+    },
+    "portal.home.mostPlayed": {
+      "kind": "text",
+      "value": "열람이 많은 작품"
+    },
+    "portal.home.mostPlayedLede": {
+      "kind": "text",
+      "value": "각 플레이 페이지가 열린 횟수순입니다."
+    },
+    "portal.home.browseNeed": {
+      "kind": "text",
+      "value": "교실의 필요에 따라 찾기"
+    },
+    "portal.home.openDefault.title": {
+      "kind": "text",
+      "value": "기본은 열린 공유"
+    },
+    "portal.home.openDefault.body": {
+      "kind": "text",
+      "value": "게시하는 게임마다 직접 고른 라이선스가 붙습니다. 다른 교사가 코드를 복사해 학생에게 맞게 고치고, 출처를 밝혀 다시 만든 작품을 게시할 수 있도록 CC BY 4.0 같은 오픈 라이선스를 권장합니다. 좋은 아이디어 하나가 더 나은 수업 백 개가 됩니다. 작품에는 항상 이름이 남으며, 원하면 보기 전용 라이선스를 고를 수 있습니다."
+    },
+    "portal.home.howSharingWorks": {
+      "kind": "text",
+      "value": "공유가 어떻게 되는지"
+    },
+    "catalog.title": {
+      "kind": "metadata",
+      "value": "모든 게임"
+    },
+    "catalog.shelfCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "선반 위 작품 {count}개",
+        "other": "선반 위 작품 {count}개"
+      }
+    },
+    "catalog.lede": {
+      "kind": "text",
+      "value": "교사가 만든 게임, 이야기, 퀴즈, 교실 도구입니다. 어디서든 만들고, 여기에서 함께 찾아보세요."
+    },
+    "catalog.search.label": {
+      "kind": "text",
+      "value": "다음 교실 게임 찾기"
+    },
+    "catalog.search.placeholder": {
+      "kind": "text",
+      "value": "게임, 역량, 학습 목표, 교사 검색…"
+    },
+    "catalog.filter.creationType": {
+      "kind": "text",
+      "value": "작품 유형"
+    },
+    "catalog.filter.allCreationTypes": {
+      "kind": "text",
+      "value": "모든 작품 유형"
+    },
+    "catalog.filter.category": {
+      "kind": "text",
+      "value": "범주"
+    },
+    "catalog.filter.allCategories": {
+      "kind": "text",
+      "value": "모든 범주"
+    },
+    "catalog.filter.ageLevel": {
+      "kind": "text",
+      "value": "연령"
+    },
+    "catalog.filter.allAgeLevels": {
+      "kind": "text",
+      "value": "모든 연령"
+    },
+    "catalog.filter.sortBy": {
+      "kind": "text",
+      "value": "정렬"
+    },
+    "catalog.sort.discover": {
+      "kind": "text",
+      "value": "무작위 둘러보기"
+    },
+    "catalog.discover.note": {
+      "kind": "text",
+      "value": "같은 링크를 연 사람에게는 같은 게임 순서가 표시됩니다. ‘다시 섞기’를 누르면 다른 순서로 바뀝니다. 개인 맞춤 추천은 아닙니다."
+    },
+    "catalog.discover.shuffle": {
+      "kind": "text",
+      "value": "다시 섞기"
+    },
+    "catalog.discover.shuffleAria": {
+      "kind": "text",
+      "value": "검색어와 필터를 유지하면서 게임 순서를 다시 섞습니다"
+    },
+    "catalog.creatorAria": {
+      "kind": "text",
+      "value": "{name}의 작품"
+    },
+    "catalog.filter.short": {
+      "kind": "text",
+      "value": "필터"
+    },
+    "catalog.filter.activeAria": {
+      "kind": "text",
+      "value": "필터, {count}개 적용 중"
+    },
+    "catalog.filter.clearShort": {
+      "kind": "text",
+      "value": "지우기"
+    },
+    "catalog.categoriesAria": {
+      "kind": "text",
+      "value": "범주"
+    },
+    "catalog.sort.newest": {
+      "kind": "text",
+      "value": "최근 업로드"
+    },
+    "catalog.sort.updated": {
+      "kind": "text",
+      "value": "최근 수정"
+    },
+    "catalog.sort.popular": {
+      "kind": "text",
+      "value": "열람 많은 순"
+    },
+    "catalog.sort.remixed": {
+      "kind": "text",
+      "value": "다시 만들기 많은 순"
+    },
+    "catalog.sort.title": {
+      "kind": "text",
+      "value": "제목 A–Z"
+    },
+    "catalog.filter.more": {
+      "kind": "text",
+      "value": "수업 방식, 과목, 창작자"
+    },
+    "catalog.filter.classroomMode": {
+      "kind": "text",
+      "value": "수업 방식"
+    },
+    "catalog.filter.allClassroomModes": {
+      "kind": "text",
+      "value": "모든 수업 방식"
+    },
+    "catalog.filter.subject": {
+      "kind": "text",
+      "value": "과목 또는 언어"
+    },
+    "catalog.filter.subjectPlaceholder": {
+      "kind": "text",
+      "value": "예: 분수, 파닉스, 영어"
+    },
+    "catalog.filter.creator": {
+      "kind": "text",
+      "value": "창작자 사용자 이름"
+    },
+    "catalog.filter.creatorPlaceholder": {
+      "kind": "text",
+      "value": "예: mrsmith"
+    },
+    "catalog.filter.apply": {
+      "kind": "text",
+      "value": "필터 적용"
+    },
+    "catalog.filter.clear": {
+      "kind": "text",
+      "value": "필터 모두 지우기"
+    },
+    "catalog.results.showing": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{first}–{last}개 표시 · 전체 {count}개",
+        "other": "{first}–{last}개 표시 · 전체 {count}개"
+      }
+    },
+    "catalog.results.none": {
+      "kind": "text",
+      "value": "일치하는 작품이 없습니다"
+    },
+    "catalog.results.seeNewest": {
+      "kind": "text",
+      "value": "최근 업로드 보기"
+    },
+    "catalog.empty.title": {
+      "kind": "text",
+      "value": "필터와 일치하는 작품이 없습니다"
+    },
+    "catalog.empty.body": {
+      "kind": "text",
+      "value": "검색을 넓히거나 필터를 지워 보세요. 초안과 검토 대기 중인 게임은 게시되기 전까지 창작자의 대시보드에만 나타납니다."
+    },
+    "catalog.empty.showAll": {
+      "kind": "text",
+      "value": "모든 게임 보기"
+    },
+    "catalog.filterChip.search": {
+      "kind": "text",
+      "value": "검색"
+    },
+    "catalog.filterChip.type": {
+      "kind": "text",
+      "value": "유형"
+    },
+    "catalog.filterChip.age": {
+      "kind": "text",
+      "value": "연령"
+    },
+    "catalog.filterChip.mode": {
+      "kind": "text",
+      "value": "방식"
+    },
+    "catalog.filterChip.subject": {
+      "kind": "text",
+      "value": "과목"
+    },
+    "catalog.filterChip.creator": {
+      "kind": "text",
+      "value": "창작자"
+    },
+    "catalog.currentFiltersAria": {
+      "kind": "accessibility",
+      "value": "현재 필터"
+    },
+    "creationType.game": {
+      "kind": "text",
+      "value": "게임"
+    },
+    "creationType.storybook": {
+      "kind": "text",
+      "value": "이야기책"
+    },
+    "creationType.questionSet": {
+      "kind": "text",
+      "value": "문제 세트"
+    },
+    "creationType.flashcards": {
+      "kind": "text",
+      "value": "플래시카드"
+    },
+    "creationType.classroomTool": {
+      "kind": "text",
+      "value": "교실 도구"
+    },
+    "creationType.activity": {
+      "kind": "text",
+      "value": "인터랙티브 활동"
+    },
+    "creationType.presentation": {
+      "kind": "text",
+      "value": "프레젠테이션"
+    },
+    "creationType.simulation": {
+      "kind": "text",
+      "value": "시뮬레이션"
+    },
+    "creationType.quiz": {
+      "kind": "text",
+      "value": "퀴즈"
+    },
+    "creationType.reading": {
+      "kind": "text",
+      "value": "읽기 활동"
+    },
+    "creationType.teacherUtility": {
+      "kind": "text",
+      "value": "교사용 도구"
+    },
+    "creationSection.games": {
+      "kind": "text",
+      "value": "게임"
+    },
+    "creationSection.storybooks": {
+      "kind": "text",
+      "value": "이야기책"
+    },
+    "creationSection.questionSets": {
+      "kind": "text",
+      "value": "문제 세트"
+    },
+    "creationSection.classroomTools": {
+      "kind": "text",
+      "value": "교실 도구"
+    },
+    "creationSection.activities": {
+      "kind": "text",
+      "value": "인터랙티브 활동"
+    },
+    "creationSection.presentations": {
+      "kind": "text",
+      "value": "프레젠테이션"
+    },
+    "creationSection.simulations": {
+      "kind": "text",
+      "value": "시뮬레이션"
+    },
+    "creationSection.quizzes": {
+      "kind": "text",
+      "value": "퀴즈"
+    },
+    "creationSection.reading": {
+      "kind": "text",
+      "value": "읽기 활동"
+    },
+    "creationSection.teacherUtilities": {
+      "kind": "text",
+      "value": "교사용 도구"
+    },
+    "classroomMode.wholeClass": {
+      "kind": "text",
+      "value": "학급 전체(플레이어 1명)"
+    },
+    "classroomMode.teams": {
+      "kind": "text",
+      "value": "모둠"
+    },
+    "classroomMode.hybridMovement": {
+      "kind": "text",
+      "value": "혼합·신체 활동"
+    },
+    "status.published": {
+      "kind": "text",
+      "value": "게시됨"
+    },
+    "status.pendingReview": {
+      "kind": "text",
+      "value": "검토 대기"
+    },
+    "status.draft": {
+      "kind": "text",
+      "value": "초안"
+    },
+    "status.quarantined": {
+      "kind": "text",
+      "value": "격리됨"
+    },
+    "status.unpublished": {
+      "kind": "text",
+      "value": "게시 취소"
+    },
+    "status.archived": {
+      "kind": "text",
+      "value": "보관됨"
+    },
+    "licence.ccBy.name": {
+      "kind": "text",
+      "value": "CC BY 4.0"
+    },
+    "licence.ccBy.summary": {
+      "kind": "text",
+      "value": "출처를 밝히면 복사하고, 다시 만들고, 공유할 수 있습니다."
+    },
+    "licence.ccBySa.name": {
+      "kind": "text",
+      "value": "CC BY-SA 4.0"
+    },
+    "licence.ccBySa.summary": {
+      "kind": "text",
+      "value": "출처를 밝히고, 다시 만든 작품도 같은 조건으로 공유합니다."
+    },
+    "licence.cc0.name": {
+      "kind": "text",
+      "value": "CC0 1.0"
+    },
+    "licence.cc0.summary": {
+      "kind": "text",
+      "value": "퍼블릭 도메인 기증. 자유롭게 다시 사용할 수 있습니다."
+    },
+    "licence.mit.name": {
+      "kind": "text",
+      "value": "MIT 라이선스"
+    },
+    "licence.mit.summary": {
+      "kind": "text",
+      "value": "출처 고지와 함께 폭넓게 허용하는 오픈 라이선스입니다."
+    },
+    "licence.viewOnly.name": {
+      "kind": "text",
+      "value": "보기 및 플레이만"
+    },
+    "licence.viewOnly.summary": {
+      "kind": "text",
+      "value": "플레이는 가능하고, 소스 복사는 불가합니다."
+    },
+    "category.esl.name": {
+      "kind": "text",
+      "value": "ESL / EFL"
+    },
+    "category.esl.description": {
+      "kind": "text",
+      "value": "영어 학습 게임"
+    },
+    "category.kindergarten.name": {
+      "kind": "text",
+      "value": "유치원"
+    },
+    "category.kindergarten.description": {
+      "kind": "text",
+      "value": "유아 교실 게임"
+    },
+    "category.primary.name": {
+      "kind": "text",
+      "value": "초등"
+    },
+    "category.primary.description": {
+      "kind": "text",
+      "value": "초등 활동"
+    },
+    "category.vocabulary.name": {
+      "kind": "text",
+      "value": "어휘"
+    },
+    "category.vocabulary.description": {
+      "kind": "text",
+      "value": "단어, 플래시카드, 철자"
+    },
+    "category.grammar.name": {
+      "kind": "text",
+      "value": "문법"
+    },
+    "category.grammar.description": {
+      "kind": "text",
+      "value": "문장 구조와 패턴"
+    },
+    "category.phonics.name": {
+      "kind": "text",
+      "value": "파닉스"
+    },
+    "category.phonics.description": {
+      "kind": "text",
+      "value": "소리와 해독"
+    },
+    "category.maths.name": {
+      "kind": "text",
+      "value": "수학"
+    },
+    "category.maths.description": {
+      "kind": "text",
+      "value": "수와 문제 해결"
+    },
+    "category.science.name": {
+      "kind": "text",
+      "value": "과학"
+    },
+    "category.science.description": {
+      "kind": "text",
+      "value": "과학 탐구"
+    },
+    "category.teamGames.name": {
+      "kind": "text",
+      "value": "모둠 게임"
+    },
+    "category.teamGames.description": {
+      "kind": "text",
+      "value": "학급 전체 대결"
+    },
+    "category.hybrid.name": {
+      "kind": "text",
+      "value": "혼합 / 움직임"
+    },
+    "category.hybrid.description": {
+      "kind": "text",
+      "value": "화면과 교실 참여"
+    },
+    "category.warmup.name": {
+      "kind": "text",
+      "value": "도입 활동"
+    },
+    "category.warmup.description": {
+      "kind": "text",
+      "value": "수업 시작 활동"
+    },
+    "category.review.name": {
+      "kind": "text",
+      "value": "복습"
+    },
+    "category.review.description": {
+      "kind": "text",
+      "value": "복습과 연습"
+    },
+    "category.iwb.name": {
+      "kind": "text",
+      "value": "전자칠판"
+    },
+    "category.iwb.description": {
+      "kind": "text",
+      "value": "칠판 중심 활동"
+    },
+    "about.title": {
+      "kind": "metadata",
+      "value": "소개"
+    },
+    "about.kicker": {
+      "kind": "text",
+      "value": "교사가 교사를 위해"
+    },
+    "about.heading": {
+      "kind": "text",
+      "value": "창작 포털 소개"
+    },
+    "about.lede": {
+      "kind": "text",
+      "value": "Teachers.games는 교사가 이끄는 교실 게임의 자리입니다. 특히 전자칠판, 프로젝터, 학급 전체 참여에 맞습니다."
+    },
+    "about.body": {
+      "kind": "text",
+      "value": "교사는 원하는 도구로 만들고, 코드·파일·공개 링크를 하나의 라이브러리로 모으고, 자신의 작품에 맞게 공간을 꾸밀 수 있습니다. 업로드한 프로젝트에는 기존의 호스팅, 제한된 플레이어, 다운로드, 출처를 밝힌 다시 만들기가 그대로 제공됩니다."
+    },
+    "about.exploreGames": {
+      "kind": "text",
+      "value": "게임 살펴보기"
+    },
+    "about.visitMain": {
+      "kind": "text",
+      "value": "classboardgames.com 방문"
+    },
+    "about.point1.title": {
+      "kind": "text",
+      "value": "코드는 여기에"
+    },
+    "about.point1.body": {
+      "kind": "text",
+      "value": "업로드한 프로젝트의 코드, 자료, 저장된 버전은 Teachers.games에 남습니다. 공개 링크 작품은 원래 호스트를 유지합니다."
+    },
+    "about.point2.title": {
+      "kind": "text",
+      "value": "설계부터 안전하게"
+    },
+    "about.point2.body": {
+      "kind": "text",
+      "value": "업로드한 게임과 삽입된 보기는 제한된 프레임을 사용합니다. 외부 실행 링크는 목적지를 분명히 보여 줍니다. 업로드한 코드는 우리 서버에서 실행되지 않습니다."
+    },
+    "about.point3.title": {
+      "kind": "text",
+      "value": "기본은 열린 공유"
+    },
+    "about.point3.body": {
+      "kind": "text",
+      "value": "한 교사의 아이디어가 더 나은 수업 백 개로 자라도록 오픈 라이선스를 권장합니다."
+    },
+    "about.ethos.kicker": {
+      "kind": "text",
+      "value": "우리의 철학"
+    },
+    "about.ethos.heading": {
+      "kind": "text",
+      "value": "선생님의 창의성을 모든 교실에 무료로."
+    },
+    "about.ethos.body": {
+      "kind": "text",
+      "value": "선생님들은 이미 여러 플랫폼에서, 때로는 유료 플랫폼에서 멋진 자료를 만들고 있지만, 그 창의성의 상당수가 한 교실 안에만 머물러 있어요. 오늘날의 도구 덕분에 선생님의 아이디어에 더 많은 형태와 개성, 마음을 담을 수 있어요. Teachers.games는 그 작업이 더 멀리 가도록 돕습니다. 빠르게 찾고, 교실 보드에서 바로 쓰고, 내 재생목록에 무료로 엮어 보세요."
+    },
+    "about.ethos.free": {
+      "kind": "text",
+      "value": "찾는 것도 하는 것도 무료"
+    },
+    "about.ethos.credit": {
+      "kind": "text",
+      "value": "만든 사람의 이름은 그대로 남아요"
+    },
+    "about.ethos.fast": {
+      "kind": "text",
+      "value": "끝없는 타일 대신 빠른 검색"
+    },
+    "about.ethos.lessons": {
+      "kind": "text",
+      "value": "폴더에 묻히지 않고 재생목록이 돼요"
+    },
+    "about.ethos.agents": {
+      "kind": "text",
+      "value": "출시 예정: AI 에이전트가 필요한 자료를 필요한 곳으로 무료로 가져다줘요"
+    },
+    "about.ethos.link": {
+      "kind": "text",
+      "value": "여러 게임으로 재생목록 만들기"
+    },
+    "how.title": {
+      "kind": "metadata",
+      "value": "이용 방법"
+    },
+    "how.kicker": {
+      "kind": "text",
+      "value": "AI 대화에서 교실 화면까지"
+    },
+    "how.heading": {
+      "kind": "text",
+      "value": "Teachers.games 이용 방법"
+    },
+    "how.lede": {
+      "kind": "text",
+      "value": "코드, 프로젝트 파일 또는 공개 작품 URL을 가져오세요. 어느 경로든 신원과 교실 맥락이 있는 Teachers.games 페이지로 이어집니다."
+    },
+    "how.step1.title": {
+      "kind": "text",
+      "value": "어디서든 만들기"
+    },
+    "how.step1.body": {
+      "kind": "text",
+      "value": "ChatGPT, Claude, Gemini, Grok, Codex와 대화하며 게임을 만들거나, 직접 작성하세요. HTML을 만드는 도구라면 무엇이든 됩니다."
+    },
+    "how.step2.title": {
+      "kind": "text",
+      "value": "가입하고 확인"
+    },
+    "how.step2.body": {
+      "kind": "text",
+      "value": "무료 계정을 만들고 이메일을 확인하세요. 로그인하면 업로드 대시보드로 바로 이동합니다."
+    },
+    "how.step3.title": {
+      "kind": "text",
+      "value": "업로드하고 게시"
+    },
+    "how.step3.body": {
+      "kind": "text",
+      "value": "게임 폴더를 직접 고르거나, ZIP을 업로드하거나, 완성된 HTML 문서를 붙여 넣거나, 공개 HTTPS 작품 URL을 추가하세요. 짧은 요약, 연령 범위, 학습 목표를 적으세요."
+    },
+    "how.step4.title": {
+      "kind": "text",
+      "value": "세상이 플레이"
+    },
+    "how.step4.body": {
+      "kind": "text",
+      "value": "교사는 라이브러리나 개인 공간에서 작품을 찾습니다. 업로드한 코드는 제한된 플레이어에서 실행됩니다. 외부 링크는 원래 사이트에서 열리거나, 지원되는 경우 프레임 안에서 열립니다."
+    },
+    "how.formats.title": {
+      "kind": "text",
+      "value": "믿을 수 있는 브라우저 형식 두 가지"
+    },
+    "how.formats.body": {
+      "kind": "text",
+      "value": "완성된 HTML 문서 하나를 사용하거나, index.html이라는 HTML 문서 하나와 상대 경로의 HTML이 아닌 자료만 담긴, 바로 실행되는 폴더를 ZIP으로 만드세요. React, Vite 같은 프로젝트는 먼저 빌드해야 합니다. 배포용 dist 결과만 업로드하고, 소스 의존성이나 node_modules는 올리지 마세요. 게시한 게임에서는 명시적 HTTPS 스크립트와 스타일시트를 지원합니다. 원격 API, 서버 측 언어, 업로드된 빌드 명령은 지원하지 않습니다."
+    },
+    "how.uploaded.title": {
+      "kind": "text",
+      "value": "업로드한 코드는 이렇게 됩니다"
+    },
+    "how.uploaded.li1": {
+      "kind": "text",
+      "value": "Teachers.games 서버에 버전과 함께 저장됩니다. 게임을 업데이트하면 v2, v3… 같은 버전이 생기고, 이전 버전도 남습니다."
+    },
+    "how.uploaded.li2": {
+      "kind": "text",
+      "value": "누구의 계정에도 접근할 수 없는, 격리된 샌드박스 플레이어 안에서 플레이됩니다."
+    },
+    "how.uploaded.li3": {
+      "kind": "text",
+      "value": "플레이 가능한 시작 HTML 또는 전체 ZIP으로 다운로드할 수 있습니다. 본인은 언제나, 다른 사람은 라이선스가 허용할 때 가능합니다."
+    },
+    "how.uploaded.li4": {
+      "kind": "text",
+      "value": "오픈 라이선스를 고르면 출처가 자동으로 표시되며 다시 만들 수 있습니다(CC BY 4.0 권장)."
+    },
+    "how.external.title": {
+      "kind": "text",
+      "value": "공개 링크도 자리가 있습니다"
+    },
+    "how.external.body": {
+      "kind": "text",
+      "value": "원하는 제작 플랫폼이나 웹사이트의 공개 링크를 가져오세요. Teachers.games는 목록과 URL 기록을 보관하고, 내용과 이용 가능 여부는 원래 사이트가 관리합니다. 삽입된 보기에는 항상 원본 열기 버튼이 있습니다. 링크만으로는 다운로드할 소스 파일이나 자체 다시 만들기가 제공되지 않습니다."
+    },
+    "how.ready.title": {
+      "kind": "text",
+      "value": "준비되셨나요?"
+    },
+    "how.ready.body": {
+      "kind": "text",
+      "value": "붙여 넣기에서 플레이까지 2분이면 됩니다."
+    },
+    "publishGuide.title": {
+      "kind": "metadata",
+      "value": "게시 안내"
+    },
+    "publishGuide.kicker": {
+      "kind": "text",
+      "value": "교실에서 잘 쓰이게"
+    },
+    "publishGuide.lede": {
+      "kind": "text",
+      "value": "게임은 단순하고, 칠판에서 쓰기 좋으며, 학생 개인정보가 없어야 합니다. AI 도구에 붙여 넣을 확인 목록이 아래에 있습니다."
+    },
+    "publishGuide.tips.title": {
+      "kind": "text",
+      "value": "교실용 팁"
+    },
+    "publishGuide.tips.li1": {
+      "kind": "text",
+      "value": "교실 뒤에서도 읽을 수 있는 큰 버튼과 글자"
+    },
+    "publishGuide.tips.li2": {
+      "kind": "text",
+      "value": "전자칠판과 프로젝터에 맞게 가로 화면을 우선으로 설계"
+    },
+    "publishGuide.tips.li3": {
+      "kind": "text",
+      "value": "게임 안에 로그인이나 개인정보 수집 없음"
+    },
+    "publishGuide.tips.li4": {
+      "kind": "text",
+      "value": "파일 하나짜리 게임은 안정성을 위해 스타일, 스크립트, 데이터를 파일 안에 넣기"
+    },
+    "publishGuide.tips.li5": {
+      "kind": "text",
+      "value": "파일이 여러 개면, index.html이라는 HTML 문서가 정확히 하나인 빌드된 폴더를 ZIP으로 업로드"
+    },
+    "publishGuide.tips.li6": {
+      "kind": "text",
+      "value": "게시한 게임에서는 HTTPS 스크립트와 스타일을 지원합니다. 원격 API는 차단되며, 추적, 로그인, 개인정보 수집은 금지입니다. 검증만으로 제3자 코드에 추적이 없다고 증명할 수는 없으며, 외부 제공자는 자신의 리소스 요청을 받습니다."
+    },
+    "publishGuide.tips.li7": {
+      "kind": "text",
+      "value": "누르기 쉬운 대상 — 많은 칠판은 커다란 터치스크린입니다"
+    },
+    "publishGuide.tips.li8": {
+      "kind": "text",
+      "value": "다시 만들기를 얼마나 열지에 맞는 라이선스 선택"
+    },
+    "publishGuide.prompt.label": {
+      "kind": "text",
+      "value": "생성하기 전에 이것을 AI 도구에 붙여 넣으세요"
+    },
+    "common.actions.copy": {
+      "kind": "text",
+      "value": "복사"
+    },
+    "publishGuide.prompt.body": {
+      "kind": "text",
+      "value": "교실 게임을 하나로 완결된 HTML 파일로 만드세요.\n요구 사항:\n- 모두 인라인: CSS는 <style>, JavaScript는 <script>, 데이터는 파일 안에.\n- 자료는 파일에 넣는 것을 권장합니다. 필요하면 HTTPS 스크립트와 스타일만 사용하고, API 호출은 하지 마세요. 서버는 필요 없습니다.\n- 전자칠판용 가로 화면, 누르기 쉬운 큰 버튼.\n- 교실 뒤에서도 읽을 수 있는 글자.\n- 로그인, 추적, 개인정보 수집을 넣지 마세요.\n- <!DOCTYPE html>로 시작하고 </html>로 끝내세요."
+    },
+    "publishGuide.accept.title": {
+      "kind": "text",
+      "value": "받는 형식"
+    },
+    "publishGuide.accept.html": {
+      "kind": "text",
+      "value": "HTML 문서 하나 — 붙여 넣거나 로컬 .html 파일을 불러오세요. 최대 {max_size}."
+    },
+    "publishGuide.accept.folder": {
+      "kind": "text",
+      "value": "일반 게임 폴더 — 폴더를 직접 선택하세요. 이미지, 소리, 그 밖의 파일을 포함합니다. ZIP이나 RAR은 만들지 않아도 됩니다. index.html 시작 페이지가 있는 완성된 게임 폴더를 선택하세요. 파일 이름을 포함해 최대 {max_size}."
+    },
+    "publishGuide.accept.zip": {
+      "kind": "text",
+      "value": "브라우저용 ZIP — index.html이라는 HTML 문서가 정확히 하나여야 하며, HTML이 아닌 상대 경로 자료는 루트 또는 최상위 폴더 하나에 두세요."
+    },
+    "publishGuide.accept.https": {
+      "kind": "text",
+      "value": "HTTPS 의존성 — 원격 스크립트, 스타일, 이미지, 글꼴, 미디어는 불러올 수 있습니다. 원격 API, 비밀 키, 외부 삽입, 서버 실행 환경은 불가합니다."
+    },
+    "publishGuide.accept.safety": {
+      "kind": "text",
+      "value": "교실에 안전한 내용 — 추적, 로그인 정보 수집, 학생 개인정보, 강제 다운로드, 플레이어 밖으로 나가려는 시도는 금지입니다. 정적 검사만으로 임의의 제3자 JavaScript에 추적이 없다고 증명할 수는 없습니다."
+    },
+    "publishGuide.startPublishing": {
+      "kind": "text",
+      "value": "게시 시작"
+    },
+    "publishGuide.external.title": {
+      "kind": "text",
+      "value": "공개 링크 가져오기"
+    },
+    "publishGuide.external.body": {
+      "kind": "text",
+      "value": "작품 추가에서 공개 링크 가져오기를 선택하세요. 공개 HTTPS URL을 붙여 넣고, 여는 방식을 고른 뒤, 제목, 작품 유형, 학습 목표를 적으세요. 게시하기 전에 로그아웃한 상태에서 링크를 확인하세요. 소스 코드 내보내기는 필요하지 않습니다."
+    },
+    "publishGuide.external.hint": {
+      "kind": "text",
+      "value": "원래 제공자가 이용 가능 여부를 관리하며 삽입을 막을 수 있습니다. 원본 열기는 계속 사용할 수 있습니다. URL 버전은 주소를 보존할 뿐 원격 내용의 사본이 아닙니다. 다운로드와 자체 다시 만들기에는 업로드한 소스 파일이 필요합니다."
+    },
+    "publishGuide.preview.title": {
+      "kind": "text",
+      "value": "내 게임 미리보기"
+    },
+    "publishGuide.preview.autoOn": {
+      "kind": "text",
+      "value": "저장하면 Teachers.games가 서버에서 게임을 안전하게 열고 미리보기 이미지를 자동으로 만듭니다. 게임이 저장되면 업로드 페이지를 떠나도 됩니다. 어떤 작품은 누군가 플레이를 누를 때까지 제목 화면을 보여 주며, 그 시작 화면이 미리보기가 됩니다. 원하면 스크린샷을 직접 업로드할 수도 있습니다."
+    },
+    "publishGuide.preview.autoOff": {
+      "kind": "text",
+      "value": "이 배포에서는 아직 자동 게임 미리보기를 사용할 수 없습니다. 원하면 스크린샷을 직접 업로드할 수 있습니다."
+    },
+    "legal.policyEyebrow": {
+      "kind": "text",
+      "value": "플랫폼 정책"
+    },
+    "legal.terms.title": {
+      "kind": "metadata",
+      "value": "이용 약관"
+    },
+    "legal.terms.heading": {
+      "kind": "text",
+      "value": "이용 약관"
+    },
+    "legal.terms.lede": {
+      "kind": "text",
+      "value": "시행 2026년 8월 9일 · 버전 2026-08-09"
+    },
+    "legal.terms.s1.heading": {
+      "kind": "text",
+      "value": "1. 서비스"
+    },
+    "legal.terms.s1.body": {
+      "kind": "text",
+      "value": "Teachers.games에서 교육자는 HTML 및 브라우저용 ZIP 교실 게임을 게시하고, 격리된 브라우저 플레이어에서 플레이하며, 선택한 라이선스에 따라 공유하거나 다시 만들 수 있습니다. 공개된 작품을 둘러보고 플레이하는 데는 창작자 계정이 필요하지 않습니다."
+    },
+    "legal.terms.s2.heading": {
+      "kind": "text",
+      "value": "2. 창작자 계정"
+    },
+    "legal.terms.s2.body": {
+      "kind": "text",
+      "value": "창작자 계정은 교사와 교육 전문가를 위한 것입니다. 계정, 게시한 자료, 로그인 정보의 비밀 유지는 본인 책임입니다. 학생은 창작자 계정을 만들거나 게임을 통해 개인정보를 제출해서는 안 됩니다."
+    },
+    "legal.terms.s3.heading": {
+      "kind": "text",
+      "value": "3. 콘텐츠와 라이선스"
+    },
+    "legal.terms.s3.body": {
+      "kind": "text",
+      "value": "게시할 권리가 있는 콘텐츠의 소유권은 본인에게 있습니다. 게시할 때, 그 작품을 직접 만들었거나 포함된 모든 요소를 사용할 권한이 있음을 확인합니다. 선택한 라이선스는 다른 사용자가 보기, 복사, 다운로드, 다시 만들기를 할 수 있는지를 알려 줍니다. 또한 서비스의 일부로 게임을 저장, 복제, 보호, 표시, 백업, 전달하는 데 필요한 제한된 권한을 Teachers.games에 부여합니다."
+    },
+    "legal.terms.s4.heading": {
+      "kind": "text",
+      "value": "4. 안전한 게시"
+    },
+    "legal.terms.s4.body": {
+      "kind": "text",
+      "value": "악성 코드, 학생을 식별하려는 추적, 로그인 정보 수집, 불법 콘텐츠, 괴롭힘, 혐오, 노골적인 자료, 타인의 권리를 침해하는 콘텐츠를 업로드하지 마세요. 플레이어 샌드박스를 벗어나거나, 계정을 엿보거나, 서비스에 과부하를 주거나, 운영 검토를 방해하려고 하지 마세요."
+    },
+    "legal.terms.s5.heading": {
+      "kind": "text",
+      "value": "5. 운영 검토와 이용 가능성"
+    },
+    "legal.terms.s5.body": {
+      "kind": "text",
+      "value": "안전, 권리, 안정성 또는 법령 준수를 위해 합리적으로 필요할 때 자료를 검토, 격리, 게시 취소 또는 삭제하고 계정을 정지할 수 있습니다. 서비스는 계속 발전하므로 중단 없는 이용을 보장하지 않습니다. 창작자는 모든 게임의 다운로드 사본을 스스로 보관해야 합니다."
+    },
+    "legal.terms.s6.heading": {
+      "kind": "text",
+      "value": "6. 교육적 판단"
+    },
+    "legal.terms.s6.body": {
+      "kind": "text",
+      "value": "게임은 독립된 창작자가 제공합니다. 교실에서 사용하기 전에 게임이 정확하고, 연령에 맞으며, 접근 가능하고, 학생에게 적합한지 확인하는 책임은 교사에게 있습니다."
+    },
+    "legal.terms.s7.heading": {
+      "kind": "text",
+      "value": "7. 변경"
+    },
+    "legal.terms.s7.body": {
+      "kind": "text",
+      "value": "중요한 변경은 새 약관 버전으로 표시됩니다. 게시를 계속하려면 업데이트된 버전에 동의해야 할 수 있습니다."
+    },
+    "legal.privacy.title": {
+      "kind": "metadata",
+      "value": "개인정보"
+    },
+    "legal.privacy.heading": {
+      "kind": "text",
+      "value": "개인정보 안내"
+    },
+    "legal.privacy.lede": {
+      "kind": "text",
+      "value": "시행 2026년 8월 9일"
+    },
+    "legal.privacy.stores.heading": {
+      "kind": "text",
+      "value": "포털이 저장하는 정보"
+    },
+    "legal.privacy.stores.body": {
+      "kind": "text",
+      "value": "창작자 계정에 대해 포털은 사용자 이름, 이메일 주소, 비밀번호 해시, 프로필 정보, 계정 상태, 동의 기록, 로그인 및 보안 시각, 게시하는 게임과 메타데이터를 저장합니다. 서비스를 안전하게 운영하는 데 필요한 검토 및 감사 기록도 보관합니다."
+    },
+    "legal.privacy.technical.heading": {
+      "kind": "text",
+      "value": "기술 정보"
+    },
+    "legal.privacy.technical.body": {
+      "kind": "text",
+      "value": "서비스는 로그인, 남용 방지, 문제 해결, 안정성을 위해 IP 주소, 요청 시각, 브라우저 정보, 보안 이벤트, 짧은 수명의 세션 쿠키를 처리합니다. 비밀번호는 단방향 해시로만 저장됩니다. 확인 및 재설정 토큰은 해시된 형태로 저장됩니다."
+    },
+    "legal.privacy.hosting.heading": {
+      "kind": "text",
+      "value": "호스팅과 서비스 제공자"
+    },
+    "legal.privacy.hosting.body": {
+      "kind": "text",
+      "value": "초기 애플리케이션과 데이터베이스는 Spaceship 인프라를 사용해 싱가포르에서 호스팅됩니다. Cloudflare는 DNS, 보안, 캐싱, 전송을 위해 웹 트래픽을 처리할 수 있습니다. 이메일 제공자는 계정 확인 및 비밀번호 재설정 메일을 처리합니다. 이들 제공자는 서비스 제공에 필요한 범위에서만 데이터를 다룹니다."
+    },
+    "legal.privacy.thirdParty.heading": {
+      "kind": "text",
+      "value": "제3자 게임 의존성"
+    },
+    "legal.privacy.thirdParty.body": {
+      "kind": "text",
+      "value": "게시된 게임은 명시적으로 선언된 HTTPS 스크립트, 스타일시트, 이미지, 글꼴 또는 미디어를 제3자 제공자로부터 불러올 수 있습니다. 그 제공자는 자체 리소스 요청을 받으며, 자신의 정책에 따라 IP 주소와 브라우저 정보 같은 네트워크 정보를 처리할 수 있습니다. 게임 안의 추적과 개인정보 수집은 금지되지만, 정적 검증만으로 임의의 제3자 코드에 추적이 없다고 증명할 수는 없습니다. 초안 미리보기는 제3자 리소스를 차단합니다. 업로드된 코드가 로드되기 전에, 신뢰된 소유자 부트스트랩으로 짧은 수명의 서명된 자료 권한과 호스트 전용 HttpOnly 미리보기 쿠키를 주고받습니다."
+    },
+    "legal.privacy.children.heading": {
+      "kind": "text",
+      "value": "학생과 아동"
+    },
+    "legal.privacy.children.body": {
+      "kind": "text",
+      "value": "창작자 계정은 교육자를 위한 것이며 학생용은 아닙니다. 게임은 학생에게 이름, 이메일 주소, 사진, 음성 녹음, 정확한 위치, 계정 자격 증명 또는 그 밖의 식별 정보를 입력하도록 요청해서는 안 됩니다. 그런 게임은 교사가 신고해야 합니다."
+    },
+    "legal.privacy.retention.heading": {
+      "kind": "text",
+      "value": "보관과 선택"
+    },
+    "legal.privacy.retention.body": {
+      "kind": "text",
+      "value": "계정, 게임, 감사, 검토 기록은 플랫폼을 운영하고 보호하며 기록하는 데 필요한 동안 보관합니다. 창작자는 게임을 게시 취소하고, Teachers.games 기본 웹사이트의 연락 경로로 계정 도움을 요청할 수 있습니다. 보안, 권리 또는 백업 기록 중 일부는 합리적으로 필요한 경우 계속 보관할 수 있습니다."
+    },
+    "legal.privacy.cookies.heading": {
+      "kind": "text",
+      "value": "쿠키"
+    },
+    "legal.privacy.cookies.body": {
+      "kind": "text",
+      "value": "창작 포털은 보안 세션 쿠키와 위조 방지 토큰을 사용합니다. 샌드박스 안의 게임 코드는 그 쿠키를 읽을 수 없습니다. 권장되는 전용 플레이어 호스트 이름도 포털 자격 증명 없이 설정되어, 별도의 출처 경계를 더합니다. 초기 버전에는 광고 쿠키가 필요하지 않습니다."
+    },
+    "legal.privacy.external.heading": {
+      "kind": "text",
+      "value": "공개 링크"
+    },
+    "legal.privacy.external.body": {
+      "kind": "text",
+      "value": "외부 작품을 열면 삽입된 화면을 포함해 브라우저가 원래 제공업체에 연결됩니다. 제공업체는 네트워크와 브라우저 정보를 받고 자체 쿠키, 로그인 요건과 개인정보 처리방침을 적용할 수 있습니다. Teachers.games는 URL 제출 시 외부 작품을 가져오거나 복사하지 않습니다. 외부 링크와 제작자가 선택한 페이지 색상은 작품 정보와 교육 포트폴리오에 저장됩니다."
+    },
+    "legal.community.title": {
+      "kind": "metadata",
+      "value": "커뮤니티 가이드"
+    },
+    "legal.community.eyebrow": {
+      "kind": "text",
+      "value": "책임 있게 게시"
+    },
+    "legal.community.heading": {
+      "kind": "text",
+      "value": "커뮤니티 가이드"
+    },
+    "legal.community.lede": {
+      "kind": "text",
+      "value": "Teachers.games는 놀이처럼 즐겁고 실용적인, 교사가 만든 학습 경험을 위한 곳입니다."
+    },
+    "legal.community.share.heading": {
+      "kind": "text",
+      "value": "나눠도 되는 것만 게시"
+    },
+    "legal.community.share.li1": {
+      "kind": "text",
+      "value": "직접 만들었거나 게시 권한이 있는 게임만 업로드하세요."
+    },
+    "legal.community.share.li2": {
+      "kind": "text",
+      "value": "라이선스가 요구하면 원본 자료와 이전 게임의 출처를 밝히세요."
+    },
+    "legal.community.share.li3": {
+      "kind": "text",
+      "value": "다른 사람이 복사하거나 다시 만들 수 있는 범위를 정확히 나타내는 라이선스를 고르세요."
+    },
+    "legal.community.protect.heading": {
+      "kind": "text",
+      "value": "학생 보호"
+    },
+    "legal.community.protect.li1": {
+      "kind": "text",
+      "value": "학생의 이름, 연락처, 로그인 정보, 이미지, 녹음, 정확한 위치를 수집하지 마세요."
+    },
+    "legal.community.protect.li2": {
+      "kind": "text",
+      "value": "추적, 행동 기반 광고, 숨은 네트워크 요청, 브라우저 지문 수집을 넣지 마세요."
+    },
+    "legal.community.protect.li3": {
+      "kind": "text",
+      "value": "연령 적합성, 접근성, 정확성, 교실 안전을 확인하세요."
+    },
+    "legal.community.code.heading": {
+      "kind": "text",
+      "value": "코드를 안전하게"
+    },
+    "legal.community.code.li1": {
+      "kind": "text",
+      "value": "게임은 플레이어 샌드박스 안에서만 실행되도록 만든, 브라우저용 HTML 또는 ZIP 패키지여야 합니다."
+    },
+    "legal.community.code.li2": {
+      "kind": "text",
+      "value": "악성코드, 피싱, 암호화폐 채굴, 강제 다운로드, 팝업 남용, 샌드박스 탈출 시도, 플랫폼 공격은 금지됩니다."
+    },
+    "legal.community.code.li3": {
+      "kind": "text",
+      "value": "다른 창작자를 사칭하거나 게임의 실제 목적을 숨기지 마세요."
+    },
+    "legal.community.moderation.heading": {
+      "kind": "text",
+      "value": "운영 검토"
+    },
+    "legal.community.moderation.body": {
+      "kind": "text",
+      "value": "안전, 개인정보, 권리 또는 안정성 문제가 있으면 게임 페이지의 신고 기능을 사용하세요. 운영자는 검토하는 동안 콘텐츠를 격리할 수 있습니다. 심각하거나 반복된 위반은 계정 정지로 이어질 수 있습니다."
+    },
+    "game.meta.description": {
+      "kind": "metadata",
+      "value": "{title_or_summary} — Teachers.games의 교사가 만든 교실 작품."
+    },
+    "game.badge.featured": {
+      "kind": "text",
+      "value": "★ 추천"
+    },
+    "game.byline.playsRemixes": {
+      "kind": "text",
+      "value": "▶ 열람 {plays} · ⑂ 다시 만들기 {remixes}"
+    },
+    "game.by": {
+      "kind": "text",
+      "value": "제작"
+    },
+    "game.playNow": {
+      "kind": "text",
+      "value": "▶ 지금 플레이"
+    },
+    "game.shareLink": {
+      "kind": "text",
+      "value": "이 게임 공유"
+    },
+    "game.copyLink": {
+      "kind": "text",
+      "value": "링크 복사"
+    },
+    "game.shareHint": {
+      "kind": "text",
+      "value": "이 링크가 있으면 누구든 게시된 이 게임을 열 수 있습니다."
+    },
+    "game.viewPackageSource": {
+      "kind": "text",
+      "value": "패키지 소스 보기"
+    },
+    "game.viewCopyCode": {
+      "kind": "text",
+      "value": "코드 보기 및 복사"
+    },
+    "game.downloadEntryHtml": {
+      "kind": "text",
+      "value": "⬇ 시작 HTML 다운로드"
+    },
+    "game.downloadHtml": {
+      "kind": "text",
+      "value": "⬇ HTML 다운로드"
+    },
+    "game.downloadCompletePackage": {
+      "kind": "text",
+      "value": "⬇ 전체 패키지 다운로드"
+    },
+    "game.downloadZip": {
+      "kind": "text",
+      "value": "⬇ ZIP 다운로드"
+    },
+    "game.remixThis": {
+      "kind": "text",
+      "value": "⑂ 이 게임 다시 만들기"
+    },
+    "game.signInToRemix": {
+      "kind": "text",
+      "value": "다시 만들려면 로그인"
+    },
+    "game.editGame": {
+      "kind": "text",
+      "value": "게임 편집"
+    },
+    "game.remixedFrom": {
+      "kind": "text",
+      "value": "⑂ {title}을(를) 다시 만듦 · @{username}"
+    },
+    "game.originalGame": {
+      "kind": "text",
+      "value": "원본 게임: {title} · @{username}"
+    },
+    "game.thumbnailAlt": {
+      "kind": "accessibility",
+      "value": "{title} 썸네일"
+    },
+    "game.classroomFit": {
+      "kind": "text",
+      "value": "교실에 맞는지"
+    },
+    "game.meta.ageLevel": {
+      "kind": "text",
+      "value": "연령 / 수준"
+    },
+    "game.meta.subjectFocus": {
+      "kind": "text",
+      "value": "과목 초점"
+    },
+    "game.meta.classroomMode": {
+      "kind": "text",
+      "value": "수업 방식"
+    },
+    "game.meta.licence": {
+      "kind": "text",
+      "value": "라이선스"
+    },
+    "game.meta.currentVersion": {
+      "kind": "text",
+      "value": "현재 버전"
+    },
+    "game.attributionRequired": {
+      "kind": "text",
+      "value": "이 게임을 다시 사용할 때는 출처를 밝혀야 합니다."
+    },
+    "game.createdWith": {
+      "kind": "text",
+      "value": "제작 도구: {tool}"
+    },
+    "game.hostedExternally": {
+      "kind": "text",
+      "value": "외부 호스팅 · {provider}. 이용 가능 여부와 내용은 원래 사이트에 따릅니다. 소스 파일은 여기에 저장되지 않습니다."
+    },
+    "game.hostedExternallyNoProvider": {
+      "kind": "text",
+      "value": "외부에서 호스팅됩니다. 이용 가능 여부와 내용은 원래 사이트에 따릅니다. 소스 파일은 여기에 저장되지 않습니다."
+    },
+    "game.hostedOnClassboard": {
+      "kind": "text",
+      "value": "Teachers.games에서 호스팅되며, 코드와 버전 기록이 저장됩니다."
+    },
+    "game.createdUpdated": {
+      "kind": "text",
+      "value": "만듦 {created} · 수정 {updated}"
+    },
+    "game.learningObjective": {
+      "kind": "text",
+      "value": "학습 목표"
+    },
+    "game.aboutThisCreation": {
+      "kind": "text",
+      "value": "이 작품 소개"
+    },
+    "game.remixesHeading": {
+      "kind": "text",
+      "value": "이 게임을 다시 만든 작품"
+    },
+    "game.report.heading": {
+      "kind": "text",
+      "value": "이 게임에 대한 문제 신고"
+    },
+    "game.report.reason": {
+      "kind": "text",
+      "value": "사유"
+    },
+    "game.report.chooseReason": {
+      "kind": "text",
+      "value": "사유 선택"
+    },
+    "game.report.unsafe": {
+      "kind": "text",
+      "value": "안전하지 않거나 부적절한 내용"
+    },
+    "game.report.copyright": {
+      "kind": "text",
+      "value": "저작권 또는 라이선스 문제"
+    },
+    "game.report.privacy": {
+      "kind": "text",
+      "value": "사생활 또는 개인정보"
+    },
+    "game.report.broken": {
+      "kind": "text",
+      "value": "깨졌거나 오해를 주는 게임"
+    },
+    "game.report.other": {
+      "kind": "text",
+      "value": "그 밖의 문제"
+    },
+    "game.report.details": {
+      "kind": "text",
+      "value": "상세"
+    },
+    "game.report.noStudentInfo": {
+      "kind": "text",
+      "value": "학생 개인정보는 넣지 마세요."
+    },
+    "game.report.placeholder": {
+      "kind": "text",
+      "value": "운영팀이 무엇을 검토해야 하는지 알 수 있게 적어 주세요."
+    },
+    "game.report.send": {
+      "kind": "text",
+      "value": "신고 보내기"
+    },
+    "game.report.signIn": {
+      "kind": "text",
+      "value": "검토 신고를 보내려면 로그인해 주세요."
+    },
+    "game.report.signInLink": {
+      "kind": "text",
+      "value": "로그인"
+    },
+    "play.lede.hosted": {
+      "kind": "text",
+      "value": "@{username} 제작 · 격리된 Teachers.games 플레이어에서 실행 중"
+    },
+    "play.lede.external": {
+      "kind": "text",
+      "value": "@{username} 제작 · Teachers.games 공개 링크"
+    },
+    "play.backToDetails": {
+      "kind": "text",
+      "value": "← 게임 상세"
+    },
+    "play.embedFallbackTitle": {
+      "kind": "text",
+      "value": "삽입된 보기가 되지 않으면 원본을 여세요"
+    },
+    "play.readyTitle": {
+      "kind": "text",
+      "value": "플레이 준비"
+    },
+    "play.opensOn": {
+      "kind": "text",
+      "value": "이 작품은 {host}에서 열립니다. Teachers.games 페이지는 여기에 그대로 있습니다."
+    },
+    "play.openOriginal": {
+      "kind": "text",
+      "value": "원본 열기 ↗"
+    },
+    "play.playOnOriginal": {
+      "kind": "text",
+      "value": "원본 사이트에서 플레이 ↗"
+    },
+    "play.linkUnavailable.title": {
+      "kind": "text",
+      "value": "이 링크를 사용할 수 없습니다"
+    },
+    "play.linkUnavailable.body": {
+      "kind": "text",
+      "value": "창작자가 외부 URL을 업데이트해야 합니다. 작품 페이지에서 깨진 링크를 신고할 수 있습니다."
+    },
+    "play.iframeTitle": {
+      "kind": "accessibility",
+      "value": "{title} 플레이"
+    },
+    "play.bar.external": {
+      "kind": "text",
+      "value": "Teachers.games · 공개 링크"
+    },
+    "play.bar.player": {
+      "kind": "text",
+      "value": "Teachers.games 플레이어"
+    },
+    "play.fullscreen": {
+      "kind": "text",
+      "value": "⛶ 전체 화면"
+    },
+    "play.details": {
+      "kind": "text",
+      "value": "상세"
+    },
+    "play.embedHint": {
+      "kind": "text",
+      "value": "일부 사이트는 삽입을 막습니다. 화면이 비어 있거나, 차단되었거나, 로그인을 요구하면 위의 원본 열기를 사용하세요."
+    },
+    "play.soundHint": {
+      "kind": "text",
+      "value": "이 게임에 소리가 있으면 화면 안을 클릭하거나 누르세요. 그전까지 브라우저가 소리를 막을 수 있습니다."
+    },
+    "play.sandboxHint": {
+      "kind": "text",
+      "value": "게임은 우리 서버의 샌드박스 프레임에서 실행됩니다. 그 코드는 Teachers.games 계정을 읽거나 주변 포털 페이지를 가로챌 수 없습니다."
+    },
+    "source.packageTitle": {
+      "kind": "text",
+      "value": "패키지 소스 · {title}"
+    },
+    "source.codeTitle": {
+      "kind": "text",
+      "value": "코드 · {title}"
+    },
+    "source.credit": {
+      "kind": "text",
+      "value": "@{username}의 출처를 밝혀 주세요"
+    },
+    "source.takeIt.title": {
+      "kind": "text",
+      "value": "가져가서 다시 만들고, 수업에서 쓰세요"
+    },
+    "source.takeIt.package": {
+      "kind": "text",
+      "value": "아래 코드는 패키지의 시작 HTML뿐입니다. 상대 경로 자료를 모두 포함해 게임을 고치거나 다시 만들려면 전체 ZIP을 다운로드하세요."
+    },
+    "source.takeIt.html": {
+      "kind": "text",
+      "value": "아래 코드를 ChatGPT, Claude, Gemini, Grok 등 원하는 도구에 붙여 넣고, 우리 반에 맞게 고친 뒤, 출처를 밝혀 다시 만든 작품을 여기에 게시하세요."
+    },
+    "source.copyEntryHtml": {
+      "kind": "text",
+      "value": "시작 HTML 복사"
+    },
+    "source.copyFullCode": {
+      "kind": "text",
+      "value": "코드 전체 복사"
+    },
+    "source.copyAiPrompt": {
+      "kind": "text",
+      "value": "AI 편집 프롬프트 복사"
+    },
+    "source.aiPromptLabel": {
+      "kind": "text",
+      "value": "AI 편집 프롬프트 시작문"
+    },
+    "source.aiPrompt.package": {
+      "kind": "text",
+      "value": "이 교실 게임을 전자칠판용으로 편집하세요. 큰 터치 대상과 학급 전체 플레이는 유지하세요. 추적, 로그인, 개인정보 수집, 원격 API 호출은 금지입니다. 아래에 보이는 시작 HTML만이 아니라 다운로드한 전체 ZIP을 사용하고, 브라우저에서 바로 열리는 폴더 구조를 유지하세요. 교육 목표도 유지하세요. 원 창작자: Teachers.games의 @{username}({licence})."
+    },
+    "source.aiPrompt.html": {
+      "kind": "text",
+      "value": "이 교실 게임을 전자칠판용으로 편집하세요. 큰 터치 대상과 학급 전체 플레이는 유지하세요. 추적, 로그인, 개인정보 수집, 원격 API 호출은 금지입니다. 단일 HTML 구조를 유지하세요. 교육 목표도 유지하세요. 원 창작자: Teachers.games의 @{username}({licence})."
+    },
+    "source.entryHtmlOnly": {
+      "kind": "text",
+      "value": "시작 HTML만 · {entry}"
+    },
+    "teacher.spaceTitle": {
+      "kind": "metadata",
+      "value": "{name} · 교육 포트폴리오"
+    },
+    "teacher.coverAria": {
+      "kind": "accessibility",
+      "value": "교실 표지"
+    },
+    "teacher.editCover": {
+      "kind": "text",
+      "value": "표지 편집"
+    },
+    "teacher.profilePictureAlt": {
+      "kind": "accessibility",
+      "value": "{name} 님의 프로필 사진"
+    },
+    "teacher.joined": {
+      "kind": "text",
+      "value": "{date}에 가입"
+    },
+    "teacher.statsAria": {
+      "kind": "accessibility",
+      "value": "창작자 통계"
+    },
+    "teacher.creationsCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "작품 {count}개",
+        "other": "작품 {count}개"
+      }
+    },
+    "teacher.playsCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "열람 {count}회",
+        "other": "열람 {count}회"
+      }
+    },
+    "teacher.personalise": {
+      "kind": "text",
+      "value": "내 포트폴리오 꾸미기"
+    },
+    "teacher.about": {
+      "kind": "text",
+      "value": "소개"
+    },
+    "teacher.emptyBio": {
+      "kind": "text",
+      "value": "이 교사는 아직 소개를 쓰지 않았습니다."
+    },
+    "teacher.sectionsAria": {
+      "kind": "accessibility",
+      "value": "작품 구분"
+    },
+    "teacher.allCreations": {
+      "kind": "text",
+      "value": "모든 작품"
+    },
+    "teacher.showingRange": {
+      "kind": "text",
+      "value": "{first}–{last}개 표시 · 일치하는 작품 {total}개"
+    },
+    "teacher.searchThisCreator": {
+      "kind": "text",
+      "value": "이 창작자의 작품 검색"
+    },
+    "teacher.noMatch": {
+      "kind": "text",
+      "value": "이 필터와 일치하는 작품이 없습니다."
+    },
+    "teacher.showAll": {
+      "kind": "text",
+      "value": "모든 작품 보기"
+    },
+    "teacher.emptyTitle": {
+      "kind": "text",
+      "value": "아직 게시된 작품이 없습니다"
+    },
+    "teacher.emptyBody": {
+      "kind": "text",
+      "value": "교실 작품이 여기에 나타납니다."
+    },
+    "category.eyebrow": {
+      "kind": "text",
+      "value": "범주"
+    },
+    "category.backAll": {
+      "kind": "text",
+      "value": "← 모든 게임"
+    },
+    "category.showing": {
+      "kind": "text",
+      "value": "{first}–{last}개 표시 · 작품 {total}개"
+    },
+    "category.searchFilter": {
+      "kind": "text",
+      "value": "이 범주 검색 및 필터"
+    },
+    "category.emptyTitle": {
+      "kind": "text",
+      "value": "이 범주에는 아직 게임이 없습니다"
+    },
+    "category.emptyBody": {
+      "kind": "text",
+      "value": "이 선반의 첫 작품이 될 수 있습니다."
+    },
+    "category.publishAGame": {
+      "kind": "text",
+      "value": "게임 게시"
+    },
+    "cover.defaultHello": {
+      "kind": "text",
+      "value": "안녕하세요, {name}입니다.\n제 교실에 오신 것을 환영합니다."
+    },
+    "auth.login.title": {
+      "kind": "metadata",
+      "value": "로그인"
+    },
+    "auth.login.heading": {
+      "kind": "text",
+      "value": "다시 오신 것을 환영합니다"
+    },
+    "auth.login.lede": {
+      "kind": "text",
+      "value": "로그인하면 업로드 페이지로 바로 이동합니다."
+    },
+    "auth.login.usernameOrEmail": {
+      "kind": "text",
+      "value": "사용자 이름 또는 이메일"
+    },
+    "auth.field.password": {
+      "kind": "text",
+      "value": "비밀번호"
+    },
+    "auth.toggle.show": {
+      "kind": "text",
+      "value": "표시"
+    },
+    "auth.toggle.hide": {
+      "kind": "text",
+      "value": "숨김"
+    },
+    "auth.login.submit": {
+      "kind": "text",
+      "value": "로그인"
+    },
+    "auth.login.forgot": {
+      "kind": "text",
+      "value": "비밀번호를 잊으셨나요?"
+    },
+    "auth.login.resend": {
+      "kind": "text",
+      "value": "확인 메일 다시 보내기"
+    },
+    "auth.login.newHere": {
+      "kind": "text",
+      "value": "처음이신가요? 무료 계정 만들기"
+    },
+    "auth.register.title": {
+      "kind": "metadata",
+      "value": "무료 가입"
+    },
+    "auth.register.heading": {
+      "kind": "text",
+      "value": "계정 만들기"
+    },
+    "auth.register.lede": {
+      "kind": "text",
+      "value": "게임을 게시하고, 코드를 나누고, 출처를 밝혀 다시 만드세요."
+    },
+    "auth.field.username": {
+      "kind": "text",
+      "value": "사용자 이름"
+    },
+    "auth.username.hint": {
+      "kind": "text",
+      "value": "3–30자. 영문, 숫자, 밑줄. 영문으로 시작합니다."
+    },
+    "auth.field.displayName": {
+      "kind": "text",
+      "value": "표시 이름"
+    },
+    "auth.displayName.hint": {
+      "kind": "text",
+      "value": "게임에 표시됩니다"
+    },
+    "auth.field.email": {
+      "kind": "text",
+      "value": "이메일"
+    },
+    "auth.email.hint": {
+      "kind": "text",
+      "value": "확인 링크를 하나만 보냅니다. 요청하지 않으면 소식지는 보내지 않습니다."
+    },
+    "auth.password.hint": {
+      "kind": "text",
+      "value": "대문자, 소문자, 숫자, 기호를 포함해 10자 이상이어야 합니다. 비밀번호 관리자를 사용해도 됩니다."
+    },
+    "auth.field.confirmPassword": {
+      "kind": "text",
+      "value": "비밀번호 확인"
+    },
+    "auth.register.accept": {
+      "kind": "text",
+      "value": "Teachers.games 약관과 커뮤니티 가이드에 동의하며, 원본이거나 허락된 콘텐츠만 게시할 것을 확인합니다. 동의 {terms_version}"
+    },
+    "auth.register.submit": {
+      "kind": "text",
+      "value": "계정 만들기"
+    },
+    "auth.register.already": {
+      "kind": "text",
+      "value": "이미 가입하셨나요? 로그인"
+    },
+    "auth.forgot.title": {
+      "kind": "metadata",
+      "value": "비밀번호 찾기"
+    },
+    "auth.forgot.heading": {
+      "kind": "text",
+      "value": "비밀번호 찾기"
+    },
+    "auth.forgot.mailUnavailable": {
+      "kind": "text",
+      "value": "비밀번호 재설정 메일을 일시적으로 보낼 수 없습니다. 나중에 다시 시도해 주세요."
+    },
+    "auth.backToSignIn": {
+      "kind": "text",
+      "value": "로그인으로 돌아가기"
+    },
+    "auth.forgot.genericSent": {
+      "kind": "text",
+      "value": "해당 이메일의 계정이 있으면 비밀번호 재설정 링크를 보냈습니다."
+    },
+    "auth.forgot.linkHint": {
+      "kind": "text",
+      "value": "링크는 1시간 동안 유효합니다. 받은편지함과 스팸함을 확인하세요. 가장 최근 링크만 사용할 수 있습니다."
+    },
+    "auth.forgot.submit": {
+      "kind": "text",
+      "value": "재설정 링크 보내기"
+    },
+    "auth.reset.title": {
+      "kind": "metadata",
+      "value": "비밀번호 재설정"
+    },
+    "auth.reset.invalid": {
+      "kind": "text",
+      "value": "이 재설정 링크는 올바르지 않거나, 만료되었거나, 이미 사용되었습니다."
+    },
+    "auth.reset.requestNew": {
+      "kind": "text",
+      "value": "새 재설정 링크 요청"
+    },
+    "auth.reset.lede": {
+      "kind": "text",
+      "value": "10–256자의 새 비밀번호를 고르세요. 다른 브라우저의 로그인은 해제됩니다."
+    },
+    "auth.field.newPassword": {
+      "kind": "text",
+      "value": "새 비밀번호"
+    },
+    "auth.field.confirm": {
+      "kind": "text",
+      "value": "확인"
+    },
+    "auth.reset.submit": {
+      "kind": "text",
+      "value": "비밀번호 변경"
+    },
+    "auth.verify.title": {
+      "kind": "metadata",
+      "value": "이메일 확인"
+    },
+    "auth.verify.heading": {
+      "kind": "text",
+      "value": "이메일 확인"
+    },
+    "auth.verify.ok": {
+      "kind": "text",
+      "value": "이메일이 확인되었습니다. 이제 로그인할 수 있습니다."
+    },
+    "auth.home": {
+      "kind": "text",
+      "value": "홈"
+    },
+    "auth.resend.title": {
+      "kind": "metadata",
+      "value": "확인 메일 다시 보내기"
+    },
+    "auth.resend.heading": {
+      "kind": "text",
+      "value": "확인 메일 다시 보내기"
+    },
+    "auth.resend.hint": {
+      "kind": "text",
+      "value": "가입할 때 사용한 이메일 또는 사용자 이름을 입력하세요. 아직 확인되지 않은 계정이 있으면 새 링크를 보냅니다."
+    },
+    "auth.field.emailOrUsername": {
+      "kind": "text",
+      "value": "이메일 또는 사용자 이름"
+    },
+    "auth.resend.submit": {
+      "kind": "text",
+      "value": "확인 메일 보내기"
+    },
+    "auth.resend.generic": {
+      "kind": "text",
+      "value": "아직 확인되지 않은 계정이 그 정보와 일치하면 새 확인 메일을 보냈습니다."
+    },
+    "auth.flash.welcomeBack": {
+      "kind": "text",
+      "value": "{username} 님, 다시 오신 것을 환영합니다."
+    },
+    "auth.flash.signedOut": {
+      "kind": "text",
+      "value": "로그아웃했습니다."
+    },
+    "auth.flash.pleaseSignInContinue": {
+      "kind": "text",
+      "value": "계속하려면 로그인해 주세요."
+    },
+    "auth.flash.pleaseSignIn": {
+      "kind": "text",
+      "value": "로그인해 주세요."
+    },
+    "auth.flash.passwordUpdated": {
+      "kind": "text",
+      "value": "비밀번호를 변경했습니다. 이제 로그인할 수 있습니다."
+    },
+    "auth.flash.registerGeneric": {
+      "kind": "text",
+      "value": "가입을 진행할 수 있으면 확인 메일을 보냈습니다. 받은편지함과 스팸함을 확인하세요. 이미 계정이 있으면 로그인해 주세요."
+    },
+    "auth.error.passwordsDoNotMatch": {
+      "kind": "text",
+      "value": "비밀번호가 서로 일치하지 않습니다."
+    },
+    "auth.error.acceptTerms": {
+      "kind": "text",
+      "value": "계속하려면 커뮤니티 가이드와 약관에 동의해 주세요."
+    },
+    "auth.error.usernameFormat": {
+      "kind": "text",
+      "value": "사용자 이름은 영문으로 시작하고, 영문·숫자·밑줄만 사용해 3–30자여야 합니다."
+    },
+    "auth.error.validEmail": {
+      "kind": "text",
+      "value": "유효한 이메일 주소를 입력하세요."
+    },
+    "auth.error.tooManyRegister": {
+      "kind": "text",
+      "value": "가입 시도가 너무 많습니다. 나중에 다시 시도해 주세요."
+    },
+    "auth.error.mailNotConfigured": {
+      "kind": "text",
+      "value": "이메일 전송이 설정되지 않아 가입을 일시적으로 이용할 수 없습니다. 나중에 다시 시도해 주세요."
+    },
+    "auth.error.mailSendFailed": {
+      "kind": "text",
+      "value": "확인 메일을 보내지 못해 가입을 일시적으로 이용할 수 없습니다. 나중에 다시 시도해 주세요."
+    },
+    "auth.error.verifyInvalid": {
+      "kind": "text",
+      "value": "이 확인 링크는 올바르지 않거나 이미 사용되었습니다."
+    },
+    "auth.error.verifyExpired": {
+      "kind": "text",
+      "value": "이 확인 링크는 만료되었습니다. 새 링크를 요청할 수 있습니다."
+    },
+    "auth.error.cannotActivate": {
+      "kind": "text",
+      "value": "이 계정은 활성화할 수 없습니다."
+    },
+    "auth.error.incorrectCredentials": {
+      "kind": "text",
+      "value": "사용자 이름/이메일 또는 비밀번호가 올바르지 않습니다."
+    },
+    "auth.error.tooManySignIn": {
+      "kind": "text",
+      "value": "로그인 시도가 너무 많습니다. 나중에 다시 시도해 주세요."
+    },
+    "auth.error.suspended": {
+      "kind": "text",
+      "value": "이 계정은 정지되었습니다."
+    },
+    "auth.error.verifyBeforeSignIn": {
+      "kind": "text",
+      "value": "로그인하기 전에 이메일을 확인해 주세요. 받은편지함과 스팸함을 확인하거나, 확인 메일을 다시 요청하세요."
+    },
+    "auth.error.newPasswordsDoNotMatch": {
+      "kind": "text",
+      "value": "새 비밀번호가 서로 일치하지 않습니다."
+    },
+    "auth.error.currentPasswordIncorrect": {
+      "kind": "text",
+      "value": "현재 비밀번호가 올바르지 않습니다."
+    },
+    "auth.error.resetInvalid": {
+      "kind": "text",
+      "value": "이 재설정 링크는 올바르지 않거나 만료되었습니다."
+    },
+    "auth.error.resetFailed": {
+      "kind": "text",
+      "value": "재설정에 실패했습니다."
+    },
+    "auth.password.max256": {
+      "kind": "text",
+      "value": "256자를 넘기지 마세요."
+    },
+    "auth.password.min10": {
+      "kind": "text",
+      "value": "10자 이상 사용하세요."
+    },
+    "auth.password.uppercase": {
+      "kind": "text",
+      "value": "대문자를 넣으세요."
+    },
+    "auth.password.lowercase": {
+      "kind": "text",
+      "value": "소문자를 넣으세요."
+    },
+    "auth.password.number": {
+      "kind": "text",
+      "value": "숫자를 넣으세요."
+    },
+    "auth.password.symbol": {
+      "kind": "text",
+      "value": "기호를 넣으세요(예: ! ? #)."
+    },
+    "auth.password.common": {
+      "kind": "text",
+      "value": "더 흔하지 않은 비밀번호를 고르세요."
+    },
+    "auth.strength.prefix": {
+      "kind": "text",
+      "value": "강도: {label}"
+    },
+    "auth.strength.tooShort": {
+      "kind": "text",
+      "value": "너무 짧음"
+    },
+    "auth.strength.weak": {
+      "kind": "text",
+      "value": "약함"
+    },
+    "auth.strength.fair": {
+      "kind": "text",
+      "value": "보통"
+    },
+    "auth.strength.good": {
+      "kind": "text",
+      "value": "좋음"
+    },
+    "auth.strength.strong": {
+      "kind": "text",
+      "value": "강함"
+    },
+    "auth.strength.excellent": {
+      "kind": "text",
+      "value": "매우 강함"
+    },
+    "auth.capsLock": {
+      "kind": "text",
+      "value": "Caps Lock이 켜져 있습니다"
+    },
+    "email.verify.subject": {
+      "kind": "email",
+      "value": "Teachers.games 교사 계정의 이메일을 확인해 주세요"
+    },
+    "email.verify.body": {
+      "kind": "email",
+      "value": "안녕하세요, {username} 님.\n\nTeachers.games 창작 포털용 이메일을 확인해 주세요.\n\n{link}\n\n이 링크는 24시간 후 만료되며, 한 번만 사용할 수 있습니다.\n\n계정을 만들지 않으셨다면 이 메일은 무시하셔도 됩니다.\n\n— Teachers.games\n"
+    },
+    "email.reset.subject": {
+      "kind": "email",
+      "value": "Teachers.games 비밀번호를 재설정하세요"
+    },
+    "email.reset.body": {
+      "kind": "email",
+      "value": "안녕하세요, {username} 님.\n\nTeachers.games 비밀번호 재설정 요청을 받았습니다.\n\n{link}\n\n이 링크는 1시간 후 만료되며, 한 번만 사용할 수 있습니다.\n재설정을 요청하지 않으셨다면 이 메일은 무시하셔도 됩니다.\n\n— Teachers.games\n"
+    },
+    "dash.title": {
+      "kind": "metadata",
+      "value": "대시보드"
+    },
+    "dash.hello": {
+      "kind": "text",
+      "value": "안녕하세요, {name} 님"
+    },
+    "dash.lede": {
+      "kind": "text",
+      "value": "새 게임을 게시하고, 코드를 업데이트하고, 교실 열람이 늘어나는 것을 확인하세요."
+    },
+    "dash.stat.yourGames": {
+      "kind": "text",
+      "value": "내 게임"
+    },
+    "dash.stat.published": {
+      "kind": "text",
+      "value": "게시됨"
+    },
+    "dash.stat.drafts": {
+      "kind": "text",
+      "value": "초안"
+    },
+    "dash.stat.totalPlays": {
+      "kind": "text",
+      "value": "총 열람"
+    },
+    "dash.recentGames": {
+      "kind": "text",
+      "value": "최근 게임"
+    },
+    "dash.col.title": {
+      "kind": "text",
+      "value": "제목"
+    },
+    "dash.col.status": {
+      "kind": "text",
+      "value": "상태"
+    },
+    "dash.col.plays": {
+      "kind": "text",
+      "value": "열람"
+    },
+    "dash.col.updated": {
+      "kind": "text",
+      "value": "수정"
+    },
+    "dash.col.actions": {
+      "kind": "text",
+      "value": "작업"
+    },
+    "dash.action.edit": {
+      "kind": "text",
+      "value": "편집"
+    },
+    "dash.action.play": {
+      "kind": "text",
+      "value": "플레이"
+    },
+    "dash.emptyFixThat": {
+      "kind": "text",
+      "value": "창작 공간은 여기서 시작됩니다"
+    },
+    "dash.emptyPaste": {
+      "kind": "text",
+      "value": "완성된 폴더나 ZIP을 업로드하거나, 완성된 HTML 페이지를 붙여 넣거나, 공개 링크를 추가하세요. 게시하기 전에 초안을 저장할 수 있습니다."
+    },
+    "dash.publishFirst": {
+      "kind": "text",
+      "value": "첫 작품 추가"
+    },
+    "dash.account": {
+      "kind": "text",
+      "value": "계정"
+    },
+    "dash.editProfile": {
+      "kind": "text",
+      "value": "내 포트폴리오 꾸미기"
+    },
+    "dash.changePassword": {
+      "kind": "text",
+      "value": "비밀번호 변경"
+    },
+    "dash.viewPublicProfile": {
+      "kind": "text",
+      "value": "내 포트폴리오 보기"
+    },
+    "dash.games.title": {
+      "kind": "metadata",
+      "value": "내 게임"
+    },
+    "dash.games.heading": {
+      "kind": "text",
+      "value": "내 게임"
+    },
+    "dash.col.version": {
+      "kind": "text",
+      "value": "버전"
+    },
+    "dash.col.remixes": {
+      "kind": "text",
+      "value": "다시 만들기"
+    },
+    "dash.action.download": {
+      "kind": "text",
+      "value": "다운로드"
+    },
+    "dash.games.empty": {
+      "kind": "text",
+      "value": "아직 게임이 없습니다"
+    },
+    "creator.new.title": {
+      "kind": "metadata",
+      "value": "작품 추가"
+    },
+    "creator.new.noscript": {
+      "kind": "text",
+      "value": "형식을 고른 뒤 아래 해당 항목을 입력하세요. 다른 형식의 항목은 비워 두세요."
+    },
+    "creator.new.heading": {
+      "kind": "text",
+      "value": "교실 작품 추가"
+    },
+    "creator.new.lede": {
+      "kind": "text",
+      "value": "프로젝트를 업로드하거나, 코드를 붙여 넣거나, 공개 링크를 가져오세요. Teachers.games 라이브러리에 자리를 만들고 다른 교육자와 나누세요."
+    },
+    "creator.aboutGame": {
+      "kind": "text",
+      "value": "게임에 대해 알려 주세요"
+    },
+    "creator.addYourGame": {
+      "kind": "text",
+      "value": "게임 추가"
+    },
+    "creator.formatAria": {
+      "kind": "accessibility",
+      "value": "게임 형식 선택"
+    },
+    "creator.ingest.folder.title": {
+      "kind": "text",
+      "value": "일반 폴더 바로 업로드"
+    },
+    "creator.ingest.folder.desc": {
+      "kind": "text",
+      "value": "게임 폴더를 선택하세요. 파일은 저희가 처리합니다."
+    },
+    "creator.ingest.zip.title": {
+      "kind": "text",
+      "value": "브라우저용 ZIP 업로드"
+    },
+    "creator.ingest.zip.desc": {
+      "kind": "text",
+      "value": "게임과 보조 파일이 들어 있는, 이미 가진 ZIP을 선택하세요."
+    },
+    "creator.ingest.paste.title": {
+      "kind": "text",
+      "value": "코드 붙여넣기"
+    },
+    "creator.ingest.paste.desc": {
+      "kind": "text",
+      "value": "완성된 문서 하나를 붙여 넣거나 .html 파일을 불러오세요. 인라인 코드와 HTTPS 스크립트/스타일을 지원합니다."
+    },
+    "creator.ingest.external.title": {
+      "kind": "text",
+      "value": "공개 링크 가져오기"
+    },
+    "creator.ingest.external.platforms": {
+      "kind": "text",
+      "value": "ChatGPT Sites, Claude Artifacts, Gemini Canvas, Canva Code, Lovable, Base44, Replit, v0 또는 자신의 웹사이트에서 공개 링크를 가져오세요."
+    },
+    "creator.field.gameHtml": {
+      "kind": "text",
+      "value": "게임 HTML"
+    },
+    "creator.field.gameHtmlHint": {
+      "kind": "text",
+      "value": "<!DOCTYPE html>부터 </html>까지의 문서 전체"
+    },
+    "creator.loadHtmlFile": {
+      "kind": "text",
+      "value": ".html 파일 불러오기"
+    },
+    "creator.htmlPlaceholder": {
+      "kind": "text",
+      "value": "<!DOCTYPE html>\n<html>\n  …게임 전체를 여기에 붙여 넣으세요…\n</html>\n\n팁: .html 파일을 이 상자로 끌어다 놓아도 됩니다."
+    },
+    "creator.htmlHint": {
+      "kind": "text",
+      "value": "게시한 게임에서는 HTTPS 스크립트, 스타일시트, 이미지, 글꼴, 미디어를 원격으로 불러올 수 있습니다. 원격 API는 차단되며, 추적, 로그인, 개인정보 수집, 서버 코드, 비밀 키는 금지입니다. 검증만으로 제3자 코드에 추적이 없다고 증명할 수는 없으며, 외부 제공자는 자신의 리소스 요청을 받습니다. 최대: {max_size}."
+    },
+    "creator.htmlNotKept": {
+      "kind": "text",
+      "value": "오류가 나면 HTML이 보관되지 않습니다. 파일을 다시 선택하거나 코드를 다시 붙여 넣으세요."
+    },
+    "creator.publishingOptions": {
+      "kind": "text",
+      "value": "게시 옵션"
+    },
+    "creator.categoriesOptional": {
+      "kind": "text",
+      "value": "범주와 추가 정보(선택)"
+    },
+    "creator.field.languageFocus": {
+      "kind": "text",
+      "value": "언어 / 과목 초점"
+    },
+    "creator.languageFocus.placeholder": {
+      "kind": "text",
+      "value": "예: 파닉스, 장모음"
+    },
+    "creator.field.categories": {
+      "kind": "text",
+      "value": "범주"
+    },
+    "creator.licence.heart": {
+      "kind": "text",
+      "value": "오픈 라이선스는 Teachers.games의 중심입니다. 다른 교사가 코드를 복사하고, 출처를 밝혀 다시 만든 작품을 게시할 수 있습니다. 권장 기본값은 CC BY 4.0입니다. 코드를 비공개로 두고 싶으면 보기 및 플레이만을 선택하세요."
+    },
+    "creator.licence.openBadge": {
+      "kind": "text",
+      "value": "오픈"
+    },
+    "creator.licence.recommended": {
+      "kind": "text",
+      "value": "권장"
+    },
+    "creator.ownership": {
+      "kind": "text",
+      "value": "이 게임과 포함된 자료를 게시할 권리가 있으며, 학생 개인정보나 비밀 키가 없음을 확인합니다."
+    },
+    "creator.classroomNotes": {
+      "kind": "text",
+      "value": "교실 메모"
+    },
+    "creator.saveDraft": {
+      "kind": "text",
+      "value": "초안 저장"
+    },
+    "creator.publishCreation": {
+      "kind": "text",
+      "value": "작품 게시"
+    },
+    "creator.field.title": {
+      "kind": "text",
+      "value": "게임 제목"
+    },
+    "creator.title.placeholder": {
+      "kind": "text",
+      "value": "예: 파닉스 로켓 경주"
+    },
+    "creator.field.madeWith": {
+      "kind": "text",
+      "value": "만든 도구"
+    },
+    "creator.optional": {
+      "kind": "text",
+      "value": "선택"
+    },
+    "creator.madeWith.placeholder": {
+      "kind": "text",
+      "value": "ChatGPT Sites, Claude Artifacts, Canva…"
+    },
+    "creator.field.summary": {
+      "kind": "text",
+      "value": "짧은 요약"
+    },
+    "creator.summary.placeholder": {
+      "kind": "text",
+      "value": "다른 교사가 게임을 고를 수 있게 한 문장으로 적으세요."
+    },
+    "creator.summary.hint": {
+      "kind": "text",
+      "value": "게임 카드에 표시됩니다."
+    },
+    "creator.field.ageLevel": {
+      "kind": "text",
+      "value": "연령"
+    },
+    "creator.field.minAge": {
+      "kind": "text",
+      "value": "최소 연령"
+    },
+    "creator.field.maxAge": {
+      "kind": "text",
+      "value": "최대 연령"
+    },
+    "creator.chooseAge": {
+      "kind": "text",
+      "value": "연령 선택"
+    },
+    "creator.ageTo": {
+      "kind": "text",
+      "value": "부터"
+    },
+    "creator.ageHelp": {
+      "kind": "text",
+      "value": "나이는 0세부터 150세까지입니다."
+    },
+    "creator.ageLegacy": {
+      "kind": "text",
+      "value": "현재 연령대: {band}. 범위를 선택할 때까지 이 값이 유지됩니다."
+    },
+    "creator.field.classroomMode": {
+      "kind": "text",
+      "value": "수업 방식"
+    },
+    "creator.chooseClassroomMode": {
+      "kind": "text",
+      "value": "수업 방식을 선택하세요"
+    },
+    "creator.existingMode": {
+      "kind": "text",
+      "value": "{mode}(기존)"
+    },
+    "creator.field.creationType": {
+      "kind": "text",
+      "value": "작품 유형"
+    },
+    "creator.field.howToPlay": {
+      "kind": "text",
+      "value": "플레이 방법"
+    },
+    "creator.howToPlay.placeholder": {
+      "kind": "text",
+      "value": "교사와 학생을 위한 간단한 안내를 적으세요."
+    },
+    "creator.field.learningObjective": {
+      "kind": "text",
+      "value": "학습 목표"
+    },
+    "creator.learningObjective.placeholder": {
+      "kind": "text",
+      "value": "학생은 무엇을 연습하거나 할 수 있게 되나요?"
+    },
+    "creator.external.url": {
+      "kind": "text",
+      "value": "공개 작품 URL"
+    },
+    "creator.external.urlHelp": {
+      "kind": "text",
+      "value": "플랫폼의 게시 또는 공유를 사용한 뒤, 플레이할 수 있는 작품의 공개 HTTPS 링크를 붙여 넣으세요. 로그아웃한 상태에서도 열리는지 확인하세요. Teachers.games는 라이브러리에 추가하고, 원래 플랫폼이 호스팅하며 변경하거나 삭제할 수 있습니다."
+    },
+    "creator.external.howOpen": {
+      "kind": "text",
+      "value": "어떻게 열까요?"
+    },
+    "creator.external.launch": {
+      "kind": "text",
+      "value": "원래 사이트에서 열기(권장)"
+    },
+    "creator.external.embed": {
+      "kind": "text",
+      "value": "Teachers.games 페이지 안에서 시도"
+    },
+    "creator.external.openHint": {
+      "kind": "text",
+      "value": "일부 플랫폼은 삽입된 보기를 막거나, 프레임이 제공할 수 없는 기능을 요구합니다. “원본 열기” 버튼은 항상 있습니다. URL은 다운로드나 다시 만들기에 쓸 소스 파일을 가져오지 않습니다."
+    },
+    "creator.folder.choose": {
+      "kind": "text",
+      "value": "게임 폴더 선택"
+    },
+    "creator.folder.hint": {
+      "kind": "text",
+      "value": "게임이 들어 있는 일반 폴더를 선택하세요. 이미지, 소리, 그 밖의 파일을 포함하세요. ZIP이나 RAR은 필요 없습니다."
+    },
+    "creator.folder.none": {
+      "kind": "text",
+      "value": "아직 선택한 폴더가 없습니다."
+    },
+    "creator.folder.limit": {
+      "kind": "text",
+      "value": "index.html 시작 페이지가 있어 브라우저에서 게임이 열리는 폴더를 선택하세요. 파일 이름을 포함해 최대 {max_size}."
+    },
+    "creator.zip.choose": {
+      "kind": "text",
+      "value": "브라우저용 ZIP 업로드"
+    },
+    "creator.zip.hint": {
+      "kind": "text",
+      "value": "게임이 이미 ZIP인가요? 이미지, 소리, 그 밖의 파일을 모두 포함한 ZIP을 여기서 선택하세요."
+    },
+    "creator.zip.limit": {
+      "kind": "text",
+      "value": "ZIP에는 index.html 시작 페이지와 보조 파일이 필요합니다. 압축 상태 최대 {max_size}."
+    },
+    "creator.screenshot.title": {
+      "kind": "text",
+      "value": "게임 미리보기"
+    },
+    "creator.screenshot.autoOn": {
+      "kind": "text",
+      "value": "저장하면 Teachers.games가 서버에서 게임을 안전하게 열고 미리보기 이미지를 자동으로 만듭니다. 게임이 저장되면 이 페이지를 닫아도 됩니다."
+    },
+    "creator.screenshot.checking": {
+      "kind": "text",
+      "value": "자동 미리보기를 확인하는 중…"
+    },
+    "creator.screenshot.retry": {
+      "kind": "text",
+      "value": "자동 미리보기 다시 시도"
+    },
+    "creator.screenshot.autoOff": {
+      "kind": "text",
+      "value": "자동 미리보기를 현재 사용할 수 없습니다. 게임은 그래도 저장할 수 있습니다. 아래에서 이미지를 추가하거나 나중에 돌아오세요."
+    },
+    "creator.screenshot.alt": {
+      "kind": "accessibility",
+      "value": "게임 카드 스크린샷"
+    },
+    "creator.screenshot.uploadOptional": {
+      "kind": "text",
+      "value": "스크린샷 직접 업로드(선택)"
+    },
+    "creator.screenshot.uploadLabel": {
+      "kind": "text",
+      "value": "스크린샷 업로드 — PNG, JPEG, WebP 또는 GIF · 최대 2 MB"
+    },
+    "creator.screenshot.priorityHint": {
+      "kind": "text",
+      "value": "직접 고른 이미지가 자동 미리보기보다 우선합니다. 일부 외부 사이트는 로그인을 요구하거나 미리보기를 막습니다. 그런 경우에는 자신의 이미지를 사용할 수 있습니다."
+    },
+    "edit.lede": {
+      "kind": "text",
+      "value": "정보를 고치거나, 새 코드 또는 URL 버전을 추가하거나, 이전 버전을 관리하세요."
+    },
+    "edit.preview": {
+      "kind": "text",
+      "value": "▶ 미리보기"
+    },
+    "edit.publicPage": {
+      "kind": "text",
+      "value": "공개 페이지"
+    },
+    "edit.notice.published.title": {
+      "kind": "text",
+      "value": "게시됨 · 모든 게임에 표시"
+    },
+    "edit.notice.published.body": {
+      "kind": "text",
+      "value": "게임이 지금 목록에 있습니다. 스크린샷은 따로 완료될 수 있습니다."
+    },
+    "edit.notice.findInAllGames": {
+      "kind": "text",
+      "value": "모든 게임에서 이 게임 찾기 →"
+    },
+    "edit.notice.pending.title": {
+      "kind": "text",
+      "value": "업로드됨 · 검토 대기"
+    },
+    "edit.notice.pending.body": {
+      "kind": "text",
+      "value": "게임이 저장되었습니다. 운영자가 승인하면 모든 게임, 카테고리와 내 교육 포트폴리오에 표시됩니다."
+    },
+    "edit.notice.draft.title": {
+      "kind": "text",
+      "value": "비공개 초안으로 저장됨"
+    },
+    "edit.notice.draft.body": {
+      "kind": "text",
+      "value": "준비되면 아래의 게시를 선택하세요. 초안은 대시보드에만 보이고 모든 게임에는 보이지 않습니다."
+    },
+    "edit.notice.quarantined.title": {
+      "kind": "text",
+      "value": "운영자가 제한함"
+    },
+    "edit.notice.quarantined.body": {
+      "kind": "text",
+      "value": "운영자가 해제하기 전까지 이 게임은 공개 목록에서 숨겨집니다."
+    },
+    "edit.notice.hidden.title": {
+      "kind": "text",
+      "value": "모든 게임에서 숨김 · {status}"
+    },
+    "edit.notice.hidden.body": {
+      "kind": "text",
+      "value": "저장한 게임과 이전 버전은 대시보드에 남아 있습니다."
+    },
+    "edit.openStagingTerminal": {
+      "kind": "text",
+      "value": "스테이징 터미널 열기"
+    },
+    "edit.quarantineNotice": {
+      "kind": "text",
+      "value": "운영자가 이 게임을 제한했습니다. 편집하고 고친 코드를 저장할 수 있지만, 다시 게시하려면 운영자가 제한을 해제해야 합니다."
+    },
+    "edit.details": {
+      "kind": "text",
+      "value": "상세"
+    },
+    "edit.categoriesExtra": {
+      "kind": "text",
+      "value": "범주와 추가 정보"
+    },
+    "edit.field.licence": {
+      "kind": "text",
+      "value": "라이선스"
+    },
+    "edit.publish": {
+      "kind": "text",
+      "value": "게시"
+    },
+    "edit.unpublish": {
+      "kind": "text",
+      "value": "게시 취소"
+    },
+    "edit.archive": {
+      "kind": "text",
+      "value": "보관"
+    },
+    "edit.archiveConfirm": {
+      "kind": "text",
+      "value": "이 게임을 보관할까요? 공개 라이브러리에서는 사라지지만 삭제되지는 않습니다."
+    },
+    "edit.deleteGame": {
+      "kind": "text",
+      "value": "게임 영구 삭제"
+    },
+    "edit.deleteZoneTitle": {
+      "kind": "text",
+      "value": "영구 제거"
+    },
+    "edit.deleteZoneHint": {
+      "kind": "text",
+      "value": "보관은 게임과 버전을 남깁니다. 삭제는 확인 후 운영 중인 포털에서 제거합니다."
+    },
+    "delete.metaTitle": {
+      "kind": "text",
+      "value": "{title} 삭제"
+    },
+    "delete.eyebrow": {
+      "kind": "text",
+      "value": "영구 삭제"
+    },
+    "delete.title": {
+      "kind": "text",
+      "value": "이 게임을 삭제할까요?"
+    },
+    "delete.intro": {
+      "kind": "text",
+      "value": "Teachers.games에서 “{title}”을(를) 삭제하려고 합니다."
+    },
+    "delete.consequences": {
+      "kind": "text",
+      "value": "게임과 모든 버전이 운영 중인 포털에서 제거되어 공개 링크가 더 이상 작동하지 않습니다. 업로드한 파일은 정리 과정에서 삭제됩니다. 정리가 실패하면 운영자가 마칠 때까지 비공개로 남습니다. 백업, 감사 기록, 제출된 검토 신고는 남을 수 있습니다. 링크로 연결된 외부 웹사이트는 삭제되지 않습니다."
+    },
+    "delete.typeLabel": {
+      "kind": "text",
+      "value": "확인하려면 게임 제목을 정확히 입력하세요."
+    },
+    "delete.submit": {
+      "kind": "text",
+      "value": "게임 영구 삭제"
+    },
+    "delete.cancel": {
+      "kind": "text",
+      "value": "이 게임 유지"
+    },
+    "delete.blocked.remixes": {
+      "kind": "text",
+      "value": "다른 작품이 이 게임에 의존합니다. 그 작품과 출처 표시가 유지되도록, 그 작품이 있는 동안에는 삭제가 막혀 있습니다."
+    },
+    "delete.blocked.terminal": {
+      "kind": "text",
+      "value": "이 게임에는 샌드박스 작업이 연결되어 있습니다. 그 작업이 정리되기 전에는 삭제가 막혀 있습니다."
+    },
+    "delete.blocked.storage": {
+      "kind": "text",
+      "value": "게임 파일을 안전하게 확인할 수 없습니다. 삭제가 막혀 있습니다."
+    },
+    "delete.blocked.busy": {
+      "kind": "text",
+      "value": "이 게임의 스크린샷을 처리하는 중입니다. 잠시 후 다시 삭제를 시도하세요."
+    },
+    "edit.newVersion.title": {
+      "kind": "text",
+      "value": "새 버전 추가 — 버전 {next}이(가) 만들어지며, 이전 코드와 URL 버전은 저장됩니다"
+    },
+    "edit.replaceFormatAria": {
+      "kind": "accessibility",
+      "value": "교체 형식 선택"
+    },
+    "edit.ingest.folder.desc": {
+      "kind": "text",
+      "value": "업데이트한 게임이 들어 있는 폴더를 선택하세요."
+    },
+    "edit.ingest.zip.desc": {
+      "kind": "text",
+      "value": "index.html이라는 HTML 문서가 정확히 하나인 브라우저용 ZIP을 업로드하세요."
+    },
+    "edit.ingest.paste.title": {
+      "kind": "text",
+      "value": "단일 HTML"
+    },
+    "edit.ingest.paste.desc": {
+      "kind": "text",
+      "value": "새 HTML 문서 전체를 붙여 넣거나 .html 파일을 불러오세요."
+    },
+    "edit.ingest.external.title": {
+      "kind": "text",
+      "value": "공개 링크"
+    },
+    "edit.newHtml": {
+      "kind": "text",
+      "value": "새 게임 HTML"
+    },
+    "edit.newHtmlPlaceholder": {
+      "kind": "text",
+      "value": "업데이트한 HTML을 여기에 붙여 넣거나, 파일을 끌어다 놓으세요."
+    },
+    "edit.changelog": {
+      "kind": "text",
+      "value": "무엇이 바뀌었나요?"
+    },
+    "edit.changelogHint": {
+      "kind": "text",
+      "value": "버전 기록에 표시됩니다"
+    },
+    "edit.changelogPlaceholder": {
+      "kind": "text",
+      "value": "예: 버튼을 더 크게, 타이머 수정, 3단계 추가"
+    },
+    "edit.ownershipVersion": {
+      "kind": "text",
+      "value": "이 새 게임 버전과 포함된 자료를 게시할 권리가 있으며, 학생 개인정보나 비밀 키가 없음을 확인합니다."
+    },
+    "edit.saveNewVersion": {
+      "kind": "text",
+      "value": "새 버전으로 저장"
+    },
+    "edit.versionHistory": {
+      "kind": "text",
+      "value": "버전 기록"
+    },
+    "edit.live": {
+      "kind": "text",
+      "value": "현재"
+    },
+    "edit.noNotes": {
+      "kind": "text",
+      "value": "메모 없음"
+    },
+    "edit.externalEmbedded": {
+      "kind": "text",
+      "value": "외부 링크 · 삽입된 보기"
+    },
+    "edit.externalOpensOriginal": {
+      "kind": "text",
+      "value": "외부 링크 · 원본에서 열기"
+    },
+    "edit.makeLive": {
+      "kind": "text",
+      "value": "현재로 설정"
+    },
+    "edit.yourDownloads": {
+      "kind": "text",
+      "value": "내 다운로드"
+    },
+    "edit.downloadsHint": {
+      "kind": "text",
+      "value": "창작자는 상태나 라이선스와 관계없이 언제나 자신의 게임을 다운로드할 수 있습니다."
+    },
+    "edit.viewCode": {
+      "kind": "text",
+      "value": "코드 보기"
+    },
+    "edit.externalNoSource": {
+      "kind": "text",
+      "value": "이 버전은 공개 링크로 연결됩니다. 소스 파일은 원래 플랫폼에 있습니다. 다운로드하려면 이전에 호스팅된 버전을 선택하세요."
+    },
+    "profile.title": {
+      "kind": "metadata",
+      "value": "내 포트폴리오 꾸미기"
+    },
+    "profile.eyebrow": {
+      "kind": "text",
+      "value": "내 Teachers.games 신원"
+    },
+    "profile.heading": {
+      "kind": "text",
+      "value": "내 포트폴리오 꾸미기"
+    },
+    "profile.cover.kicker": {
+      "kind": "text",
+      "value": "내 교실, 내 환영 인사"
+    },
+    "profile.cover.title": {
+      "kind": "text",
+      "value": "표지 칠판"
+    },
+    "profile.cover.lede": {
+      "kind": "text",
+      "value": "화이트보드, 칠판, 초록 칠판 또는 전자칠판에 짧은 소개를 쓰고 사진을 찍으세요. 실제 교실의 모습이 조금만 있어도 이 공간이 내 것이 됩니다."
+    },
+    "profile.cover.choose": {
+      "kind": "text",
+      "value": "표지 선택"
+    },
+    "profile.cover.keep": {
+      "kind": "text",
+      "value": "현재 표지 유지"
+    },
+    "profile.cover.uploadPhoto": {
+      "kind": "text",
+      "value": "칠판 사진 업로드"
+    },
+    "profile.cover.boardPhoto": {
+      "kind": "text",
+      "value": "칠판 사진"
+    },
+    "profile.cover.photoHint": {
+      "kind": "text",
+      "value": "JPEG, PNG 또는 WebP · 최대 5 MB, 12메가픽셀. 넓은 사진을 사용하세요. 1600 × 520으로 자릅니다. 글씨는 가운데 가까이 두세요."
+    },
+    "profile.cover.useSaved": {
+      "kind": "text",
+      "value": "저장한 칠판 사진 사용"
+    },
+    "profile.cover.greenBoard": {
+      "kind": "text",
+      "value": "흰 글씨의 초록 칠판 만들기"
+    },
+    "profile.cover.introduction": {
+      "kind": "text",
+      "value": "칠판 소개"
+    },
+    "profile.cover.introHint": {
+      "kind": "text",
+      "value": "짧은 인사, 가르치는 내용, 좋아하는 배움을 적으세요. 최대 다섯 줄입니다. 사진이 있으면 이 글이 사진 설명이 됩니다."
+    },
+    "profile.cover.charCount": {
+      "kind": "text",
+      "value": "{count} / 240자"
+    },
+    "profile.cover.createBoard": {
+      "kind": "text",
+      "value": "칠판 표지 만들기"
+    },
+    "profile.cover.previewHint": {
+      "kind": "text",
+      "value": "표지 미리보기 · 내 포트폴리오 저장을 눌러 공개"
+    },
+    "profile.cover.previewAlt": {
+      "kind": "accessibility",
+      "value": "칠판 표지 미리보기"
+    },
+    "profile.cover.arialHint": {
+      "kind": "text",
+      "value": "초록 칠판 글씨는 Arial을 사용합니다. 프로필 사진은 표지 아래쪽 가장자리 위에 놓입니다."
+    },
+    "profile.aboutYou": {
+      "kind": "text",
+      "value": "본인 소개"
+    },
+    "profile.aboutLede": {
+      "kind": "text",
+      "value": "이름, 소개 글, 사진은 공개됩니다. 가르치는 분야와 즐겨 만드는 게임을 나누세요."
+    },
+    "profile.nameHint": {
+      "kind": "text",
+      "value": "최대 80자. 비워 두면 사용자 이름을 사용합니다."
+    },
+    "profile.bio": {
+      "kind": "text",
+      "value": "소개 글"
+    },
+    "profile.bioHint": {
+      "kind": "text",
+      "value": "다른 교사에게 자신을 조금 알려 주세요. 개인 연락처는 적지 마세요."
+    },
+    "profile.bioCount": {
+      "kind": "text",
+      "value": "{count} / 800자"
+    },
+    "profile.pictureTitle": {
+      "kind": "text",
+      "value": "프로필 사진"
+    },
+    "profile.pictureAlt": {
+      "kind": "accessibility",
+      "value": "내 프로필 사진"
+    },
+    "profile.pictureLede": {
+      "kind": "text",
+      "value": "사진이나 Teachers.games 캐릭터 중 하나를 고르세요."
+    },
+    "profile.pictureOptions": {
+      "kind": "text",
+      "value": "사진 옵션"
+    },
+    "profile.picture.keep": {
+      "kind": "text",
+      "value": "현재 사진 유지"
+    },
+    "profile.picture.upload": {
+      "kind": "text",
+      "value": "사진 업로드"
+    },
+    "profile.picture.chooseImage": {
+      "kind": "text",
+      "value": "이미지 선택"
+    },
+    "profile.picture.uploadHint": {
+      "kind": "text",
+      "value": "JPEG, PNG 또는 WebP · 최대 2 MB. 사진을 가운데로 잘라 최적화합니다. 정지 이미지만, 최대 12메가픽셀."
+    },
+    "profile.picture.chooseAvatar": {
+      "kind": "text",
+      "value": "Teachers.games 아바타 선택"
+    },
+    "profile.picture.surprise": {
+      "kind": "text",
+      "value": "다른 Teachers.games 아바타로 깜짝 선택"
+    },
+    "profile.picture.replaceHint": {
+      "kind": "text",
+      "value": "캐릭터를 고르고 저장하면 업로드한 사진이 바뀝니다."
+    },
+    "profile.theme.kicker": {
+      "kind": "text",
+      "value": "이 공간을 내 것으로"
+    },
+    "profile.theme.title": {
+      "kind": "text",
+      "value": "페이지 색"
+    },
+    "profile.theme.lede": {
+      "kind": "text",
+      "value": "미리 만든 색을 쓰거나 색상 선택기를 여세요. 모든 색은 직접 고를 수 있습니다."
+    },
+    "profile.theme.background": {
+      "kind": "text",
+      "value": "배경"
+    },
+    "profile.theme.accent": {
+      "kind": "text",
+      "value": "강조색과 버튼"
+    },
+    "profile.theme.card": {
+      "kind": "text",
+      "value": "카드"
+    },
+    "profile.theme.text": {
+      "kind": "text",
+      "value": "글자"
+    },
+    "profile.theme.customColour": {
+      "kind": "text",
+      "value": "직접 고른 색"
+    },
+    "profile.theme.hex": {
+      "kind": "text",
+      "value": "HEX"
+    },
+    "profile.theme.livePreview": {
+      "kind": "text",
+      "value": "실시간 미리보기 · 내 포트폴리오 저장을 눌러 색상 공개"
+    },
+    "profile.theme.previewEyebrow": {
+      "kind": "text",
+      "value": "교육 포트폴리오"
+    },
+    "profile.theme.previewKind": {
+      "kind": "text",
+      "value": "교실 작품"
+    },
+    "profile.theme.previewCardTitle": {
+      "kind": "text",
+      "value": "배움이 즐거운 무언가"
+    },
+    "profile.theme.previewCardBody": {
+      "kind": "text",
+      "value": "게임, 이야기, 반짝이는 아이디어가 모두 내 공간에 있습니다."
+    },
+    "profile.theme.playCreation": {
+      "kind": "text",
+      "value": "작품 플레이"
+    },
+    "profile.theme.suggest": {
+      "kind": "text",
+      "value": "읽기 쉬운 글자색 제안"
+    },
+    "profile.theme.contrastHint": {
+      "kind": "text",
+      "value": "글자 대비가 낮으면 알려 드리며, 버튼 글자색은 읽기 쉽게 자동으로 고릅니다. 고른 색은 계속 직접 조정할 수 있습니다."
+    },
+    "profile.theme.noscript": {
+      "kind": "text",
+      "value": "실시간 미리보기와 대비 제안에는 JavaScript가 필요합니다. HEX 색을 입력하고 저장하는 것은 여전히 가능합니다."
+    },
+    "profile.save": {
+      "kind": "text",
+      "value": "내 포트폴리오 저장"
+    },
+    "profile.saveHint": {
+      "kind": "text",
+      "value": "변경 사항은 내 포트폴리오와 게임에 표시됩니다."
+    },
+    "security.title": {
+      "kind": "metadata",
+      "value": "보안"
+    },
+    "security.heading": {
+      "kind": "text",
+      "value": "보안"
+    },
+    "security.hint": {
+      "kind": "text",
+      "value": "비밀번호를 바꾸면 이 브라우저는 로그인 상태를 유지하고, 이 계정을 쓰는 다른 브라우저는 모두 로그아웃됩니다."
+    },
+    "security.currentPassword": {
+      "kind": "text",
+      "value": "현재 비밀번호"
+    },
+    "security.passwordHint": {
+      "kind": "text",
+      "value": "대문자, 소문자, 숫자, 기호를 포함해 10자 이상. 긴 암호 문구도 좋습니다."
+    },
+    "security.confirmNew": {
+      "kind": "text",
+      "value": "새 비밀번호 확인"
+    },
+    "flash.gameDraft": {
+      "kind": "text",
+      "value": "게임을 초안으로 저장했습니다. 게시하기 전까지 비공개입니다."
+    },
+    "flash.gamePending": {
+      "kind": "text",
+      "value": "게임을 업로드하고 검토를 요청했습니다. 승인 후 모든 게임에 나타납니다."
+    },
+    "flash.gamePublished": {
+      "kind": "text",
+      "value": "게임이 공개되었습니다! 이제 모든 게임과 내 교육 포트폴리오에서 볼 수 있습니다."
+    },
+    "flash.gameUpdated": {
+      "kind": "text",
+      "value": "게임을 업데이트했습니다."
+    },
+    "flash.gameDeleted": {
+      "kind": "text",
+      "value": "게임을 운영 중인 포털에서 영구 삭제했습니다."
+    },
+    "flash.gameDeleteCleanupPending": {
+      "kind": "text",
+      "value": "게임은 포털에서 제거되었지만, 파일 정리는 운영자의 확인이 필요합니다."
+    },
+    "flash.deleteTitleMismatch": {
+      "kind": "text",
+      "value": "제목이 일치하지 않습니다. 삭제를 확인하려면 게임 제목을 정확히 입력하세요."
+    },
+    "flash.deleteBlocked": {
+      "kind": "text",
+      "value": "이 게임은 아직 삭제할 수 없습니다. 게임 데이터는 제거되지 않았습니다."
+    },
+    "flash.gameSubmittedReview": {
+      "kind": "text",
+      "value": "게임을 검토에 제출했습니다. 승인 후 모든 게임에 나타납니다."
+    },
+    "flash.versionSelected": {
+      "kind": "text",
+      "value": "버전 {version}을(를) 선택했습니다."
+    },
+    "flash.versionSelectedReview": {
+      "kind": "text",
+      "value": "버전 {version}을(를) 선택했습니다. 운영자 검토를 기다립니다."
+    },
+    "flash.versionMissing": {
+      "kind": "text",
+      "value": "그 버전은 없습니다."
+    },
+    "flash.versionSaved": {
+      "kind": "text",
+      "value": "버전 {version}을(를) 저장했습니다."
+    },
+    "flash.versionSavedReview": {
+      "kind": "text",
+      "value": "버전 {version}을(를) 저장했습니다. 운영자 검토를 기다립니다."
+    },
+    "flash.remixDraft": {
+      "kind": "text",
+      "value": "다시 만들기 초안을 만들었습니다. 코드를 고쳐 내 작품으로 만든 뒤, 준비되면 게시하세요."
+    },
+    "flash.profileUpdated": {
+      "kind": "text",
+      "value": "포트폴리오가 저장되었습니다."
+    },
+    "flash.passwordChanged": {
+      "kind": "text",
+      "value": "비밀번호를 변경했습니다. 다른 브라우저의 로그인은 해제되었습니다."
+    },
+    "flash.reportDuplicate": {
+      "kind": "text",
+      "value": "이 게임에 대해 이미 처리 중인 신고가 있습니다."
+    },
+    "flash.reportReceived": {
+      "kind": "text",
+      "value": "신고를 받았습니다. 이제 운영자가 검토할 수 있습니다."
+    },
+    "admin.title": {
+      "kind": "metadata",
+      "value": "관리"
+    },
+    "admin.heading": {
+      "kind": "text",
+      "value": "관리 화면"
+    },
+    "admin.stat.users": {
+      "kind": "text",
+      "value": "사용자"
+    },
+    "admin.stat.pending": {
+      "kind": "text",
+      "value": "검토 대기"
+    },
+    "admin.stat.quarantined": {
+      "kind": "text",
+      "value": "격리됨"
+    },
+    "admin.stat.openReports": {
+      "kind": "text",
+      "value": "열린 신고"
+    },
+    "admin.nav.users": {
+      "kind": "text",
+      "value": "사용자"
+    },
+    "admin.nav.games": {
+      "kind": "text",
+      "value": "게임"
+    },
+    "admin.nav.categories": {
+      "kind": "text",
+      "value": "범주"
+    },
+    "admin.nav.reports": {
+      "kind": "text",
+      "value": "신고"
+    },
+    "admin.nav.audit": {
+      "kind": "text",
+      "value": "감사 로그"
+    },
+    "admin.recentActivity": {
+      "kind": "text",
+      "value": "최근 관리 활동"
+    },
+    "admin.col.when": {
+      "kind": "text",
+      "value": "일시"
+    },
+    "admin.col.who": {
+      "kind": "text",
+      "value": "작업자"
+    },
+    "admin.col.action": {
+      "kind": "text",
+      "value": "작업"
+    },
+    "admin.col.entity": {
+      "kind": "text",
+      "value": "대상"
+    },
+    "admin.noEvents": {
+      "kind": "text",
+      "value": "아직 이벤트가 없습니다."
+    },
+    "admin.homeLink": {
+      "kind": "text",
+      "value": "관리 홈"
+    },
+    "admin.users.heading": {
+      "kind": "text",
+      "value": "사용자"
+    },
+    "admin.col.id": {
+      "kind": "text",
+      "value": "ID"
+    },
+    "admin.col.user": {
+      "kind": "text",
+      "value": "사용자"
+    },
+    "admin.col.email": {
+      "kind": "text",
+      "value": "이메일"
+    },
+    "admin.col.role": {
+      "kind": "text",
+      "value": "역할"
+    },
+    "admin.suspend": {
+      "kind": "text",
+      "value": "정지"
+    },
+    "admin.reactivate": {
+      "kind": "text",
+      "value": "다시 활성화"
+    },
+    "admin.games.heading": {
+      "kind": "text",
+      "value": "게임"
+    },
+    "admin.col.owner": {
+      "kind": "text",
+      "value": "소유자"
+    },
+    "admin.col.featured": {
+      "kind": "text",
+      "value": "추천"
+    },
+    "admin.yes": {
+      "kind": "text",
+      "value": "예"
+    },
+    "admin.no": {
+      "kind": "text",
+      "value": "아니요"
+    },
+    "admin.notFeatured": {
+      "kind": "text",
+      "value": "추천 아님"
+    },
+    "admin.featured": {
+      "kind": "text",
+      "value": "추천"
+    },
+    "admin.update": {
+      "kind": "text",
+      "value": "업데이트"
+    },
+    "admin.categories.heading": {
+      "kind": "text",
+      "value": "범주"
+    },
+    "admin.col.name": {
+      "kind": "text",
+      "value": "이름"
+    },
+    "admin.col.slug": {
+      "kind": "text",
+      "value": "슬러그"
+    },
+    "admin.col.order": {
+      "kind": "text",
+      "value": "순서"
+    },
+    "admin.addCategory": {
+      "kind": "text",
+      "value": "범주 추가"
+    },
+    "admin.field.description": {
+      "kind": "text",
+      "value": "설명"
+    },
+    "admin.field.sortOrder": {
+      "kind": "text",
+      "value": "정렬 순서"
+    },
+    "admin.add": {
+      "kind": "text",
+      "value": "추가"
+    },
+    "admin.reports.heading": {
+      "kind": "text",
+      "value": "신고"
+    },
+    "admin.reports.lede": {
+      "kind": "text",
+      "value": "커뮤니티의 문제를 검토하고 결과를 분명히 기록하세요."
+    },
+    "admin.col.game": {
+      "kind": "text",
+      "value": "게임"
+    },
+    "admin.col.report": {
+      "kind": "text",
+      "value": "신고"
+    },
+    "admin.col.reporter": {
+      "kind": "text",
+      "value": "신고자"
+    },
+    "admin.removedGame": {
+      "kind": "text",
+      "value": "삭제된 게임 #{id}"
+    },
+    "admin.removedGameUnknown": {
+      "kind": "text",
+      "value": "삭제된 게임"
+    },
+    "admin.accountRemoved": {
+      "kind": "text",
+      "value": "삭제된 계정"
+    },
+    "admin.reportStatusAria": {
+      "kind": "accessibility",
+      "value": "신고 {id} 상태"
+    },
+    "admin.reportStatus.open": {
+      "kind": "text",
+      "value": "열림"
+    },
+    "admin.reportStatus.reviewing": {
+      "kind": "text",
+      "value": "검토 중"
+    },
+    "admin.reportStatus.resolved": {
+      "kind": "text",
+      "value": "해결됨"
+    },
+    "admin.reportStatus.dismissed": {
+      "kind": "text",
+      "value": "기각됨"
+    },
+    "admin.noReports": {
+      "kind": "text",
+      "value": "아직 신고가 없습니다."
+    },
+    "admin.audit.heading": {
+      "kind": "text",
+      "value": "감사 로그"
+    },
+    "flash.userUpdated": {
+      "kind": "text",
+      "value": "사용자를 업데이트했습니다."
+    },
+    "flash.adminGameUpdated": {
+      "kind": "text",
+      "value": "게임을 업데이트했습니다."
+    },
+    "flash.categoryAdded": {
+      "kind": "text",
+      "value": "범주를 추가했습니다."
+    },
+    "flash.reportStatusUpdated": {
+      "kind": "text",
+      "value": "신고 상태를 업데이트했습니다."
+    },
+    "errors.400.title": {
+      "kind": "metadata",
+      "value": "잘못된 요청"
+    },
+    "errors.400.heading": {
+      "kind": "text",
+      "value": "요청을 처리할 수 없습니다"
+    },
+    "errors.400.default": {
+      "kind": "text",
+      "value": "보안 토큰이 없거나 올바르지 않습니다. 돌아가서 다시 시도해 주세요."
+    },
+    "errors.csrf": {
+      "kind": "text",
+      "value": "CSRF 토큰이 없거나 올바르지 않습니다."
+    },
+    "errors.403.title": {
+      "kind": "metadata",
+      "value": "금지됨"
+    },
+    "errors.403.heading": {
+      "kind": "text",
+      "value": "접근이 거부되었습니다"
+    },
+    "errors.403.body": {
+      "kind": "text",
+      "value": "이 페이지를 볼 권한이 없습니다."
+    },
+    "errors.404.title": {
+      "kind": "metadata",
+      "value": "찾을 수 없음"
+    },
+    "errors.404.heading": {
+      "kind": "text",
+      "value": "페이지를 찾을 수 없습니다"
+    },
+    "errors.404.body": {
+      "kind": "text",
+      "value": "해당 포털 페이지가 없습니다."
+    },
+    "errors.404.home": {
+      "kind": "text",
+      "value": "창작 포털 홈"
+    },
+    "errors.429.title": {
+      "kind": "metadata",
+      "value": "잠시만 기다려 주세요"
+    },
+    "errors.429.eyebrow": {
+      "kind": "text",
+      "value": "요청 한도에 도달했습니다"
+    },
+    "errors.429.body": {
+      "kind": "text",
+      "value": "짧은 시간에 요청을 여러 번 보냈습니다. 잠시 후 다시 시도해 주세요."
+    },
+    "errors.429.return": {
+      "kind": "text",
+      "value": "Teachers.games로 돌아가기"
+    },
+    "errors.500.title": {
+      "kind": "metadata",
+      "value": "서버 오류"
+    },
+    "errors.500.heading": {
+      "kind": "text",
+      "value": "문제가 발생했습니다"
+    },
+    "errors.500.body": {
+      "kind": "text",
+      "value": "다시 시도해 주세요. 비밀 정보는 의도적으로 표시하지 않습니다."
+    },
+    "errors.methodNotAllowed": {
+      "kind": "text",
+      "value": "허용되지 않는 요청 방식입니다."
+    },
+    "errors.uploadTooLargeProfile": {
+      "kind": "text",
+      "value": "프로필 사진은 2 MB 이하, 표지 사진은 5 MB 이하여야 합니다."
+    },
+    "errors.uploadTooLargeGame": {
+      "kind": "text",
+      "value": "업로드가 너무 큽니다. 게임 패키지는 최대 50 MB이며, 선택 썸네일은 최대 2 MB입니다."
+    },
+    "errors.requestTooLarge": {
+      "kind": "text",
+      "value": "요청이 너무 큽니다."
+    },
+    "errors.unsupportedMedia": {
+      "kind": "text",
+      "value": "지원하지 않는 미디어 형식입니다."
+    },
+    "errors.conflict": {
+      "kind": "text",
+      "value": "그 요청을 완료할 수 없습니다."
+    },
+    "errors.reportReason": {
+      "kind": "text",
+      "value": "유효한 신고 사유를 선택하세요."
+    },
+    "errors.reportDetails": {
+      "kind": "text",
+      "value": "문제를 간단히 설명해 주세요."
+    },
+    "errors.tooManyReports": {
+      "kind": "text",
+      "value": "신고가 너무 많습니다. 약 {minutes}분 후에 다시 시도하세요."
+    },
+    "player.unavailable": {
+      "kind": "text",
+      "value": "플레이어 리소스를 사용할 수 없습니다."
+    },
+    "player.worker.method": {
+      "kind": "text",
+      "value": "허용되지 않는 방식"
+    },
+    "player.worker.mount": {
+      "kind": "text",
+      "value": "플레이어 마운트 설정이 잘못되었습니다"
+    },
+    "player.worker.activeBlocked": {
+      "kind": "text",
+      "value": "활성 자료 형식이 차단되었습니다"
+    },
+    "router.notConfigured": {
+      "kind": "text",
+      "value": "사이트 경로가 설정되지 않았습니다."
+    },
+    "router.unknownSite": {
+      "kind": "text",
+      "value": "알 수 없는 사이트입니다."
+    },
+    "router.invalidPath": {
+      "kind": "text",
+      "value": "올바르지 않은 경로입니다."
+    },
+    "router.portalMoved": {
+      "kind": "text",
+      "value": "창작 포털 주소가 변경되었습니다. https://portal.classboardgames.com 을 열고 로그인한 뒤 다시 시도하세요."
+    },
+    "router.notFound": {
+      "kind": "text",
+      "value": "찾을 수 없습니다."
+    },
+    "upload.placeholder.title": {
+      "kind": "metadata",
+      "value": "Teachers.games · 창작 포털"
+    },
+    "upload.placeholder.heading": {
+      "kind": "text",
+      "value": "창작 포털"
+    },
+    "upload.placeholder.body1": {
+      "kind": "text",
+      "value": "창작 포털은 /upload에 연결된 Python 애플리케이션이 제공합니다."
+    },
+    "upload.placeholder.body2": {
+      "kind": "text",
+      "value": "이 페이지가 보인다면 Flask 앱 대신 정적 안내 페이지가 표시된 것입니다. 포털 폴더에 cPanel Setup Python App을 설정하고 다시 시작하세요."
+    },
+    "upload.placeholder.return": {
+      "kind": "text",
+      "value": "classboardgames.com으로 돌아가기"
+    },
+    "js.copy.copied": {
+      "kind": "text",
+      "value": "복사했습니다"
+    },
+    "js.copy.manual": {
+      "kind": "text",
+      "value": "직접 선택해 복사"
+    },
+    "js.screenshot.queued": {
+      "kind": "text",
+      "value": "스크린샷이 대기열에 있습니다. 자동으로 나타나니 이 페이지를 떠나도 됩니다."
+    },
+    "js.screenshot.processing": {
+      "kind": "text",
+      "value": "Teachers.games가 스크린샷을 찍는 중입니다. 여기와 게임 카드에 나타납니다."
+    },
+    "js.screenshot.failed": {
+      "kind": "text",
+      "value": "Teachers.games가 이 게임을 캡처하지 못했습니다. 다시 시도하거나 스크린샷을 직접 업로드하세요."
+    },
+    "js.screenshot.unavailable": {
+      "kind": "text",
+      "value": "자동 스크린샷을 일시적으로 사용할 수 없습니다. 게임은 저장되었습니다. 이미지를 업로드하거나 나중에 다시 확인하세요."
+    },
+    "js.screenshot.paused": {
+      "kind": "text",
+      "value": "이 작품이 제한되었거나 보관된 동안 자동 스크린샷이 일시 중지됩니다."
+    },
+    "js.screenshot.autoReady": {
+      "kind": "text",
+      "value": "자동 스크린샷이 준비되었습니다. 언제든 자신의 이미지로 바꿀 수 있습니다."
+    },
+    "js.screenshot.chosenSaved": {
+      "kind": "text",
+      "value": "선택한 스크린샷을 저장했습니다. Teachers.games가 유지합니다."
+    },
+    "js.screenshot.statusUnavailable": {
+      "kind": "text",
+      "value": "게임은 저장되었습니다. 스크린샷 상태를 일시적으로 확인할 수 없습니다."
+    },
+    "js.screenshot.tryAgain": {
+      "kind": "text",
+      "value": "잠시 후 다시 시도해 주세요. 현재 스크린샷은 그대로입니다."
+    },
+    "js.cover.fileType": {
+      "kind": "text",
+      "value": "5 MB 이하의 JPEG, PNG 또는 WebP 사진을 선택하세요."
+    },
+    "js.cover.defaultText": {
+      "kind": "text",
+      "value": "안녕하세요!\n제 교실에 오신 것을 환영합니다."
+    },
+    "js.cover.fiveLines": {
+      "kind": "text",
+      "value": "소개는 다섯 줄까지 사용하세요."
+    },
+    "js.cover.boardReady": {
+      "kind": "text",
+      "value": "칠판이 준비되었습니다. 페이지에 쓰려면 프로필을 저장하세요."
+    },
+    "js.thumb.fileType": {
+      "kind": "text",
+      "value": "2 MB 이하의 PNG, JPEG, WebP 또는 GIF를 선택하세요."
+    },
+    "js.thumb.selected": {
+      "kind": "text",
+      "value": "스크린샷을 선택했습니다. 카드에 쓰려면 작품을 저장하세요."
+    },
+    "js.folder.noSupport": {
+      "kind": "text",
+      "value": "이 브라우저는 폴더를 선택할 수 없습니다. 최신 브라우저를 사용하거나, ZIP 업로드 또는 코드 붙여넣기를 선택하세요."
+    },
+    "js.folder.noStructure": {
+      "kind": "text",
+      "value": "이 브라우저가 폴더 구조를 포함하지 않았습니다. 폴더를 다시 선택하거나 ZIP 업로드를 사용하세요."
+    },
+    "js.folder.fileTooBig": {
+      "kind": "text",
+      "value": "파일 중 하나가 파일당 25 MB 한도를 넘습니다."
+    },
+    "js.folder.folderTooBig": {
+      "kind": "text",
+      "value": "파일 이름을 포함해 이 폴더가 50 MB를 넘습니다. 더 작은 폴더를 고르거나 브라우저용 ZIP을 사용하세요."
+    },
+    "js.folder.ready": {
+      "kind": "text",
+      "value": "{name} · 파일 {files}개 · {size_mb} MB. 업로드 준비가 되었습니다."
+    },
+    "js.folder.uploading": {
+      "kind": "text",
+      "value": "폴더를 업로드하는 중입니다. 게임이 저장될 때까지 이 페이지를 열어 두세요."
+    },
+    "js.age.both": {
+      "kind": "text",
+      "value": "최소 연령과 최대 연령을 모두 선택하세요."
+    },
+    "js.age.order": {
+      "kind": "text",
+      "value": "최대 연령은 최소 연령 이상이어야 합니다."
+    },
+    "js.theme.hex": {
+      "kind": "text",
+      "value": "#18324A처럼 여섯 자리 HEX 색을 입력하세요."
+    },
+    "js.theme.contrastLow": {
+      "kind": "text",
+      "value": "⚠ 글자 대비가 낮습니다. 배경 {bg}:1 · 카드 {card}:1. 4.5:1 이상을 권장합니다."
+    },
+    "js.theme.contrastGood": {
+      "kind": "text",
+      "value": "글자 대비가 좋습니다. 배경 {bg}:1 · 카드 {card}:1. 4.5:1 이상을 권장합니다."
+    },
+    "js.theme.previewName": {
+      "kind": "text",
+      "value": "내 창작 공간"
+    },
+    "js.avatar.fileType": {
+      "kind": "text",
+      "value": "2 MB 이하의 JPEG, PNG 또는 WebP 이미지를 선택하세요."
+    },
+    "terminal.title": {
+      "kind": "metadata",
+      "value": "터미널 여는 중 · Teachers.games"
+    },
+    "terminal.eyebrow": {
+      "kind": "text",
+      "value": "임시 작업 공간"
+    },
+    "terminal.heading": {
+      "kind": "text",
+      "value": "{project} 여는 중…"
+    },
+    "terminal.expiry": {
+      "kind": "text",
+      "value": "서명된 실행 권한은 몇 분 후 만료되며 한 번만 인정됩니다."
+    },
+    "terminal.continue": {
+      "kind": "text",
+      "value": "터미널로 계속"
+    },
+    "terminal.hint": {
+      "kind": "text",
+      "value": "작업 공간이 자동으로 열리지 않으면 위 버튼을 사용하세요."
+    },
+    "terminal.activeExists": {
+      "kind": "text",
+      "value": "이 계정에는 이미 사용 중인 작업 공간이 있습니다."
+    },
+    "val.chooseFolderOption": {
+      "kind": "text",
+      "value": "폴더를 제출하려면 일반 폴더 바로 업로드를 선택하세요."
+    },
+    "val.chooseOnePayload": {
+      "kind": "text",
+      "value": "이 버전에는 URL, 붙여 넣은 코드, ZIP 패키지 중 하나를 선택하세요."
+    },
+    "val.chooseHowOpen": {
+      "kind": "text",
+      "value": "공개 링크를 여는 방식을 선택하세요."
+    },
+    "val.chooseExternalOption": {
+      "kind": "text",
+      "value": "URL을 제출하려면 공개 링크 옵션을 선택하세요."
+    },
+    "val.notBothHtmlZip": {
+      "kind": "text",
+      "value": "단일 HTML 또는 ZIP 패키지 중 하나만 선택하세요."
+    },
+    "val.htmlFileOrPaste": {
+      "kind": "text",
+      "value": ".html 파일 또는 붙여 넣은 코드 중 하나만 선택하세요."
+    },
+    "val.oneUploadOption": {
+      "kind": "text",
+      "value": "업로드 옵션은 하나만 선택하세요. 폴더, ZIP, 붙여 넣은 코드 중 하나입니다."
+    },
+    "val.chooseZip": {
+      "kind": "text",
+      "value": "index.html이 들어 있는 브라우저용 .zip 파일을 선택하세요."
+    },
+    "val.mustBeZip": {
+      "kind": "text",
+      "value": "파일이 여러 개인 게임은 .zip 파일로 업로드해야 합니다."
+    },
+    "val.chooseAnyIngest": {
+      "kind": "text",
+      "value": "폴더, ZIP, 붙여 넣은 코드, 공개 링크 URL 중 하나를 선택하세요."
+    },
+    "val.validLicence": {
+      "kind": "text",
+      "value": "유효한 활성 라이선스를 선택하세요."
+    },
+    "val.categoriesFromList": {
+      "kind": "text",
+      "value": "제공된 목록에서 범주를 선택하세요."
+    },
+    "val.titleMax120": {
+      "kind": "text",
+      "value": "제목은 120자 이하여야 합니다."
+    },
+    "val.titleMin3": {
+      "kind": "text",
+      "value": "게임이 잘 드러나는 제목을 입력하세요(3자 이상)."
+    },
+    "val.confirmRights": {
+      "kind": "text",
+      "value": "이 게임을 게시할 권리가 있음을 확인해 주세요."
+    },
+    "val.creationType": {
+      "kind": "text",
+      "value": "지원되는 작품 유형을 선택하세요."
+    },
+    "val.learningObjectiveLen": {
+      "kind": "text",
+      "value": "학습 목표는 600자 이내로 유지하세요."
+    },
+    "val.ageRange": {
+      "kind": "text",
+      "value": "0세부터 150세까지 두 연령을 모두 선택하세요. 최대 연령은 최소 연령 이상이어야 합니다."
+    },
+    "val.publicHttpsUrl": {
+      "kind": "text",
+      "value": "공개 HTTPS 작품 URL을 입력하세요(최대 2,048자)."
+    },
+    "val.externalPublicHttps": {
+      "kind": "text",
+      "value": "로그인, 로컬 주소, 사용자 지정 포트가 없는 외부 공개 HTTPS 링크를 사용하세요."
+    },
+    "val.packageMax50": {
+      "kind": "text",
+      "value": "게임 패키지의 최대 크기는 50 MB입니다."
+    },
+    "val.pasteHtml": {
+      "kind": "text",
+      "value": "완성된 HTML 문서를 붙여 넣으세요."
+    },
+    "val.htmlUnicode": {
+      "kind": "text",
+      "value": "HTML에 올바르지 않은 유니코드가 있어 게시할 수 없습니다."
+    },
+    "val.htmlNull": {
+      "kind": "text",
+      "value": "HTML에 널 바이트가 있어 게시할 수 없습니다."
+    },
+    "val.htmlComplete": {
+      "kind": "text",
+      "value": "<!DOCTYPE html> 또는 <html> 요소가 있는 완성된 HTML 문서를 업로드하세요."
+    },
+    "val.htmlSecret": {
+      "kind": "text",
+      "value": "HTML에 개인 키 또는 API 자격 증명이 있는 것으로 보입니다. 게시하기 전에 비밀 정보를 제거하세요."
+    },
+    "val.warn.noScripts": {
+      "kind": "text",
+      "value": "스크립트가 없습니다. HTML과 CSS만으로 된 게임이면 괜찮습니다."
+    },
+    "val.warn.popups": {
+      "kind": "text",
+      "value": "팝업 창은 교실 플레이어가 차단합니다."
+    },
+    "val.warn.navigation": {
+      "kind": "text",
+      "value": "게임 프레임 밖의 이동은 교실 플레이어가 차단합니다."
+    },
+    "val.warn.network": {
+      "kind": "text",
+      "value": "일반적인 스크립트, 스타일시트, 이미지, 글꼴, 미디어 로드가 아니면 네트워크 요청은 교실 플레이어가 차단합니다."
+    },
+    "val.warn.httpsDeps": {
+      "kind": "text",
+      "value": "원격 HTTPS 의존성이 있습니다. 게시한 플레이에서는 지원되지만, 이용 가능 여부와 개인정보 처리는 외부 제공자가 관리합니다. 초안 미리보기는 미리보기 권한을 보호하기 위해 이를 차단합니다."
+    },
+    "val.httpsOnly": {
+      "kind": "text",
+      "value": "원격 의존성은 명시적 HTTPS URL을 사용해야 합니다. HTTP와 프로토콜 상대 URL은 허용되지 않습니다."
+    },
+    "val.relativePaths": {
+      "kind": "text",
+      "value": "게임 패키지 자료는 상대 경로를 사용해야 합니다. 상대 기본 경로로 게임을 다시 빌드하세요."
+    },
+    "val.noRemoteApi": {
+      "kind": "text",
+      "value": "교실 플레이어는 원격 API와 실시간 데이터 요청을 지원하지 않습니다. 필요한 데이터는 게임 패키지에 넣으세요."
+    },
+    "val.noRefresh": {
+      "kind": "text",
+      "value": "자동 페이지 이동은 허용되지 않습니다."
+    },
+    "val.noJavascriptUrl": {
+      "kind": "text",
+      "value": "javascript: URL은 허용되지 않습니다."
+    },
+    "val.noDataHtml": {
+      "kind": "text",
+      "value": "data:text/html URL은 허용되지 않습니다."
+    },
+    "val.noDataExec": {
+      "kind": "text",
+      "value": "실행 가능한 data: URL은 허용되지 않습니다."
+    },
+    "val.formScheme": {
+      "kind": "text",
+      "value": "폼 action URL은 상대 경로 또는 HTTPS여야 합니다. 다른 스킴은 허용되지 않습니다."
+    },
+    "val.noIframe": {
+      "kind": "text",
+      "value": "삽입된 <iframe> 요소는 허용되지 않습니다."
+    },
+    "val.noObject": {
+      "kind": "text",
+      "value": "삽입된 <object> 요소는 허용되지 않습니다."
+    },
+    "val.noEmbed": {
+      "kind": "text",
+      "value": "삽입된 <embed> 요소는 허용되지 않습니다."
+    },
+    "val.noBase": {
+      "kind": "text",
+      "value": "<base> 태그는 허용되지 않습니다."
+    },
+    "val.htmlParse": {
+      "kind": "text",
+      "value": "HTML을 안전하게 해석할 수 없습니다."
+    },
+    "val.zip.unsafePath": {
+      "kind": "text",
+      "value": "안전하지 않거나 금지된 경로: {filename}"
+    },
+    "val.zip.duplicate": {
+      "kind": "text",
+      "value": "압축 파일의 중복 경로는 허용되지 않습니다: {path}"
+    },
+    "val.zip.collision": {
+      "kind": "text",
+      "value": "압축 파일의 파일/디렉터리 경로 충돌은 허용되지 않습니다: {path}"
+    },
+    "val.zip.encrypted": {
+      "kind": "text",
+      "value": "암호화된 압축 항목은 지원하지 않습니다: {filename}"
+    },
+    "val.zip.compression": {
+      "kind": "text",
+      "value": "지원하지 않는 ZIP 압축 방식: {filename}"
+    },
+    "val.zip.zip64": {
+      "kind": "text",
+      "value": "브라우저용 게임에는 ZIP64 압축 파일을 지원하지 않습니다."
+    },
+    "val.zip.needIndex": {
+      "kind": "text",
+      "value": "ZIP의 루트 또는 최상위 폴더 하나에 시작 페이지 index.html을 넣어 주세요."
+    },
+    "val.zip.integrity": {
+      "kind": "text",
+      "value": "ZIP 무결성 검사에 실패했습니다. 새로 만든 압축 파일을 업로드하세요."
+    },
+    "val.zip.tooLargeUncompressed": {
+      "kind": "text",
+      "value": "압축을 푼 크기가 너무 큽니다(ZIP 폭탄 가능성)."
+    },
+    "val.zip.suspiciousRatio": {
+      "kind": "text",
+      "value": "압축률이 의심스럽습니다(ZIP 폭탄 가능성)."
+    },
+    "val.zip.fileType": {
+      "kind": "text",
+      "value": "브라우저용 ZIP에 허용되지 않는 파일 형식: {path}"
+    },
+    "val.zip.nested": {
+      "kind": "text",
+      "value": "{path}: 중첩된 압축 파일은 허용되지 않습니다."
+    },
+    "val.zip.executable": {
+      "kind": "text",
+      "value": "{path}: 실행 파일은 허용되지 않습니다."
+    },
+    "val.zip.secretInFile": {
+      "kind": "text",
+      "value": "{path}: 파일에 개인 키 또는 API 자격 증명이 있는 것으로 보입니다."
+    },
+    "val.thumb.empty": {
+      "kind": "text",
+      "value": "이미지 파일이 비어 있습니다."
+    },
+    "val.thumb.tooLarge": {
+      "kind": "text",
+      "value": "이미지가 너무 큽니다(최대 {max_mb} MB)."
+    },
+    "val.thumb.type": {
+      "kind": "text",
+      "value": "썸네일은 PNG, JPEG, WebP 또는 GIF 이미지여야 합니다."
+    },
+    "val.folder.empty": {
+      "kind": "text",
+      "value": "게임과 그 파일이 들어 있는 폴더를 선택하세요."
+    },
+    "val.folder.tooManyFiles": {
+      "kind": "text",
+      "value": "파일은 {max_files}개 이하인 폴더를 선택하세요."
+    },
+    "val.folder.listTooLarge": {
+      "kind": "text",
+      "value": "폴더의 파일 목록이 너무 큽니다."
+    },
+    "val.folder.listUnreadable": {
+      "kind": "text",
+      "value": "폴더를 다시 선택하세요. 파일 목록을 읽을 수 없습니다."
+    },
+    "val.folder.listIncomplete": {
+      "kind": "text",
+      "value": "폴더를 다시 선택하세요. 파일 목록이 완전하지 않습니다."
+    },
+    "val.folder.unsafePath": {
+      "kind": "text",
+      "value": "폴더에 안전하지 않거나 일치하지 않는 파일 경로가 있습니다. 내보낸 게임 폴더를 선택하세요."
+    },
+    "val.folder.file25": {
+      "kind": "text",
+      "value": "이 폴더의 파일 중 하나가 파일당 25 MB 한도를 넘습니다."
+    },
+    "val.folder.smaller50": {
+      "kind": "text",
+      "value": "50 MB보다 작은 게임 폴더를 선택하거나, 브라우저용 ZIP을 사용하세요."
+    },
+    "val.folder.names50": {
+      "kind": "text",
+      "value": "파일 이름을 포함해 이 폴더가 50 MB를 넘습니다. 더 작은 폴더나 브라우저용 ZIP을 사용하세요."
+    },
+    "val.avatar.cover5": {
+      "kind": "text",
+      "value": "표지 사진은 5 MB 이하여야 합니다."
+    },
+    "val.avatar.pic2": {
+      "kind": "text",
+      "value": "프로필 사진은 2 MB 이하여야 합니다."
+    },
+    "val.avatar.chooseImage": {
+      "kind": "text",
+      "value": "JPEG, PNG 또는 WebP 이미지를 선택하세요."
+    },
+    "val.avatar.typeMismatch": {
+      "kind": "text",
+      "value": "파일 형식이 내용과 일치하지 않습니다. JPEG, PNG 또는 WebP 이미지를 사용하세요."
+    },
+    "val.avatar.pixels": {
+      "kind": "text",
+      "value": "한 변 8,192픽셀 이하, 12메가픽셀 이하의 이미지를 선택하세요."
+    },
+    "val.avatar.still": {
+      "kind": "text",
+      "value": "정지 이미지를 선택하세요. 움직이는 프로필 사진은 지원하지 않습니다."
+    },
+    "val.avatar.unreadable": {
+      "kind": "text",
+      "value": "이 이미지를 읽을 수 없습니다. JPEG, PNG 또는 WebP로 내보낸 뒤 다시 시도하세요."
+    },
+    "val.avatar.nameBioLen": {
+      "kind": "text",
+      "value": "이름은 80자 이하, 소개 글은 800자 이하로 작성하세요."
+    },
+    "val.avatar.pictureOption": {
+      "kind": "text",
+      "value": "프로필 사진 옵션을 선택하세요."
+    },
+    "val.avatar.chooseCharacter": {
+      "kind": "text",
+      "value": "Teachers.games 아바타 중 하나를 선택하세요."
+    },
+    "val.avatar.coverOption": {
+      "kind": "text",
+      "value": "표지 옵션을 선택하세요."
+    },
+    "val.avatar.boardLen": {
+      "kind": "text",
+      "value": "칠판 소개는 240자, 다섯 줄 이내로 유지하세요."
+    },
+    "val.avatar.plainText": {
+      "kind": "text",
+      "value": "칠판 소개에는 일반 텍스트를 사용하세요."
+    },
+    "val.avatar.chooseCoverPhoto": {
+      "kind": "text",
+      "value": "업로드할 표지 사진을 선택하세요."
+    },
+    "val.avatar.chooseUpload": {
+      "kind": "text",
+      "value": "업로드할 이미지를 선택하세요."
+    },
+    "val.avatar.signInAgain": {
+      "kind": "text",
+      "value": "프로필을 업데이트하려면 다시 로그인하세요."
+    },
+    "val.avatar.needPhotoOrBoard": {
+      "kind": "text",
+      "value": "먼저 교실 칠판 사진을 업로드하거나, 초록 칠판을 사용하세요."
+    },
+    "val.profile.tooMany": {
+      "kind": "text",
+      "value": "프로필 업데이트가 너무 많습니다. 몇 분 후에 다시 시도해 주세요."
+    },
+    "val.profile.pictureSave": {
+      "kind": "text",
+      "value": "사진을 저장할 수 없습니다. 다시 시도해 주세요."
+    },
+    "val.theme.hexField": {
+      "kind": "text",
+      "value": "{field}에는 #18324A처럼 여섯 자리 HEX 색을 사용하세요."
+    },
+    "common.language.apply": {
+      "kind": "text",
+      "value": "언어 변경"
+    },
+    "common.language.unsavedChanges": {
+      "kind": "text",
+      "value": "언어를 바꾸면 이 페이지를 떠납니다. 변경 내용이나 선택한 파일을 먼저 저장하세요. 계속할까요?"
+    },
+    "common.language.ready": {
+      "kind": "text",
+      "value": "언어가 업데이트되었습니다."
+    },
+    "js.code.size": {
+      "kind": "text",
+      "value": "{size} KB"
+    },
+    "js.code.overLimit": {
+      "kind": "text",
+      "value": "{size} KB — 50 MB 게임 패키지 한도를 초과"
+    },
+    "source.metaTitle": {
+      "kind": "text",
+      "value": "소스 · {title}"
+    },
+    "play.metaTitle": {
+      "kind": "text",
+      "value": "플레이 · {title}"
+    },
+    "edit.metaTitle": {
+      "kind": "text",
+      "value": "편집 · {title}"
+    },
+    "admin.reports.resolvedBy": {
+      "kind": "text",
+      "value": "처리자 @{username}"
+    },
+    "creator.htmlDocumentHint": {
+      "kind": "text",
+      "value": "— <!DOCTYPE html>부터 </html>까지의 문서 전체"
+    },
+    "edit.ownership": {
+      "kind": "text",
+      "value": "이 게임과 포함된 자료를 게시할 권리가 있으며, 학생 개인정보나 비밀 키가 없음을 확인합니다."
+    },
+    "edit.htmlHint": {
+      "kind": "text",
+      "value": "게시한 게임에서는 HTTPS 스크립트와 스타일을 지원합니다. 원격 API는 차단되며, 추적, 로그인, 개인정보 수집, 비밀 키는 금지입니다. 검증만으로 제3자 코드에 추적이 없다고 증명할 수는 없으며, 외부 제공자는 자신의 리소스 요청을 받습니다. 최대: {max_size}."
+    },
+    "profile.theme.popularAria": {
+      "kind": "text",
+      "value": "{label}에 많이 쓰는 색"
+    },
+    "profile.theme.setAria": {
+      "kind": "text",
+      "value": "{label}을(를) {colour}(으)로 설정"
+    },
+    "profile.theme.pickerAria": {
+      "kind": "text",
+      "value": "{label} 색상 선택기"
+    },
+    "profile.theme.hexAria": {
+      "kind": "text",
+      "value": "{label} HEX 값"
+    },
+    "status.active": {
+      "kind": "text",
+      "value": "활성"
+    },
+    "status.pending": {
+      "kind": "text",
+      "value": "대기"
+    },
+    "status.suspended": {
+      "kind": "text",
+      "value": "정지됨"
+    },
+    "role.teacher": {
+      "kind": "text",
+      "value": "교사"
+    },
+    "role.admin": {
+      "kind": "text",
+      "value": "관리"
+    },
+    "role.moderator": {
+      "kind": "text",
+      "value": "운영자"
+    },
+    "creationType.creation": {
+      "kind": "text",
+      "value": "작품"
+    },
+    "game.remixCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "다시 만들기 {count}개",
+        "other": "다시 만들기 {count}개"
+      }
+    },
+    "play.exitFullscreen": {
+      "kind": "text",
+      "value": "⛶ 전체 화면 종료"
+    },
+    "val.folder.needIndex": {
+      "kind": "text",
+      "value": "게임 폴더의 루트 또는 최상위 폴더 하나에 시작 페이지 index.html을 넣어 주세요."
+    },
+    "admin.nav.ratings": {
+      "kind": "text",
+      "value": "평가"
+    },
+    "admin.ratings.heading": {
+      "kind": "text",
+      "value": "교사 평가"
+    },
+    "admin.ratings.lede": {
+      "kind": "text",
+      "value": "다른 교사가 보기 전에 댓글을 확인하세요."
+    },
+    "admin.ratings.pending": {
+      "kind": "text",
+      "value": "확인을 기다리는 댓글"
+    },
+    "admin.ratings.visible": {
+      "kind": "text",
+      "value": "최근 댓글"
+    },
+    "admin.ratings.hidden": {
+      "kind": "text",
+      "value": "숨긴 평가"
+    },
+    "admin.ratings.approve": {
+      "kind": "text",
+      "value": "승인"
+    },
+    "admin.ratings.hideComment": {
+      "kind": "text",
+      "value": "댓글 숨기기"
+    },
+    "admin.ratings.hideRating": {
+      "kind": "text",
+      "value": "평가 숨기기"
+    },
+    "admin.ratings.restore": {
+      "kind": "text",
+      "value": "복원"
+    },
+    "admin.ratings.empty": {
+      "kind": "text",
+      "value": "기다리는 항목이 없습니다."
+    },
+    "admin.ratings.updated": {
+      "kind": "text",
+      "value": "평가가 업데이트되었습니다."
+    },
+    "admin.ratings.teacher": {
+      "kind": "text",
+      "value": "교사"
+    },
+    "admin.nav.feedback": {
+      "kind": "text",
+      "value": "댓글과 칭찬 스티커"
+    },
+    "admin.feedback.heading": {
+      "kind": "text",
+      "value": "댓글과 칭찬 스티커"
+    },
+    "admin.feedback.lede": {
+      "kind": "text",
+      "value": "새 댓글은 표시되기 전에 여기서 확인합니다. 신고된 댓글도 이곳으로 돌아옵니다. 게임이 표적이 되면 방문자의 칭찬 스티커를 숨기세요."
+    },
+    "admin.feedback.pending": {
+      "kind": "text",
+      "value": "확인 대기"
+    },
+    "admin.feedback.visible": {
+      "kind": "text",
+      "value": "게임에 표시 중"
+    },
+    "admin.feedback.hidden": {
+      "kind": "text",
+      "value": "숨김"
+    },
+    "admin.feedback.empty": {
+      "kind": "text",
+      "value": "항목이 없습니다."
+    },
+    "admin.feedback.comment": {
+      "kind": "text",
+      "value": "댓글"
+    },
+    "admin.feedback.teacher": {
+      "kind": "text",
+      "value": "교사"
+    },
+    "admin.feedback.reports": {
+      "kind": "text",
+      "value": "신고: {count}"
+    },
+    "admin.feedback.reasonNew": {
+      "kind": "text",
+      "value": "새 댓글"
+    },
+    "admin.feedback.reasonReported": {
+      "kind": "text",
+      "value": "신고됨"
+    },
+    "admin.feedback.approve": {
+      "kind": "text",
+      "value": "승인"
+    },
+    "admin.feedback.hide": {
+      "kind": "text",
+      "value": "숨기기"
+    },
+    "admin.feedback.delete": {
+      "kind": "text",
+      "value": "삭제"
+    },
+    "admin.feedback.updated": {
+      "kind": "text",
+      "value": "업데이트했습니다."
+    },
+    "admin.feedback.starsHeading": {
+      "kind": "text",
+      "value": "칭찬 스티커"
+    },
+    "admin.feedback.starsLede": {
+      "kind": "text",
+      "value": "게임별 칭찬 스티커 수입니다. 방문자 칭찬 스티커는 계정 없는 브라우저에서 옵니다. 숨긴 칭찬 스티커는 집계되지 않습니다."
+    },
+    "admin.feedback.votes": {
+      "kind": "text",
+      "value": "칭찬 스티커 수"
+    },
+    "admin.feedback.visitorVotes": {
+      "kind": "text",
+      "value": "방문자 칭찬 스티커"
+    },
+    "admin.feedback.hiddenVotes": {
+      "kind": "text",
+      "value": "숨긴 칭찬 스티커"
+    },
+    "admin.feedback.since": {
+      "kind": "text",
+      "value": "시작일 (선택)"
+    },
+    "admin.feedback.hideVisitors": {
+      "kind": "text",
+      "value": "방문자 칭찬 스티커 숨기기"
+    },
+    "admin.feedback.restoreVotes": {
+      "kind": "text",
+      "value": "숨긴 칭찬 스티커 복원"
+    },
+    "admin.feedback.noVotes": {
+      "kind": "text",
+      "value": "아직 칭찬 스티커가 없습니다."
+    },
+    "admin.col.carousel": {
+      "kind": "text",
+      "value": "게임 회전목마"
+    },
+    "admin.inCarousel": {
+      "kind": "text",
+      "value": "회전목마 포함"
+    },
+    "admin.notInCarousel": {
+      "kind": "text",
+      "value": "회전목마 미포함"
+    },
+    "admin.carouselOnlyGames": {
+      "kind": "text",
+      "value": "Teachers.games에서 바로 플레이하는 게임만 회전목마에 넣을 수 있어요."
+    },
+    "game.signInToDownload": {
+      "kind": "text",
+      "value": "로그인하고 다운로드"
+    },
+    "play.signInTitle": {
+      "kind": "text",
+      "value": "로그인하고 플레이"
+    },
+    "play.signInBody": {
+      "kind": "text",
+      "value": "Teachers.games 계정이 있는 선생님은 이 게임을 무료로 플레이할 수 있어요."
+    },
+    "edit.carouselHostedOnly": {
+      "kind": "text",
+      "value": "이 게임은 게임 회전목마에 들어 있어요. 회전목마에는 Teachers.games에서 바로 플레이하는 게임만 넣을 수 있어요. 먼저 관리자에게 회전목마에서 빼 달라고 요청하세요."
+    },
+    "creator.field.moments": {
+      "kind": "text",
+      "value": "수업 단계"
+    },
+    "creator.moments.hint": {
+      "kind": "text",
+      "value": "게임이 잘 맞는 수업 단계를 고르세요. 선생님들이 홈의 ‘빠른 시작’에서 찾을 수 있어요."
+    },
+    "creator.moment.warmup": {
+      "kind": "text",
+      "value": "워밍업"
+    },
+    "creator.moment.team": {
+      "kind": "text",
+      "value": "팀 게임"
+    },
+    "creator.moment.moving": {
+      "kind": "text",
+      "value": "몸 움직이기"
+    },
+    "creator.moment.review": {
+      "kind": "text",
+      "value": "복습"
+    }
+  }
+}

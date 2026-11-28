@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ rt('This changed while you were reviewing') }}{% endblock %}
+{% block content %}
+<h1>{{ rt('This changed while you were reviewing') }}</h1>
+<a class="mod-btn" href="{{ url_for('admin.listing_review', game_id=game.id) }}">{{ rt('Reload the review') }}</a>
+{% endblock %}

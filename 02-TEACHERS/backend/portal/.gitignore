@@ -1,0 +1,112 @@
+# Secrets and machine-local configuration
+.env
+.env.*
+!.env.example
+.flaskenv
+.direnv/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+credentials*.json
+service-account*.json
+.htaccess
+.cpanel.yml
+
+# Python environments and installed packages
+.venv/
+venv/
+env/
+ENV/
+virtualenv/
+site-packages/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Python bytecode, test output and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Databases, database dumps and runtime state
+instance/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.dump
+*.sql
+*.sql.gz
+*.sql.bz2
+*.sql.xz
+!/app/schema.sql
+!/app/schema_mysql.sql
+!/app/migrations/**/*.sql
+# Migration 24's data for the lesson library is code, not a dump: a fresh clone needs it.
+!/app/services/lesson_library/data/*.sql
+database/
+databases/
+dumps/
+
+# Runtime storage and user-generated content
+/storage/*
+!/storage/README.txt
+uploads/
+upload/
+games/
+sources/
+quarantine/
+sessions/
+exports/
+
+# Logs, temporary data and caches
+logs/
+*.log
+.cache/
+cache/
+tmp/
+temp/
+*.tmp
+*.pid
+*.sock
+
+# Backups and archives
+backup/
+backups/
+*.bak
+*.backup
+*.old
+*.orig
+*~
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+
+# Build and generated output
+build/
+dist/
+node_modules/
+*.tsbuildinfo
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo

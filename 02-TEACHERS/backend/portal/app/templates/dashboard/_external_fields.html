@@ -1,0 +1,15 @@
+<div data-ingest-show="external" {% if source_form.ingest_path != 'external' %}hidden{% endif %}>
+  <div class="form-row">
+    <label for="external-url">{{ t('creator.external.url') }}</label>
+    <input type="url" id="external-url" name="external_url" maxlength="2048" value="{{ source_form.external_url or '' }}" placeholder="https://…" aria-describedby="external-help">
+    <p class="hint" id="external-help">{{ t('creator.external.urlHelp') }}</p>
+  </div>
+  <div class="form-row">
+    <label for="runtime-type">{{ t('creator.external.howOpen') }}</label>
+    <select id="runtime-type" name="runtime_type">
+      <option value="external_launch" {% if source_form.runtime_type != 'external_embed' %}selected{% endif %}>{{ t('creator.external.launch') }}</option>
+      <option value="external_embed" {% if source_form.runtime_type == 'external_embed' %}selected{% endif %}>{{ t('creator.external.embed') }}</option>
+    </select>
+    <p class="hint">{{ t('creator.external.openHint') }}</p>
+  </div>
+</div>

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}{{ t('admin.feedback.heading') }}{% endblock %}
+{% block content %}
+<div class="section-head">
+  <div><h1>{{ t('admin.feedback.heading') }}</h1><p class="lede">{{ t('admin.feedback.lede') }}</p></div>
+  <a href="{{ url_for('admin.home') }}">{{ t('admin.homeLink') }}</a>
+</div>
+{% macro comment_queue(title, rows, kind) %}
+<div class="panel" style="margin-bottom:1rem">
+  <h2>{{ title }}</h2>
+  {% if rows %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{ t('admin.col.game') }}</th><th>{{ t('admin.feedback.teacher') }}</th><th>{{ t('admin.feedback.comment') }}</th><th>{{ t('admin.col.action') }}</th></tr></thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td>{% if row.game_slug %}<a href="{{ url_for('public.game_detail', slug=row.game_slug) }}" style="display:inline-block;padding:6px 0">{{ row.game_title }}</a>{% else %}<span class="muted">{{ row.game_id }}</span>{% endif %}</td>
+          <td>{{ row.display_name }} <span class="hint">@{{ row.username }}</span></td>
+          <td>
+            <div class="report-details" lang="{{ row.lang or 'en' }}" style="white-space:pre-line">{{ row.body }}</div>
+            <div class="hint">{{ row.created_at }}{% if kind == 'pending' %} · {{ t('admin.feedback.reasonReported') if row.held_reason == 'reported' else t('admin.feedback.reasonNew') }}{% endif %}{% if row.report_count %} · {{ t('admin.feedback.reports', count=row.report_count) }}{% endif %}</div>
+          </td>
+          <td>
+            <div class="mod-actions">
+            {% if kind != 'visible' %}
+            <form method="post" action="{{ url_for('admin.feedback_comment', comment_id=row.id) }}" class="inline-admin-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="approve">
+              <button class="mod-btn mod-approve" type="submit">{{ t('admin.feedback.approve') }}</button>
+            </form>
+            {% endif %}
+            {% if kind != 'hidden' %}
+            <form method="post" action="{{ url_for('admin.feedback_comment', comment_id=row.id) }}" class="inline-admin-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="hide">
+              <button class="mod-btn" type="submit">{{ t('admin.feedback.hide') }}</button>
+            </form>
+            {% endif %}
+            <form method="post" action="{{ url_for('admin.feedback_comment', comment_id=row.id) }}" class="inline-admin-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="delete">
+              <button class="mod-btn mod-delete" type="submit">{{ t('admin.feedback.delete') }}</button>
+            </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<p class="muted">{{ t('admin.feedback.empty') }}</p>{% endif %}
+</div>
+{% endmacro %}
+{{ comment_queue(t('admin.feedback.pending'), pending, 'pending') }}
+{{ comment_queue(t('admin.feedback.visible'), visible, 'visible') }}
+{{ comment_queue(t('admin.feedback.hidden'), hidden, 'hidden') }}
+<div class="panel" style="margin-bottom:1rem">
+  <h2>{{ t('admin.feedback.starsHeading') }}</h2>
+  <p class="hint">{{ t('admin.feedback.starsLede') }}</p>
+  {% if votes %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{ t('admin.col.game') }}</th><th>{{ t('admin.feedback.votes') }}</th><th>{{ t('admin.feedback.visitorVotes') }}</th><th>{{ t('admin.feedback.hiddenVotes') }}</th><th>{{ t('admin.col.action') }}</th></tr></thead>
+      <tbody>
+        {% for row in votes %}
+        <tr>
+          <td>{% if row.slug %}<a href="{{ url_for('public.game_detail', slug=row.slug) }}" style="display:inline-block;padding:6px 0">{{ row.title }}</a>{% else %}<span class="muted">{{ row.game_id }}</span>{% endif %}</td>
+          <td>{{ row.star_count }}</td>
+          <td>{{ row.visitor_count }}</td>
+          <td>{{ row.hidden_count }}</td>
+          <td>
+            <div class="mod-actions">
+            <form method="post" action="{{ url_for('admin.feedback_stars', game_id=row.game_id) }}" class="inline-admin-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="hide_visitor_votes">
+              <label class="hint">{{ t('admin.feedback.since') }} <input type="date" name="since"></label>
+              <button class="mod-btn mod-delete" type="submit">{{ t('admin.feedback.hideVisitors') }}</button>
+            </form>
+            {% if row.hidden_count %}
+            <form method="post" action="{{ url_for('admin.feedback_stars', game_id=row.game_id) }}" class="inline-admin-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="restore_votes">
+              <button class="mod-btn mod-approve" type="submit">{{ t('admin.feedback.restoreVotes') }}</button>
+            </form>
+            {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<p class="muted">{{ t('admin.feedback.noVotes') }}</p>{% endif %}
+</div>
+{% endblock %}

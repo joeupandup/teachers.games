@@ -1,0 +1,21 @@
+<section class="screenshot-editor" data-screenshot-editor aria-labelledby="screenshot-title" {% if automatic_screenshots_enabled and game is defined %}data-auto-screenshot-url="{{ url_for('dashboard.automatic_screenshot', game_id=game.id) }}"{% endif %}>
+  <h3 id="screenshot-title">{{ t('creator.screenshot.title') }}</h3>
+  {% if automatic_screenshots_enabled %}
+  <p class="hint">{{ t('creator.screenshot.autoOn') }}</p>
+  {% if game is defined %}
+  <p class="notice" data-auto-screenshot-status role="status" aria-live="polite">{{ t('creator.screenshot.checking') }}</p>
+  <button class="btn btn-secondary" type="button" data-auto-screenshot-retry hidden>{{ t('creator.screenshot.retry') }}</button>
+  {% endif %}
+  {% else %}
+  <p class="hint">{{ t('creator.screenshot.autoOff') }}</p>
+  {% endif %}
+  <img id="thumb-preview" class="screenshot-preview" alt="{{ t('creator.screenshot.alt') }}" data-screenshot-preview {% if game is defined and game.thumbnail_path %}src="{{ url_for('play_api.game_thumb', slug=game.slug) }}"{% else %}hidden{% endif %}>
+  <details class="screenshot-manual"><summary>{{ t('creator.screenshot.uploadOptional') }}</summary>
+    <div class="form-row">
+      <label for="thumbnail">{{ t('creator.screenshot.uploadLabel') }}</label>
+      <input id="thumbnail" type="file" name="thumbnail" accept="image/png,image/jpeg,image/webp,image/gif" data-screenshot-file aria-describedby="screenshot-status">
+    </div>
+    <p class="hint" id="screenshot-status" data-screenshot-status role="status" aria-live="polite"></p>
+    <p class="hint">{{ t('creator.screenshot.priorityHint') }}</p>
+  </details>
+</section>

@@ -1,0 +1,345 @@
+#!/bin/sh
+# Database-free. Roots are provisioned together and passed by the local operator.
+set -eu
+umask 077
+export LC_ALL=C
+[ "$#" -ge 3 ] || exit 2
+public=$1 private=$2 control=$3
+shift 3
+for root in "$public" "$private" "$control"; do
+    case "$root" in /*) ;; *) exit 2;; esac
+    [ "$root" != / ] && [ -d "$root" ] && [ "$(cd "$root" && pwd -P)" = "$root" ] || exit 2
+done
+for pair in "$public:$private" "$public:$control" "$private:$control"; do
+    left=${pair%%:*} right=${pair#*:}
+    case "$left/" in "$right/"*) exit 2;; esac
+    case "$right/" in "$left/"*) exit 2;; esac
+done
+# The run lock serializes log append, line replay and alert event IDs. The
+# publication lock is separate so emergency moves can proceed if it is held.
+if [ "${1:-}" != --locked ] && [ "${1:-}" != --emergency ]; then
+    if command -v flock >/dev/null 2>&1; then
+        exec flock -n "$control/kill-enforce.lock" "$0" "$public" "$private" "$control" --locked "$@"
+    fi
+    exec lockf -k -t 0 "$control/kill-enforce.lock" "$0" "$public" "$private" "$control" --locked "$@"
+fi
+mode=$1
+shift
+list=$control/kill-list.txt
+log=$control/kill-log
+alphabet=23456789abcdefghjkmnpqrstuvwxyz
+tab=$(printf '\t')
+now=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
+tmp=$(mktemp -d "$control/kill-work.XXXXXXXX")
+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
+: >> "$log"
+
+checksum() {
+    first=$(printf '%s' "$1$2" | sha256sum | cut -c1-2)
+    position=$((0x$first % ${#alphabet} + 1))
+    [ "$(printf '%s' "$alphabet" | cut -c "$position")" = "$3" ]
+}
+
+game_id() {
+    case "$1" in
+        ''|*[!0-9]*)
+            [ "${#1}" -ge 4 ] && [ "${#1}" -le 15 ] || return 1
+            case "$1" in *[!23456789abcdefghjkmnpqrstuvwxyz]*) return 1;; esac
+            prefix=${1%?}
+            checksum "" "$prefix" "${1#"$prefix"}" || return 1
+            # Decimal arithmetic is performed on digit strings in awk.
+            printf '%s\n' "$prefix" | awk -v alphabet="$alphabet" '
+                function mult(value, factor, carry,    i,n,out) {
+                    for (i=length(value); i>0; i--) {
+                        n=substr(value,i,1)*factor+carry
+                        out=(n%10) out; carry=int(n/10)
+                    }
+                    return (carry ? carry : "") out
+                }
+                { value="0"; for(i=1;i<=length($0);i++) value=mult(value,length(alphabet),index(alphabet,substr($0,i,1))-1)
+                  sub(/^0+/,"",value)
+                  if(value=="" || (length($0)>3 && substr($0,1,1)=="2") ||
+                    length(value)>19 || (length(value)==19 && ("x" value)>"x9223372036854775807")) exit 1
+                  print value }'
+            ;;
+        *) printf '%s\n' "$1" | awk '
+            { sub(/^00*/,""); if(length($0)>19 || (length($0)==19 && ("x" $0)>"x9223372036854775807")) exit 1
+              print ($0 == "" ? "0" : $0) }' ;;
+    esac
+}
+
+target() {
+    case "$1" in
+        game) game_id "$2";;
+        creator) printf '%s\n' "$2" | awk '/^[a-z][a-z0-9_]+$/ && length>=3 && length<=30 { print; found=1 } END { exit !found }';;
+        lesson)
+            if [ "${#2}" -eq 21 ]; then
+                case "$2" in l*) hex=${2#l};; *) return 1;; esac
+                case "$hex" in *[!a-f0-9]*) return 1;; esac
+                printf '%s\n' "$2"
+                return
+            fi
+            [ "${#2}" -eq 9 ] || return 1
+            case "$2" in *[!23456789abcdefghjkmnpqrstuvwxyz]*) return 1;; esac
+            prefix=${2%?}
+            checksum chip: "$prefix" "${2#"$prefix"}" && printf '%s\n' "$2"
+            ;;
+        *) return 1;;
+    esac
+}
+
+normal() {
+    raw=$1
+    set -f
+    set -- $raw
+    set +f
+    [ "$#" -gt 0 ] || return 1
+    verb=$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')
+    shift
+    kind=$(printf '%s' "${1:-}" | tr '[:upper:]' '[:lower:]')
+    key=$(printf '%s' "${2:-}" | tr '[:upper:]' '[:lower:]')
+    case "$verb" in
+        game|creator|lesson)
+            if [ "$#" -eq 1 ] && identifier=$(target "$verb" "$kind"); then
+                printf '%s %s\t%s %s\n' "$verb" "$kind" "$verb" "$identifier"; return
+            fi;;
+        restore|clear)
+            if [ "$#" -ge 2 ] && identifier=$(target "$kind" "$key"); then
+                shift 2
+                if { [ "$verb" = restore ] && [ "$kind" != lesson ] && [ "$#" -eq 0 ]; } ||
+                   { [ "$verb" = clear ] && [ "$#" -gt 0 ]; }; then
+                    printf '%s %s %s%s\t%s %s %s\n' "$verb" "$kind" "$key" "${*:+ $*}" "$verb" "$kind" "$identifier"; return
+                fi
+            fi;;
+        pause|resume)
+            if [ "$#" -gt 0 ]; then printf '%s %s\t%s\n' "$verb" "$*" "$verb"; return; fi;;
+    esac
+    printf '%s\tmalformed\n' "$raw"
+}
+
+append_event() {
+    text=$1 resolved=$2 input_source=$3
+    applied=$(awk -F '\t' -v line="$text" -v action="$resolved" '
+        BEGIN { split(action,a," "); target=a[1]=="restore" ? a[2] " " a[3] : a[1] " " a[2] }
+        $5==("clear " target) { seen=0 }
+        $5=="resume" && (action=="pause" || action=="malformed") { seen=0 }
+        ($5=="pause" || $5=="malformed") && action=="resume" { seen=0 }
+        $4==line { seen=1 }
+        END { print seen+0 }' "$log")
+    [ "$applied" -eq 0 ] || return 0
+    ordinal=$(wc -l < "$log" | tr -d ' ')
+    event=$(printf '%s' "$now:$tmp:$ordinal:$text" | sha256sum | cut -d' ' -f1)
+    printf '%s\t%s\t%s\t%s\t%s\n' "$event" "$now" "$input_source" "$text" "$resolved" >> "$log"
+}
+
+derive_owner_lessons() {
+    blocked=$1
+    for sidecar in "$private"/lessons/*.paths; do
+        [ -f "$sidecar" ] || continue
+        awk -F '\t' -v handle="$blocked" '$2==handle && $1!="-" { print $1 }' "$sidecar"
+    done | sort -u > "$tmp/lesson-codes"
+    while IFS= read -r code; do
+        if target lesson "$code" >/dev/null; then
+            append_event "lesson $code" "lesson $code" derived
+        fi
+    done < "$tmp/lesson-codes"
+}
+
+derive_lessons() {
+    # Recover a creator expansion interrupted before its final derived row.
+    awk -F '\t' '
+        $5 ~ /^creator / { active[substr($5,9)]=1 }
+        $5 ~ /^clear creator / { delete active[substr($5,15)] }
+        END { for (owner in active) print owner }' "$log" | sort > "$tmp/blocked-creators"
+    while IFS= read -r blocked; do
+        derive_owner_lessons "$blocked"
+    done < "$tmp/blocked-creators"
+}
+
+if [ "$mode" = --locked ]; then
+    source=phone
+    journal_only=0
+    if [ "${1:-}" = --journal-only ]; then
+        journal_only=1
+        shift
+    fi
+    if [ "${1:-}" = --append ]; then
+        source=shell
+        [ "$#" -eq 2 ] || exit 2
+        if [ -e "$list" ]; then cat "$list" > "$tmp/list"; fi
+        printf '\n%s\n' "$2" >> "$tmp/list"
+        mv "$tmp/list" "$list"
+    fi
+    if [ -r "$list" ] && iconv -f UTF-8 -t UTF-8 "$list" > "$tmp/utf8"; then
+        tr '\r' '\n' < "$tmp/utf8" | sed '1s/^﻿//;s/#.*//;s/[[:blank:]][[:blank:]]*/ /g;s/^ //;s/ $//;/^$/d' > "$tmp/input"
+        : > "$tmp/normalized"
+        while IFS= read -r line; do normal "$line" >> "$tmp/normalized"; done < "$tmp/input"
+        [ -f "$control/kill-list.seen" ] || : > "$control/kill-list.seen"
+        # Repeated phone polling skips unchanged lines. The active-target
+        # replay below also deduplicates a duplicated line after an edit.
+        awk -F '\t' 'FILENAME==ARGV[1] { previous[FNR]=$0; next } $0 != previous[FNR]' \
+            "$control/kill-list.seen" "$tmp/normalized" > "$tmp/new"
+        while IFS="$tab" read -r line action; do
+            [ -n "$line" ] || continue
+            append_event "$line" "$action" "$source"
+            case "$action" in 'creator '*) derive_owner_lessons "${action#creator }";; esac
+        done < "$tmp/new"
+        mv "$tmp/normalized" "$control/kill-list.seen"
+        rm -f "$control/kill-input-error"
+    else
+        printf 'Kill list is missing, unreadable or invalid UTF-8.\n' > "$control/kill-input-error"
+    fi
+    derive_lessons
+    [ "$journal_only" -eq 0 ] || exit 0
+    result=0
+    if command -v flock >/dev/null 2>&1; then
+        flock -E 75 -w 10 "$control/publication.lock" "$0" "$public" "$private" "$control" --emergency || result=$?
+    else
+        lockf -k -t 10 "$control/publication.lock" "$0" "$public" "$private" "$control" --emergency || result=$?
+    fi
+    if [ "$result" -eq 75 ]; then
+        "$0" "$public" "$private" "$control" --emergency
+    elif [ "$result" -ne 0 ]; then
+        exit "$result"
+    fi
+    if [ -n "${CBG_KILL_ALERTS:-}" ]; then "$CBG_KILL_ALERTS"; fi
+    if [ -n "${CBG_KILL_SYNC:-}" ]; then "$CBG_KILL_SYNC"; fi
+    exit
+fi
+
+batch=$control/killed/${now}-${tmp##*.}
+paused=$control/killed/paused
+move() {
+    src=$1 rel=$2 dest=$3
+    [ -e "$src/$rel" ] || return 0
+    relative=$rel
+    directory=$src
+    while [ "${relative#*/}" != "$relative" ]; do
+        directory=$directory/${relative%%/*}
+        [ ! -L "$directory" ] || return 2
+        relative=${relative#*/}
+    done
+    mkdir -p "$dest/${rel%/*}"
+    mv "$src/$rel" "$dest/$rel"
+}
+catalogue=0
+awk -F '\t' '
+    { split($5,a," "); verb=a[1]; key=(verb=="clear" || verb=="restore") ? a[2] " " a[3] : $5 }
+    verb=="clear" { delete active[key] }
+    verb=="game" || verb=="creator" || verb=="lesson" || verb=="restore" { active[key]=1 }
+    verb=="pause" || verb=="malformed" { pause=1 }
+    verb=="resume" { pause=-1 }
+    END { for (key in active) print key; if(pause) print (pause==1 ? "pause" : "resume") }
+' "$log" > "$tmp/active"
+while read -r kind identifier; do
+    case "$kind" in
+        game|creator)
+            catalogue=1
+            for sidecar in "$private"/manifests/*.paths; do
+                [ -f "$sidecar" ] || continue
+                IFS="$tab" read -r id handle < "$sidecar"
+                case "$id" in ''|*[!0-9]*) continue;; esac
+                if { [ "$kind" = game ] && [ "$identifier" = "$id" ]; } ||
+                   { [ "$kind" = creator ] && [ "$identifier" = "$handle" ]; }; then
+                    digest=${sidecar##*/}; digest=${digest%.paths}
+                    case "$digest" in *[!a-f0-9]*) continue;; esac
+                    [ "${#digest}" -eq 64 ] || continue
+                    for origin in "$public" "$paused"; do
+                        move "$origin" "r/$digest" "$batch"
+                        move "$origin" "c/$id" "$batch"
+                    done
+                fi
+            done
+            for origin in "$public" "$paused"; do
+                if [ "$kind" = game ]; then move "$origin" "c/$identifier" "$batch"
+                else
+                    for directory in "$origin"/a/*; do
+                        [ -d "$directory" ] || continue
+                        handle=${directory##*/}
+                        if [ "$(printf '%s' "$handle" | tr '[:upper:]' '[:lower:]')" = "$identifier" ]; then
+                            move "$origin" "a/$handle" "$batch"
+                        fi
+                    done
+                fi
+            done
+            ;;
+    esac
+    if [ "$kind" = lesson ] || [ "$kind" = creator ]; then
+        for sidecar in "$private"/lessons/*.paths; do
+            [ -f "$sidecar" ] || continue
+            while IFS="$tab" read -r code owner rel; do
+                if { [ "$kind" = lesson ] && [ "$code" = "$identifier" ]; } ||
+                   { [ "$kind" = creator ] && [ "$owner" = "$identifier" ]; }; then
+                    case "$rel" in *..*|*[!a-zA-Z0-9_./-]*) continue;; esac
+                    case "$rel" in v/*|catalogue/v4/lessons/*)
+                        move "$public" "$rel" "$batch"; move "$paused" "$rel" "$batch";; esac
+                fi
+            done < "$sidecar"
+        done
+    fi
+done < "$tmp/active"
+
+# Pause snapshots derivative lengths before renaming. A subsequent kill can
+# remove an item entirely, but every retained file must match its saved length.
+derivative_sizes() {
+    parent=$1
+    for prefix in c a v catalogue/v4/lessons; do
+        [ -d "$parent/$prefix" ] || continue
+        find "$parent/$prefix" -type f -print | while IFS= read -r file; do
+            name=${file#"$parent/"}
+            case "$name" in *[!a-zA-Z0-9_./-]*) exit 2;; esac
+            size=$(wc -c < "$file" | tr -d ' ')
+            printf '%s\t%s\n' "$size" "$name"
+        done
+    done
+}
+
+if grep -qx 'pause' "$tmp/active" || [ -e "$control/restore-pause" ]; then
+    mkdir -p "$paused/catalogue/v4"
+    if [ ! -e "$control/pause" ]; then
+        derivative_sizes "$public" > "$tmp/sizes"
+        mv "$tmp/sizes" "$paused/.derivative-sizes"
+    fi
+    : > "$control/pause"
+    for rel in r c a v catalogue/v4/lessons; do
+        if [ -d "$public/$rel" ] && [ ! -e "$paused/$rel" ]; then
+            mv "$public/$rel" "$paused/$rel"
+        fi
+    done
+elif grep -qx 'resume' "$tmp/active" && [ -e "$control/pause" ]; then
+    # Check all paused bytes against the inventory captured immediately before
+    # the pause. A missing tree has been removed by withdrawal or enforcement.
+    if [ -d "$paused/r" ]; then
+        for tree in "$paused"/r/*; do
+            [ -d "$tree" ] || continue
+            sizes=$private/manifests/${tree##*/}.sizes
+            [ -r "$sizes" ] || exit 2
+            seen=0
+            while IFS="$tab" read -r bytes rel; do
+                case "$rel" in ""|/*|*..*) exit 2;; esac
+                [ -f "$tree/$rel" ] && [ ! -L "$tree/$rel" ] || exit 2
+                [ "$(wc -c < "$tree/$rel" | tr -d ' ')" = "$bytes" ] || exit 2
+                seen=$((seen+1))
+            done < "$sizes"
+            [ "$(find "$tree" -type f | wc -l | tr -d ' ')" = "$seen" ] || exit 2
+        done
+    fi
+    derivative_sizes "$paused" > "$tmp/sizes"
+    awk -F '\t' 'FILENAME==ARGV[1] { expected[$2]=$1; next }
+        !($2 in expected) || expected[$2] != $1 { bad=1 } END { exit bad }' \
+        "$paused/.derivative-sizes" "$tmp/sizes" || exit 2
+    for rel in r c a v catalogue/v4/lessons; do
+        [ ! -e "$paused/$rel" ] || [ ! -e "$public/$rel" ] || exit 2
+    done
+    for rel in r c a v catalogue/v4/lessons; do
+        if [ -e "$paused/$rel" ]; then mv "$paused/$rel" "$public/$rel"; fi
+    done
+    rm -f "$control/pause" "$paused/.derivative-sizes"
+fi
+if [ "$catalogue" -eq 1 ]; then
+    last=$(cat "$control/publisher-success" 2>/dev/null || printf 0)
+    case "$last" in ''|*[!0-9]*) last=0;; esac
+    if [ "$(($(date +%s) - last))" -gt 300 ]; then
+        move "$public" catalogue/v4 "$batch"
+    fi
+fi

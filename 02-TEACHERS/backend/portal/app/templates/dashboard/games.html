@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dash.games.title') }}{% endblock %}
+{% block content %}
+<div class="section-head">
+  <h1>{{ t('dash.games.title') }}</h1>
+  <a class="btn btn-primary" href="{{ url_for('dashboard.games_new') }}">+ {{ t('common.actions.addCreation') }}</a>
+</div>
+{% if games %}
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>{{ t('dash.col.title') }}</th><th>{{ t('dash.col.status') }}</th><th>{{ t('dash.col.version') }}</th><th>{{ t('dash.col.plays') }}</th><th>{{ t('dash.col.remixes') }}</th><th>{{ t('dash.col.actions') }}</th></tr></thead>
+    <tbody>
+      {% for g in games %}
+      <tr>
+        <td style="color:var(--white);font-weight:700">{{ g.title }}</td>
+        <td><span class="status-pill status-{{ g.status }}">{{ g.status|replace('_',' ') }}</span></td>
+        <td>v{{ g.current_version }}</td>
+        <td>{{ g.play_count }}</td>
+        <td>{{ g.remix_count }}</td>
+        <td>
+          <a href="{{ url_for('dashboard.game_edit', game_id=g.id) }}">{{ t('dash.action.edit') }}</a>
+          · <a href="{{ url_for('public.game_play', slug=g.slug) }}">{{ t('dash.action.play') }}</a>
+          {% if g.has_downloadable_html %}
+          · <a href="{{ url_for('play_api.download_html', slug=g.slug) }}">{{ t('dash.action.download') }}</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty-state">
+  <img src="{{ url_for('static', filename='revival/assets/teachers-games-book.svg') }}" alt="">
+  <h3>{{ t('dash.games.empty') }}</h3>
+  <a class="btn btn-primary" href="{{ url_for('dashboard.games_new') }}">{{ t('dash.publishFirst') }}</a>
+</div>
+{% endif %}
+{% endblock %}

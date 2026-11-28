@@ -1,0 +1,8 @@
+{#- The owner's final logo (22 Nov 2026): the book with "teachers" over ".games" at its side. The second picture
+    is the same logo with light lettering, shown in its place on the dark theme (teachers-look.css). -#}
+{%- macro brand() -%}
+<a class="brand teachers-brand" href="{{ url_for('public.home') }}" aria-label="{{ rt('Teachers.games home') }}">
+  <img class="teachers-logo" src="{{ url_for('static', filename='revival/assets/teachers-games-logo-side.svg') }}" width="140" height="46" alt="">
+  <img class="teachers-logo teachers-logo-dark" src="{{ url_for('static', filename='revival/assets/teachers-games-logo-side-dark.svg') }}" width="140" height="46" alt="">
+</a>
+{%- endmacro %}

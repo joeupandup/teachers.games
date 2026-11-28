@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}{{ entry.title }}{% endblock %}
+{% block head %}
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="{{ url_for('static', filename='revival/lesson-library.css') }}">
+{% if entry.public_id %}<link rel="stylesheet" href="{{ url_for('static', filename='revival/lesson-library-actions.css') }}">{% endif %}
+{% if entry.public_id and current_user %}<link rel="stylesheet" href="{{ url_for('static', filename='revival/lesson-preview.css') }}">{% endif %}
+{% endblock %}
+{% macro source_picture(picture) %}
+  {% if picture and picture.emoji %}<span class="library-source-emoji">{{ picture.emoji }}</span>{% endif %}
+  {% if picture and picture.drawing %}
+  <canvas class="library-source-picture" width="160" height="160"
+          data-lesson-source-picture="{{ picture.drawing }}" role="img"
+          {% if picture.pins %}data-lesson-picture-pins="{{ picture.pins }}"{% endif %}
+          aria-label="{{ rt('Picture') }} {{ picture.drawing.split(':', 1)[1]|replace(':', ' ')|replace('-', ' ') }}"></canvas>
+  {% if picture.labels %}<ol class="library-picture-labels">
+    {% for text in picture.labels %}<li>{{ text }}</li>{% endfor %}
+  </ol>{% endif %}
+  {% endif %}
+{% endmacro %}
+{% block content %}
+<article class="lesson-library library-entry" data-library-entry
+         {% if entry.voice_clips %}data-lesson-voice-clips="{{ entry.voice_clips }}"{% endif %}>
+  <header class="lesson-library-heading">
+    <a href="{{ entry.library_url }}">{{ rt('Lesson library') }}</a>
+    <h1>{{ entry.title }}</h1>
+    {{ source_picture(entry.source_picture) }}
+    {% if entry.description %}<p>{{ entry.description }}</p>{% endif %}
+    <div class="row library-entry-facts">
+      {% if entry.reviewed %}<span>{{ rt('Read by an editor') }}</span>{% endif %}
+      {% if entry.public_id and not entry.reviewed %}<span>{{ rt('Listed without editor review.') }}</span>{% endif %}
+      {% if entry.lesson_code %}<label>{{ rt('Lesson code') }} <input readonly value="{{ entry.lesson_code }}"></label>{% endif %}
+      {% if entry.summary %}<p>{{ entry.summary }}</p>{% endif %}
+    </div>
+    {% if entry.alignment %}<p>{{ entry.alignment }} · {{ rt('Not made or endorsed by the publisher') }}</p>{% endif %}
+    {% if entry.credit %}<p>{{ entry.credit }}</p>{% endif %}
+    {% if entry.waits_for_pictures %}<p>{{ rt('This lesson needs its pictures and stays here for now.') }}</p>{% endif %}
+    {% if entry.teacher_reads %}<p>{{ rt('Teacher reads') }}</p>{% endif %}
+  </header>
+  {% if entry.actions %}
+  <div class="row library-entry-actions">
+    {% for action in entry.actions %}
+    <a class="btn {{ 'btn-primary' if loop.first else 'btn-outline' }}" href="{{ action.url }}"{% if action.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ action.label }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% include 'revival/_lesson_library_entry_actions.html' %}
+  <div class="row library-entry-tabs" aria-label="{{ rt('Lesson sections') }}" data-entry-tabs hidden>
+    {% for section in entry.sections %}
+    <button class="btn btn-outline btn-small" type="button"
+      id="lesson-tab-{{ loop.index }}" aria-controls="lesson-section-{{ loop.index }}">{{ section.label }}</button>
+    {% endfor %}
+  </div>
+  {% for section in entry.sections %}
+  <section class="panel library-entry-section" id="lesson-section-{{ loop.index }}" aria-labelledby="lesson-heading-{{ loop.index }}">
+    <h2 id="lesson-heading-{{ loop.index }}">{{ section.label }}</h2>
+    <ol class="library-entry-lines">
+      {% for line in section.lines %}
+      <li>
+        {% if line.copy_ref and current_user %}
+        <label class="lesson-take-choice" data-take-choice hidden>
+          <input type="checkbox" name="lines" value="{{ line.copy_ref }}" form="take-lesson-lines"
+                 aria-label="{{ rt('Take line {number} in {section}', number=loop.index, section=section.label) }}"><span>{{ rt('Take this line') }}</span>
+        </label>
+        {% endif %}
+        {% if line.text %}<h3 class="library-entry-line-title">{{ line.text }}</h3>{% endif %}
+        {% if line.starter %}<p class="muted">{{ line.starter }}</p>{% endif %}
+        {% if line.voice_index is defined %}
+        <div class="row">
+          <button type="button" class="btn btn-outline btn-small" data-lesson-line-audio="{{ line.voice_index }}"
+                  aria-label="{{ rt('Play') }} {{ line.text }}" aria-pressed="false">{{ rt('Play') }}</button>
+          <small role="status" data-teacher-reads hidden>{{ rt('Teacher reads') }}</small>
+        </div>
+        {% endif %}
+        {{ source_picture(line.picture) }}
+        {% if line.answer or line.answer_picture.emoji or line.answer_picture.drawing %}
+        <p class="library-entry-answer">{{ rt('Answer') }} {% if line.answer %}<strong>{{ line.answer }}</strong>{% endif %}</p>
+        {{ source_picture(line.answer_picture) }}
+        {% endif %}
+        {% if line.group and line.group != entry.title %}<p class="small muted">{{ line.group }}</p>{% endif %}
+        {% if line.report_url %}<a class="small" href="{{ line.report_url }}">{{ rt('Report this line') }}</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+  {% if entry.report_url %}<p><a href="{{ entry.report_url }}">{{ rt('Report this lesson') }}</a></p>{% endif %}
+</article>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='revival/lesson-library-entry.js') }}" defer></script>
+{% if entry.voice_clips %}<script src="{{ url_for('static', filename='revival/lesson-library-voice.js') }}" defer></script>{% endif %}
+{% if entry.public_id and current_user %}
+<script src="{{ url_for('static', filename='revival/lesson-bridge.js') }}" defer></script>
+<script src="{{ url_for('static', filename='revival/lesson-preview.js') }}" defer></script>
+{% endif %}
+{% if entry.public_id %}<script src="{{ url_for('static', filename='revival/lesson-library-actions.js') }}" defer></script>{% endif %}
+{% if entry.source_pictures %}<script src="{{ url_for('static', filename='revival/lesson-source-pictures.js') }}" defer></script>{% endif %}
+{% endblock %}

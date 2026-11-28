@@ -1,0 +1,150 @@
+# Common English words a teacher may type, protected from spelling "repair" (CH-01). Written from general knowledge on
+# 14 Nov 2026 (not copied from any list): function words, the commonest verbs, nouns and adjectives, and the classroom
+# and topic vocabulary of kindergarten to junior-high English. Base forms; endings (-s, -es, -ed, -ing, -er, -est, -ly)
+# are taken off by endict.py before lookup, and irregular forms are listed. Production replaces this file with a
+# frequency list (a word is protected when it is common enough), which is how a real speller tells "planet" (keep)
+# from "wether" (a rare word that is nearly always a slip for weather).
+a an the this that these those there here where when what which who whom whose why how
+i me my mine myself you your yours yourself he him his himself she her hers herself it its itself
+we us our ours ourselves they them their theirs themselves one ones someone something somebody somewhere anyone
+anything anybody anywhere everyone everything everybody everywhere nobody nothing nowhere none no not nor yes yeah
+and or but so because if unless until till while although though since than as both either neither whether
+of in on at to for from by with without within into onto upon over under above below between among amongst
+around about across along through throughout toward towards behind beside besides beyond near nearby inside outside
+up down out off away back again once twice ago already still yet just only also too very really quite rather
+almost always usually often sometimes seldom rarely never ever soon later now then today tonight tomorrow yesterday
+before after during against except per via like unlike plus minus
+am is are was were be been being do does did done doing have has had having
+can could will would shall should may might must ought need dare
+go goes went gone come came become became get got gotten give gave given take took taken make made
+see saw seen look watch hear heard listen say said tell told talk speak spoke spoken ask answer
+know knew known think thought feel felt want wish hope like love hate prefer enjoy need mean meant
+put set let keep kept leave left bring brought buy bought sell sold pay paid send sent spend spent lend lent
+begin began begun start finish stop end open close shut turn move stay wait live die
+eat ate eaten drink drank drunk sleep slept wake woke woken sit sat stand stood lie lay lying
+run ran walk jump hop skip climb swim swam swum fly flew flown ride rode ridden drive drove driven
+write wrote written read draw drew drawn paint sing sang sung dance play work study learn teach taught
+find found lose lost win won beat hit hurt cut fall fell fallen hold held catch caught throw threw thrown
+break broke broken build built choose chose chosen forget forgot forgotten forgive grow grew grown
+hide hid hang meet met wear wore worn tear shine shone shoot shot sink sank steal stole sting stung
+swing swung bite bit blow blew bend bent bleed bled feed fed fight fought freeze froze hang hung
+lead led light lit ring rang rung rise rose shake shook sweep swept wind wound
+help try use call show follow change happen seem appear keep carry pull push pick drop fill pour
+clean wash brush comb cook bake boil fry mix cut chop share count add subtract multiply divide
+measure weigh compare match sort order repeat spell point raise line circle colour color tick check
+guess remember imagine believe decide explain describe discuss agree disagree practise practice review
+visit travel arrive return enter join invite welcome thank sorry please excuse pardon hello hi goodbye bye
+smile laugh cry shout whisper yell kiss hug wave clap knock touch kick throw bounce roll slide
+grade level class lesson unit book page chapter module topic theme subject course term semester exam test quiz
+homework worksheet workbook textbook notebook flashcard flashcards card cards chart poster board whiteboard
+blackboard chalk marker pen pencil eraser rubber ruler glue scissors crayon crayons sharpener tape stapler
+paper folder bag schoolbag backpack desk chair table shelf locker classroom school student students pupil pupils
+teacher teachers principal headteacher classmate classmates friend friends partner team group pair pairs
+vocabulary grammar phonics spelling pronunciation reading writing listening speaking conversation dialogue
+dictation translation sentence sentences question questions answer answers word words phrase phrases story
+stories poem poems rhyme rhymes chant chants song songs music rhythm game games activity activities warmup
+warm review revision practice drill exercise exercises puzzle puzzles riddle riddles crossword wordsearch
+noun nouns verb verbs adjective adjectives adverb adverbs pronoun pronouns preposition prepositions article
+articles conjunction conjunctions interjection determiner determiners modal modals auxiliary tense tenses
+present past future perfect continuous progressive simple regular irregular plural plurals singular countable
+uncountable comparative comparatives superlative superlatives passive active voice conditional conditionals
+gerund gerunds infinitive infinitives clause clauses relative possessive possessives negative negatives
+affirmative interrogative imperative imperatives statement statements contraction contractions apostrophe
+capital capitals letter letters alphabet vowel vowels consonant consonants syllable syllables sound sounds
+blend blends digraph digraphs rime rimes family families pattern patterns
+easy hard difficult simple fun funny boring interesting exciting good bad better best worse worst great nice
+new old young big small little large huge tiny tall short long high low fast slow quick early late hot cold
+warm cool wet dry clean dirty full empty heavy light dark bright loud quiet soft hard strong weak rich poor
+happy sad angry scared afraid tired sleepy hungry thirsty sick ill well fine busy free ready sure
+right wrong true false same different other another next last first second third fourth fifth sixth
+seventh eighth ninth tenth eleventh twelfth hundredth final whole half quarter double single
+beautiful pretty ugly cute lovely kind friendly polite rude brave shy proud nervous worried excited bored
+surprised calm upset lonely jealous careful careless clever smart silly lazy honest helpful
+important special favourite favorite famous popular perfect wonderful terrible awful amazing fantastic
+real fake rough smooth sharp round square flat thick thin fat slim wide narrow deep shallow straight curly
+cheap expensive safe dangerous healthy unhealthy fresh rotten sweet sour salty bitter spicy delicious yummy
+one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen
+eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion zero
+number numbers count plus minus times equal equals sum total amount money dollar dollars cent cents coin coins
+price cost change bill pocket wallet bank shop shopping
+monday tuesday wednesday thursday friday saturday sunday weekend weekday week weeks day days month months
+year years hour hours minute minutes second seconds time clock watch calendar date birthday morning afternoon
+evening night noon midnight season seasons spring summer autumn fall winter holiday holidays vacation break
+january february march april may june july august september october november december
+weather sunny rainy cloudy windy snowy stormy foggy rain snow wind cloud clouds sun sky storm thunder lightning
+rainbow typhoon hurricane fog ice frost temperature degree degrees umbrella raincoat
+animal animals pet pets dog dogs cat cats puppy kitten rabbit bunny hamster mouse mice rat bird birds fish
+duck chicken chick hen rooster cow pig sheep lamb horse pony goat donkey turkey goose geese
+lion tiger elephant monkey giraffe zebra bear panda kangaroo koala hippo rhino crocodile camel gorilla snake
+wolf fox deer squirrel owl eagle parrot penguin swan crow pigeon sparrow ostrich peacock bat frog toad turtle
+tortoise lizard dinosaur dinosaurs whale shark dolphin octopus crab jellyfish starfish seahorse seal squid lobster
+insect insects ant bee butterfly ladybug ladybird spider fly mosquito caterpillar beetle grasshopper dragonfly
+worm snail tail wing wings feather feathers fur claw claws beak horn horns paw paws nest zoo farm jungle
+food foods fruit fruits vegetable vegetables apple banana orange grape grapes strawberry watermelon pineapple
+mango peach pear lemon cherry kiwi papaya guava lychee melon blueberry coconut
+carrot potato tomato onion cabbage lettuce broccoli corn pea peas cucumber pumpkin pepper spinach mushroom
+eggplant bean beans garlic
+breakfast lunch dinner supper meal snack snacks rice noodles noodle bread egg eggs soup sandwich cereal toast
+meat beef pork chicken fish ham sausage bacon cheese butter jam honey sugar salt oil sauce ketchup
+cake cookie cookies candy chocolate popcorn donut pie sweets dessert biscuit biscuits lollipop icecream
+water milk juice tea coffee soda cola lemonade drink drinks dumpling dumplings pizza burger hamburger hotdog
+fries chips salad spaghetti pasta sushi tofu
+cup cups glass bottle plate bowl spoon fork knife chopsticks napkin menu waiter waitress restaurant cafe
+kitchen fridge oven stove microwave
+body head hair face eye eyes ear ears nose mouth teeth tooth tongue lip lips cheek chin neck shoulder shoulders
+arm arms elbow hand hands finger fingers thumb nail chest stomach tummy back hip leg legs knee knees foot feet
+toe toes heart brain bone bones skin blood
+health healthy headache stomachache toothache fever cough cold flu sick doctor nurse medicine hospital dentist
+clothes clothing shirt tshirt pants trousers jeans shorts skirt dress jacket coat sweater hoodie uniform
+shoes shoe socks sock boots hat cap scarf gloves glove belt tie pocket button zipper glasses
+family mother father mom mum dad mommy daddy parent parents brother brothers sister sisters baby babies
+grandmother grandfather grandma grandpa granny aunt uncle cousin cousins son daughter wife husband
+child children kid kids boy boys girl girls man men woman women people person lady gentleman neighbour neighbor
+job jobs work worker teacher doctor nurse farmer cook chef pilot driver dentist vet artist singer dancer
+police policeman policewoman officer firefighter fireman postman mailman waiter cashier clerk engineer
+scientist astronaut builder baker barber hairdresser lawyer manager boss soldier sailor fisherman zookeeper
+house home room rooms bedroom bathroom kitchen garden yard garage door window wall floor roof stairs
+sofa couch bed lamp closet mirror shower bath toilet sink towel soap toothbrush toothpaste
+toy toys ball doll kite robot puzzle blocks train balloon teddy yoyo bike bicycle skateboard
+transport car cars bus buses taxi truck van motorcycle scooter train plane airplane aeroplane helicopter boat
+ship rocket subway metro tram ferry
+place places city town village country countries world map street road park zoo library museum hospital
+station airport bank post office market supermarket store mall cinema theater theatre church temple
+beach sea ocean river lake mountain mountains hill forest desert island cave field farm
+north south east west left right straight corner block bridge
+sport sports football soccer basketball baseball volleyball tennis badminton swimming running cycling
+skating skiing hiking camping fishing jogging yoga karate judo
+hobby hobbies music art drawing painting dancing singing reading cooking gardening photography
+piano guitar violin drum drums flute trumpet
+festival festivals christmas halloween easter thanksgiving valentine birthday party present presents gift
+gifts card santa reindeer snowman tree star stars bell bells costume pumpkin witch ghost candy lantern
+lanterns dragon mooncake mooncakes dumplings envelope envelopes fireworks
+nature plant plants flower flowers tree trees leaf leaves grass seed seeds root roots stem garden
+sun moon star stars planet planets earth space rocket astronaut sky air water fire rock rocks stone sand soil
+science experiment magnet magnets energy electricity light heat sound water cycle life cycle
+shape shapes circle square triangle rectangle oval diamond heart star line lines
+colour colours color colors red blue yellow green orange purple pink brown black white grey gray gold silver
+computer computers internet email website online video videos phone phones mobile tablet camera robot robots
+coding program app apps screen keyboard mouse printer
+what where when who why how which whose
+mr mrs ms miss sir madam
+thing things way ways part parts kind kinds sort type types group groups idea ideas fact facts
+problem problems reason reasons example examples mistake mistakes rule rules
+name names age address
+life world country nation language languages english mandarin spanish french japanese korean
+could would should might must shall may
+quite whom among ought while until
+picture pictures photo photos image images film movie comic comics magazine newspaper message note notes list
+label labels sign signs symbol symbols daily weekly monthly anyway maybe perhaps actually probably certainly
+definitely exactly especially finally suddenly quickly slowly carefully loudly quietly happily sadly easily badly
+upstairs downstairs indoors outdoors abroad together alone beginner beginners advanced intermediate elementary
+primary secondary junior senior kindergarten preschool nursery toddler toddlers revise
+
+# Correct British spellings and school vocabulary reviewed in v1.2
+centre centres centred centring metre metres litre litres theatre theatres colour colours favourite favourites
+colouring coloured modelling modelled neighbour neighbours honour honours savour grey tyre jewellery programme
+practise organise realise travelled travelling cancelled cancelling labelled labelling maths rubbish biscuit crisps
+tofu ramen kimchi bento sushi origami manga anime taro pomelo lychee earl grey gept toeic estar loaves cries
+
+# Common noun bases from the independent correct-word replay
+comet flood swamp medal plum

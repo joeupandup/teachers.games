@@ -1,0 +1,24 @@
+<form class="language-selector {{ 'header-languages' if language_placement == 'header' else 'footer-languages' }}" method="get" action="{{ language_action }}" data-language-form aria-label="{{ t('common.language.label') }}">
+  {% for key, value in language_query %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+  {% if language_placement == 'header' %}
+  <details class="lang-menu">
+    <summary aria-label="{{ rt('Language') }}" title="{{ rt('Language') }}">
+      {% include '_language_mark.html' %}
+    </summary>
+    <div class="dropdown" role="group" aria-label="{{ rt('Language') }}">
+      {% for code, name in language_names.items() %}
+      <button type="submit" name="lang" value="{{ code }}" lang="{{ code }}" {% if locale == code %}aria-current="true"{% endif %}>{{ name }}</button>
+      {% endfor %}
+    </div>
+  </details>
+  {% else %}
+  <fieldset>
+    <legend>{{ t('common.language.label') }}</legend>
+    <div class="footer-language-options">
+      {% for code, name in language_names.items() %}
+      <button type="submit" name="lang" value="{{ code }}" lang="{{ code }}" {% if locale == code %}aria-current="true"{% endif %}>{{ name }}</button>
+      {% endfor %}
+    </div>
+  </fieldset>
+  {% endif %}
+</form>

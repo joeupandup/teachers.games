@@ -1,0 +1,8 @@
+<div class="form-row">
+  <label for="description">{{ t('creator.field.howToPlay') }} <span class="label-hint">— {{ t('creator.optional') }}</span></label>
+  <textarea id="description" name="description" maxlength="5000" rows="3" placeholder="{{ t('creator.howToPlay.placeholder') }}">{{ metadata.description }}</textarea>
+</div>
+<div class="form-row">
+  <label for="learning-objective">{{ t('creator.field.learningObjective') }} <span class="label-hint">— {{ t('creator.optional') }}</span></label>
+  <textarea id="learning-objective" name="learning_objective" maxlength="600" rows="3" placeholder="{{ t('creator.learningObjective.placeholder') }}">{{ metadata.learning_objective }}</textarea>
+</div>

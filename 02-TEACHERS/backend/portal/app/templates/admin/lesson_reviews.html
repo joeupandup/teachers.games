@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}{{ rt('Lesson library review') }}{% endblock %}
+{% block head %}
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="{{ url_for('static', filename='revival/lesson-library-actions.css') }}">
+{% endblock %}
+{% block content %}
+<section class="lesson-library-form lesson-review" data-library-form-error="{{ rt('The request could not be completed. Please try again.') }}">
+  <a href="{{ url_for('admin.home') }}">{{ t('admin.homeLink') }}</a>
+  <h1>{{ rt('Lesson library review') }}</h1>
+  <h2>{{ rt('Lessons to review') }}</h2>
+  {% for review in reviews %}
+  <article class="panel lesson-library-submission">
+    <h3>{{ review.title }}</h3>
+    <p>{{ rt('Version {version}', version=review.version_number) }} ·
+      {{ rt({'pending':'In review','listed':'Listed','fix':'Fix requested','withdrawn':'Withdrawn',
+             'quarantined':'Hidden','removed':'Removed'}.get(review.state, 'Private')) }}</p>
+    {% if review.stale %}
+    <p>{{ rt('The teacher has saved a newer private version.') }}</p>
+    {% endif %}
+    <dl>
+      <dt>{{ rt('Public ages') }}</dt>
+      <dd>{{ review.proposal.ages.min }}–{{ review.proposal.ages.max }}</dd>
+      <dt>{{ rt('Source') }}</dt>
+      <dd>{{ review.source_label }}</dd>
+      <dt>{{ rt('Categories') }}</dt>
+      <dd>{{ review.category_labels }}</dd>
+      {% if review.proposal.credit_handle %}
+      <dt>{{ rt('Credit') }}</dt>
+      <dd>{{ review.proposal.credit_handle }}</dd>
+      {% endif %}
+    </dl>
+    {% if review.marks %}
+    <ul aria-label="{{ rt('Checks to review') }}">
+      {% for mark in review.marks %}
+      <li>{{ mark.text }}{% if mark.field %} · {{ mark.field }}{% endif %}{% if mark.content %}<blockquote>{{ mark.content }}</blockquote>{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% for section in review.sections %}
+    <details>
+      <summary>{{ section.label }}</summary>
+      <ol>
+        {% for line in section.lines %}
+        <li>{{ line.text }}
+          {% if line.answer is defined and line.answer is not none %}<p><strong>{{ rt('Answer') }}</strong> {{ line.answer }}</p>{% endif %}
+          {% if line.starter %}<p>{{ line.starter }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+    </details>
+    {% endfor %}
+    <details>
+      <summary>{{ rt('Complete lesson text') }}</summary>
+      <pre class="lesson-review-text">{{ review.full_text }}</pre>
+    </details>
+    <form method="post" action="{{ BASE_PATH }}/api/admin/lesson-reviews/action"
+          data-library-action="review" data-reload>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="public_id" value="{{ review.public_id }}">
+      <input type="hidden" name="submission_id" value="{{ review.id }}">
+      <input type="hidden" name="version" value="{{ review.version_number }}">
+      <div class="field-row">
+        <label class="field">
+          <span>{{ rt('Review action') }}</span>
+          <select name="action" required>
+            <option value="">{{ rt('Choose a review action') }}</option>
+            {% if not review.stale and review.sections %}
+            <option value="list">{{ rt('List lesson') }}</option>
+            {% endif %}
+            <option value="fix">{{ rt('Request changes') }}</option>
+          </select>
+        </label>
+        <label class="field">{{ rt('Reason') }}<input name="reason" maxlength="300"></label>
+      </div>
+      <label class="lesson-review-confirm" data-editor-read hidden>
+        <input type="checkbox" name="read">{{ rt('I read the submitted lesson line by line.') }}
+      </label>
+      <button class="mod-btn mod-primary" type="submit">{{ rt('Save review') }}</button>
+      <p class="error" role="alert" data-action-error hidden></p>
+    </form>
+  </article>
+  {% else %}
+  <p>{{ rt('No lessons are waiting for review.') }}</p>
+  {% endfor %}
+
+  <h2>{{ rt('Lesson reports') }}</h2>
+  {% for report in reports %}
+  <article class="panel lesson-library-submission">
+    <h3>{{ report.title }}</h3>
+    <p>{{ report.reason_label or report.reason }}{% if report.line %} · {{ report.line }}{% endif %}</p>
+    {% if report.note %}<p>{{ report.note }}</p>{% endif %}
+    <small class="muted">{{ report.state_label or report.state }}</small>
+    <form method="post" action="{{ BASE_PATH }}/api/admin/lesson-reviews/report"
+          data-library-action="rights-review" data-reload>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="request_id" value="{{ report.id }}">
+      <label class="field">
+        {{ rt('Review action') }}
+        <select name="action" required>
+          <option value="">{{ rt('Choose a review action') }}</option>
+          <option value="clear">{{ rt('Clear report') }}</option>
+          <option value="uphold">{{ rt('Uphold report') }}</option>
+          <option value="takedown">{{ rt('Take down lesson') }}</option>
+        </select>
+      </label>
+      <label class="field">{{ rt('Reason') }}<input name="reason" maxlength="300" required></label>
+      <button class="mod-btn mod-primary" type="submit">{{ rt('Save review') }}</button>
+      <p class="error" role="alert" data-action-error hidden></p>
+    </form>
+  </article>
+  {% else %}
+  <p>{{ rt('There are no lesson reports.') }}</p>
+  {% endfor %}
+
+  <h2>{{ rt('Rights requests') }}</h2>
+  {% for item in rights %}
+  <article class="panel lesson-library-submission">
+    <h3>{{ item.title }}</h3>
+    <p>{{ item.contact }}</p>
+    <p>{{ item.details }}</p>
+    <small class="muted">{{ item.state_label or item.state }}</small>
+    {% if item.title %}
+    <form method="post" action="{{ BASE_PATH }}/api/admin/lesson-reviews/rights"
+          data-library-action="rights-review" data-reload>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="request_id" value="{{ item.id }}">
+      <label class="field">
+        {{ rt('Review action') }}
+        <select name="action" required>
+          <option value="">{{ rt('Choose a review action') }}</option>
+          <option value="resolve">{{ rt('Resolve request') }}</option>
+          <option value="takedown">{{ rt('Take down lesson') }}</option>
+        </select>
+      </label>
+      <label class="field">{{ rt('Reason') }}<input name="reason" maxlength="300" required></label>
+      <button class="mod-btn mod-primary" type="submit">{{ rt('Save review') }}</button>
+      <p class="error" role="alert" data-action-error hidden></p>
+    </form>
+    {% endif %}
+  </article>
+  {% else %}
+  <p>{{ rt('There are no rights requests.') }}</p>
+  {% endfor %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='revival/lesson-library-actions.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ t('errors.429.title') }}{% endblock %}
+{% block content %}
+<div class="panel" style="max-width:680px;margin-inline:auto;text-align:center">
+  <div class="eyebrow">{{ t('errors.429.eyebrow') }}</div>
+  <h1>{{ t('errors.429.title') }}</h1>
+  <p class="lede">{{ t('errors.429.body') }}</p>
+  <a class="btn btn-primary" href="{{ url_for('public.home') }}">{{ t('errors.429.return') }}</a>
+</div>
+{% endblock %}

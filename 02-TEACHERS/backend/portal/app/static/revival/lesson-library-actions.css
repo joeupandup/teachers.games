@@ -1,0 +1,111 @@
+.lesson-library-form {
+  max-inline-size: var(--read-max);
+  margin: clamp(1rem, 3vh, 2.5rem) auto;
+}
+
+.lesson-library-form h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-block-start: .3rem;
+}
+
+.lesson-library-publish-head {
+  align-items: flex-end;
+  border-block-end: 1px solid var(--line);
+  padding-block-end: .75rem;
+}
+
+.lesson-library-publish-head label {
+  flex: 1 1 10rem;
+  margin-block-end: 0;
+}
+
+.lesson-library-publish-content {
+  max-block-size: min(52dvh, 34rem);
+  overflow: auto;
+  padding: .5rem .3rem;
+}
+
+.lesson-library-submit-preview {
+  padding: .5rem 0;
+}
+
+.lesson-library-form fieldset {
+  min-inline-size: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: .5rem .75rem;
+  margin: .5rem 0 1rem;
+}
+
+.lesson-library-form select[multiple] {
+  inline-size: 100%;
+  min-block-size: 9rem;
+}
+
+.lesson-library-consent label,
+.lesson-review-confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+  margin: .6rem 0;
+}
+
+.lesson-library-consent input,
+.lesson-review-confirm input {
+  margin-block-start: .25rem;
+  flex: none;
+}
+
+.lesson-library-submission,
+.lesson-organize-links {
+  margin-block: 1rem;
+}
+
+.lesson-library-submission details {
+  padding: .7rem 0;
+}
+
+.lesson-library-submission details summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.lesson-library-submission form {
+  margin-block-start: .75rem;
+}
+
+.lesson-organize-list {
+  list-style: none;
+  padding: 0;
+}
+
+.lesson-organize-list li {
+  padding: .25rem 0;
+}
+
+.lesson-organize-list form {
+  margin-block-start: 0;
+}
+
+.lesson-library-action-status:empty {
+  margin: 0;
+}
+
+.lesson-library-form [hidden] {
+  display: none !important;
+}
+.lesson-review-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.lesson-take-lines {
+  margin-block: 1rem;
+}
+
+.lesson-take-choice:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  min-block-size: 44px;
+}

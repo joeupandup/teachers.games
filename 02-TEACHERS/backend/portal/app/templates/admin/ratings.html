@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ t('admin.ratings.heading') }}{% endblock %}
+{% block content %}
+<div class="section-head">
+  <div><h1>{{ t('admin.ratings.heading') }}</h1><p class="lede">{{ t('admin.ratings.lede') }}</p></div>
+  <a href="{{ url_for('admin.home') }}">{{ t('admin.homeLink') }}</a>
+</div>
+{% macro queue(title, rows, kind) %}
+<div class="panel" style="margin-bottom:1rem">
+  <h2>{{ title }}</h2>
+  {% if rows %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{ t('admin.col.game') }}</th><th>{{ t('admin.ratings.teacher') }}</th><th>{{ t('admin.col.report') }}</th><th>{{ t('admin.col.action') }}</th></tr></thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td>{% if row.game_slug %}<a class="mod-link" href="{{ url_for('public.game_detail', slug=row.game_slug) }}">{{ row.game_title }}</a>{% else %}<span class="muted">{{ row.game_id }}</span>{% endif %}</td>
+          <td>{{ row.display_name }} <span class="hint">@{{ row.username }}</span></td>
+          <td>{% if row.comment %}<div class="report-details" lang="{{ row.comment_lang }}">{{ row.comment }}</div>{% endif %}<div class="hint">{{ row.updated_at }}</div></td>
+          <td>
+            <div class="mod-actions">
+            {% if kind == 'pending' %}
+            <form method="post" action="{{ url_for('admin.rating_action', rating_id=row.id) }}" class="inline-admin-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="approve_comment">
+              <button class="mod-btn mod-approve" type="submit">{{ t('admin.ratings.approve') }}</button>
+            </form>
+            {% endif %}
+            {% if kind != 'hidden' and row.comment %}
+            <form method="post" action="{{ url_for('admin.rating_action', rating_id=row.id) }}" class="inline-admin-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="hide_comment">
+              <button class="mod-btn" type="submit">{{ t('admin.ratings.hideComment') }}</button>
+            </form>
+            {% endif %}
+            {% if kind != 'hidden' %}
+            <form method="post" action="{{ url_for('admin.rating_action', rating_id=row.id) }}" class="inline-admin-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="hide_rating">
+              <button class="mod-btn mod-delete" type="submit">{{ t('admin.ratings.hideRating') }}</button>
+            </form>
+            {% else %}
+            <form method="post" action="{{ url_for('admin.rating_action', rating_id=row.id) }}" class="inline-admin-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="restore_rating">
+              <button class="mod-btn mod-approve" type="submit">{{ t('admin.ratings.restore') }}</button>
+            </form>
+            {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<p class="muted">{{ t('admin.ratings.empty') }}</p>{% endif %}
+</div>
+{% endmacro %}
+{{ queue(t('admin.ratings.pending'), pending, 'pending') }}
+{{ queue(t('admin.ratings.visible'), visible, 'visible') }}
+{{ queue(t('admin.ratings.hidden'), hidden, 'hidden') }}
+{% endblock %}

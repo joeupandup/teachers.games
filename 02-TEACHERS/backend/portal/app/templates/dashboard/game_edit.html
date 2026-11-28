@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% block title %}{{ t('edit.metaTitle', title=game.title) }}{% endblock %}
+{% block content %}
+<noscript><style>[data-ingest-show][hidden] { display: block; }</style><p class="notice">{{ t('creator.new.noscript') }}</p></noscript>
+<div class="section-head">
+  <div>
+    <div class="pill-row" style="margin-bottom:0.6rem">
+      <span class="status-pill status-{{ game.status }}">{{ status_label(game.status) }}</span>
+      <span class="badge badge-cyan">v{{ game.current_version }}</span>
+      <span class="badge">▶ {{ t('teacher.playsCount', count=game.play_count) }}</span>
+    </div>
+    <h1>{{ game.title }}</h1>
+    <p class="lede">{{ t('edit.lede') }}</p>
+  </div>
+  <div class="pill-row">
+    <a class="btn btn-secondary" href="{{ url_for('public.game_play', slug=game.slug) }}">{{ t('edit.preview') }}</a>
+    <a class="btn btn-ghost" href="{{ url_for('public.game_detail', slug=game.slug) }}">{{ t('edit.publicPage') }}</a>
+  </div>
+</div>
+
+<div class="publication-notice" role="status">
+  {% if game.status == 'published' %}<strong>{{ t('edit.notice.published.title') }}</strong><p>{{ t('edit.notice.published.body') }}</p><a href="{{ url_for('public.explore', q=game.title, creator=current_user.username, sort='newest') }}">{{ t('edit.notice.findInAllGames') }}</a>
+  {% elif game.status == 'pending_review' %}<strong>{{ t('edit.notice.pending.title') }}</strong><p>{{ t('edit.notice.pending.body') }}</p>
+  {% elif game.status == 'draft' %}<strong>{{ t('edit.notice.draft.title') }}</strong><p>{{ t('edit.notice.draft.body') }}</p>
+  {% elif game.status == 'quarantined' %}<strong>{{ t('edit.notice.quarantined.title') }}</strong><p>{{ t('edit.notice.quarantined.body') }}</p>
+  {% else %}<strong>{{ t('edit.notice.hidden.title', status=(status_label(game.status))) }}</strong><p>{{ t('edit.notice.hidden.body') }}</p>{% endif %}
+</div>
+
+{% if terminal_launch_enabled %}
+<form method="post" action="{{ url_for('terminal_integration.launch_terminal', game_id=game.id) }}" class="mb-2">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <button class="btn btn-primary" type="submit">{{ t('edit.openStagingTerminal') }}</button>
+</form>
+{% endif %}
+
+{% if errors %}<ul class="error-list">{% for e in errors %}<li>{{ e|platform_message }}</li>{% endfor %}</ul>{% endif %}
+{% if warnings %}<ul class="warning-list">{% for w in warnings %}<li>{{ w|platform_message }}</li>{% endfor %}</ul>{% endif %}
+{% if game.status == 'quarantined' %}
+<p class="notice">{{ t('edit.quarantineNotice') }}</p>
+{% endif %}
+
+<form id="delete-game-request" method="get" action="{{ url_for('dashboard.game_delete', game_id=game.id) }}"></form>
+<form method="post" enctype="multipart/form-data" class="form-grid">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+  <div class="panel">
+    <h2>{{ t('edit.details') }}</h2>
+    {% with metadata=details %}{% include "dashboard/_game_details.html" %}{% endwith %}
+    <details class="creation-extra"><summary>{{ t('edit.categoriesExtra') }}</summary>
+    {% with metadata=details %}{% include "dashboard/_creation_fields.html" %}{% endwith %}
+    <div class="form-row"><label for="language_focus">{{ t('creator.field.languageFocus') }}</label><input id="language_focus" name="language_focus" value="{{ details.language_focus }}" maxlength="180"></div>
+    <div class="form-row">
+      <label for="licence_id">{{ t('edit.field.licence') }}</label>
+      <select id="licence_id" name="licence_id">
+        {% for l in licences %}
+          <option value="{{ l.id }}" {% if game.licence_id == l.id %}selected{% endif %}>{{ system_text(l.name) }} — {{ system_text(l.summary) }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-row">
+      <label>{{ t('creator.field.categories') }}</label>
+      <input type="hidden" name="categories_present" value="1">
+      <div class="cat-grid">
+        {% for c in categories %}
+        <label><input type="checkbox" name="categories" value="{{ c.id }}" {% if c.id in selected %}checked{% endif %}> {{ category_text(c) }}</label>
+        {% endfor %}
+      </div>
+    </div>
+    </details>
+    {% include "dashboard/_screenshot_fields.html" %}
+
+    {% if game.status not in ('published', 'quarantined') %}
+    <label class="checkbox-row">
+      <input type="checkbox" name="ownership_attested" value="1">
+      <span>{{ t('edit.ownership') }}</span>
+    </label>
+    {% endif %}
+
+    {% with metadata=details %}{% include "dashboard/_classroom_notes.html" %}{% endwith %}
+    <div class="pill-row">
+      <button class="btn btn-primary" type="submit" name="action" value="save">{{ t('common.actions.save') }}</button>
+      {% if game.status not in ('published', 'quarantined') %}
+        <button class="btn btn-secondary" type="submit" name="action" value="publish">{{ t('edit.publish') }}</button>
+      {% elif game.status == 'published' %}
+        <button class="btn btn-secondary" type="submit" name="action" value="unpublish">{{ t('edit.unpublish') }}</button>
+      {% endif %}
+      {% if game.status not in ('archived', 'quarantined') %}
+        <button class="btn btn-danger" type="submit" name="action" value="archive"
+          data-confirm="{{ t('edit.archiveConfirm') }}">{{ t('edit.archive') }}</button>
+      {% endif %}
+    </div>
+    <div class="edit-delete-zone">
+      <div>
+        <strong>{{ t('edit.deleteZoneTitle') }}</strong>
+        <p>{{ t('edit.deleteZoneHint') }}</p>
+      </div>
+      <button class="btn btn-delete-entry" type="submit" form="delete-game-request">{{ t('edit.deleteGame') }}</button>
+    </div>
+  </div>
+</form>
+
+<form method="post" enctype="multipart/form-data" class="form-grid mt-2" data-ingest-form>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <input type="hidden" name="action" value="replace_code">
+  <div class="panel">
+    <h2>{{ t('edit.newVersion.title' ,next=((version.version_number + 1) if version else 1)) }}</h2>
+
+    <div class="ingest-tabs project-methods" aria-label="{{ t('edit.replaceFormatAria') }}">
+      <label class="ingest-tab">
+        <input type="radio" name="ingest_path" value="folder" {% if replace_form.ingest_path == 'folder' %}checked{% endif %}>
+        <span class="t">{{ t('creator.ingest.folder.title') }}</span>
+        <span class="d">{{ t('edit.ingest.folder.desc') }}</span>
+      </label>
+      <label class="ingest-tab">
+        <input type="radio" name="ingest_path" value="static_zip" {% if replace_form.ingest_path == 'static_zip' %}checked{% endif %}>
+        <span class="t">{{ t('creator.ingest.zip.title') }}</span>
+        <span class="d">{{ t('edit.ingest.zip.desc') }}</span>
+      </label>
+      <label class="ingest-tab">
+        <input type="radio" name="ingest_path" value="paste" {% if replace_form.ingest_path == 'paste' %}checked{% endif %}>
+        <span class="t">{{ t('edit.ingest.paste.title') }}</span>
+        <span class="d">{{ t('edit.ingest.paste.desc') }}</span>
+      </label>
+      <label class="ingest-tab">
+        <input type="radio" name="ingest_path" value="external" {% if replace_form.ingest_path == 'external' %}checked{% endif %}>
+        <span class="t">{{ t('edit.ingest.external.title') }}</span>
+        <span class="d">{% include "dashboard/_external_platforms.html" %}</span>
+      </label>
+    </div>
+    {% with source_form=replace_form %}{% include "dashboard/_external_fields.html" %}{% endwith %}
+
+    <div data-ingest-show="paste" {% if replace_form.ingest_path != 'paste' %}hidden{% endif %}>
+      <div class="code-tools">
+        <label for="new-html" style="margin:0">{{ t('edit.newHtml') }}</label>
+        <div class="pill-row">
+          <span class="code-size" id="new-code-size"></span>
+          <label class="btn btn-ghost btn-sm" style="margin:0">
+            {{ t('creator.loadHtmlFile') }}
+            <input type="file" name="html_upload" accept=".html,.htm,.txt" data-load-into="new-html" hidden>
+          </label>
+        </div>
+      </div>
+      <textarea class="code" id="new-html" name="html" data-code-editor="new-code-size"
+        data-max-game-package-bytes="{{ max_game_package_bytes }}"
+        placeholder="{{ t('edit.newHtmlPlaceholder') }}">{{ replace_form.html }}</textarea>
+      {% if html_not_kept %}<p class="hint" role="status" data-html-not-kept>{{ t('creator.htmlNotKept') }}</p>{% endif %}
+      <p class="hint">{{ t('edit.htmlHint', max_size=max_game_package_label) }}</p>
+    </div>
+
+    {% with source_form=replace_form, project_prefix='new-' %}{% include "dashboard/_project_fields.html" %}{% endwith %}
+
+    <div class="form-row">
+      <label for="changelog">{{ t('edit.changelog') }} <span class="label-hint">— {{ t('edit.changelogHint') }}</span></label>
+      <input id="changelog" name="changelog" maxlength="200" placeholder="{{ t('edit.changelogPlaceholder') }}">
+    </div>
+
+    {% if game.status in ('published', 'pending_review') %}
+    <label class="checkbox-row">
+      <input type="checkbox" name="ownership_attested" value="1">
+      <span>{{ t('edit.ownershipVersion') }}</span>
+    </label>
+    {% endif %}
+
+    <button class="btn btn-primary" type="submit">{{ t('edit.saveNewVersion') }}</button>
+  </div>
+</form>
+
+{% if versions and versions|length > 0 %}
+<div class="panel mt-2">
+  <h2>{{ t('edit.versionHistory') }}</h2>
+  <div class="version-list">
+    {% for v in versions %}
+    <div class="version-item {% if v.version_number == game.current_version %}live{% endif %}">
+      <span>
+        <span class="vnum">v{{ v.version_number }}</span>
+        {% if v.version_number == game.current_version %}<span class="badge badge-cyan">{{ t('edit.live') }}</span>{% endif %}
+        · {{ v.changelog or t('edit.noNotes') }}
+        {% if v.runtime_type != 'hosted' %}<span class="version-url">{{ v.external_url }}</span>{% endif %}
+      </span>
+      <span class="pill-row">
+        <span class="faint">{{ v.created_at[:10] }} · {% if v.runtime_type == 'hosted' %}{{ (v.byte_size / 1024)|round(1) }} KB{% else %}{{ t('edit.externalEmbedded' if v.runtime_type == 'external_embed' else 'edit.externalOpensOriginal') }}{% endif %}</span>
+        {% if v.version_number != game.current_version %}
+        <form method="post" style="display:inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="action" value="rollback">
+          <input type="hidden" name="version_number" value="{{ v.version_number }}">
+          <button class="btn btn-ghost btn-sm" type="submit">{{ t('edit.makeLive') }}</button>
+        </form>
+        {% endif %}
+      </span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{% if current and current.runtime_type == 'hosted' %}
+<div class="panel mt-2">
+  <h2>{{ t('edit.yourDownloads') }}</h2>
+  <p class="hint">{{ t('edit.downloadsHint') }}</p>
+  <div class="pill-row">
+    <a class="btn btn-secondary" href="{{ url_for('play_api.download_html', slug=game.slug) }}">{{ t('game.downloadHtml') }}</a>
+    <a class="btn btn-secondary" href="{{ url_for('play_api.download_source', slug=game.slug) }}">{{ t('game.downloadZip') }}</a>
+    <a class="btn btn-ghost" href="{{ url_for('public.game_source', slug=game.slug) }}">{% if game.ingest_path == 'static_zip' %}{{ t('game.viewPackageSource') }}{% else %}{{ t('edit.viewCode') }}{% endif %}</a>
+  </div>
+</div>
+{% else %}<p class="hint mt-2">{{ t('edit.externalNoSource') }}</p>{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/project-upload.js') }}" defer></script><script src="{{ url_for('static', filename='js/game-screenshot.js') }}" defer></script><script src="{{ url_for('static', filename='js/automatic-screenshot.js') }}" defer></script>{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ rt('Report a concern') }} · Teachers.games{% endblock %}
+{% block content %}
+<h1>{{ rt('Report a concern') }}</h1>
+<p>{{ game.title }}{% if revision %} · {{ rt('Version') }} {{ revision.version_number }}{% endif %}</p>
+<form class="panel" method="post"
+      action="{{ action }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <p><label>{{ rt('Reason') }} <select name="reason" required>
+    <option value="">{{ rt('Choose a reason') }}</option>
+    {% for key, label in reasons.items() %}<option value="{{ key }}">{{ rt(label) }}</option>{% endfor %}
+  </select></label></p>
+  <p><label>{{ rt('Details') }} <textarea name="details" maxlength="1200" rows="6"></textarea></label></p>
+  <button class="mod-btn mod-primary" type="submit">{{ rt('Send report') }}</button>
+</form>
+{% endblock %}

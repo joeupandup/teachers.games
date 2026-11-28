@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ t('about.title') }}{% endblock %}
+{% block content %}
+<div class="detail-hero">
+  <div>
+    <div class="eyebrow">
+      <span class="eyebrow-line" aria-hidden="true"></span>
+      {{ t('about.kicker') }}
+    </div>
+    <h1>{{ t('about.heading') }}</h1>
+    <p class="lede">{{ t('about.lede') }}</p>
+    <p class="muted">{{ t('about.body') }}</p>
+    <p class="brand-slogan brand-slogan-kicker">{% include "_brand_slogan.html" %}</p>
+    <div class="pill-row">
+      <a class="btn btn-primary" href="{{ url_for('public.explore') }}">{{ t('about.exploreGames') }}</a>
+      {% if not clean_instance %}<a class="btn btn-secondary" href="{{ MAIN_SITE }}" rel="noopener">{{ t('about.visitMain') }}</a>{% endif %}
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="hero-logo-halo"></div>
+    <img class="hero-logo" src="{{ url_for('static', filename='revival/assets/teachers-games-logo-below.svg') }}" alt="">
+    <img class="hero-logo hero-logo-dark" src="{{ url_for('static', filename='revival/assets/teachers-games-logo-below-dark.svg') }}" alt="">
+  </div>
+</div>
+
+<section class="about-ethos" aria-labelledby="about-ethos-heading">
+  <div>
+    <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>{{ t('about.ethos.kicker') }}</div>
+    <h2 id="about-ethos-heading">{{ t('about.ethos.heading') }}</h2>
+    <p>{{ t('about.ethos.body') }}</p>
+    <a class="about-ethos-link" href="{{ url_for('revival.lessons') }}">{{ t('about.ethos.link') }} →</a>
+  </div>
+  <ul class="about-principles">
+    <li>{{ t('about.ethos.free') }}</li>
+    <li>{{ t('about.ethos.credit') }}</li>
+    <li>{{ t('about.ethos.fast') }}</li>
+    <li>{{ t('about.ethos.lessons') }}</li>
+    <li class="about-principle-soon">{{ t('about.ethos.agents') }}</li>
+  </ul>
+</section>
+
+<div class="steps steps-three">
+  <div class="step"><span class="step-num">✓</span><h3>{{ t('about.point1.title') }}</h3><p>{{ t('about.point1.body') }}</p></div>
+  <div class="step"><span class="step-num">✓</span><h3>{{ t('about.point2.title') }}</h3><p>{{ t('about.point2.body') }}</p></div>
+  <div class="step"><span class="step-num">✓</span><h3>{{ t('about.point3.title') }}</h3><p>{{ t('about.point3.body') }}</p></div>
+</div>
+{% endblock %}

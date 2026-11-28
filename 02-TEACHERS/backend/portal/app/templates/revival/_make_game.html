@@ -1,0 +1,36 @@
+<section class="make-game-page"><div class="wrap">
+  <div class="breadcrumbs"><a href="{{ url_for('public.home',lang=locale) }}">{{ rt('Home') }}</a><span>/</span><span>{{ rt('Make a game') }}</span></div>
+  <div class="make-game-heading"><h1>{{ rt('Make a game') }}</h1><p class="lede">{{ rt('Describe a classroom game to a chat assistant, try it, then post it for other teachers to play.') }}</p><div class="row make-game-actions"><a class="btn btn-primary" href="#make-game-tools">{{ rt('Choose a tool') }}</a>
+    {% if current_user or not signup_closed %}<a class="btn btn-outline" href="{{ url_for('dashboard.games_new',lang=locale) }}">{{ rt('Post your game') }}</a>{% endif %}</div></div>
+  <div class="copyright-rule" role="note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10V6Z"/><path d="m9 12 2 2 4-4"/></svg><p><strong>{{ rt('Only post what is yours to share.') }}</strong>{{ sentence_gap() }}{{ rt('Ask the chat assistant for your own characters, pictures and music. Games with famous characters, songs, logos or fonts are held or removed.') }}{{ sentence_gap() }}<a href="{{ url_for('public.community_guidelines', lang=locale) }}">{{ rt('Read the rules') }}</a></p></div>
+  <h2 id="make-game-tools-heading">{{ rt('Game-making tools') }}</h2>
+  <div class="make-game-grid" id="make-game-tools">
+    {% for tool in make_game_guide.tools %}
+    <article class="make-tool" data-tool="{{ tool.id }}" aria-labelledby="tool-{{ tool.id }}">
+      <div class="make-tool-heading"><span class="make-tool-mark make-tool-logo" aria-hidden="true"><img src="{{ url_for('static',filename='revival/'+tool.logo) }}" width="34" height="34" alt="" decoding="async"></span><div><h2 id="tool-{{ tool.id }}">{{ tool.name }}</h2></div></div>
+      <p class="make-tool-description">{{ rt(tool.summary) }}</p>
+      <div class="make-tool-methods">{% for method in tool.methods %}<span class="tag {{ 'make-method-html' if method == 'paste' else '' }}">{{ rt('Paste HTML' if method == 'paste' else 'Public link') }}</span>{% endfor %}</div>
+      <details class="make-tool-guide"><summary>{{ rt('How to bring it to Teachers.games') }}</summary><ol>{% for step in tool.steps %}<li>{{ rt(step) }}</li>{% endfor %}<li>{{ rt('In Teachers.games, choose Publish a game, then the matching import option above.') }}</li></ol>
+        {% if tool.note %}<p>{{ rt(tool.note) }}</p>{% endif %}
+        <a class="make-tool-source" href="{{ tool.source }}" target="_blank" rel="noopener noreferrer" aria-label="{{ rt('Official guide for {tool}',tool=tool.name) }}">{{ rt('Official guide') }} ↗</a>{% if tool.extra_source %} · <a href="{{ tool.extra_source }}" target="_blank" rel="noopener noreferrer">{{ rt('Sharing and limits') }} ↗</a>{% endif %}
+      </details>
+      <a class="btn btn-blue make-tool-create" href="{{ tool.start }}" target="_blank" rel="noopener noreferrer" aria-label="{{ rt('Create a game with {tool}',tool=tool.name) }}">{{ rt('Open') }} <span aria-hidden="true">↗</span></a>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="make-game-steps">
+    {% for heading,copy in [('Describe it','Start with a game recipe, or write your own lesson idea.'),('Play and fix','Try it on your classroom screen. Ask for bigger text or clearer rules.'),('Bring it here','Paste complete HTML, add a public link, or upload static game files.')] %}
+    <article><h2><span aria-hidden="true">{{ loop.index }}</span>{{ rt(heading) }}</h2><p>{{ rt(copy) }}</p>{% if loop.first %}<a class="make-step-link" href="{{ url_for('revival.recipes',lang=locale) }}">{{ rt('Browse game recipes') }}</a>{% endif %}</article>
+    {% endfor %}
+  </div>
+  <p class="make-game-ranking small">{{ rt('Our suggested starting order for small classroom games: ease of use, previewing, chat iteration and bringing the result here. This is an editorial guide, not a performance test.') }}</p>
+  <div class="make-game-after">
+    <details class="make-game-starter"><summary>{{ rt('Start with a classroom game prompt') }}</summary><p>{{ rt('Replace the topic and age group, then paste this into your chosen tool.') }}</p><blockquote>{{ rt('Make a single-file HTML classroom game about [topic] for [age group]. Include all CSS and JavaScript. Use large projector-friendly text, simple rules, keyboard and touch controls, and a restart button. Use only fictional names. Do not use external libraries, accounts, a server or API keys.') }}</blockquote></details>
+    <div class="make-game-note">{{ rt('For HTML uploads, bring one complete HTML file. For Folder / ZIP, bring ready-to-run static files with an index.html. Server projects and API keys belong on their own hosting.') }}</div>
+    <p class="small muted make-game-harnesses">{{ rt('For bigger projects, use a coding environment that works with your project files:') }} <a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Google Antigravity ↗</a><a href="https://chatgpt.com/codex/" target="_blank" rel="noopener noreferrer">ChatGPT Codex ↗</a><a href="https://claude.com/product/claude-code" target="_blank" rel="noopener noreferrer">Claude Code ↗</a><span>{{ rt('Also worth a try:') }} <a href="https://opencode.ai/" target="_blank" rel="noopener noreferrer">OpenCode ↗</a></span></p>
+    <p class="make-game-care small">{{ rt('Use a tool your school allows. Keep pupils’ personal details out of prompts. Account, age, plan and regional limits vary; check each service before using it.') }}</p>
+    <p class="small muted">{{ rt('Teachers.games is not affiliated with these services. Features checked against official guides: {date}.',date=make_game_guide.reviewed) }}</p>
+    <p class="small">{{ rt('Before publishing, check that the game opens while signed out and test it on your classroom screen. A public link may open on the provider’s website.') }}</p>
+    <div class="row"><a class="btn btn-primary" href="{{ url_for('revival.recipes',lang=locale) }}">{{ rt('Browse game recipes') }}</a>{% if current_user or not signup_closed %}<a class="btn btn-outline" href="{{ url_for('dashboard.games_new',lang=locale) }}">{{ rt('Publish a game') }}</a>{% endif %}</div>
+  </div>
+</div></section>

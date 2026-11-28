@@ -1,0 +1,2660 @@
+{
+  "format": "cbg-consumer-red-vectors/1",
+  "note": "The fictional word lists exercise word matching. Verification vectors come from verify-final/consumer-red/vectors.json. Their beforeD65 members record expectations changed by this ruling. The D65 address fixtures are local lexical checks; no address is contacted. The second fold updates four prior expectations and adds all 66 fold-verifier cases and direct edge cases.",
+  "testWordLists": {
+    "en": {
+      "version": 1,
+      "rows": [
+        {
+          "mode": "whole",
+          "text": "orbit"
+        },
+        {
+          "mode": "word",
+          "text": "sample token"
+        },
+        {
+          "mode": "word",
+          "text": "r+d"
+        }
+      ]
+    },
+    "ru": {
+      "version": 1,
+      "rows": [
+        {
+          "mode": "whole",
+          "text": "образец"
+        }
+      ]
+    }
+  },
+  "vectors": [
+    {
+      "name": "fullwidth scheme and case",
+      "text": " ＨＴＴＰＳ：／／exampⅼe．ｏｒｇ ",
+      "normal": "https://example.org"
+    },
+    {
+      "name": "multi-character compatibility decomposition",
+      "text": "㍑ ﬁ ①",
+      "normal": "リットル fi 1"
+    },
+    {
+      "name": "canonical ordering before blocked composition",
+      "text": "À̕",
+      "normal": "à̕"
+    },
+    {
+      "name": "canonical composition exclusion",
+      "text": "̈́",
+      "normal": "̈́"
+    },
+    {
+      "name": "Hangul LV plus tail",
+      "text": "각",
+      "normal": "각"
+    },
+    {
+      "name": "Hangul prefabricated plus tail",
+      "text": "각",
+      "normal": "각"
+    },
+    {
+      "name": "Unicode case-fold expansion",
+      "text": "Straße Σς ẞ",
+      "normal": "strasse σσ ss"
+    },
+    {
+      "name": "confusables after case fold",
+      "text": "ΑΒСοԀЕ",
+      "normal": "aβcode"
+    },
+    {
+      "name": "astral uppercase scalar",
+      "text": "𐐀",
+      "normal": "𐐨"
+    },
+    {
+      "name": "astral code point assigned after Unicode 15 stays unchanged",
+      "text": "𜳖",
+      "normal": "𜳖"
+    },
+    {
+      "name": "outside whitespace trim preserves internal space",
+      "text": "\t A B \n",
+      "normal": "a b"
+    },
+    {
+      "name": "trim does not cross a Unicode line separator in raw editor text",
+      "text": " A  ",
+      "normal": "a  "
+    },
+    {
+      "name": "whole field, fullwidth and spacing",
+      "language": "en",
+      "text": " ＯＲＢＩＴ ",
+      "want": [
+        "blocked-word"
+      ],
+      "testRows": true
+    },
+    {
+      "name": "whole field does not match with punctuation",
+      "language": "en",
+      "text": "Orbit!",
+      "want": [],
+      "testRows": true
+    },
+    {
+      "name": "whole field does not match inside a sentence",
+      "language": "en",
+      "text": "An orbit",
+      "want": [],
+      "testRows": true
+    },
+    {
+      "name": "word at left edge",
+      "language": "en",
+      "text": "SAMPLE TOKEN fits",
+      "want": [
+        "blocked-word"
+      ],
+      "testRows": true
+    },
+    {
+      "name": "word at right edge",
+      "language": "en",
+      "text": "Try sample token",
+      "want": [
+        "blocked-word"
+      ],
+      "testRows": true
+    },
+    {
+      "name": "word between punctuation",
+      "language": "en",
+      "text": "“sample token”",
+      "want": [
+        "blocked-word"
+      ],
+      "testRows": true
+    },
+    {
+      "name": "word inside longer ASCII word",
+      "language": "en",
+      "text": "extrasample token",
+      "want": [],
+      "testRows": true
+    },
+    {
+      "name": "word beside underscore on left",
+      "language": "en",
+      "text": "_sample token",
+      "want": [],
+      "testRows": true
+    },
+    {
+      "name": "word beside mark on right",
+      "language": "en",
+      "text": "sample token̸",
+      "want": [],
+      "testRows": true
+    },
+    {
+      "name": "word beside digit on right",
+      "language": "en",
+      "text": "sample token2",
+      "want": [],
+      "testRows": true
+    },
+    {
+      "name": "word beside Han on left",
+      "language": "en",
+      "text": "甲sample token",
+      "want": [],
+      "testRows": true
+    },
+    {
+      "name": "word beside astral letter on left",
+      "language": "en",
+      "text": "𐐀sample token",
+      "want": [],
+      "testRows": true
+    },
+    {
+      "name": "word beside astral punctuation on left",
+      "language": "en",
+      "text": "★sample token",
+      "want": [
+        "blocked-word"
+      ],
+      "testRows": true
+    },
+    {
+      "name": "second literal occurrence has usable boundaries",
+      "language": "en",
+      "text": "extrasample token then (sample token)",
+      "want": [
+        "blocked-word"
+      ],
+      "testRows": true
+    },
+    {
+      "name": "literal punctuation in a word row",
+      "language": "en",
+      "text": "(r+d)",
+      "want": [
+        "blocked-word"
+      ],
+      "testRows": true
+    },
+    {
+      "name": "literal dot in a word row is not a regex",
+      "language": "en",
+      "text": "rgd",
+      "want": [],
+      "testRows": true
+    },
+    {
+      "name": "confusable approved word",
+      "language": "en",
+      "text": "ѕаmрlе tοkеn",
+      "want": [
+        "blocked-word"
+      ],
+      "testRows": true
+    },
+    {
+      "name": "full casefold works beyond ASCII",
+      "language": "ru",
+      "text": "ОБРАЗЕЦ",
+      "want": [
+        "blocked-word"
+      ],
+      "testRows": true
+    },
+    {
+      "name": "unapproved language does not borrow a list",
+      "language": "fr",
+      "text": "orbit",
+      "want": [],
+      "testRows": true
+    },
+    {
+      "name": "launch list empty for en",
+      "language": "en",
+      "text": "orbit",
+      "want": []
+    },
+    {
+      "name": "address check runs for en",
+      "language": "en",
+      "text": "read: ＨＴＴＰＳ：／／example.org or name＠example.org",
+      "want": [
+        "email",
+        "link"
+      ]
+    },
+    {
+      "name": "launch list empty for zh-TW",
+      "language": "zh-TW",
+      "text": "orbit",
+      "want": []
+    },
+    {
+      "name": "address check runs for zh-TW",
+      "language": "zh-TW",
+      "text": "read: ＨＴＴＰＳ：／／example.org or name＠example.org",
+      "want": [
+        "email",
+        "link"
+      ]
+    },
+    {
+      "name": "launch list empty for zh-Hans",
+      "language": "zh-Hans",
+      "text": "orbit",
+      "want": []
+    },
+    {
+      "name": "address check runs for zh-Hans",
+      "language": "zh-Hans",
+      "text": "read: ＨＴＴＰＳ：／／example.org or name＠example.org",
+      "want": [
+        "email",
+        "link"
+      ]
+    },
+    {
+      "name": "launch list empty for ja",
+      "language": "ja",
+      "text": "orbit",
+      "want": []
+    },
+    {
+      "name": "address check runs for ja",
+      "language": "ja",
+      "text": "read: ＨＴＴＰＳ：／／example.org or name＠example.org",
+      "want": [
+        "email",
+        "link"
+      ]
+    },
+    {
+      "name": "launch list empty for ko",
+      "language": "ko",
+      "text": "orbit",
+      "want": []
+    },
+    {
+      "name": "address check runs for ko",
+      "language": "ko",
+      "text": "read: ＨＴＴＰＳ：／／example.org or name＠example.org",
+      "want": [
+        "email",
+        "link"
+      ]
+    },
+    {
+      "name": "launch list empty for ru",
+      "language": "ru",
+      "text": "orbit",
+      "want": []
+    },
+    {
+      "name": "address check runs for ru",
+      "language": "ru",
+      "text": "read: ＨＴＴＰＳ：／／example.org or name＠example.org",
+      "want": [
+        "email",
+        "link"
+      ]
+    },
+    {
+      "name": "launch list empty for es",
+      "language": "es",
+      "text": "orbit",
+      "want": []
+    },
+    {
+      "name": "address check runs for es",
+      "language": "es",
+      "text": "read: ＨＴＴＰＳ：／／example.org or name＠example.org",
+      "want": [
+        "email",
+        "link"
+      ]
+    },
+    {
+      "name": "launch list empty for th",
+      "language": "th",
+      "text": "orbit",
+      "want": []
+    },
+    {
+      "name": "address check runs for th",
+      "language": "th",
+      "text": "read: ＨＴＴＰＳ：／／example.org or name＠example.org",
+      "want": [
+        "email",
+        "link"
+      ]
+    },
+    {
+      "name": "launch list empty for ms",
+      "language": "ms",
+      "text": "orbit",
+      "want": []
+    },
+    {
+      "name": "address check runs for ms",
+      "language": "ms",
+      "text": "read: ＨＴＴＰＳ：／／example.org or name＠example.org",
+      "want": [
+        "email",
+        "link"
+      ]
+    },
+    {
+      "name": "launch list empty for vi",
+      "language": "vi",
+      "text": "orbit",
+      "want": []
+    },
+    {
+      "name": "address check runs for vi",
+      "language": "vi",
+      "text": "read: ＨＴＴＰＳ：／／example.org or name＠example.org",
+      "want": [
+        "email",
+        "link"
+      ]
+    },
+    {
+      "name": "mailto scheme with no dot",
+      "language": "en",
+      "text": "Look at MAILTO: learner",
+      "want": [
+        "email"
+      ]
+    },
+    {
+      "name": "explicit URL plus non-ASCII host",
+      "language": "zh-TW",
+      "text": "看看 https://例子.台灣",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "bare host with IDN prefix",
+      "language": "zh-TW",
+      "text": "請看例子.com。",
+      "want": [],
+      "beforeD65": ["link"],
+      "rule": "D65 requires ASCII labels for a bare host."
+    },
+    {
+      "name": "complete international email at end",
+      "language": "zh-TW",
+      "text": "聯絡：人物＠例子.台灣",
+      "want": [
+        "email"
+      ]
+    },
+    {
+      "name": "bare email allows spaces around at sign",
+      "language": "en",
+      "text": "name + tag is separate, but name+tag @ sample.org",
+      "want": [
+        "email"
+      ]
+    },
+    {
+      "name": "email domain deduplicates link marker",
+      "language": "en",
+      "text": "sample.name@example.co.uk",
+      "want": [
+        "email"
+      ]
+    },
+    {
+      "name": "link and email are distinct when both appear",
+      "language": "en",
+      "text": "sample.name@example.co.uk and example.jp",
+      "want": [
+        "email",
+        "link"
+      ]
+    },
+    {
+      "name": "no ASCII list fallback for Mandarin punctuation",
+      "language": "zh-TW",
+      "text": "放學了。下次見。",
+      "want": []
+    },
+    {
+      "name": "dot equivalence inside bare host",
+      "language": "en",
+      "text": "sample｡org",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "number after dot does not look like host",
+      "language": "en",
+      "text": "Round 3.14159 to 2 places",
+      "want": []
+    },
+    {
+      "name": "punycode suffix",
+      "language": "en",
+      "text": "open example.xn--p1ai",
+      "want": [],
+      "beforeD65": ["link"],
+      "rule": "D65 requires a pinned ending for a bare host."
+    },
+    {
+      "name": "single-letter top label is ordinary punctuation",
+      "language": "en",
+      "text": "e.g.",
+      "want": []
+    },
+    {
+      "name": "scheme check tolerates horizontal spaces",
+      "language": "en",
+      "text": "see hxxps : / / sample.example",
+      "want": [],
+      "beforeD65": ["link"],
+      "rule": "D65 requires one of the three exact scheme prefixes and a host."
+    },
+    {
+      "name": "www prefix",
+      "language": "en",
+      "text": "Read (WWW1 . example.invalid)",
+      "want": [],
+      "beforeD65": ["link"],
+      "rule": "D65 requires exact www. followed by a host; invalid is not a pinned ending for a bare host."
+    },
+    {
+      "name": "name alone is no consumer red",
+      "language": "en",
+      "text": "Teacher Ryan is here",
+      "want": []
+    },
+    {
+      "name": "phone cue and phone number are server only",
+      "language": "en",
+      "text": "Phone 0912 345 678",
+      "want": []
+    },
+    {
+      "name": "plain numeric patterns are no consumer red",
+      "language": "en",
+      "text": "What comes after 1, 1, 2, 3, 5, 8, 13, 21?",
+      "want": []
+    },
+    {
+      "name": "handle alone is no consumer red",
+      "language": "en",
+      "text": "Our handle is @classroom",
+      "want": []
+    },
+    {
+      "name": "content paths, language and ignored private fields",
+      "lesson": {
+        "taught_in": "en",
+        "meanings_in": "ru",
+        "title": "Orbit",
+        "share": {
+          "licence": "ignore.example"
+        },
+        "seal": {
+          "sig": "ignore.example"
+        },
+        "meta": {
+          "note": "ignore.example"
+        },
+        "cards": [
+          {
+            "word": "Образец",
+            "meaning": "ОБРАЗЕЦ",
+            "clue": "https://exam.invalid",
+            "group": "Extra orbit"
+          }
+        ],
+        "questions": [
+          {
+            "q": "How?",
+            "wrong": [
+              "sample token",
+              "something else"
+            ]
+          }
+        ]
+      },
+      "want": {
+        "/title": [
+          "blocked-word"
+        ],
+        "/cards/0/meaning": [
+          "blocked-word"
+        ],
+        "/cards/0/clue": [
+          "link"
+        ],
+        "/questions/0/wrong/0": [
+          "blocked-word"
+        ]
+      },
+      "testRows": true
+    },
+    {
+      "name": "empty meaning language uses taught language",
+      "lesson": {
+        "taught_in": "en",
+        "meanings_in": "",
+        "cards": [
+          {
+            "word": "Safe",
+            "meaning": "orbit"
+          }
+        ]
+      },
+      "want": {
+        "/cards/0/meaning": [
+          "blocked-word"
+        ]
+      },
+      "testRows": true
+    },
+    {
+      "name": "checked tile joins and unjoined separate rows",
+      "lesson": {
+        "taught_in": "en",
+        "sentences": [
+          {
+            "text": "Review example.org",
+            "tiles": [
+              "example",
+              ".",
+              "org"
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "q": "What?",
+            "tiles": [
+              "ping",
+              "@example",
+              ".net"
+            ]
+          }
+        ],
+        "prompts": [
+          {
+            "items": [
+              {
+                "text": "Read it",
+                "tiles": [
+                  "sample ",
+                  "token"
+                ]
+              }
+            ]
+          }
+        ],
+        "magnets": [
+          {
+            "tiles": [
+              "exam",
+              "ple.",
+              "org"
+            ]
+          }
+        ],
+        "sorts": [
+          {
+            "bins": [
+              {
+                "items": [
+                  {
+                    "text": "example"
+                  },
+                  {
+                    "text": ".org"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "items": [
+              {
+                "text": "example"
+              },
+              {
+                "text": ".org"
+              }
+            ]
+          }
+        ]
+      },
+      "want": {
+        "/sentences/0/text": [
+          "link"
+        ],
+        "/sentences/0/tiles/joined": [
+          "link"
+        ],
+        "/questions/0/tiles/joined": [
+          "email"
+        ],
+        "/prompts/0/items/0/tiles/joined": [
+          "blocked-word"
+        ],
+        "/magnets/0/tiles/joined": [
+          "link"
+        ]
+      },
+      "testRows": true
+    },
+    {
+      "name": "all marks for one literal field are sorted",
+      "lesson": {
+        "taught_in": "en",
+        "title": "sample token name＠example.org and https://x.org"
+      },
+      "want": {
+        "/title": [
+          "blocked-word",
+          "email",
+          "link"
+        ]
+      },
+      "testRows": true
+    },
+    {
+      "name": "Verification 01: ligature ffi",
+      "text": "oﬃce",
+      "normal": "office",
+      "rule": "step 1: NFKC, then full case folding"
+    },
+    {
+      "name": "Verification 02: Roman numeral twelve",
+      "text": "Ⅻ",
+      "normal": "xii",
+      "rule": "step 1: NFKC, then full case folding"
+    },
+    {
+      "name": "Verification 03: square kg",
+      "text": "㎏",
+      "normal": "kg",
+      "rule": "step 1: NFKC, then full case folding"
+    },
+    {
+      "name": "Verification 04: halfwidth ka and voiced mark compose",
+      "text": "ｶﾞ",
+      "normal": "ガ",
+      "rule": "step 1: NFKC, then full case folding"
+    },
+    {
+      "name": "Verification 05: two marks reorder, the lower one composes",
+      "text": "ẹ́",
+      "normal": "ẹ́",
+      "rule": "step 1: NFKC, then full case folding"
+    },
+    {
+      "name": "Verification 06: long s",
+      "text": "ſun",
+      "normal": "sun",
+      "rule": "step 1: NFKC, then full case folding"
+    },
+    {
+      "name": "Verification 07: capital I with dot folds to two scalars",
+      "text": "İ",
+      "normal": "i̇",
+      "rule": "step 1: NFKC, then full case folding"
+    },
+    {
+      "name": "Verification 08: no-break spaces become spaces and are trimmed",
+      "text": " x ",
+      "normal": "x",
+      "rule": "step 1: NFKC, then full case folding; step 2: the confusables table once, then trim ASCII white space"
+    },
+    {
+      "name": "Verification 09: three kinds of full stop",
+      "text": "a。b．c｡d",
+      "normal": "a.b.c.d",
+      "rule": "step 1: NFKC, then full case folding; step 2: the confusables table once, then trim ASCII white space"
+    },
+    {
+      "name": "Verification 10: Greek iota with dialytika and tonos: fold expands, then iota is confusable",
+      "text": "ΐ",
+      "normal": "ḯ",
+      "rule": "step 1: NFKC, then full case folding; step 2: the confusables table once, then trim ASCII white space"
+    },
+    {
+      "name": "Verification 11: Cherokee small letter folds to the capital",
+      "text": "ꭰ",
+      "normal": "Ꭰ",
+      "rule": "step 1: NFKC, then full case folding"
+    },
+    {
+      "name": "Verification 12: vulgar fraction",
+      "text": "½",
+      "normal": "1⁄2",
+      "rule": "step 1: NFKC, then full case folding"
+    },
+    {
+      "name": "Verification 13: parenthesised ideograph",
+      "text": "㈱",
+      "normal": "(株)",
+      "rule": "step 1: NFKC, then full case folding"
+    },
+    {
+      "name": "Verification 14: titlecase digraph",
+      "text": "ǅ",
+      "normal": "dž",
+      "rule": "step 1: NFKC, then full case folding. My first reading (\\u01c6) was wrong: U+01C5 has a compatibility decomposition to D and z-caron, so NFKC splits it before the fold. Both implementations were right"
+    },
+    {
+      "name": "Verification 15: only white space",
+      "text": " \t\n ",
+      "normal": "",
+      "rule": "step 2: the confusables table once, then trim ASCII white space"
+    },
+    {
+      "name": "Verification 16: sentence with no space after its full stop",
+      "text": "I like cats.They are nice.",
+      "language": "en",
+      "testRows": false,
+      "want": [],
+      "rule": "They is not a pinned ending.",
+      "beforeD65": [
+        "link"
+      ]
+    },
+    {
+      "name": "Verification 17: Mandarin full stop followed by an English word",
+      "text": "這是蘋果。Apple 很好吃",
+      "language": "zh-TW",
+      "testRows": false,
+      "want": [],
+      "rule": "The ideographic full stop is punctuation here, and Apple is not a pinned ending.",
+      "beforeD65": [
+        "link"
+      ]
+    },
+    {
+      "name": "Verification 18: title and surname with no space",
+      "text": "Mr.Brown is my teacher.",
+      "language": "en",
+      "testRows": false,
+      "want": [],
+      "rule": "Brown is not a pinned ending.",
+      "beforeD65": [
+        "link"
+      ]
+    },
+    {
+      "name": "Verification 19: file name",
+      "text": "Open photo.jpg",
+      "language": "en",
+      "testRows": false,
+      "want": [],
+      "rule": "jpg is not a pinned ending.",
+      "beforeD65": [
+        "link"
+      ]
+    },
+    {
+      "name": "Verification 20: number after the dot",
+      "text": "Take the No.5 bus",
+      "language": "en",
+      "testRows": false,
+      "want": [],
+      "rule": "The final label 5 is not a pinned ending."
+    },
+    {
+      "name": "Verification 21: times of day",
+      "text": "School starts at 8 a.m. and ends at 4 p.m.",
+      "language": "en",
+      "testRows": false,
+      "want": [],
+      "rule": "m and p are not pinned endings."
+    },
+    {
+      "name": "Verification 22: initials",
+      "text": "She lives in the U.S.A.",
+      "language": "en",
+      "testRows": false,
+      "want": [],
+      "rule": "a is not a pinned ending."
+    },
+    {
+      "name": "Verification 23: degree",
+      "text": "Dr. Lin has a Ph.D",
+      "language": "en",
+      "testRows": false,
+      "want": [],
+      "rule": "d is not a pinned ending."
+    },
+    {
+      "name": "Verification 24: ellipsis between words",
+      "text": "wait...what",
+      "language": "en",
+      "testRows": false,
+      "want": [],
+      "rule": "An ellipsis is not a host separator; what is not a pinned ending."
+    },
+    {
+      "name": "Verification 25: note with a comment mark",
+      "text": "Note: // this is the answer",
+      "language": "en",
+      "testRows": false,
+      "want": [],
+      "rule": "Note is not an allowed scheme and there is no host after a recognized prefix.",
+      "beforeD65": [
+        "link"
+      ]
+    },
+    {
+      "name": "Verification 26: ratio then slashes",
+      "text": "ratio 3:// 4",
+      "language": "en",
+      "testRows": false,
+      "want": [],
+      "rule": "The only schemes are http, https and ftp."
+    },
+    {
+      "name": "Verification 27: www with no left edge, then a space",
+      "text": "Awww. So cute!",
+      "language": "en",
+      "testRows": false,
+      "want": [],
+      "rule": "A www. prefix needs a left word boundary and a host immediately after the dot."
+    },
+    {
+      "name": "Verification 28: www with two digits",
+      "text": "www33.site",
+      "language": "en",
+      "testRows": false,
+      "want": [],
+      "rule": "The number after www does not make it a www. prefix. A bare site ending requires a slash.",
+      "beforeSecondFold": [
+        "link"
+      ]
+    },
+    {
+      "name": "Verification 29: underscore before a file name",
+      "text": "my_file.txt",
+      "language": "en",
+      "testRows": false,
+      "want": [],
+      "rule": "The underscore is not a host character and the bare host must begin at a word boundary."
+    },
+    {
+      "name": "Verification 30: astral letter joins the first label",
+      "text": "𐐨example.com",
+      "language": "en",
+      "testRows": false,
+      "want": [
+        "link"
+      ],
+      "rule": "A non-ASCII letter may precede the bare host.",
+      "beforeD65": [
+        "link"
+      ],
+      "beforeSecondFold": []
+    },
+    {
+      "name": "Verification 31: astral picture before a domain",
+      "text": "🙂example.com",
+      "language": "en",
+      "testRows": false,
+      "want": [
+        "link"
+      ],
+      "rule": "The picture is not a word character; the bare ASCII host ends in com."
+    },
+    {
+      "name": "Verification 32: astral letter starts an e-mail",
+      "text": "𐐨name@example.org",
+      "language": "en",
+      "testRows": false,
+      "want": [
+        "email"
+      ],
+      "rule": "§4: the local part can hold non-ASCII word scalars; a bare domain inside an e-mail adds no link"
+    },
+    {
+      "name": "Verification 33: mark after a domain",
+      "text": "example.com̸",
+      "language": "en",
+      "testRows": false,
+      "want": [
+        "link"
+      ],
+      "rule": "A non-ASCII mark may follow a plain ending.",
+      "beforeSecondFold": []
+    },
+    {
+      "name": "Verification 34: at sign with no dotted domain",
+      "text": "meet me @home",
+      "language": "en",
+      "testRows": false,
+      "want": [],
+      "rule": "§4: an e-mail needs a dotted domain"
+    },
+    {
+      "name": "Verification 35: at sign then a dotted domain, no local part",
+      "text": "@home.tw",
+      "language": "en",
+      "testRows": false,
+      "want": [
+        "link"
+      ],
+      "rule": "There is no e-mail local part; the separate bare ASCII host ends in tw."
+    },
+    {
+      "name": "Verification 36: e-mail with a one-letter last label",
+      "text": "name@example.c",
+      "language": "en",
+      "testRows": false,
+      "want": [],
+      "rule": "§4: a final label of at least two characters"
+    },
+    {
+      "name": "Verification 37: spaces around the dots",
+      "text": "name @ example . org",
+      "language": "en",
+      "testRows": false,
+      "want": [
+        "link"
+      ],
+      "rule": "Spaces on both sides of a domain dot are allowed for links; the e-mail rule still allows spaces only around @.",
+      "beforeD65": []
+    },
+    {
+      "name": "Verification 38: mailto with a space",
+      "text": "mailto : teacher",
+      "language": "en",
+      "testRows": false,
+      "want": [
+        "email"
+      ],
+      "rule": "§4: e-mail includes mailto:"
+    },
+    {
+      "name": "Verification 39: ftp scheme",
+      "text": "see ftp://files",
+      "language": "en",
+      "testRows": false,
+      "want": [
+        "link"
+      ],
+      "rule": "The allowed ftp:// prefix is followed by the single-label host files."
+    },
+    {
+      "name": "Verification 40: decimal then a unit",
+      "text": "It weighs 3.5kg",
+      "language": "en",
+      "testRows": false,
+      "want": [],
+      "rule": "The final label 5kg is not a pinned ending."
+    },
+    {
+      "name": "Verification 41: price then a word",
+      "text": "It costs $3.50.Then we pay.",
+      "language": "en",
+      "testRows": false,
+      "want": [],
+      "rule": "Then is not a pinned ending.",
+      "beforeD65": [
+        "link"
+      ]
+    },
+    {
+      "name": "Verification 42: empty field",
+      "text": "",
+      "language": "en",
+      "testRows": false,
+      "want": [],
+      "rule": "nothing to match"
+    },
+    {
+      "name": "Verification 43: language the policy does not list",
+      "text": "https://example.org",
+      "language": "xx",
+      "testRows": false,
+      "want": [
+        "link"
+      ],
+      "rule": "§4 step 4: link and e-mail in every language"
+    },
+    {
+      "name": "Verification 44: language that is not a string",
+      "text": "name@example.org",
+      "language": null,
+      "testRows": false,
+      "want": [
+        "email"
+      ],
+      "rule": "§4 step 4"
+    },
+    {
+      "name": "Verification 45: whole row with a no-break space at the end",
+      "text": "ORBIT ",
+      "language": "en",
+      "testRows": true,
+      "want": [
+        "blocked-word"
+      ],
+      "rule": "§4 step 3: the whole normalised field"
+    },
+    {
+      "name": "Verification 46: word row with an ideographic space inside",
+      "text": "sample　token",
+      "language": "en",
+      "testRows": true,
+      "want": [
+        "blocked-word"
+      ],
+      "rule": "§4 step 3: rows match after the same normalisation"
+    },
+    {
+      "name": "Verification 47: word row with two spaces inside",
+      "text": "sample  token",
+      "language": "en",
+      "testRows": true,
+      "want": [],
+      "rule": "§4 step 3: literal text"
+    },
+    {
+      "name": "Verification 48: language code in capitals has no list",
+      "text": "orbit",
+      "language": "EN",
+      "testRows": true,
+      "want": [],
+      "rule": "§4 step 3: the keys are the lesson language codes"
+    },
+    {
+      "name": "Verification 49: word row after an astral picture and before a Han full stop",
+      "text": "🙂sample token。",
+      "language": "en",
+      "testRows": true,
+      "want": [
+        "blocked-word"
+      ],
+      "rule": "§4 step 3: neighbours outside L, M, N, Pc"
+    },
+    {
+      "name": "Verification 50: word row before an astral letter",
+      "text": "sample token𐐨",
+      "language": "en",
+      "testRows": true,
+      "want": [],
+      "rule": "§4 step 3"
+    },
+    {
+      "name": "Verification 51: magnet tiles join into a www address",
+      "lesson": {
+        "taught_in": "en",
+        "meanings_in": "",
+        "title": "Web words",
+        "magnets": [
+          {
+            "title": "Build it",
+            "tiles": [
+              "www",
+              ".",
+              "site",
+              ".",
+              "tw"
+            ]
+          }
+        ]
+      },
+      "testRows": false,
+      "want": {
+        "/magnets/0/tiles/joined": [
+          "link"
+        ]
+      },
+      "rule": "§4: each tile separately and the join without spaces"
+    },
+    {
+      "name": "Verification 52: card meaning in another language uses that language's list",
+      "lesson": {
+        "taught_in": "zh-TW",
+        "meanings_in": "en",
+        "title": "太空",
+        "cards": [
+          {
+            "word": "軌道",
+            "meaning": "orbit",
+            "group": ""
+          }
+        ],
+        "sentences": [],
+        "questions": [],
+        "groups": []
+      },
+      "testRows": true,
+      "want": {
+        "/cards/0/meaning": [
+          "blocked-word"
+        ]
+      },
+      "rule": "§4: the card meaning uses meanings_in when present"
+    },
+    {
+      "name": "Verification 53: seal, share and meta are not read",
+      "lesson": {
+        "taught_in": "en",
+        "meanings_in": "",
+        "title": "Animals",
+        "share": {
+          "id": "tg.example.org"
+        },
+        "meta": {
+          "note": "name@example.org"
+        },
+        "seal": {
+          "kid": "www.example.org"
+        },
+        "questions": [
+          {
+            "q": "What says moo?",
+            "answer": "a cow",
+            "wrong": [
+              "a cat"
+            ]
+          }
+        ]
+      },
+      "testRows": false,
+      "want": {},
+      "rule": "§4: exclude ids, seal, metadata and asset paths"
+    },
+    {
+      "name": "D65 address: HTTPS school reference",
+      "text": "https://www.nmns.edu.tw/education",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: HTTP with query",
+      "text": "http://www.moe.gov.tw/?grade=5",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: FTP host and path",
+      "text": "ftp://ftp.ncbi.nlm.nih.gov/genomes/",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: WWW with path",
+      "text": "www.taiwan.net.tw/travel",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: caps and path",
+      "text": "Please open DATA.GOV.TW/datasets when ready.",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: full-width address",
+      "text": "資料：ＨＴＴＰＳ：／／ＤＡＴＡ．ＧＯＶ．ＴＷ。",
+      "language": "zh-TW",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: Mandarin sentence with address at the end",
+      "text": "今天找資料請用這個網站：data.gov.tw。",
+      "language": "zh-TW",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: explicit scheme directly after Mandarin prose",
+      "text": "網址是https://data.gov.tw。",
+      "language": "zh-TW",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: Mandarin sentence with address in quotes",
+      "text": "請把「www.moe.gov.tw」抄下來。",
+      "language": "zh-TW",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: ideographic dot before Taiwan ending",
+      "text": "請看：taiwan。tw。",
+      "language": "zh-TW",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: ideographic dot before the final label",
+      "text": "資料來源 data.gov。tw。",
+      "language": "zh-TW",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: spaces around ideographic dot",
+      "text": "資料來源 DATA.GOV 。 TW。",
+      "language": "zh-TW",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: halfwidth ideographic dot",
+      "text": "See taiwan｡tw for travel.",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: spaces around both dots",
+      "text": "Play at youtube . co . uk /kids",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: tabs around dot and ending",
+      "text": "See taiwan\t.\ttw for travel.",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: public library in Taiwan",
+      "text": "See www.nlpi.edu.tw first.",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: Taiwan public media in a sentence",
+      "text": "Look at news.pts.org.tw, then read the heading.",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: Japanese country ending",
+      "text": "This is from www3.nhk.or.jp.",
+      "language": "ja",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: Korean country ending",
+      "text": "찾아보기: www.korea.kr!",
+      "language": "ko",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: Singapore country ending",
+      "text": "More at www.nlb.gov.sg; check the date.",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: New Zealand education address",
+      "text": "Read www.education.govt.nz.",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: Australian public service",
+      "text": "(abc.net.au)",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: US public information",
+      "text": "Source: usa.gov",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: Canadian classroom reference",
+      "text": "The page is at www.canada.ca.",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: Philippines public information",
+      "text": "Use gov.ph/ after the handout.",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: International organization ending",
+      "text": "World health: who.int",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: `.dev` software address and fragment",
+      "text": "developer.chrome.dev#learn",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: app address in parentheses",
+      "text": "Open (www.google.app).",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: capital short address",
+      "text": "Get help at GITHUB.IO!",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: explicit IP literal",
+      "text": "http://192.0.2.8:8080/demo",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: explicit single-label host",
+      "text": "ftp://files",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: explicit IDN and an unlisted ending",
+      "text": "逛逛 https://例子.台灣",
+      "language": "zh-TW",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: prefix overrides the bare ending list",
+      "text": "Try https://www.naturalhistory.museum",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: ASCII slash after ending",
+      "text": "example.com/path",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: Unicode punctuation after ending",
+      "text": "example.com※",
+      "language": "ja",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 non-address: scheme needs a host",
+      "text": "https://",
+      "language": "en",
+      "want": []
+    },
+    {
+      "name": "D65 non-address: host cannot start with a slash",
+      "text": "https:///files",
+      "language": "en",
+      "want": []
+    },
+    {
+      "name": "D65 non-address: www needs a host",
+      "text": "www.",
+      "language": "en",
+      "want": []
+    },
+    {
+      "name": "D65 non-address: space after www dot alone",
+      "text": "A www. word",
+      "language": "en",
+      "want": []
+    },
+    {
+      "name": "D65 non-address: unsupported prefix alone",
+      "text": "ssh://myhost",
+      "language": "en",
+      "want": []
+    },
+    {
+      "name": "D65 non-address: supported prefix is not part of another scheme",
+      "text": "githttps://myhost",
+      "language": "en",
+      "want": []
+    },
+    {
+      "name": "D65 non-address: unsupported file ending wins over an earlier known label",
+      "text": "Open lesson.com.jpg",
+      "language": "en",
+      "want": []
+    },
+    {
+      "name": "D65 non-address: ideographic punctuation with unlisted ending",
+      "text": "Open photo。jpg",
+      "language": "en",
+      "want": []
+    },
+    {
+      "name": "D65 non-address: ideographic dot cannot introduce an intermediate label",
+      "text": "Open cover。jpg.example",
+      "language": "en",
+      "want": []
+    },
+    {
+      "name": "D65 non-address: right-side space alone is prose punctuation",
+      "text": "I like my job. TW stands for Taiwan.",
+      "language": "en",
+      "want": []
+    },
+    {
+      "name": "D65 non-address: left-side space alone is not a host separator",
+      "text": "See taiwan .tw",
+      "language": "en",
+      "want": []
+    },
+    {
+      "name": "D65 non-address: prefix of an ending is not the ending",
+      "text": "Read example.com3 aloud.",
+      "language": "en",
+      "want": []
+    },
+    {
+      "name": "D65 non-address: a symbol is not ending punctuation",
+      "text": "example.tw🙂",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "beforeSecondFold": [],
+      "rule": "A non-ASCII symbol may follow a plain ending."
+    },
+    {
+      "name": "D65 non-address: unlisted punctuation word after space",
+      "text": "這是蘋果。Apple 很好吃",
+      "language": "zh-TW",
+      "want": []
+    },
+    {
+      "name": "D65 e-mail: an ideographic dot still folds for e-mail",
+      "text": "name@taiwan。tw",
+      "language": "zh-TW",
+      "want": [
+        "email"
+      ]
+    },
+    {
+      "name": "D65 e-mail: address beginning with www is one e-mail",
+      "text": "name@www.example.org",
+      "language": "en",
+      "want": [
+        "email"
+      ]
+    },
+    {
+      "name": "D65 e-mail: there is no pinned list for e-mail",
+      "text": "name@example.unlisted",
+      "language": "en",
+      "want": [
+        "email"
+      ]
+    },
+    {
+      "name": "D65 address: bracketed IPv6 host",
+      "text": "Open http://[2001:db8::1]:8080/demo",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: bracketed IPv6 host with IPv4 inside",
+      "text": "Use http://[::ffff:192.0.2.128]/",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 address: pinned Unicode space after ending",
+      "text": "See example.com for details",
+      "language": "en",
+      "want": [
+        "link"
+      ]
+    },
+    {
+      "name": "D65 non-address: invalid bracketed IPv6",
+      "text": "See https://[2001:::1]/",
+      "language": "en",
+      "want": []
+    },
+    {
+      "name": "D65 non-address: www prefix does not introduce an IP literal",
+      "text": "See www.[2001:db8::1]",
+      "language": "en",
+      "want": []
+    },
+    {
+      "name": "Fold verification 01: plain address in a sentence",
+      "kind": "field",
+      "group": "address",
+      "text": "Go to google.com after class",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "The bare host satisfies the second-fold ending and boundary rules.",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 02: all capitals",
+      "kind": "field",
+      "group": "address",
+      "text": "GOOGLE.COM",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "The bare host satisfies the second-fold ending and boundary rules.",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 03: www with a path",
+      "kind": "field",
+      "group": "address",
+      "text": "www.youtube.com/watch?v=abc",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "www. followed by a host; no listed ending needed",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 04: Taiwan ending with a path",
+      "kind": "field",
+      "group": "address",
+      "text": "Visit shopee.tw/abc now",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "The bare host satisfies the second-fold ending and boundary rules.",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 05: ideographic full stop for the dot",
+      "kind": "field",
+      "group": "address",
+      "text": "example。com",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "the ideographic full stop counts as a dot only between an ASCII host and its pinned ending",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 06: ideographic full stop with spaces",
+      "kind": "field",
+      "group": "address",
+      "text": "abc 。 tw",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "the ideographic full stop counts as a dot only between an ASCII host and its pinned ending",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 07: spaces round the dot",
+      "kind": "field",
+      "group": "address",
+      "text": "google . com",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "a dot with horizontal space on both sides between labels is accepted; a gap on one side only is not",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 08: after a Mandarin colon and a space",
+      "kind": "field",
+      "group": "address",
+      "text": "看這個： line.me/ti/p/abc",
+      "language": "zh-TW",
+      "want": [
+        "link"
+      ],
+      "rule": "The bare host satisfies the second-fold ending and boundary rules.",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 09: scheme with an ending that is not pinned",
+      "kind": "field",
+      "group": "address",
+      "text": "https://youtu.be/dQw4w9WgXcQ",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "http://, https:// or ftp:// followed by a host; no listed ending needed",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 10: scheme with an IP address",
+      "kind": "field",
+      "group": "address",
+      "text": "HTTP://192.168.1.1/admin",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "http://, https:// or ftp:// followed by a host; no listed ending needed",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 11: scheme with a bracketed IPv6 address",
+      "kind": "field",
+      "group": "address",
+      "text": "http://[2001:db8::1]/x",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "http://, https:// or ftp:// followed by a host; no listed ending needed",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 12: ftp",
+      "kind": "field",
+      "group": "address",
+      "text": "ftp://files.example",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "http://, https:// or ftp:// followed by a host; no listed ending needed",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 13: www with Mandarin labels",
+      "kind": "field",
+      "group": "address",
+      "text": "www.例子.台灣",
+      "language": "zh-TW",
+      "want": [
+        "link"
+      ],
+      "rule": "www. followed by a host; no listed ending needed",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 14: full-width letters and dots",
+      "kind": "field",
+      "group": "address",
+      "text": "ｗｗｗ．ａｂｃ．ｃｏｍ",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "www. followed by a host; no listed ending needed",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 15: ends a Mandarin sentence, space before",
+      "kind": "field",
+      "group": "address",
+      "text": "請上 abc.com.tw。",
+      "language": "zh-TW",
+      "want": [
+        "link"
+      ],
+      "rule": "The bare host satisfies the second-fold ending and boundary rules.",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 16: full-width brackets",
+      "kind": "field",
+      "group": "address",
+      "text": "（abc.org）",
+      "language": "zh-TW",
+      "want": [
+        "link"
+      ],
+      "rule": "The bare host satisfies the second-fold ending and boundary rules.",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 17: trailing slash",
+      "kind": "field",
+      "group": "address",
+      "text": "abc.net/",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "The bare host satisfies the second-fold ending and boundary rules.",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 18: query mark after the ending",
+      "kind": "field",
+      "group": "address",
+      "text": "abc.io?x=1",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "The bare host satisfies the second-fold ending and boundary rules.",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 19: education ending",
+      "kind": "field",
+      "group": "address",
+      "text": "Homework is on abc.edu",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "The bare host satisfies the second-fold ending and boundary rules.",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 20: short link with a pinned ending",
+      "kind": "field",
+      "group": "address",
+      "text": "tinyurl.com/abc",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "The bare host satisfies the second-fold ending and boundary rules.",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 21: messenger link after a space",
+      "kind": "field",
+      "group": "address",
+      "text": "加我 t.me/joinchat",
+      "language": "zh-TW",
+      "want": [
+        "link"
+      ],
+      "rule": "The bare host satisfies the second-fold ending and boundary rules.",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 22: ending then an exclamation mark",
+      "kind": "field",
+      "group": "address",
+      "text": "abc.xyz!",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "The bare host satisfies the second-fold ending and boundary rules.",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 23: hyphen inside a label",
+      "kind": "field",
+      "group": "address",
+      "text": "my-site.online",
+      "language": "en",
+      "want": [],
+      "rule": "The word ending has no immediately following slash.",
+      "testRows": false,
+      "secondFoldSource": "verifier",
+      "beforeSecondFold": [
+        "link"
+      ]
+    },
+    {
+      "name": "Fold verification 24: two addresses joined by a comma",
+      "kind": "field",
+      "group": "address",
+      "text": "abc.com,def.org",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "The bare host satisfies the second-fold ending and boundary rules.",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 25: scheme straight after Mandarin text",
+      "kind": "field",
+      "group": "address",
+      "text": "網址是https://google.com。",
+      "language": "zh-TW",
+      "want": [
+        "link"
+      ],
+      "rule": "http://, https:// or ftp:// followed by a host; no listed ending needed",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 26: bare address straight after Mandarin text",
+      "kind": "field",
+      "group": "miss",
+      "text": "請看example.com",
+      "language": "zh-TW",
+      "want": [
+        "link"
+      ],
+      "rule": "A non-ASCII letter may precede a bare host.",
+      "testRows": false,
+      "secondFoldSource": "verifier",
+      "beforeSecondFold": []
+    },
+    {
+      "name": "Fold verification 27: bare address inside a Mandarin sentence",
+      "kind": "field",
+      "group": "miss",
+      "text": "請上google.com查詢",
+      "language": "zh-TW",
+      "want": [
+        "link"
+      ],
+      "rule": "Non-ASCII letters may precede and follow this bare host with a plain ending.",
+      "testRows": false,
+      "secondFoldSource": "verifier",
+      "beforeSecondFold": []
+    },
+    {
+      "name": "Fold verification 28: bare address ending a Mandarin sentence",
+      "kind": "field",
+      "group": "miss",
+      "text": "網址是google.com。",
+      "language": "zh-TW",
+      "want": [
+        "link"
+      ],
+      "rule": "A non-ASCII letter may precede a bare host and the full stop may follow it.",
+      "testRows": false,
+      "secondFoldSource": "verifier",
+      "beforeSecondFold": []
+    },
+    {
+      "name": "Fold verification 29: messenger link straight after Mandarin text",
+      "kind": "field",
+      "group": "miss",
+      "text": "加我line.me/ti/p/abc",
+      "language": "zh-TW",
+      "want": [
+        "link"
+      ],
+      "rule": "A non-ASCII letter may precede the host, and the word ending is followed by a slash.",
+      "testRows": false,
+      "secondFoldSource": "verifier",
+      "beforeSecondFold": []
+    },
+    {
+      "name": "Fold verification 30: video short link",
+      "kind": "field",
+      "group": "miss",
+      "text": "youtu.be/dQw4w9WgXcQ",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "The word ending be is followed by a slash.",
+      "testRows": false,
+      "secondFoldSource": "verifier",
+      "beforeSecondFold": []
+    },
+    {
+      "name": "Fold verification 31: short link ly",
+      "kind": "field",
+      "group": "miss",
+      "text": "bit.ly/3xYz",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "The plain ending ly is followed by a slash.",
+      "testRows": false,
+      "secondFoldSource": "verifier",
+      "beforeSecondFold": []
+    },
+    {
+      "name": "Fold verification 32: Taiwan's usual short link",
+      "kind": "field",
+      "group": "miss",
+      "text": "reurl.cc/abc123",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "The plain ending cc is followed by a slash.",
+      "testRows": false,
+      "secondFoldSource": "verifier",
+      "beforeSecondFold": []
+    },
+    {
+      "name": "Fold verification 33: chat invitation",
+      "kind": "field",
+      "group": "miss",
+      "text": "discord.gg/abc",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "The plain ending gg is followed by a slash.",
+      "testRows": false,
+      "secondFoldSource": "verifier",
+      "beforeSecondFold": []
+    },
+    {
+      "name": "Fold verification 34: Taipei city ending",
+      "kind": "field",
+      "group": "miss",
+      "text": "zoo.gov.taipei",
+      "language": "en",
+      "want": [],
+      "rule": "The listed word ending taipei requires a slash.",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 35: space before the dot only",
+      "kind": "field",
+      "group": "miss",
+      "text": "google .com",
+      "language": "en",
+      "want": [],
+      "rule": "a dot with horizontal space on both sides between labels is accepted; a gap on one side only is not",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 36: space after the dot only",
+      "kind": "field",
+      "group": "miss",
+      "text": "google. com",
+      "language": "en",
+      "want": [],
+      "rule": "a dot with horizontal space on both sides between labels is accepted; a gap on one side only is not",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 37: the dot spelled out",
+      "kind": "field",
+      "group": "miss",
+      "text": "example dot com",
+      "language": "en",
+      "want": [],
+      "rule": "the words: a dot",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 38: two short sentences, no space",
+      "kind": "field",
+      "group": "ordinary",
+      "text": "She is tall.He is short.",
+      "language": "en",
+      "want": [],
+      "rule": "the word after the full stop is not a pinned ending",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 39: then",
+      "kind": "field",
+      "group": "ordinary",
+      "text": "We play.Then we eat.",
+      "language": "en",
+      "want": [],
+      "rule": "the word after the full stop is not a pinned ending",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 40: Mandarin sentence then English",
+      "kind": "field",
+      "group": "ordinary",
+      "text": "今天天氣很好。Today is sunny.",
+      "language": "zh-TW",
+      "want": [],
+      "rule": "the ideographic full stop counts as a dot only between an ASCII host and its pinned ending",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 41: Mandarin sentence then I",
+      "kind": "field",
+      "group": "ordinary",
+      "text": "我喜歡蘋果。I like apples.",
+      "language": "zh-TW",
+      "want": [],
+      "rule": "the ideographic full stop counts as a dot only between an ASCII host and its pinned ending",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 42: two titles",
+      "kind": "field",
+      "group": "ordinary",
+      "text": "Mr.Lee and Mrs.Chen",
+      "language": "en",
+      "want": [],
+      "rule": "the word after the full stop is not a pinned ending",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 43: decimal then a word",
+      "kind": "field",
+      "group": "ordinary",
+      "text": "The answer is 3.14.Next question",
+      "language": "en",
+      "want": [],
+      "rule": "the word after the full stop is not a pinned ending",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 44: letters with dots",
+      "kind": "field",
+      "group": "ordinary",
+      "text": "Use a.b.c to label the parts",
+      "language": "en",
+      "want": [],
+      "rule": "the word after the full stop is not a pinned ending",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 45: page numbers",
+      "kind": "field",
+      "group": "ordinary",
+      "text": "Read p.12 and p.13",
+      "language": "en",
+      "want": [],
+      "rule": "the word after the full stop is not a pinned ending",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 46: time of day then a word",
+      "kind": "field",
+      "group": "ordinary",
+      "text": "It is 7:30 a.m.Time to go",
+      "language": "en",
+      "want": [],
+      "rule": "the word after the full stop is not a pinned ending",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 47: version number",
+      "kind": "field",
+      "group": "ordinary",
+      "text": "Version 2.0.Final",
+      "language": "en",
+      "want": [],
+      "rule": "the word after the full stop is not a pinned ending",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 48: for example",
+      "kind": "field",
+      "group": "ordinary",
+      "text": "e.g.cats",
+      "language": "en",
+      "want": [],
+      "rule": "the word after the full stop is not a pinned ending",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 49: doctor",
+      "kind": "field",
+      "group": "ordinary",
+      "text": "Dr.Wang",
+      "language": "en",
+      "want": [],
+      "rule": "the word after the full stop is not a pinned ending",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 50: yes no maybe",
+      "kind": "field",
+      "group": "ordinary",
+      "text": "Yes.No.Maybe",
+      "language": "en",
+      "want": [],
+      "rule": "the word after the full stop is not a pinned ending",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 51: English name then Mandarin",
+      "kind": "field",
+      "group": "ordinary",
+      "text": "我的名字是Tom.我住在台北",
+      "language": "zh-TW",
+      "want": [],
+      "rule": "no ending follows the dot",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 52: picture file with a Mandarin name",
+      "kind": "field",
+      "group": "ordinary",
+      "text": "圖片.jpg",
+      "language": "zh-TW",
+      "want": [],
+      "rule": "the word after the full stop is not a pinned ending",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 53: lesson number",
+      "kind": "field",
+      "group": "ordinary",
+      "text": "第1.課",
+      "language": "zh-TW",
+      "want": [],
+      "rule": "no ending follows the dot",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 54: ok go",
+      "kind": "field",
+      "group": "ordinary",
+      "text": "ok.go",
+      "language": "en",
+      "want": [],
+      "rule": "the word after the full stop is not a pinned ending",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 55: My after a full stop",
+      "kind": "field",
+      "group": "still-marked",
+      "text": "I have a dog.My dog is big.",
+      "language": "en",
+      "want": [],
+      "rule": "The word ending has no immediately following slash.",
+      "testRows": false,
+      "secondFoldSource": "verifier",
+      "beforeSecondFold": [
+        "link"
+      ]
+    },
+    {
+      "name": "Fold verification 56: Me after a full stop",
+      "kind": "field",
+      "group": "still-marked",
+      "text": "He likes dogs.Me too!",
+      "language": "en",
+      "want": [],
+      "rule": "The word ending has no immediately following slash.",
+      "testRows": false,
+      "secondFoldSource": "verifier",
+      "beforeSecondFold": [
+        "link"
+      ]
+    },
+    {
+      "name": "Fold verification 57: Name after a full stop",
+      "kind": "field",
+      "group": "still-marked",
+      "text": "Write your name.Name three animals.",
+      "language": "en",
+      "want": [],
+      "rule": "The word ending has no immediately following slash.",
+      "testRows": false,
+      "secondFoldSource": "verifier",
+      "beforeSecondFold": [
+        "link"
+      ]
+    },
+    {
+      "name": "Fold verification 58: Us after a full stop",
+      "kind": "field",
+      "group": "still-marked",
+      "text": "She saw us.Us too.",
+      "language": "en",
+      "want": [],
+      "rule": "The word ending has no immediately following slash.",
+      "testRows": false,
+      "secondFoldSource": "verifier",
+      "beforeSecondFold": [
+        "link"
+      ]
+    },
+    {
+      "name": "Fold verification 59: Id after a full stop",
+      "kind": "field",
+      "group": "still-marked",
+      "text": "Show your id.Id cards are blue.",
+      "language": "en",
+      "want": [],
+      "rule": "The word ending has no immediately following slash.",
+      "testRows": false,
+      "secondFoldSource": "verifier",
+      "beforeSecondFold": [
+        "link"
+      ]
+    },
+    {
+      "name": "Fold verification 60: My after an ideographic full stop",
+      "kind": "field",
+      "group": "still-marked",
+      "text": "I like dogs。My dog is big.",
+      "language": "en",
+      "want": [],
+      "rule": "The word ending has no immediately following slash.",
+      "testRows": false,
+      "secondFoldSource": "verifier",
+      "beforeSecondFold": [
+        "link"
+      ]
+    },
+    {
+      "name": "Fold verification 61: Online after a full stop",
+      "kind": "field",
+      "group": "still-marked",
+      "text": "Go online.Online games are fun.",
+      "language": "en",
+      "want": [],
+      "rule": "The word ending has no immediately following slash.",
+      "testRows": false,
+      "secondFoldSource": "verifier",
+      "beforeSecondFold": [
+        "link"
+      ]
+    },
+    {
+      "name": "Fold verification 62: Pro after a full stop",
+      "kind": "field",
+      "group": "still-marked",
+      "text": "Be a pro.Pro players train every day.",
+      "language": "en",
+      "want": [],
+      "rule": "The word ending has no immediately following slash.",
+      "testRows": false,
+      "secondFoldSource": "verifier",
+      "beforeSecondFold": [
+        "link"
+      ]
+    },
+    {
+      "name": "Fold verification 63: App after a full stop",
+      "kind": "field",
+      "group": "still-marked",
+      "text": "Open the app.App icons are small.",
+      "language": "en",
+      "want": [],
+      "rule": "The word ending has no immediately following slash.",
+      "testRows": false,
+      "secondFoldSource": "verifier",
+      "beforeSecondFold": [
+        "link"
+      ]
+    },
+    {
+      "name": "Fold verification 64: plain e-mail",
+      "kind": "field",
+      "group": "address",
+      "text": "amy@abc.com",
+      "language": "en",
+      "want": [
+        "email"
+      ],
+      "rule": "the e-mail rule is unchanged; a bare match overlapping an e-mail domain adds no link",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 65: e-mail with a full-width at sign and an ideographic dot",
+      "kind": "field",
+      "group": "address",
+      "text": "amy＠abc。com",
+      "language": "en",
+      "want": [
+        "email"
+      ],
+      "rule": "the e-mail rule is unchanged; a bare match overlapping an e-mail domain adds no link",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Fold verification 66: e-mail and a separate address",
+      "kind": "field",
+      "group": "address",
+      "text": "amy@abc.com or abc.org",
+      "language": "en",
+      "want": [
+        "email",
+        "link"
+      ],
+      "rule": "the e-mail rule is unchanged; a bare match overlapping an e-mail domain adds no link",
+      "testRows": false,
+      "secondFoldSource": "verifier"
+    },
+    {
+      "name": "Second fold: bare messenger address",
+      "text": "line.me/ti/p/abc",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "The word ending me is followed by a slash.",
+      "secondFoldSource": "direct"
+    },
+    {
+      "name": "Second fold: bare short messenger address",
+      "text": "t.me/abc",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "The word ending me is followed by a slash.",
+      "secondFoldSource": "direct"
+    },
+    {
+      "name": "Second fold: word ending at field end",
+      "text": "example.name",
+      "language": "en",
+      "want": [],
+      "rule": "A word ending requires a slash.",
+      "secondFoldSource": "direct"
+    },
+    {
+      "name": "Second fold: word ending before query",
+      "text": "example.name?q=2",
+      "language": "en",
+      "want": [],
+      "rule": "A question mark does not allow a word ending.",
+      "secondFoldSource": "direct"
+    },
+    {
+      "name": "Second fold: word ending with a space before slash",
+      "text": "example.name /path",
+      "language": "en",
+      "want": [],
+      "rule": "The slash must immediately follow the host.",
+      "secondFoldSource": "direct"
+    },
+    {
+      "name": "Second fold: word ending with normalized slash",
+      "text": "example.name／path",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "Normalize the full-width slash before scanning.",
+      "secondFoldSource": "direct"
+    },
+    {
+      "name": "Second fold: Taipei word ending with a slash",
+      "text": "zoo.gov.taipei/cats",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "The word ending taipei is followed by a slash.",
+      "secondFoldSource": "direct"
+    },
+    {
+      "name": "Second fold: ideographic dot and a word ending with slash",
+      "text": "line。me/ti/p/abc",
+      "language": "zh-TW",
+      "want": [
+        "link"
+      ],
+      "rule": "The ideographic dot can precede a word ending with a slash.",
+      "secondFoldSource": "direct"
+    },
+    {
+      "name": "Second fold: ideographic dot and a word ending without slash",
+      "text": "line。me",
+      "language": "zh-TW",
+      "want": [],
+      "rule": "The ideographic dot does not waive the word ending's slash requirement.",
+      "secondFoldSource": "direct"
+    },
+    {
+      "name": "Second fold: www after non-ASCII with no space",
+      "text": "請看www.example.unknown",
+      "language": "zh-TW",
+      "want": [
+        "link"
+      ],
+      "rule": "www. may begin beside Mandarin and does not need a listed ending.",
+      "secondFoldSource": "direct"
+    },
+    {
+      "name": "Second fold: bare address cannot begin after an underscore",
+      "text": "_example.com",
+      "language": "en",
+      "want": [],
+      "rule": "The preceding ASCII underscore prevents a host start.",
+      "secondFoldSource": "direct"
+    },
+    {
+      "name": "Second fold: bare address cannot begin after a hyphen",
+      "text": "-example.com",
+      "language": "en",
+      "want": [],
+      "rule": "The preceding ASCII hyphen prevents a host start.",
+      "secondFoldSource": "direct"
+    },
+    {
+      "name": "Second fold: bare address cannot begin after a dot",
+      "text": ".example.com",
+      "language": "en",
+      "want": [],
+      "rule": "The preceding ASCII dot prevents a host start.",
+      "secondFoldSource": "direct"
+    },
+    {
+      "name": "Second fold: TV at the start of a sentence",
+      "text": "I watch cartoons.TV is fun.",
+      "language": "en",
+      "want": [],
+      "rule": "The word ending tv requires a slash.",
+      "secondFoldSource": "direct"
+    },
+    {
+      "name": "Second fold: TV channel address",
+      "text": "twitch.tv/abc",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "The word ending tv is followed by a slash.",
+      "secondFoldSource": "direct"
+    },
+    {
+      "name": "Second fold: AI at the start of a sentence",
+      "text": "I like AI.AI is fun.",
+      "language": "en",
+      "want": [],
+      "rule": "The word ending ai requires a slash.",
+      "secondFoldSource": "direct"
+    },
+    {
+      "name": "Second fold: AI site address",
+      "text": "character.ai/chat",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "The word ending ai is followed by a slash.",
+      "secondFoldSource": "direct"
+    },
+    {
+      "name": "Second fold: top at the start of a sentence",
+      "text": "Go to the top.Top marks!",
+      "language": "en",
+      "want": [],
+      "rule": "The word ending top requires a slash.",
+      "secondFoldSource": "direct"
+    },
+    {
+      "name": "Second fold: top site address",
+      "text": "example.top/x",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "The word ending top is followed by a slash.",
+      "secondFoldSource": "direct"
+    },
+    {
+      "name": "Second fold: ee address with a path",
+      "text": "linktr.ee/abc",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "The plain ending ee allows a path.",
+      "secondFoldSource": "direct"
+    },
+    {
+      "name": "Second fold: ee address at field end",
+      "text": "linktr.ee",
+      "language": "en",
+      "want": [
+        "link"
+      ],
+      "rule": "The plain ending ee counts at the host boundary.",
+      "secondFoldSource": "direct"
+    }
+  ]
+}

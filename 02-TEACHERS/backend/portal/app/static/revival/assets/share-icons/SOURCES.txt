@@ -1,0 +1,17 @@
+Official brand assets for the ClassBoard site-share card. Downloaded 9 October 2026.
+Original colours and geometry retained; PNG assets are used as supplied. No prototype stand-ins.
+
+facebook.png
+https://www.meta.com/brand/resources/facebook/logo/
+Facebook Brand Asset Pack/Logo/Primary Logo/Facebook_Logo_Primary.png
+sha256: 2adfd474d91fd20c51084309ed000c1ae6cc7f5f70af14d375930f5a71301308
+
+whatsapp.svg
+https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/
+Brand Resource Center Page Downloads/01_Glyph/01_Digital RGB/03_SVG/Digital_Glyph_Green_RGB_2026.svg
+sha256: f7b1311db718533e671645f57cd94b92f0e006e61d7e6581a80675fc5a478fc4
+
+line.png
+https://www.line.me/en/logo
+LINE_Brand_icon.png
+sha256: 5e93437eb5ec0dcdece92d1562fcd435d1d521cca5c013d2d9e15b544a1d8a39

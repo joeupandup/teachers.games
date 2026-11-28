@@ -1,0 +1,18 @@
+<section class="section"><div class="wrap school-it-page">
+  <h1>{{ rt('School IT and classroom setup') }}</h1>
+  <p class="lede">{{ rt('Domains, short links and checks for your classroom screen.') }}</p>
+  <section class="panel"><h2>{{ rt('School network allowlist') }}</h2>
+    <p>{{ rt('Allow HTTPS on port 443 for these origins, including their page and asset paths. Use a current browser with JavaScript, images, audio and fullscreen enabled.') }}</p>
+    {% if classroom_setup.local %}<p class="sample-note">{{ rt('Local preview: the portal and player addresses below belong to this computer. Use the published guide for your school allowlist.') }}</p>{% endif %}
+    <dl class="school-domains">{% for domain in classroom_setup.domains %}<div><dt><code>{{ domain.origin }}</code></dt><dd>{{ rt(domain.purpose) }}</dd></div>{% endfor %}</dl>
+    <p>{{ rt('Listed releases use the play origin or its alias. The portal checks packages for WebRTC interfaces and the listed player also requests that supported browsers block WebRTC. Confirm enforcement on your classroom browsers.') }}</p>
+    <p>{{ rt('An externally hosted game may need its provider and asset domains too. Check that specific game with school IT; this list does not cover every external service.') }}</p>
+    <p>{{ rt('Do not disable school filtering or browser security. The hosted player is sandboxed. Most games need no teacher login; games marked “Free for teachers” need a signed-in teacher.') }}</p>
+  </section>
+  <section class="panel"><h2>{{ rt('Five checks on the actual board') }}</h2><ol class="classroom-checks">{% for check in classroom_setup.checks %}<li>{{ rt(check) }}</li>{% endfor %}</ol>
+    <p class="small muted">{{ rt('A phone or desktop preview cannot certify an interactive board. Record the board model, browser, date and any failed checks before using a game in class.') }}</p>
+  </section>
+  <section class="panel"><h2>{{ rt('From your phone to the board') }}</h2><p>{{ rt('Open Share on a game page. Type its short link on the classroom computer, or scan its QR code. The link opens the game page without signing in.') }}</p>
+    <p>{{ rt('For a problem with a game or an incorrect answer, use Report a concern on its page. No sign-in is required. Keep pupil names and personal information out of reports.') }}</p>
+  </section>
+</div></section>

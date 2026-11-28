@@ -1,0 +1,49 @@
+<template id="lesson-share-template">
+  <dialog class="lesson-share" aria-labelledby="lesson-share-title"
+    data-api="{{ BASE_PATH }}/api/community/lesson-records/"
+    data-csrf="{{ csrf_token }}"
+    data-error="{{ rt('The request could not be completed. Please try again.') }}"
+    data-move-label="{{ rt('Move this code to version {version}') }}"
+    data-bound-label="{{ rt('This code opens version {version}.') }}"
+    data-code-copied="{{ rt('Lesson code copied.') }}"
+    data-link-copied="{{ rt('Lesson link copied.') }}"
+    data-copy-manual="{{ rt('Select and copy the text.') }}"
+    data-link-unavailable="{{ rt('This lesson is too long for a link. Download its lesson file.') }}"
+    data-share-stopped="{{ rt('Sharing stopped.') }}">
+    <div class="dialog-head">
+      <h2 id="lesson-share-title">{{ rt('Share a lesson') }}</h2>
+      <button class="close-dialog" type="button" data-lesson-share-close aria-label="{{ rt('Close') }}">×</button>
+    </div>
+    <p class="error" role="alert" data-share-error hidden></p>
+    <p role="status" data-share-status>{{ rt('Loading…') }}</p>
+    <div data-share-body hidden>
+      <div data-share-active hidden>
+        <p>{{ rt('Anyone who has this code can open this lesson, answers included. Share it like a key.') }}</p>
+        <div class="share-copy">
+          <input data-share-code readonly aria-label="{{ rt('Lesson code') }}">
+          <button class="btn btn-outline btn-small" type="button" data-share-copy-code>{{ rt('Copy code') }}</button>
+        </div>
+        <p class="small muted" data-share-version></p>
+      </div>
+      <p class="small muted" data-share-private hidden>{{ rt('For your own classes') }}</p>
+      <p class="small muted" data-share-code-resting hidden>{{ rt('Lesson codes are resting.') }}</p>
+      <form method="post" action="{{ BASE_PATH }}/api/community/lesson-records/share" data-share-confirm hidden>
+        <fieldset>
+          <legend class="sr-only">{{ rt('Sharing checks') }}</legend>
+          <label><input type="checkbox" name="written" required><span>{{ rt('I wrote these lines myself, or changed them so nothing is copied word for word from a book.') }}</span></label>
+          <label><input type="checkbox" name="no_names" required><span>{{ rt("No pupils' names, photos or class details are in this lesson.") }}</span></label>
+        </fieldset>
+        <button class="btn btn-primary" type="submit" data-share-new>{{ rt('Share with a code') }}</button>
+        <button class="btn btn-primary" type="submit" data-share-move hidden></button>
+      </form>
+      <div class="row">
+        <button class="btn btn-outline btn-small" type="button" data-share-file>{{ rt('Download the lesson file') }}</button>
+        <button class="btn btn-outline btn-small" type="button" data-share-link>{{ rt('Copy the lesson link') }}</button>
+        <button class="btn btn-outline btn-small" type="button" data-share-stop hidden>{{ rt('Stop sharing') }}</button>
+      </div>
+      <div class="share-copy" data-share-link-field hidden>
+        <input data-share-link-text readonly aria-label="{{ rt('Lesson link') }}">
+      </div>
+    </div>
+  </dialog>
+</template>

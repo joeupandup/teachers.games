@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Admin · Categories{% endblock %}
+{% block content %}
+<div class="section-head"><h1>{{ t('admin.categories.heading') }}</h1><a href="{{ url_for('admin.home') }}">{{ t('admin.homeLink') }}</a></div>
+<div class="form-row two">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{ t('admin.col.name') }}</th><th>{{ t('admin.col.slug') }}</th><th>{{ t('admin.col.order') }}</th></tr></thead>
+      <tbody>
+        {% for c in categories %}
+        <tr><td>{{ category_text(c) }}</td><td>{{ c.slug }}</td><td>{{ c.sort_order }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <form method="post" class="panel form-grid">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <h2>{{ t('admin.addCategory') }}</h2>
+    <div class="form-row"><label for="category-name">{{ t('admin.col.name') }}</label><input id="category-name" name="name" required></div>
+    <div class="form-row"><label for="category-slug">{{ t('admin.col.slug') }}</label><input id="category-slug" name="slug" required placeholder="my-category"></div>
+    <div class="form-row"><label for="category-description">{{ t('admin.field.description') }}</label><input id="category-description" name="description"></div>
+    <div class="form-row"><label for="category-order">{{ t('admin.field.sortOrder') }}</label><input id="category-order" name="sort_order" type="number" value="200"></div>
+    <div class="mod-actions"><button class="mod-btn mod-primary" type="submit">{{ t('admin.add') }}</button></div>
+  </form>
+</div>
+{% endblock %}

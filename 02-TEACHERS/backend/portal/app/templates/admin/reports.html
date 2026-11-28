@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Admin · Reports{% endblock %}
+{% block content %}
+<div class="section-head">
+  <div><h1>{{ t('admin.reports.heading') }}</h1><p class="lede">{{ t('admin.reports.lede') }}</p></div>
+  <a href="{{ url_for('admin.home') }}">{{ t('admin.homeLink') }}</a>
+</div>
+{% if reports %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>{{ t('admin.col.game') }}</th><th>{{ t('admin.col.report') }}</th><th>{{ t('admin.col.reporter') }}</th><th>{{ t('dash.col.status') }}</th><th>{{ t('admin.col.action') }}</th></tr>
+    </thead>
+    <tbody>
+      {% for r in reports %}
+      <tr>
+        <td>
+          {% if r.game_slug %}<a class="mod-link" href="{{ url_for('public.game_detail', slug=r.game_slug) }}">{{ r.game_title }}</a>
+          {% elif r.deleted_game_id or r.game_id %}<span class="muted">{{ t('admin.removedGame', id=(r.deleted_game_id or r.game_id)) }}</span>
+          {% else %}<span class="muted">{{ t('admin.removedGameUnknown') }}</span>{% endif %}
+          {% if r.preview_cap %}
+            <p><a class="mod-link" href="{{ url_for('admin.listing_preview', game_id=r.game_id, capability=r.preview_cap, asset=r.preview_entry) }}">{{ rt('Staff preview') }} · {{ rt('Version') }} {{ r.version_number }}</a></p>
+          {% endif %}
+        </td>
+        <td><strong>{{ rt(r.reason) if r.reason == 'Incorrect educational content' else report_reason(r.reason) }}</strong>{% if r.details %}<div class="report-details">{{ r.details }}</div>{% endif %}<div class="hint">{{ r.created_at }}</div></td>
+        <td>{{ '@' ~ r.reporter_username if r.reporter_username else rt('Guest or former member') }}</td>
+        <td><span class="status-pill status-{{ r.status }}">{{ status_label(r.status) }}</span>{% if r.resolver_username %}<div class="hint">{{ t('admin.reports.resolvedBy', username=r.resolver_username) }}</div>{% endif %}</td>
+        <td>
+          <div class="mod-actions"><form method="post" action="{{ url_for('admin.report_status', report_id=r.id) }}" class="inline-admin-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label class="sr-only" for="report-status-{{ r.id }}">{{ t('admin.reportStatusAria', id=(r.id)) }}</label>
+            <select id="report-status-{{ r.id }}" name="status">
+              {% for value in ['open','reviewing','resolved','dismissed'] %}
+              <option value="{{ value }}" {% if r.status == value %}selected{% endif %}>{{ value|replace('_',' ')|title }}</option>
+              {% endfor %}
+            </select>
+            <button class="mod-btn mod-primary" type="submit">{{ t('admin.update') }}</button>
+          </form></div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty-state"><img src="{{ url_for('static', filename='revival/assets/teachers-games-book.svg') }}" alt=""><p>{{ t('admin.noReports') }}</p></div>
+{% endif %}
+{% endblock %}

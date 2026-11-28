@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ t('auth.verify.title') }}{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+<div class="auth-panel center">
+  <div class="brand-mini"><img src="{{ url_for('static', filename='revival/assets/teachers-games-book.svg') }}" alt="" style="height:48px"></div>
+  <h1>{{ t('auth.verify.heading') }}</h1>
+  {% if result.ok %}
+    <div class="flash success">{{ t('auth.verify.ok') }}</div>
+    <a class="btn btn-primary" href="{{ url_for('auth.login') }}">{{ t('common.actions.signIn') }}</a>
+  {% else %}
+    <div class="flash error">{{ result.error }}</div>
+    <a class="btn btn-secondary" href="{{ url_for('public.home') }}">{{ t('auth.home') }}</a>
+  {% endif %}
+</div>
+</div>
+{% endblock %}

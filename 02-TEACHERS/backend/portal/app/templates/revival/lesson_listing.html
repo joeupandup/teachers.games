@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}{{ rt('Add to the library') }}{% endblock %}
+{% block head %}
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="{{ url_for('static', filename='revival/lesson-library-actions.css') }}">
+{% endblock %}
+{% block content %}
+<section class="lesson-library-form" data-library-form-error="{{ rt('The request could not be completed. Please try again.') }}">
+  <a href="{{ url_for('revival.my_lessons', lang=locale) }}">{{ rt('My lessons') }}</a>
+  <h1>{{ rt('Add to the library') }}</h1>
+  {% if listing_enabled and lessons %}
+  <form class="panel lesson-library-publish" method="post" action="{{ BASE_PATH }}/api/community/lesson-records/list"
+        data-library-action="listing" data-success="{{ rt('Submitted for editor review.') }}"
+        data-listed="{{ rt('Listed without editor review.') }}"
+        data-already-listed="{{ rt('This version is already listed.') }}"
+        data-name-hold="{{ rt('Review names and personal details in this lesson first.') }}"
+        data-update-url="{{ BASE_PATH }}/api/community/lesson-records/update-listing"
+        data-preview-url="{{ BASE_PATH }}/api/community/lesson-records/list-preview"
+        data-empty-preview="{{ rt('Choose a lesson to preview.') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="row lesson-library-publish-head">
+      <label class="field">
+        <span>{{ rt('Lesson') }}</span>
+        <select name="id" required>
+          <option value="">{{ rt('Choose a lesson') }}</option>
+          {% for lesson in lessons %}
+          <option value="{{ lesson.id }}" data-summary="{{ lesson.summary or '' }}" data-state="{{ lesson.state or '' }}"
+                  data-review-note="{{ lesson.review_note or '' }}">{{ lesson.title }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button class="btn btn-primary" type="submit">{{ rt('List lesson' if listing_mode == 'open' else 'Submit for review') }}</button>
+    </div>
+    <div class="lesson-library-publish-content">
+      <div class="lesson-library-submit-preview" role="status">
+        <strong data-listing-preview-title>{{ rt('Choose a lesson to preview.') }}</strong>
+        <p class="small muted" data-listing-preview-summary></p>
+        <p class="small muted" data-listing-review-note></p>
+      </div>
+      <details data-listing-text-preview hidden>
+        <summary>{{ rt('Preview the public lesson') }}</summary>
+        <pre class="lesson-review-text" data-listing-preview-text></pre>
+        <ul data-listing-preview-marks hidden></ul>
+      </details>
+      <fieldset>
+        <legend>{{ rt('Public ages') }}</legend>
+        <div class="field-row">
+          <label class="field">{{ rt('From age') }}<input name="age_min" type="number" min="2" max="18" required></label>
+          <label class="field">{{ rt('To age') }}<input name="age_max" type="number" min="2" max="18" required></label>
+        </div>
+      </fieldset>
+      <label class="field">
+        <span>{{ rt('Categories') }}</span>
+        <select name="categories" multiple size="6" required>
+          {% for group in category_groups %}
+          <optgroup label="{{ group.label }}">
+            {% for item in group.categories %}<option value="{{ item.code }}">{{ item.label }}</option>{% endfor %}
+          </optgroup>
+          {% endfor %}
+        </select>
+        <small>{{ rt('Choose at least one category, with up to three in each group.') }}</small>
+      </label>
+      {% if listing_mode == 'open' %}
+      <p>{{ rt('The library uses the platform terms. This version will be listed without editor review.') }}</p>
+      {% else %}
+      <p>{{ rt('The library uses the platform terms. An editor reads your submitted version before it appears.') }}</p>
+      {% endif %}
+      <fieldset class="lesson-library-consent">
+        <legend>{{ rt('Before submitting') }}</legend>
+        <label><input type="checkbox" name="rights" required>{{ rt('I can share these lines under the platform terms.') }}</label>
+        <label><input type="checkbox" name="no_names" required>{{ rt("No pupils' names, photos or class details are in this lesson.") }}</label>
+        <label><input type="checkbox" name="credit">{{ rt('Show my handle on the library page') }}</label>
+      </fieldset>
+    </div>
+    <p class="lesson-library-action-status" role="status" data-action-status></p>
+    <p class="error" role="alert" data-action-error hidden></p>
+  </form>
+  {% elif listing_enabled %}
+  <p>{{ rt('You have no lessons to submit yet.') }}
+  <a href="{{ url_for('revival.make_lesson', lang=locale) }}">{{ rt('Make a lesson') }}</a></p>
+  {% else %}
+  <p>{{ rt('The lesson review queue is resting.') }}</p>
+  {% endif %}
+
+  {% for lesson in lessons if lesson.public_id %}
+  <section class="panel lesson-library-submission">
+    <h2>{{ lesson.title }}</h2>
+    <p>{{ rt({'pending':'In review', 'listed':'Listed', 'fix':'Fix requested', 'withdrawn':'Withdrawn',
+              'quarantined':'Hidden','removed':'Removed'}.get(lesson.state, 'Private')) }}</p>
+    {% if lesson.public_state == 'listed' and lesson.state in ('pending','fix') %}
+    <p>{{ rt('Version {version} is still listed.', version=lesson.listed_version) }}</p>
+    {% endif %}
+    {% if lesson.public_state == 'listed' and lesson.public_review != 'editor' %}
+    <p>{{ rt('Listed without editor review.') }}</p>
+    {% endif %}
+    {% if lesson.review_note %}<p>{{ lesson.review_note }}</p>{% endif %}
+    {% if lesson.state in ('pending', 'listed', 'fix') %}
+    <form method="post" action="{{ BASE_PATH }}/api/community/lesson-records/unlist"
+          data-library-action="fields" data-reload>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="public_id" value="{{ lesson.public_id }}">
+      <button class="btn btn-outline btn-small" type="submit">{{ rt('Withdraw from the library') }}</button>
+      <p class="error" role="alert" data-action-error hidden></p>
+    </form>
+    {% endif %}
+  </section>
+  {% endfor %}
+  {% if reports %}
+  <section class="panel lesson-library-submission">
+    <h2>{{ rt('Reports on your lessons') }}</h2>
+    <ul>
+      {% for report in reports %}
+      <li>
+        <strong>{{ report.title }}</strong> ·
+        {{ rt({'wrong_answer':'Incorrect answer', 'two_right':'Two correct answers',
+               'spelling':'Spelling'}.get(report.reason, 'Other concern')) }}
+        {% if report.line_ref %} · {{ report.line_ref }}{% endif %}
+        {% if report.note %}<p>{{ report.note }}</p>{% endif %}
+        {% if report.outcome %}<p>{{ report.outcome }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='revival/lesson-library-actions.js') }}" defer></script>
+{% endblock %}

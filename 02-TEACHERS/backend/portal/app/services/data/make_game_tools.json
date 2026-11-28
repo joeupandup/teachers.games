@@ -1,0 +1,183 @@
+{
+  "reviewed": "2026-10-08",
+  "tools": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "mark": "C",
+      "easy": true,
+      "methods": [
+        "paste",
+        "external"
+      ],
+      "summary": "Describe a small classroom game and refine it in chat. Ask for a complete HTML file.",
+      "start": "https://chatgpt.com/",
+      "source": "https://learn.chatgpt.com/use-cases/browser-games",
+      "steps": [
+        "Ask for one complete HTML file, with styles and scripts included, and no server or API keys.",
+        "Play it and ask for changes, then copy the complete HTML."
+      ],
+      "note": "Sites can publish links on eligible paid plans. Its rules exclude sites targeting children under 13; check its age and workspace restrictions.",
+      "extra_source": "https://learn.chatgpt.com/docs/sites",
+      "logo": "assets/tool-logos/chatgpt.png"
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "mark": "C",
+      "easy": true,
+      "methods": [
+        "paste"
+      ],
+      "summary": "Make small interactive games with Artifacts; export standalone HTML for Teachers.games.",
+      "start": "https://claude.ai/",
+      "source": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+      "steps": [
+        "Ask for a self-contained HTML game as an Artifact.",
+        "Try it, refine it in chat, then copy or export the complete HTML."
+      ],
+      "note": "Current shared artifacts require a Claude account. Legacy published chat artifacts can differ; HTML is the simpler route here.",
+      "extra_source": "https://support.claude.com/en/articles/9547008-share-artifacts",
+      "logo": "assets/tool-logos/claude.png"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini Canvas",
+      "mark": "G",
+      "easy": true,
+      "methods": [
+        "paste",
+        "external"
+      ],
+      "summary": "Build and preview quizzes and vocabulary games in Canvas, then refine them through chat.",
+      "start": "https://gemini.google.com/",
+      "source": "https://support.google.com/gemini/answer/16047321?hl=en",
+      "steps": [
+        "Choose Canvas, describe the game and try its preview.",
+        "Open Code and copy the complete HTML, or use Share to create a link."
+      ],
+      "note": "Shared Canvas apps may ask visitors to sign in. Test the link signed out; use self-contained HTML if needed.",
+      "logo": "assets/tool-logos/gemini.png"
+    },
+    {
+      "id": "rosebud",
+      "name": "Rosebud AI",
+      "mark": "R",
+      "easy": true,
+      "methods": [
+        "external"
+      ],
+      "summary": "A game-focused builder for playable worlds, with generated art and sound.",
+      "start": "https://rosebud.ai/",
+      "source": "https://rosebud.ai/ai-game-creator",
+      "steps": [
+        "Describe your game, try it and refine the play, art and sound.",
+        "Publish the finished game and copy its playable link."
+      ],
+      "logo": "assets/tool-logos/rosebud.png"
+    },
+    {
+      "id": "canva",
+      "name": "Canva Code",
+      "mark": "C",
+      "easy": true,
+      "methods": [
+        "external"
+      ],
+      "summary": "Make quizzes and interactive activities inside Canva, then publish as a website.",
+      "start": "https://www.canva.com/ai-code-generator/",
+      "source": "https://www.canva.com/help/canva-code/",
+      "steps": [
+        "Open Canva Code, describe the activity and test it in Preview.",
+        "Publish as a website and copy the website address, rather than an editing link."
+      ],
+      "logo": "assets/tool-logos/canva.png"
+    },
+    {
+      "id": "replit",
+      "name": "Replit Agent",
+      "mark": "R",
+      "easy": false,
+      "methods": [
+        "external"
+      ],
+      "summary": "Build, preview and publish browser games with Agent in one workspace.",
+      "start": "https://replit.com/",
+      "source": "https://replit.com/usecases/ai-game-builder",
+      "steps": [
+        "Describe a browser game to Agent, then play and refine the preview.",
+        "Publish the app and copy the live game address."
+      ],
+      "logo": "assets/tool-logos/replit.png"
+    },
+    {
+      "id": "bolt",
+      "name": "Bolt.new",
+      "mark": "B",
+      "easy": false,
+      "methods": [
+        "external"
+      ],
+      "summary": "Prompt a browser game, try its preview and publish a playable link.",
+      "start": "https://bolt.new/",
+      "source": "https://bolt.new/use-cases/browser-game-maker",
+      "steps": [
+        "Describe the game, try its preview and ask for improvements.",
+        "Publish the app and copy the live game address."
+      ],
+      "logo": "assets/tool-logos/bolt.png"
+    },
+    {
+      "id": "lovable",
+      "name": "Lovable",
+      "mark": "L",
+      "easy": false,
+      "methods": [
+        "external"
+      ],
+      "summary": "Build educational web apps with polished menus, scores and teacher-facing screens.",
+      "start": "https://lovable.dev/",
+      "source": "https://docs.lovable.dev/features/publish",
+      "steps": [
+        "Describe the game, try its preview and ask for improvements.",
+        "Choose Publish, set access to public and copy the live website address."
+      ],
+      "logo": "assets/tool-logos/lovable.png"
+    },
+    {
+      "id": "base44",
+      "name": "Base44",
+      "mark": "B44",
+      "easy": false,
+      "methods": [
+        "external"
+      ],
+      "summary": "Build quizzes, puzzles and score-based browser games through chat, then share a public link.",
+      "start": "https://base44.com/",
+      "source": "https://base44.com/ai-game-maker",
+      "steps": [
+        "Describe your classroom game, test the preview and refine it in chat.",
+        "Publish the game with public access and no required login, then copy its live link."
+      ],
+      "note": "Base44 hosts the app. Use its public link here; a downloaded project may still depend on Base44 services.",
+      "logo": "assets/tool-logos/base44.png"
+    },
+    {
+      "id": "v0",
+      "name": "v0",
+      "mark": "v0",
+      "easy": false,
+      "methods": [
+        "external"
+      ],
+      "summary": "Create polished interactive web apps and publish them through Vercel.",
+      "start": "https://v0.app/",
+      "source": "https://v0.app/docs/deployments",
+      "steps": [
+        "Describe the game, try its preview and ask for improvements.",
+        "Publish to Vercel and copy the production URL. Check that it is publicly accessible."
+      ],
+      "logo": "assets/tool-logos/v0.png"
+    }
+  ]
+}

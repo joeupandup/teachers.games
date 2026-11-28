@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}{{ t('creator.new.title') }}{% endblock %}
+{% block content %}
+<noscript><style>[data-ingest-show][hidden] { display: block; }</style><p class="notice">{{ t('creator.new.noscript') }}</p></noscript>
+<div class="section-head">
+  <div>
+    <p class="brand-slogan brand-slogan-kicker">{% include "_brand_slogan.html" %}</p>
+    <h1>{{ t('creator.new.heading') }}</h1>
+    <p class="lede">
+      {{ t('creator.new.lede') }}
+    </p>
+    <a class="btn btn-ghost btn-sm" href="{{ url_for('public.publish_guide') }}">{{ t('common.nav.publishGuide') }}</a>
+  </div>
+</div>
+
+{% if errors %}<ul class="error-list">{% for e in errors %}<li>{{ e|platform_message }}</li>{% endfor %}</ul>{% endif %}
+{% if warnings %}<ul class="warning-list">{% for w in warnings %}<li>{{ w|platform_message }}</li>{% endfor %}</ul>{% endif %}
+
+<form method="post" enctype="multipart/form-data" class="form-grid" data-ingest-form>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+  <div class="panel">
+    <h2>{{ t('creator.aboutGame') }}</h2>
+    {% with metadata=form %}{% include "dashboard/_game_details.html" %}{% endwith %}
+  </div>
+
+  <div class="panel">
+    <h2>{{ t('creator.addYourGame') }}</h2>
+    <div class="ingest-tabs project-methods" aria-label="{{ t('creator.formatAria') }}">
+      <label class="ingest-tab">
+        <input type="radio" name="ingest_path" value="folder" {% if form.ingest_path == 'folder' %}checked{% endif %}>
+        <span class="t">{{ t('creator.ingest.folder.title') }}</span>
+        <span class="d">{{ t('creator.ingest.folder.desc') }}</span>
+      </label>
+      <label class="ingest-tab">
+        <input type="radio" name="ingest_path" value="static_zip" {% if form.ingest_path == 'static_zip' %}checked{% endif %}>
+        <span class="t">{{ t('creator.ingest.zip.title') }}</span>
+        <span class="d">{{ t('creator.ingest.zip.desc') }}</span>
+      </label>
+      <label class="ingest-tab">
+        <input type="radio" name="ingest_path" value="paste" {% if form.ingest_path == 'paste' %}checked{% endif %}>
+
+        <span class="t">{{ t('creator.ingest.paste.title') }}</span>
+        <span class="d">{{ t('creator.ingest.paste.desc') }}</span>
+      </label>
+      <label class="ingest-tab">
+        <input type="radio" name="ingest_path" value="external" {% if form.ingest_path == 'external' %}checked{% endif %}>
+        <span class="t">{{ t('creator.ingest.external.title') }}</span>
+        <span class="d">{% include "dashboard/_external_platforms.html" %}</span>
+      </label>
+    </div>
+    {% with source_form=form %}{% include "dashboard/_external_fields.html" %}{% endwith %}
+
+    <div data-ingest-show="paste" {% if form.ingest_path != 'paste' %}hidden{% endif %}>
+      <div class="code-tools">
+        <label for="html" style="margin:0">{{ t('creator.field.gameHtml') }}
+          <span class="label-hint">{{ t('creator.htmlDocumentHint') }}</span>
+        </label>
+        <div class="pill-row">
+          <span class="code-size" id="code-size"></span>
+          <label class="btn btn-ghost btn-sm" style="margin:0">
+            {{ t('creator.loadHtmlFile') }}
+            <input type="file" name="html_upload" accept=".html,.htm,.txt" data-load-into="html" hidden>
+          </label>
+        </div>
+      </div>
+      <textarea class="code" id="html" name="html" data-code-editor="code-size"
+        data-max-game-package-bytes="{{ max_game_package_bytes }}"
+        placeholder="{{ t('creator.htmlPlaceholder') }}">{{ form.html }}</textarea>
+      {% if html_not_kept %}<p class="hint" role="status" data-html-not-kept>{{ t('creator.htmlNotKept') }}</p>{% endif %}
+      <p class="hint">{{ t('creator.htmlHint', max_size=(max_game_package_label)) }}</p>
+    </div>
+
+    {% with source_form=form, project_prefix='' %}{% include "dashboard/_project_fields.html" %}{% endwith %}
+    {% include "dashboard/_screenshot_fields.html" %}
+
+  </div>
+
+
+  <div class="panel">
+    <h2>{{ t('creator.publishingOptions') }}</h2>
+    <details class="creation-extra">
+      <summary>{{ t('creator.categoriesOptional') }}</summary>
+      {% with metadata=form %}{% include "dashboard/_creation_fields.html" %}{% endwith %}
+      <div class="form-row">
+        <label for="language_focus">{{ t('creator.field.languageFocus') }}</label>
+        <input id="language_focus" name="language_focus" value="{{ form.language_focus }}" maxlength="180" placeholder="{{ t('creator.languageFocus.placeholder') }}">
+      </div>
+      <fieldset class="category-options"><legend>{{ t('creator.field.categories') }}</legend><div class="cat-grid">
+        {% for c in categories %}<label><input type="checkbox" name="categories" value="{{ c.id }}" {% if c.id|string in form.categories %}checked{% endif %}> {{ category_text(c) }}</label>{% endfor %}
+      </div></fieldset>
+    </details>
+    <p class="hint" style="margin-bottom:0.9rem">{{ t('creator.licence.heart') }}</p>
+    <div class="licence-grid">
+      {% for l in licences %}
+      <label class="licence-option">
+        <input type="radio" name="licence_id" value="{{ l.id }}"
+          {% if form.licence_id|string == l.id|string %}checked{% endif %}>
+        <span class="t">{{ system_text(l.name) }}
+          {% if l.allows_remix %}<span class="open-badge">{{ t('creator.licence.openBadge') }}</span>{% endif %}
+          {% if l.is_default %}<span class="open-badge" style="background:rgba(255,174,39,.18);color:#ffd489">{{ t('creator.licence.recommended') }}</span>{% endif %}
+        </span>
+        <span class="d">{{ system_text(l.summary) }}</span>
+      </label>
+      {% endfor %}
+    </div>
+    <label class="checkbox-row">
+      <input type="checkbox" name="ownership_attested" value="1">
+      <span>{{ t('creator.ownership') }}</span>
+    </label>
+  </div>
+
+  <div class="panel">
+    <h2>{{ t('creator.classroomNotes') }}</h2>
+    {% with metadata=form %}{% include "dashboard/_classroom_notes.html" %}{% endwith %}
+  </div>
+
+  <div class="pill-row">
+    <button class="btn btn-secondary btn-lg" type="submit" name="action" value="draft">{{ t('creator.saveDraft') }}</button>
+    <button class="btn btn-primary btn-lg" type="submit" name="action" value="publish">{{ t('creator.publishCreation') }}</button>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/project-upload.js') }}" defer></script><script src="{{ url_for('static', filename='js/game-screenshot.js') }}" defer></script>{% endblock %}

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Usage: cbg-kill PLAY_ROOT PUBLICATION_ROOT CONTROL_ROOT <instruction>
+set -eu
+umask 077
+[ "$#" -ge 4 ] || exit 2
+public=$1 private=$2 control=$3
+shift 3
+case "$*" in *'
+'*) exit 2;; esac
+exec "$(dirname "$0")/cbg-kill-enforce" "$public" "$private" "$control" --append "$*"

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="{{ html_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block meta_description %}{{ t('common.meta.defaultDescription') }}{% endblock %}">
+  <title>{% block title %}{{ t('brand.tag.creatorPortal') }}{% endblock %} · Teachers.games</title>
+  {% include 'revival/_brand_head.html' %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/portal.css') }}">
+  <script src="{{ url_for('static',filename='revival/boot.js') }}"></script>
+  <link rel="stylesheet" href="{{ url_for('static',filename='revival/assets/fonts/fonts.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static',filename='revival/styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='revival/teachers-look.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body data-classboard-native {% block body_attributes %}{% endblock %}>
+  <a class="skip-link" href="#main">{{ t('common.skipToContent') }}</a>
+
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="ambient ambient-three" aria-hidden="true"></div>
+
+  {% include 'revival/_native_header.html' %}
+
+  {% set reading_page = request.endpoint in ['public.about','public.terms','public.privacy','public.community_guidelines','public.publish_guide'] %}
+  <main id="main" class="container {{ 'wrap-read' if reading_page else 'wrap-form' }}">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack" role="status">
+          {% for category, message in messages %}
+            <div class="flash {{ category if category in ['success','warn','error'] else 'success' }}">{{ message|platform_message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include 'revival/_native_footer.html' %}
+  <div id="cbg-config" hidden data-clean-instance="{{ 1 if clean_instance else 0 }}" data-signup="{{ 'closed' if signup_closed else 'open' }}" data-lessons="{{ 1 if lessons_open else 0 }}" data-lesson-library="{{ 1 if lesson_library_open else 0 }}" data-game-party="{{ 1 if game_party_open else 0 }}" data-native-header="1" data-base="{{ BASE_PATH }}" data-portal="{{ PUBLIC_BASE_URL }}" data-language="{{ locale }}"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static',filename='revival/native.js') }}"></script>
+  <script src="{{ url_for('static',filename='revival/i18n.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='revival/i18n-complete.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='revival/board-messages.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='revival/app.js') }}" defer></script>
+
+  <script src="{{ url_for('static', filename='js/locales/' + locale + '.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/localization.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/portal.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

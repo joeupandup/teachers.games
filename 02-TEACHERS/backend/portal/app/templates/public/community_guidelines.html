@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ t('legal.community.title') }}{% endblock %}
+{% block content %}
+<article class="policy-page panel">
+  <p class="eyebrow">{{ t('legal.community.eyebrow') }}</p>
+  <h1>{{ t('legal.community.title') }}</h1>
+  <p class="lede">{{ t('legal.community.lede') }}</p>
+
+  <h2>{{ t('legal.community.share.heading') }}</h2>
+  <ul>
+    <li>{{ t('legal.community.share.li1') }}</li>
+    <li>{{ t('legal.community.share.li2') }}</li>
+    <li>{{ t('legal.community.share.li3') }}</li>
+  </ul>
+
+  <h2>{{ t('legal.community.protect.heading') }}</h2>
+  <ul>
+    <li>{{ t('legal.community.protect.li1') }}</li>
+    <li>{{ t('legal.community.protect.li2') }}</li>
+    <li>{{ t('legal.community.protect.li3') }}</li>
+  </ul>
+
+  <h2>{{ t('legal.community.code.heading') }}</h2>
+  <ul>
+    <li>{{ t('legal.community.code.li1') }}</li>
+    <li>{{ t('legal.community.code.li2') }}</li>
+    <li>{{ t('legal.community.code.li3') }}</li>
+  </ul>
+
+  <h2>{{ t('legal.community.moderation.heading') }}</h2>
+  <p>{{ t('legal.community.moderation.body') }}</p>
+</article>
+{% endblock %}

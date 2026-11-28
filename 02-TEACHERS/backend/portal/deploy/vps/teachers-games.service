@@ -1,0 +1,37 @@
+# Teachers.games on its own VPS (D96). Installed by setup-server.sh as /etc/systemd/system/teachers-games.service.
+# The settings come from the clean installer's private file (CBG_ENV_FILE). The proxy lines let the portal's rate
+# limits read the visitor's address from nginx on this machine and from nowhere else.
+# DB_MAX_OVERFLOW=1 gives the one worker a spare database connection, which a variable set here wins over the file's
+# 0 (app/config.py loads the file without overriding). The rate counters of merits, ratings and comments keep their
+# own transaction so that every try counts, and they run while the request holds its connection. With no spare they
+# waited ten seconds for themselves and failed (the VPS practice run's connection recorder, 29 Nov 2026). The file's
+# 0 was chosen for a shared cPanel host's connection cap; this server's own MariaDB has room for two.
+[Unit]
+Description=Teachers.games (gunicorn)
+After=network-online.target mariadb.service
+Wants=network-online.target
+Requires=mariadb.service
+
+[Service]
+Type=simple
+User=teachers
+Group=teachers
+WorkingDirectory=/srv/teachers-games/release/02-TEACHERS/backend/portal
+Environment=CBG_ENV_FILE=/srv/teachers-games/data/teachers.games.env
+Environment=TRUST_PROXY=1
+Environment=TRUSTED_PROXY_IPS=127.0.0.1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=DB_MAX_OVERFLOW=1
+ExecStart=/srv/teachers-games/release/.venv/bin/gunicorn -c deploy/vps/gunicorn.conf.py passenger_teachers_wsgi:application
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/teachers-games/data
+
+[Install]
+WantedBy=multi-user.target

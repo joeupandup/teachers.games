@@ -1,0 +1,8 @@
+# Never commit settings, keys or data. The portal's own .gitignore lists more.
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+._*
+.DS_Store

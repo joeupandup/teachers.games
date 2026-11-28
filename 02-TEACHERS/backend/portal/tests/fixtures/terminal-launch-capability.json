@@ -1,0 +1,24 @@
+{
+  "kid": "golden-2026",
+  "secret": "test-only-signing-key-with-more-than-thirty-two-characters",
+  "now": 2000000000,
+  "claims": {
+    "v": 1,
+    "iss": "https://classboardgames.com",
+    "aud": "https://terminal.classboardgames.com",
+    "sub": "usr_KC8dB7v1Q9W2m4Nz",
+    "project_id": "game_Fh71Kp3Qm8Tz4Wc2",
+    "run_id": "run-8d2a79c8b3314a52",
+    "scopes": [
+      "preview:authorize",
+      "snapshot:write",
+      "terminal:connect",
+      "workspace:control"
+    ],
+    "iat": 2000000000,
+    "exp": 2000000300,
+    "jti": "jti_4xP8n2V7c9R5k1Zm"
+  },
+  "token": "eyJhbGciOiJIUzI1NiIsImtpZCI6ImdvbGRlbi0yMDI2IiwidHlwIjoiSldUIn0.eyJhdWQiOiJodHRwczovL3Rlcm1pbmFsLmNsYXNzYm9hcmRnYW1lcy5jb20iLCJleHAiOjIwMDAwMDAzMDAsImlhdCI6MjAwMDAwMDAwMCwiaXNzIjoiaHR0cHM6Ly9jbGFzc2JvYXJkZ2FtZXMuY29tIiwianRpIjoianRpXzR4UDhuMlY3YzlSNWsxWm0iLCJwcm9qZWN0X2lkIjoiZ2FtZV9GaDcxS3AzUW04VHo0V2MyIiwicnVuX2lkIjoicnVuLThkMmE3OWM4YjMzMTRhNTIiLCJzY29wZXMiOlsicHJldmlldzphdXRob3JpemUiLCJzbmFwc2hvdDp3cml0ZSIsInRlcm1pbmFsOmNvbm5lY3QiLCJ3b3Jrc3BhY2U6Y29udHJvbCJdLCJzdWIiOiJ1c3JfS0M4ZEI3djFROVcybTROeiIsInYiOjF9.UemA2G07ZX0y5fQfwJxhuw0LiJ8IgesiAw4WoeD7q2k",
+  "nodeToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImdvbGRlbi0yMDI2In0.eyJ2IjoxLCJpc3MiOiJodHRwczovL2NsYXNzYm9hcmRnYW1lcy5jb20iLCJhdWQiOiJodHRwczovL3Rlcm1pbmFsLmNsYXNzYm9hcmRnYW1lcy5jb20iLCJzdWIiOiJ1c3JfS0M4ZEI3djFROVcybTROeiIsInByb2plY3RfaWQiOiJnYW1lX0ZoNzFLcDNRbThUejRXYzIiLCJydW5faWQiOiJydW4tOGQyYTc5YzhiMzMxNGE1MiIsInNjb3BlcyI6WyJwcmV2aWV3OmF1dGhvcml6ZSIsInNuYXBzaG90OndyaXRlIiwidGVybWluYWw6Y29ubmVjdCIsIndvcmtzcGFjZTpjb250cm9sIl0sImlhdCI6MjAwMDAwMDAwMCwiZXhwIjoyMDAwMDAwMzAwLCJqdGkiOiJqdGlfNHhQOG4yVjdjOVI1azFabSJ9.S1vTeGFGjam82rkLv8LPRRG48kWHi7NhoD4oyXFUZV8"
+}

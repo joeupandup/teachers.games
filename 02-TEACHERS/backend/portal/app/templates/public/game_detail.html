@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% from "_macros.html" import game_picture with context %}
+{% block title %}{{ game.title }}{% endblock %}
+{% block meta_description %}{{ t('game.meta.description', title_or_summary=(game.summary or game.title)) }}{% endblock %}
+{% block content %}
+
+<div class="detail-hero">
+  <div>
+    <div class="pill-row" style="margin-bottom:0.8rem">
+      {% if game.status != 'published' %}
+        <span class="status-pill status-{{ game.status }}">{{ status_label(game.status) }}</span>
+      {% endif %}
+      {% if game.featured %}<span class="badge badge-gold">{{ t('game.badge.featured') }}</span>{% endif %}
+      <span class="badge">{{ system_text(game.licence_name) }}</span>
+      {% if version %}<span class="badge badge-cyan">v{{ version.version_number }}</span>{% endif %}
+      <span class="badge">{{ system_text(creation_types.get(game.creation_type, 'Creation')) }}</span>
+    </div>
+    <h1>{{ game.title }}</h1>
+    <p class="lede">{{ game.summary }}</p>
+    <p class="muted">
+      <img class="avatar" src="{{ avatar_url(game) }}" width="32" height="32" alt=""> {{ t('game.by') }} <a href="{{ public_profile_url(username=game.username) }}" style="color:#7fb4ff;font-weight:700">{{ game.display_name or game.username }}</a>
+      · ▶ {{ t('teacher.playsCount', count=game.play_count) }} · ⑂ {{ t('game.remixCount', count=game.remix_count) }}
+    </p>
+
+    <div class="pill-row" style="margin:1.2rem 0">
+      {% if members_only and not current_user %}
+      <a class="btn btn-primary btn-lg" href="{{ url_for('auth.login', next=url_for('public.game_play', slug=game.slug)) }}">{{ t('play.signInTitle') }}</a>
+      {% else %}
+      <a class="btn btn-primary btn-lg" href="{{ url_for('public.game_play', slug=game.slug) }}">{{ t('game.playNow') }}</a>
+      {% endif %}
+      {% if not external and may_copy and (game.allows_copy or (current_user and current_user.id == game.owner_id)) %}
+        {% if current_user %}
+        <a class="btn btn-secondary" href="{{ url_for('public.game_source', slug=game.slug) }}">{% if version and version.source_zip_path %}{{ t('game.viewPackageSource') }}{% else %}{{ t('game.viewCopyCode') }}{% endif %}</a>
+        <a class="btn btn-secondary" href="{{ url_for('play_api.download_html', slug=game.slug) }}">{{ t('game.downloadEntryHtml') if version and version.source_zip_path else t('game.downloadHtml') }}</a>
+        <a class="btn btn-secondary" href="{{ url_for('play_api.download_source', slug=game.slug) }}">{{ t('game.downloadCompletePackage') if version and version.source_zip_path else t('game.downloadZip') }}</a>
+        {% else %}
+        <a class="btn btn-secondary" href="{{ url_for('auth.login', next=url_for('public.game_detail', slug=game.slug)) }}">{{ t('game.signInToDownload') }}</a>
+        {% endif %}
+      {% endif %}
+      {% if not external and may_copy and game.allows_remix and game.status == 'published' %}
+        {% if current_user %}
+        <form method="post" action="{{ url_for('dashboard.remix_create', game_id=game.id) }}" style="display:inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="btn btn-secondary" type="submit">{{ t('game.remixThis') }}</button>
+        </form>
+        {% else %}
+        <a class="btn btn-secondary" href="{{ url_for('auth.login', next=url_for('public.game_detail', slug=game.slug)) }}">{{ t('game.signInToRemix') }}</a>
+        {% endif %}
+      {% endif %}
+      {% if current_user and current_user.id == game.owner_id %}
+        <a class="btn btn-ghost" href="{{ url_for('dashboard.game_edit', game_id=game.id) }}">{{ t('game.editGame') }}</a>
+      {% endif %}
+    </div>
+
+    {% if share_url %}
+    <div class="game-share">
+      <label for="game-share-url">{{ t('game.shareLink') }}</label>
+      <div class="game-share-controls">
+        <input id="game-share-url" type="url" value="{{ share_url }}" readonly spellcheck="false" autocomplete="off" aria-describedby="game-share-hint" data-select-on-focus>
+        <button class="btn btn-secondary" type="button" data-copy-target="game-share-url" aria-live="polite">{{ t('game.copyLink') }}</button>
+      </div>
+      <p class="hint" id="game-share-hint">{{ t('game.shareHint') }}</p>
+    </div>
+    {% endif %}
+
+    {% if categories %}
+    <div class="cat-row" style="margin-bottom:1rem">
+      {% for c in categories %}
+        <a class="badge" href="{{ url_for('public.category_page', slug=c.slug) }}">{{ category_text(c) }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if parent or root %}
+    <div class="lineage">
+      {% if parent %}
+        <a href="{{ url_for('public.game_detail', slug=parent.slug) }}">{{ t('game.remixedFrom', title=parent.title, username=parent.username) }}</a>
+      {% endif %}
+      {% if root %}
+        <a href="{{ url_for('public.game_detail', slug=root.slug) }}">{{ t('game.originalGame', title=root.title, username=root.username) }}</a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+
+  <div>
+    <div class="detail-thumb">
+      {{ game_picture(game, alt=t('game.thumbnailAlt', title=game.title), eager=true) }}
+    </div>
+    <div class="panel" style="margin-top:1rem">
+      <h2>{{ t('game.classroomFit') }}</h2>
+      <div class="detail-meta">
+        <div class="detail-meta-row"><span class="k">{{ t('game.meta.ageLevel') }}</span><span class="v">{{ game.age_band or '—' }}</span></div>
+        <div class="detail-meta-row"><span class="k">{{ t('game.meta.subjectFocus') }}</span><span class="v">{{ game.language_focus or '—' }}</span></div>
+        <div class="detail-meta-row"><span class="k">{{ t('game.meta.classroomMode') }}</span><span class="v">{{ system_text(game.classroom_mode) if game.classroom_mode else '—' }}</span></div>
+        <div class="detail-meta-row"><span class="k">{{ t('game.meta.licence') }}</span><span class="v">{{ system_text(game.licence_name) }} — {{ system_text(game.licence_summary) }}</span></div>
+        {% if version %}
+        <div class="detail-meta-row"><span class="k">{{ t('game.meta.currentVersion') }}</span><span class="v">v{{ version.version_number }} · {{ version.created_at[:10] }}</span></div>
+        {% endif %}
+      </div>
+      {% if game.requires_attribution %}<p class="hint">{{ t('game.attributionRequired') }}</p>{% endif %}
+      {% if game.made_with %}<p class="hint">{{ t('game.createdWith', tool=(game.made_with)) }}</p>{% endif %}
+      {% if external and members_only and not current_user %}<p class="hint">{{ t('play.signInBody') }}</p>
+      {% elif external %}<p class="hint">{{ t('game.hostedExternally', provider=external.provider) if external.provider else t('game.hostedExternallyNoProvider') }}</p>
+      {% else %}<p class="hint">{{ t('game.hostedOnClassboard') }}</p>{% endif %}
+      <p class="hint">{{ t('game.createdUpdated', created=(game.created_at[:10]), updated=(game.updated_at[:10])) }}</p>
+    </div>
+  </div>
+</div>
+
+{% if game.learning_objective %}<section class="panel mb-2"><h2>{{ t('game.learningObjective') }}</h2><p class="bio-text">{{ game.learning_objective }}</p></section>{% endif %}
+{% if game.description %}
+<section class="panel">
+  <h2>{{ t('game.aboutThisCreation') }}</h2>
+  <p style="margin:0;white-space:pre-wrap">{{ game.description }}</p>
+</section>
+{% endif %}
+
+{% if remixes %}
+<section class="panel mt-2">
+  <h2>{{ t('game.remixesHeading') }}</h2>
+  <div class="cat-row">
+    {% for r in remixes %}
+      <a class="badge badge-violet" href="{{ url_for('public.game_detail', slug=r.slug) }}">⑂ {{ r.title }} · @{{ r.username }}</a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if game.status == 'published' %}
+<section class="report-panel mt-2" aria-labelledby="report-heading">
+  <details>
+    <summary id="report-heading">{{ t('game.report.heading') }}</summary>
+    <p class="muted">{{ rt('No sign-in required. Do not include pupil names or personal information.') }}</p>
+    <form method="post" action="{{ url_for('public.report_game', slug=game.slug) }}" class="report-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="form-row">
+        <label for="report-reason">{{ t('game.report.reason') }}</label>
+        <select id="report-reason" name="reason" required>
+          <option value="">{{ t('game.report.chooseReason') }}</option>
+          <option value="unsafe">{{ t('game.report.unsafe') }}</option>
+          <option value="copyright">{{ t('game.report.copyright') }}</option>
+          <option value="privacy">{{ t('game.report.privacy') }}</option>
+          <option value="broken">{{ t('game.report.broken') }}</option>
+          <option value="incorrect">{{ rt('Incorrect educational content') }}</option>
+          <option value="other">{{ t('game.report.other') }}</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="report-details">{{ t('game.report.details') }} <span class="hint">{{ t('game.report.noStudentInfo') }}</span></label>
+        <textarea id="report-details" name="details" maxlength="1200" rows="4" placeholder="{{ t('game.report.placeholder') }}"></textarea>
+      </div>
+      <button class="btn btn-secondary" type="submit">{{ t('game.report.send') }}</button>
+    </form>
+  </details>
+</section>
+{% endif %}
+
+{% endblock %}

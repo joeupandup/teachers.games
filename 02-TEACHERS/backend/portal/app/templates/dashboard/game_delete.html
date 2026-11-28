@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ t('delete.metaTitle', title=game.title) }}{% endblock %}
+{% block content %}
+<div class="section-head">
+  <div>
+    <span class="eyebrow">{{ t('delete.eyebrow') }}</span>
+    <h1>{{ t('delete.title') }}</h1>
+    <p class="lede">{{ t('delete.intro', title=game.title) }}</p>
+  </div>
+</div>
+
+<section class="panel delete-game-panel" aria-labelledby="delete-game-heading">
+  <h2 id="delete-game-heading">{{ game.title }}</h2>
+  <p class="delete-game-warning" id="delete-game-warning">{{ t('delete.consequences') }}</p>
+  {% if blocked_reason %}
+  <p class="notice" role="alert">{{ t('delete.blocked.' ~ blocked_reason) }}</p>
+  <a class="btn btn-secondary" href="{{ url_for('dashboard.game_edit', game_id=game.id) }}">{{ t('delete.cancel') }}</a>
+  {% else %}
+  <form method="post" action="{{ url_for('dashboard.game_delete', game_id=game.id) }}" class="form-grid">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="form-row">
+      <label for="confirm_title">{{ t('delete.typeLabel') }} <strong>{{ game.title }}</strong></label>
+      <input id="confirm_title" name="confirm_title" type="text" required autocomplete="off" spellcheck="false" aria-describedby="delete-game-warning">
+    </div>
+    <div class="pill-row">
+      <button class="btn btn-delete-confirm" type="submit">{{ t('delete.submit') }}</button>
+      <a class="btn btn-secondary" href="{{ url_for('dashboard.game_edit', game_id=game.id) }}">{{ t('delete.cancel') }}</a>
+    </div>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

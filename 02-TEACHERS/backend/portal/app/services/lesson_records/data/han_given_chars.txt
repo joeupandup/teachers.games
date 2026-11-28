@@ -1,0 +1,11 @@
+# Characters common in Taiwanese given names (Traditional; Simplified forms that differ follow). A Han surname followed
+# by one or two of these, where the whole is not a dictionary word, looks like a person's name (陳宥廷, 張家豪,
+# 黃怡君). Written from general knowledge, 14 Nov 2026; a native read should extend it.
+豪 宇 婷 涵 庭 翔 恩 妤 萱 瑜 哲 傑 杰 霖 彥 柏 宥 廷 翊 睿 晴 芸 甄 琪 綺 淇 均 鈞 筠 祐 佑 昀 昕 歆 欣 芯 馨 妍 彤 瑄 璇 軒 宣
+伶 玲 岑 承 丞 澄 誠 晨 辰 宸 奕 毅 逸 詠 穎 瑩 怡 宜 儀 依 伊 嘉 家 佳 珈 浩 皓 昊 冠 毓 雅 雯 汶 偉 瑋 煒 維 薇 蔚 宏 鴻 弘 志
+智 政 建 健 俊 峻 駿 銘 敏 民 華 樺 慧 惠 蕙 君 郡 鈺 育 昱 煜 思 詩 婕 潔 捷 倢 姿 孜 淑 秀 美 麗 莉 蓉 榕 容 芳 方 舒 書 琳 霈
+沛 珮 佩 珊 姍 彬 斌 凱 愷 鎧 楷 博 柏 伯 安 仁 任 群 勳 勛 銓 全 泓 竣 崴 威 緯 韋 瑞 叡 廣 光 耀 曜 祥 翰 函 瀚 寧 甯 凡 帆 璟
+景 靖 婧 竫 菁 青 清 晉 謙 倩 茜 筑 竹 築 元 媛 苑 嫻 嫺 筱 曉 小 蓓 貝 珍 真 臻 禎 楨 玫 梅 薰 勻 懿 羽 雨 語 妮 尼 品 萍 娟 涓
+钧 筠 轩 伟 玮 炜 维 鸿 杰 铭 华 桦 钰 洁 丽 莉 龙 凯 恺 铠 博 勋 铨 纬 韦 叡 广 耀 祥 翰 宁 帆 璟 靖 晋 谦 倩 晓 贝 珍 祯 桢 玫 熏
+明 文 玉 雲 芬 蘭 鳳 珠 琴 英 龍 強 東 平 福 生 成 德 立 新 星 春 秋 心 雄 仲 中 正 傳 奇 政 偉 傑 豐 恆 宗 騰 茹 如 若 瑤 嬿 燕
+云 兰 凤 龙 强 东 传 杰 丰 恒 腾 瑶 燕

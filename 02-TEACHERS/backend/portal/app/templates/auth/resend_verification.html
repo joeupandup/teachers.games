@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ t('auth.resend.title') }}{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+<div class="auth-panel">
+  <div class="brand-mini"><img src="{{ url_for('static', filename='revival/assets/teachers-games-book.svg') }}" alt="" style="height:48px"></div>
+  <h1>{{ t('auth.resend.heading') }}</h1>
+  {% if message %}
+    <div class="flash success">{{ message|platform_message }}</div>
+    <p class="hint"><a href="{{ url_for('auth.login') }}">{{ t('auth.backToSignIn') }}</a></p>
+  {% else %}
+    <p class="hint">{{ t('auth.resend.hint') }}</p>
+    <form method="post" class="form-grid">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="form-row">
+        <label for="email">{{ t('auth.field.emailOrUsername') }}</label>
+        <input id="email" name="email" required autocomplete="username">
+      </div>
+      <button class="btn btn-primary" type="submit">{{ t('auth.resend.submit') }}</button>
+    </form>
+  {% endif %}
+</div>
+</div>
+{% endblock %}

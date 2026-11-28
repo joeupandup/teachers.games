@@ -1,0 +1,102 @@
+{%- macro ico(name) -%}
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+{%- if name == 'chevron' %}<path d="m6 9 6 6 6-6"/>
+{%- elif name == 'search' %}<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>
+{%- elif name == 'person' %}<circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 4v2"/>
+{%- elif name == 'logout' %}<path d="M9 4H3v16h6M8 12h13m-5-5 5 5-5 5"/>
+{%- elif name == 'close' %}<path d="m6 6 12 12M6 18 18 6"/>
+{%- elif name == 'menu' %}<path d="M4 6h16M4 12h16M4 18h16"/>
+{%- elif name == 'plus' %}<path d="M12 5v14M5 12h14"/>
+{%- elif name == 'arrow' %}<path d="M4 12h16m-6-6 6 6-6 6"/>
+{%- elif name == 'bag' %}<path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M5.5 7h13A1.5 1.5 0 0 1 20 8.5v9.2a2.3 2.3 0 0 1-2.3 2.3H6.3A2.3 2.3 0 0 1 4 17.7V8.5A1.5 1.5 0 0 1 5.5 7Z"/><path d="M4 9.5v1.3A3.2 3.2 0 0 0 7.2 14h9.6a3.2 3.2 0 0 0 3.2-3.2V9.5"/><path d="M8.5 12v4.3M15.5 12v4.3"/>
+{%- elif name == 'user' %}<circle cx="12" cy="8.2" r="3.7"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>
+{%- elif name == 'light' %}<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>
+{%- elif name == 'dark' %}<path d="M20 14a8.5 8.5 0 0 1-10-10 8.5 8.5 0 1 0 10 10Z"/>
+{%- elif name == 'system' %}<rect x="3" y="3" width="18" height="13" rx="2"/><path d="M12 16v5m-5 0h10"/>
+{%- endif -%}
+</svg>
+{%- endmacro %}
+{%- macro games_links() -%}
+  <a href="{{ url_for('public.explore') }}">{{ rt('Browse by picture') }}</a>
+  <a href="{{ url_for('public.explore', _anchor='catalog-filters') }}">{{ rt('Browse by subject') }}</a>
+  <a href="{{ url_for('public.explore', _anchor='catalog-filters') }}">{{ rt('Browse by age') }}</a>
+  <a href="{{ url_for('public.home', _anchor='popular-title') }}">{{ rt('Popular now') }}</a>
+  <a href="{{ url_for('revival.lessons', lang=locale) }}">{{ rt('Build a Playlist') }}</a>
+  {% if game_party_open %}<a href="{{ url_for('revival.class_cup', lang=locale) }}">{{ rt('Game Party') }}</a>{% endif %}
+{%- endmacro %}
+{%- macro create_links() -%}
+  <a href="{{ url_for('revival.make_game', lang=locale) }}">{{ rt('Make a game') }}</a>
+  {% if current_user or not signup_closed %}<a href="{{ url_for('dashboard.games_new') }}">{{ rt('Post your game') }}</a>{% endif %}
+  <a href="{{ url_for('revival.recipes', lang=locale) }}">{{ rt('Game recipes') }}</a>
+  <a href="{{ url_for('revival.creators', lang=locale) }}">{{ rt('For creators') }}</a>
+{%- endmacro %}
+{%- macro curricula_links() -%}
+  <a href="{{ url_for('revival.collections', lang=locale) }}">{{ rt('Find a full curriculum') }}</a>
+  {% if lesson_library_open %}<a href="{{ url_for('lesson_library_pages.index', lang=locale) }}">{{ rt('Lesson library') }}</a>{% endif %}
+  {% if lessons_open %}<a href="{{ url_for('revival.make_lesson', lang=locale) }}">{{ rt('Build your own lesson') }}</a>{% endif %}
+{%- endmacro %}
+{#- The owner's other site and the schools that take part (owner, 22 Nov 2026). Names are not translated. -#}
+{%- macro classboard_links() -%}
+  <a href="{{ localized_main_site }}" target="_blank" rel="noopener noreferrer">ClassBoardGames.com{{ ico('arrow') }}</a>
+  <details class="door-sub"><summary>{{ rt('Participating schools') }}{{ ico('chevron') }}</summary><div class="dp-schools">
+    <a href="https://wellesley.classboardgames.com/" target="_blank" rel="noopener noreferrer">Wellesley Portal{{ ico('arrow') }}</a>
+  </div></details>
+{%- endmacro %}
+{% from 'revival/_brand.html' import brand with context %}
+{# The top bar (owner, 22 Nov 2026): the logo with the games menu straight under it, Create Games, Full Curricula,
+   the search, then board view, the satchel, the languages, the account and ClassBoard Games. #}
+{% set groups = [('Games', games_links), ('Create Games', create_links), ('Full curricula', curricula_links)] %}
+<header class="site-header" id="header">
+  <div class="wrap header-inner">
+    {{ brand() }}
+    <nav class="top-doors" aria-label="{{ rt('Primary navigation') }}">
+      {% for label, links in groups %}
+      <details class="door{% if loop.first %} door-browse{% endif %}"><summary{% if loop.first %} aria-label="{{ rt(label) }}"{% endif %}>{% if not loop.first %}{{ rt(label) }}{% endif %}{{ ico('chevron') }}</summary><div class="door-panel door-list"{% if loop.first %} data-native-games{% endif %}>{{ links() }}</div></details>
+      {% endfor %}
+    </nav>
+    <form class="top-search" data-form="search" role="search" method="get" action="{{ url_for('public.explore') }}">
+      {{ ico('search') }}
+      <input type="search" name="q" autocomplete="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-haspopup="dialog" aria-expanded="false" aria-controls="top-suggest" aria-label="{{ rt('Find a game about…') }}" placeholder="{{ rt('Find a game about…') }}">
+      <button class="btn btn-blue" type="submit" aria-label="{{ rt('Find games') }}">{{ ico('search') }}<span>{{ rt('Find games') }}</span></button>
+      <button class="top-search-close" type="button" data-action="close-search" aria-label="{{ rt('Close search') }}">{{ ico('close') }}</button>
+      <div class="top-suggest" id="top-suggest" role="dialog" aria-label="{{ rt('Find games') }}" hidden></div>
+    </form>
+    <div class="utilities">
+      <button type="button" class="top-search-open" data-action="open-search" aria-expanded="false" aria-controls="top-suggest" aria-label="{{ rt('Find games') }}">{{ ico('search') }}</button>
+      <details class="teams-menu"><summary aria-label="{{ rt('Teams') }}">{{ ico('person') }}<span>{{ rt('Teams') }}</span></summary><div class="teams-panel" data-teams-panel></div></details>
+      <button type="button" class="board-view-switch" data-action="board-view-toggle" aria-pressed="false" aria-label="{{ rt('Board view') }}">{{ ico('system') }}</button>
+      <button type="button" class="board-view-exit" data-action="board-view-exit">{{ ico('close') }}<span>{{ rt('Exit board view') }}</span></button>
+      <a class="native-bag" href="{{ url_for('revival.lessons', lang=locale) }}" aria-label="{{ rt('Your bag') }}" data-empty-label="{{ rt('Your bag') }}" data-count-labels="{{ rt_forms('Your bag · {count} games') }}" data-lang="{{ locale }}">{{ ico('bag') }}<span class="bag-count" data-native-bag-count hidden>0</span></a>
+      {% with language_placement='header' %}{% include '_language_selector.html' %}{% endwith %}
+      {# Signed out it says "Sign in"; signed in it is the teacher's own picture with a green tick. #}
+      <details class="account-menu{% if current_user %} is-signed-in{% endif %}"><summary aria-label="{{ rt('Account') if current_user else rt('Sign in') }}">{% if current_user %}<img class="avatar" src="{{ avatar_url(current_user) }}" width="44" height="44" alt=""><i class="account-tick" aria-hidden="true"></i>{% else %}{{ ico('user') }}<span class="account-word">{{ rt('Sign in') }}</span>{% endif %}</summary><div class="account-panel">
+        {% if current_user %}
+        <div class="ap-head"><img class="avatar" src="{{ avatar_url(current_user) }}" width="40" height="40" alt=""><span><small>{{ rt('Account') }}</small><b>@{{ current_user.username }}</b></span></div>
+        <a href="{{ url_for('public.teacher_profile', username=current_user.username) }}">{{ rt('View my portfolio') }}</a>
+        <a href="{{ url_for('dashboard.home') }}">{{ rt('My creations') }}</a>
+        <a href="{{ url_for('revival.folders', lang=locale) }}">{{ rt('My folders') }}</a>
+        {% if lessons_open %}<a href="{{ url_for('revival.my_lessons', lang=locale) }}">{{ rt('My lessons') }}</a>{% endif %}
+        <a href="{{ url_for('revival.lessons', lang=locale) }}">{{ rt('Build a playlist') }}</a>
+        <a href="{{ url_for('dashboard.settings_profile') }}">{{ rt('Personalise my portfolio') }}</a>
+        <a href="{{ url_for('dashboard.settings_security') }}">{{ rt('Account security') }}</a>
+        {% else %}
+        <a class="btn btn-blue header-menu-signin" href="{{ url_for('auth.login') }}">{{ rt('Sign in') }}</a>
+        {% if not signup_closed %}<a href="{{ url_for('auth.register') }}">{{ rt('Create account') }}</a>{% endif %}
+        {% endif %}
+        <div class="ap-theme" role="radiogroup" aria-label="{{ rt('Appearance') }}"><small>{{ rt('Appearance') }}</small><div>
+          {% for mode,label in [('light','Light'),('dark','Dark'),('system','System')] %}<button type="button" data-native-theme="{{ mode }}" role="radio" aria-checked="false">{{ ico(mode) }}{{ rt(label) }}</button>{% endfor %}
+        </div></div>
+        {% if current_user %}<form class="header-menu-signout" action="{{ url_for('auth.logout') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="ap-signout" type="submit">{{ ico('logout') }}{{ rt('Sign out') }}</button></form>{% endif %}
+      </div></details>
+      <details class="door door-classboard"><summary><img src="{{ url_for('static', filename='img/brand-icon-clean-64.png') }}" width="28" height="28" alt=""><span>ClassBoard Games</span></summary><div class="door-panel door-list">{{ classboard_links() }}</div></details>
+      <details class="mobile-menu"><summary aria-label="{{ rt('Menu') }}">{{ ico('menu') }}</summary><nav class="dropdown">
+        {% for label, links in groups %}
+        <div class="mm-group"><details><summary>{{ rt(label) }}{{ ico('chevron') }}</summary><div{% if loop.first %} data-native-games{% endif %}>{{ links() }}</div></details></div>
+        {% endfor %}
+        <div class="mm-group mm-classboard"><details><summary>ClassBoard Games{{ ico('chevron') }}</summary><div>{{ classboard_links() }}</div></details></div>
+      </nav></details>
+    </div>
+  </div>
+  <div class="team-strip" data-team-strip></div>
+  <p class="sr-only" role="status" data-team-said></p>
+</header>

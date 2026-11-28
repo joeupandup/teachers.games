@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Admin · Games{% endblock %}
+{% block content %}
+<div class="section-head"><h1>{{ t('admin.games.heading') }}</h1><a href="{{ url_for('admin.home') }}">{{ t('admin.homeLink') }}</a></div>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>{{ t('dash.col.title') }}</th><th>{{ t('admin.col.owner') }}</th><th>{{ t('dash.col.status') }}</th><th>{{ t('admin.col.featured') }}</th>{% if current_user.role == 'admin' and not clean_instance %}<th>{{ t('admin.col.carousel') }}</th>{% endif %}<th>{{ t('dash.col.actions') }}</th></tr></thead>
+    <tbody>
+      {% for g in games %}
+      <tr>
+        <td>{{ g.title }}</td>
+        <td>@{{ g.username }}</td>
+        <td><span class="status-pill status-{{ g.status }}">{{ g.status|replace('_',' ') }}</span>{% if g.banned %} <span class="status-pill status-quarantined">{{ rt('Banned') }}</span>{% endif %}{% if g.owner_strikes %}<br><small>{{ rt('Removed games of this teacher: {count}', count=g.owner_strikes) }}</small>{% endif %}</td>
+        <td>{{ t('admin.yes') if g.featured else t('admin.no') }}</td>
+        {% if current_user.role == 'admin' and not clean_instance %}<td>{{ t('admin.yes') if g.in_carousel else t('admin.no') }}</td>{% endif %}
+        <td>
+          <div class="mod-actions"><form method="post" action="{{ url_for('admin.game_status', game_id=g.id) }}" class="inline-admin-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <select name="status" aria-label="{{ t('dash.col.status') }} · {{ g.title }}">
+              {% for s in ['published','pending_review','unpublished','quarantined','archived','draft'] %}
+              <option value="{{ s }}" {% if g.status==s %}selected{% endif %}>{{ s }}</option>
+              {% endfor %}
+            </select>
+            <select name="featured" aria-label="{{ t('admin.col.featured') }} · {{ g.title }}">
+              <option value="0" {% if not g.featured %}selected{% endif %}>{{ t('admin.notFeatured') }}</option>
+              <option value="1" {% if g.featured %}selected{% endif %}>{{ t('admin.featured') }}</option>
+            </select>
+            {% if current_user.role == 'admin' and not clean_instance %}<select name="carousel" aria-label="{{ t('admin.col.carousel') }} · {{ g.title }}">
+              <option value="0" {% if not g.in_carousel %}selected{% endif %}>{{ t('admin.notInCarousel') }}</option>
+              <option value="1" {% if g.in_carousel %}selected{% endif %}>{{ t('admin.inCarousel') }}</option>
+            </select>{% endif %}
+            <button class="mod-btn mod-primary" type="submit">{{ t('admin.update') }}</button>
+          </form>
+          {% if g.banned %}{% if current_user.role == 'admin' %}<form method="post" action="{{ url_for('admin.game_unban', game_id=g.id) }}" class="inline-admin-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="mod-btn mod-approve" type="submit">{{ rt('Lift the ban') }}</button>
+          </form>{% endif %}
+          {% else %}<details class="ban-game">
+            <summary>{{ rt('Ban this game') }}</summary>
+            <form method="post" action="{{ url_for('admin.game_ban', game_id=g.id) }}" class="inline-admin-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <label>{{ rt('Reason') }} <select name="reason" required>{% for value, label in ban_reasons %}<option value="{{ value }}">{{ rt(label) }}</option>{% endfor %}</select></label>
+              <label>{{ rt('Note for the teacher (optional)') }} <input name="note" maxlength="1000"></label>
+              <button class="mod-btn mod-delete" type="submit">{{ rt('Ban') }}</button>
+            </form>
+          </details>{% endif %}
+          {% if config.LESSONS_ENABLED and current_user.role == 'admin' and not clean_instance and g.lesson_declaration %}
+          <details>
+            <summary>{{ rt('Lesson readiness') }}</summary>
+            <pre>{{ g.lesson_declaration }}</pre>
+            <form method="post" action="{{ url_for('game_lessons.trust', game_id=g.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <input type="hidden" name="version" value="{{ g.lesson_version }}">
+              <input type="hidden" name="trusted" value="{{ '0' if g.lesson_trusted else '1' }}">
+              <button class="mod-btn" type="submit">{{ rt('Stop lessons' if g.lesson_trusted else 'Allow lessons') }}</button>
+            </form>
+          </details>
+          {% endif %}</div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

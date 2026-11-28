@@ -1,0 +1,3 @@
+# Optional site worker; keep Chromium/dependencies outside the code release.
+# Chromium's sandbox must pass scripts/run_screenshots.py --check on the host.
+playwright==1.63.0

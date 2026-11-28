@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Admin · Users{% endblock %}
+{% block content %}
+<div class="section-head"><h1>{{ t('admin.users.heading') }}</h1><a href="{{ url_for('admin.home') }}">{{ t('admin.homeLink') }}</a></div>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>{{ t('admin.col.id') }}</th><th>{{ t('admin.col.user') }}</th><th>{{ t('admin.col.email') }}</th><th>{{ t('admin.col.role') }}</th><th>{{ t('dash.col.status') }}</th><th>{{ t('dash.col.actions') }}</th></tr></thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u.id }}</td>
+        <td>@{{ u.username }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ t('role.' + u.role) }}</td>
+        <td><span class="status-pill status-{{ u.status }}">{{ status_label(u.status) }}</span></td>
+        <td>
+          <div class="mod-actions"><form method="post" action="{{ url_for('admin.user_status', user_id=u.id) }}" class="inline-admin-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="status" value="{{ 'suspended' if u.status!='suspended' else 'active' }}">
+            <button class="mod-btn {{ 'mod-delete' if u.status!='suspended' else 'mod-approve' }}" type="submit">{{ t('admin.suspend') if u.status!='suspended' else t('admin.reactivate') }}</button>
+          </form></div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

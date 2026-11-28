@@ -1,0 +1,40 @@
+<div class="form-row two title-and-tool">
+  <div class="form-row">
+    <label for="title">{{ t('creator.field.title') }}</label>
+    <input id="title" name="title" required value="{{ metadata.title }}" maxlength="120" placeholder="{{ t('creator.title.placeholder') }}">
+  </div>
+  <div class="form-row">
+    <label for="made_with">{{ t('creator.field.madeWith') }} <span class="label-hint">— {{ t('creator.optional') }}</span></label>
+    <input id="made_with" name="made_with" value="{{ metadata.made_with }}" maxlength="60" placeholder="{{ t('creator.madeWith.placeholder') }}">
+  </div>
+</div>
+<div class="form-row">
+  <label for="summary">{{ t('creator.field.summary') }}</label>
+  <input id="summary" name="summary" value="{{ metadata.summary }}" maxlength="220" placeholder="{{ t('creator.summary.placeholder') }}">
+  <p class="hint">{{ t('creator.summary.hint') }}</p>
+</div>
+<fieldset class="age-range" data-age-range>
+  <legend>{{ t('creator.field.ageLevel') }}</legend>
+  <div class="age-selectors">
+    <div class="form-row">
+      <label for="age-min">{{ t('creator.field.minAge') }}</label>
+      <input id="age-min" type="number" name="age_min" min="0" max="150" step="1"
+        inputmode="numeric" aria-describedby="age-help" value="{{ metadata.age_min }}">
+    </div>
+    <span class="age-to" aria-hidden="true">{{ t('creator.ageTo') }}</span>
+    <div class="form-row">
+      <label for="age-max">{{ t('creator.field.maxAge') }}</label>
+      <input id="age-max" type="number" name="age_max" min="0" max="150" step="1"
+        inputmode="numeric" aria-describedby="age-help" value="{{ metadata.age_max }}">
+    </div>
+  </div>
+  <p class="hint" id="age-help">{{ t('creator.ageHelp') }}{% if metadata.legacy_age_band %} {{ t('creator.ageLegacy', band=(metadata.legacy_age_band)) }}{% endif %}</p>
+</fieldset>
+<div class="form-row">
+  <label for="classroom_mode">{{ t('creator.field.classroomMode') }}</label>
+  <select id="classroom_mode" name="classroom_mode">
+    <option value="">{{ t('creator.chooseClassroomMode') }}</option>
+    {% if metadata.classroom_mode and metadata.classroom_mode not in classroom_modes %}<option value="{{ metadata.classroom_mode }}" selected>{{ t('creator.existingMode', mode=(metadata.classroom_mode)) }}</option>{% endif %}
+    {% for mode in classroom_modes %}<option value="{{ mode }}" {% if metadata.classroom_mode == mode %}selected{% endif %}>{{ system_text(mode) }}</option>{% endfor %}
+  </select>
+</div>

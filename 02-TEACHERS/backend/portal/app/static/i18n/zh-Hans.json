@@ -1,0 +1,4468 @@
+{
+  "schema_version": 1,
+  "locale": "zh-Hans",
+  "html_lang": "zh-Hans",
+  "messages": {
+    "common.language.label": {
+      "kind": "accessibility",
+      "value": "语言"
+    },
+    "common.language.option.en": {
+      "kind": "text",
+      "value": "English"
+    },
+    "common.language.option.zhTW": {
+      "kind": "text",
+      "value": "國語"
+    },
+    "common.language.option.es": {
+      "kind": "text",
+      "value": "Español"
+    },
+    "common.language.option.ru": {
+      "kind": "text",
+      "value": "Русский"
+    },
+    "brand.name.classboardGames": {
+      "kind": "text",
+      "value": "Teachers.games"
+    },
+    "brand.name.classroomBoardGames": {
+      "kind": "text",
+      "value": "Teachers.games"
+    },
+    "brand.tag.creatorPortal": {
+      "kind": "text",
+      "value": "创作者门户"
+    },
+    "brand.slogan": {
+      "kind": "slogan",
+      "value": "用 AI 让课堂游戏化",
+      "emphasis": "用 AI"
+    },
+    "common.skipToContent": {
+      "kind": "accessibility",
+      "value": "跳到正文"
+    },
+    "common.nav.primary": {
+      "kind": "accessibility",
+      "value": "主导航"
+    },
+    "common.nav.mobilePrimary": {
+      "kind": "accessibility",
+      "value": "手机主导航"
+    },
+    "common.nav.openMenu": {
+      "kind": "accessibility",
+      "value": "打开菜单"
+    },
+    "common.nav.menu": {
+      "kind": "text",
+      "value": "菜单"
+    },
+    "common.nav.allGames": {
+      "kind": "text",
+      "value": "全部游戏"
+    },
+    "common.nav.howItWorks": {
+      "kind": "text",
+      "value": "使用说明"
+    },
+    "common.nav.publishGuide": {
+      "kind": "text",
+      "value": "发布指南"
+    },
+    "common.nav.dashboard": {
+      "kind": "text",
+      "value": "工作台"
+    },
+    "common.nav.admin": {
+      "kind": "text",
+      "value": "管理"
+    },
+    "common.nav.whyItWorks": {
+      "kind": "text",
+      "value": "为何有效"
+    },
+    "common.nav.creatorStudio": {
+      "kind": "text",
+      "value": "创作工作室"
+    },
+    "common.actions.addCreation": {
+      "kind": "text",
+      "value": "添加作品"
+    },
+    "common.actions.signIn": {
+      "kind": "text",
+      "value": "登录"
+    },
+    "common.actions.signOut": {
+      "kind": "text",
+      "value": "退出"
+    },
+    "common.actions.joinFree": {
+      "kind": "text",
+      "value": "免费加入"
+    },
+    "common.actions.save": {
+      "kind": "text",
+      "value": "保存更改"
+    },
+    "common.actions.search": {
+      "kind": "text",
+      "value": "搜索"
+    },
+    "common.pagination.aria": {
+      "kind": "accessibility",
+      "value": "页面"
+    },
+    "common.aria.creatorPortalBrand": {
+      "kind": "accessibility",
+      "value": "Teachers.games 创作者门户"
+    },
+    "common.header.yourCreatorSpace": {
+      "kind": "text",
+      "value": "你的教学作品集：@{username}"
+    },
+    "common.footer.portal": {
+      "kind": "text",
+      "value": "门户"
+    },
+    "common.footer.aboutPortal": {
+      "kind": "text",
+      "value": "关于门户"
+    },
+    "common.footer.communityGuidelines": {
+      "kind": "text",
+      "value": "社区准则"
+    },
+    "common.footer.terms": {
+      "kind": "text",
+      "value": "条款"
+    },
+    "common.footer.privacy": {
+      "kind": "text",
+      "value": "隐私"
+    },
+    "common.footer.copyright": {
+      "kind": "text",
+      "value": "© {year} Teachers.games · 创作者门户 v{version}"
+    },
+    "common.meta.defaultDescription": {
+      "kind": "metadata",
+      "value": "用 AI 让课堂游戏化。随处创作，通过 Teachers.games 发布，并发现其他教育者的作品。"
+    },
+    "common.title.creatorPortalSuffix": {
+      "kind": "metadata",
+      "value": "{page} · Teachers.games"
+    },
+    "common.title.default": {
+      "kind": "metadata",
+      "value": "创作者门户"
+    },
+    "site.meta.title": {
+      "kind": "metadata",
+      "value": "Teachers.games | 用 AI 让课堂游戏化"
+    },
+    "site.meta.description": {
+      "kind": "metadata",
+      "value": "用 AI 让课堂游戏化。创作、发布、玩、分享并改编教师制作的课堂游戏。"
+    },
+    "site.meta.layoutTitleDefault": {
+      "kind": "metadata",
+      "value": "Teachers.games"
+    },
+    "site.meta.layoutTitleTemplate": {
+      "kind": "metadata",
+      "value": "{title} — Teachers.games"
+    },
+    "site.meta.layoutDescription": {
+      "kind": "metadata",
+      "value": "用 AI 让课堂游戏化。教师制作的课堂游戏，可以玩、可以分享、可以改编。"
+    },
+    "site.meta.ogDescription": {
+      "kind": "metadata",
+      "value": "用 AI 让课堂游戏化"
+    },
+    "site.wellesley.entryAria": {
+      "kind": "accessibility",
+      "value": "打开 Wellesley 门户"
+    },
+    "site.wellesley.entryAlt": {
+      "kind": "accessibility",
+      "value": "Wellesley 门户"
+    },
+    "site.wellesley.entryCta": {
+      "kind": "text",
+      "value": "点击这里寻找灵感"
+    },
+    "site.hero.kicker": {
+      "kind": "text",
+      "value": "鲜活的课堂游戏工作室"
+    },
+    "site.hero.lede": {
+      "kind": "text",
+      "value": "教师做的游戏让整间教室充满活力，而不是屏幕上又一份练习题。创作你自己的，发布给别人，把下一课变成人人都能玩的活动。"
+    },
+    "site.hero.browseAllGames": {
+      "kind": "text",
+      "value": "浏览全部游戏"
+    },
+    "site.hero.openCreatorStudio": {
+      "kind": "text",
+      "value": "打开创作工作室"
+    },
+    "site.hero.proofAria": {
+      "kind": "accessibility",
+      "value": "平台能做什么"
+    },
+    "site.hero.proof.teacherBuilt": {
+      "kind": "text",
+      "value": "教师打造"
+    },
+    "site.hero.proof.classroomTested": {
+      "kind": "text",
+      "value": "经过课堂检验"
+    },
+    "site.hero.proof.openToRemix": {
+      "kind": "text",
+      "value": "欢迎改编"
+    },
+    "site.hero.artworkAria": {
+      "kind": "accessibility",
+      "value": "Teachers.games 插图"
+    },
+    "site.hero.windowTagline": {
+      "kind": "text",
+      "value": "创作。分享。玩。"
+    },
+    "site.hero.chip.create": {
+      "kind": "text",
+      "value": "创作"
+    },
+    "site.hero.chip.remix": {
+      "kind": "text",
+      "value": "改编"
+    },
+    "site.marquee.aria": {
+      "kind": "accessibility",
+      "value": "平台承诺"
+    },
+    "site.marquee.createAnywhere": {
+      "kind": "text",
+      "value": "随处创作"
+    },
+    "site.marquee.publishHere": {
+      "kind": "text",
+      "value": "在这里发布"
+    },
+    "site.marquee.playInstantly": {
+      "kind": "text",
+      "value": "立刻开玩"
+    },
+    "site.marquee.remixTogether": {
+      "kind": "text",
+      "value": "一起改编"
+    },
+    "site.manifesto.kicker": {
+      "kind": "text",
+      "value": "为教室而设计"
+    },
+    "site.manifesto.headline": {
+      "kind": "text",
+      "value": "屏幕不是终点。它是起飞台。"
+    },
+    "site.manifesto.emphasis": {
+      "kind": "text",
+      "value": "它是起飞台。"
+    },
+    "site.manifesto.body": {
+      "kind": "text",
+      "value": "最好的课堂技术会融进这一课。一块共享的屏幕，成为一起说、一起找、一起比、一起做、一起笑、一起合作的理由。"
+    },
+    "site.manifesto.seePublishing": {
+      "kind": "text",
+      "value": "看看发布是怎么回事"
+    },
+    "site.principle.01.title": {
+      "kind": "text",
+      "value": "教师做的"
+    },
+    "site.principle.01.body": {
+      "kind": "text",
+      "value": "围绕真实课堂的节奏、实际情况和乐趣来安排的实用体验。"
+    },
+    "site.principle.02.title": {
+      "kind": "text",
+      "value": "片刻就能开始"
+    },
+    "site.principle.02.body": {
+      "kind": "text",
+      "value": "打开一个游戏，投到白板上，让整间教室变成控制器。"
+    },
+    "site.principle.03.title": {
+      "kind": "text",
+      "value": "可以传出去"
+    },
+    "site.principle.03.body": {
+      "kind": "text",
+      "value": "分享有效的做法，按你的学生来改编，让好主意走出这一间教室。"
+    },
+    "site.callout.kicker": {
+      "kind": "text",
+      "value": "你的游戏也属于这里"
+    },
+    "site.callout.headline": {
+      "kind": "text",
+      "value": "从一个想法开始，离开时带上能玩的东西。"
+    },
+    "site.callout.codeLives": {
+      "kind": "text",
+      "value": "你的游戏代码放在这里，到哪里都能玩。"
+    },
+    "site.callout.buildAndPublish": {
+      "kind": "text",
+      "value": "制作并发布"
+    },
+    "site.notFound.title": {
+      "kind": "text",
+      "value": "找不到页面"
+    },
+    "site.notFound.body": {
+      "kind": "text",
+      "value": "那扇门通向别处。"
+    },
+    "site.notFound.return": {
+      "kind": "text",
+      "value": "返回 Teachers.games"
+    },
+    "asset.og.badge": {
+      "kind": "asset",
+      "value": "教师制作"
+    },
+    "asset.og.headline": {
+      "kind": "asset",
+      "value": "做出来。分享出去。再改编。"
+    },
+    "asset.og.subhead": {
+      "kind": "asset",
+      "value": "精美的课堂游戏，打开就能玩。"
+    },
+    "portal.home.title": {
+      "kind": "metadata",
+      "value": "首页"
+    },
+    "portal.home.kicker": {
+      "kind": "text",
+      "value": "浏览并分享课堂作品"
+    },
+    "portal.home.lede": {
+      "kind": "text",
+      "value": "先看看课堂游戏和活动，再分享你做的东西。准备好了，就添加完成的文件或公开链接。"
+    },
+    "portal.home.joinPublish": {
+      "kind": "text",
+      "value": "分享你的作品"
+    },
+    "portal.home.exploreLibrary": {
+      "kind": "text",
+      "value": "浏览作品"
+    },
+    "portal.home.spotlight": {
+      "kind": "text",
+      "value": "看看一件已发布的作品"
+    },
+    "portal.home.stat.creations": {
+      "kind": "text",
+      "value": "已发布作品"
+    },
+    "portal.home.stat.creators": {
+      "kind": "text",
+      "value": "创作者"
+    },
+    "portal.home.stat.plays": {
+      "kind": "text",
+      "value": "打开次数"
+    },
+    "portal.home.step1.title": {
+      "kind": "text",
+      "value": "为你的班级创作"
+    },
+    "portal.home.step1.body": {
+      "kind": "text",
+      "value": "用你喜欢的 AI 工具或编辑器，做游戏、故事、测验或课堂工具。"
+    },
+    "portal.home.step2.title": {
+      "kind": "text",
+      "value": "添加到 Teachers.games"
+    },
+    "portal.home.step2.body": {
+      "kind": "text",
+      "value": "上传完成的文件夹或 ZIP，粘贴完整的 HTML 页面，或添加公开链接。再写一句简短说明和学习目标。"
+    },
+    "portal.home.step3.title": {
+      "kind": "text",
+      "value": "分享给教师"
+    },
+    "portal.home.step3.body": {
+      "kind": "text",
+      "value": "公开发布的作品会出现在游戏库与你的教学作品集中。上传的作品可依其许可下载或改编；链接的作品会在原本的网站打开。"
+    },
+    "portal.home.featuredTitle": {
+      "kind": "text",
+      "value": "来自课堂"
+    },
+    "portal.home.featuredLede": {
+      "kind": "text",
+      "value": "在 Teachers.games 的库里浏览已发布的作品。"
+    },
+    "portal.home.viewAll": {
+      "kind": "text",
+      "value": "查看全部 →"
+    },
+    "portal.home.emptyTitle": {
+      "kind": "text",
+      "value": "架子已经备好，就等你了"
+    },
+    "portal.home.emptyBody": {
+      "kind": "text",
+      "value": "分享第一件作品。上传完成的文件夹或 ZIP，粘贴 HTML 页面，或添加公开链接。"
+    },
+    "portal.home.publishFirst": {
+      "kind": "text",
+      "value": "分享第一件作品"
+    },
+    "portal.home.mostPlayed": {
+      "kind": "text",
+      "value": "打开最多"
+    },
+    "portal.home.mostPlayedLede": {
+      "kind": "text",
+      "value": "按每个游玩页面被打开的次数排序。"
+    },
+    "portal.home.browseNeed": {
+      "kind": "text",
+      "value": "按课堂需要浏览"
+    },
+    "portal.home.openDefault.title": {
+      "kind": "text",
+      "value": "默认开放"
+    },
+    "portal.home.openDefault.body": {
+      "kind": "text",
+      "value": "你发布的每个游戏都带着你选择的许可。我们建议使用 CC BY 4.0 这类开放许可，这样其他教师可以复制你的代码，按他们的学生改编，并发布注明出处的改编作品。一个好想法，可以变成一百节更好的课。你的名字始终留在作品上；如果你愿意，也可以选择仅供查看和玩的许可。"
+    },
+    "portal.home.howSharingWorks": {
+      "kind": "text",
+      "value": "分享是怎么回事"
+    },
+    "catalog.title": {
+      "kind": "metadata",
+      "value": "全部游戏"
+    },
+    "catalog.shelfCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "架上有 {count} 件作品",
+        "other": "架上有 {count} 件作品"
+      }
+    },
+    "catalog.lede": {
+      "kind": "text",
+      "value": "来自教育者的游戏、故事、测验和课堂工具。随处创作，在这里一起发现。"
+    },
+    "catalog.search.label": {
+      "kind": "text",
+      "value": "找下一个课堂游戏"
+    },
+    "catalog.search.placeholder": {
+      "kind": "text",
+      "value": "搜索游戏、技能、学习目标或教师…"
+    },
+    "catalog.filter.creationType": {
+      "kind": "text",
+      "value": "作品类型"
+    },
+    "catalog.filter.allCreationTypes": {
+      "kind": "text",
+      "value": "全部作品类型"
+    },
+    "catalog.filter.category": {
+      "kind": "text",
+      "value": "分类"
+    },
+    "catalog.filter.allCategories": {
+      "kind": "text",
+      "value": "全部分类"
+    },
+    "catalog.filter.ageLevel": {
+      "kind": "text",
+      "value": "年龄段"
+    },
+    "catalog.filter.allAgeLevels": {
+      "kind": "text",
+      "value": "全部年龄段"
+    },
+    "catalog.filter.sortBy": {
+      "kind": "text",
+      "value": "排序"
+    },
+    "catalog.sort.discover": {
+      "kind": "text",
+      "value": "发现混排"
+    },
+    "catalog.discover.note": {
+      "kind": "text",
+      "value": "使用同一链接的人会看到相同的游戏顺序。点击“换一换”可查看另一种顺序。这不是个性化推荐。"
+    },
+    "catalog.discover.shuffle": {
+      "kind": "text",
+      "value": "换一换"
+    },
+    "catalog.discover.shuffleAria": {
+      "kind": "text",
+      "value": "再打乱一次，并保留当前搜索和筛选"
+    },
+    "catalog.creatorAria": {
+      "kind": "text",
+      "value": "{name} 的作品"
+    },
+    "catalog.filter.short": {
+      "kind": "text",
+      "value": "筛选"
+    },
+    "catalog.filter.activeAria": {
+      "kind": "text",
+      "value": "筛选，已启用 {count} 项"
+    },
+    "catalog.filter.clearShort": {
+      "kind": "text",
+      "value": "清除"
+    },
+    "catalog.categoriesAria": {
+      "kind": "text",
+      "value": "分类"
+    },
+    "catalog.sort.newest": {
+      "kind": "text",
+      "value": "最新上传"
+    },
+    "catalog.sort.updated": {
+      "kind": "text",
+      "value": "最近更新"
+    },
+    "catalog.sort.popular": {
+      "kind": "text",
+      "value": "打开最多"
+    },
+    "catalog.sort.remixed": {
+      "kind": "text",
+      "value": "改编最多"
+    },
+    "catalog.sort.title": {
+      "kind": "text",
+      "value": "标题 A–Z"
+    },
+    "catalog.filter.more": {
+      "kind": "text",
+      "value": "课堂模式、学科和创作者"
+    },
+    "catalog.filter.classroomMode": {
+      "kind": "text",
+      "value": "课堂模式"
+    },
+    "catalog.filter.allClassroomModes": {
+      "kind": "text",
+      "value": "全部课堂模式"
+    },
+    "catalog.filter.subject": {
+      "kind": "text",
+      "value": "学科或语言"
+    },
+    "catalog.filter.subjectPlaceholder": {
+      "kind": "text",
+      "value": "例如：分数、自然拼读、英语"
+    },
+    "catalog.filter.creator": {
+      "kind": "text",
+      "value": "创作者用户名"
+    },
+    "catalog.filter.creatorPlaceholder": {
+      "kind": "text",
+      "value": "例如：mrsmith"
+    },
+    "catalog.filter.apply": {
+      "kind": "text",
+      "value": "应用筛选"
+    },
+    "catalog.filter.clear": {
+      "kind": "text",
+      "value": "清除全部筛选"
+    },
+    "catalog.results.showing": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "显示第 {first}–{last} 项，共 {count} 件作品",
+        "other": "显示第 {first}–{last} 项，共 {count} 件作品"
+      }
+    },
+    "catalog.results.none": {
+      "kind": "text",
+      "value": "没有匹配的作品"
+    },
+    "catalog.results.seeNewest": {
+      "kind": "text",
+      "value": "查看最新上传"
+    },
+    "catalog.empty.title": {
+      "kind": "text",
+      "value": "没有作品符合这些筛选"
+    },
+    "catalog.empty.body": {
+      "kind": "text",
+      "value": "试着放宽搜索，或清除筛选。草稿和等待审核的游戏会留在创作者的工作台，直到发布。"
+    },
+    "catalog.empty.showAll": {
+      "kind": "text",
+      "value": "显示全部游戏"
+    },
+    "catalog.filterChip.search": {
+      "kind": "text",
+      "value": "搜索"
+    },
+    "catalog.filterChip.type": {
+      "kind": "text",
+      "value": "类型"
+    },
+    "catalog.filterChip.age": {
+      "kind": "text",
+      "value": "年龄"
+    },
+    "catalog.filterChip.mode": {
+      "kind": "text",
+      "value": "模式"
+    },
+    "catalog.filterChip.subject": {
+      "kind": "text",
+      "value": "学科"
+    },
+    "catalog.filterChip.creator": {
+      "kind": "text",
+      "value": "创作者"
+    },
+    "catalog.currentFiltersAria": {
+      "kind": "accessibility",
+      "value": "当前筛选"
+    },
+    "creationType.game": {
+      "kind": "text",
+      "value": "游戏"
+    },
+    "creationType.storybook": {
+      "kind": "text",
+      "value": "故事书"
+    },
+    "creationType.questionSet": {
+      "kind": "text",
+      "value": "题集"
+    },
+    "creationType.flashcards": {
+      "kind": "text",
+      "value": "闪卡"
+    },
+    "creationType.classroomTool": {
+      "kind": "text",
+      "value": "课堂工具"
+    },
+    "creationType.activity": {
+      "kind": "text",
+      "value": "互动活动"
+    },
+    "creationType.presentation": {
+      "kind": "text",
+      "value": "演示文稿"
+    },
+    "creationType.simulation": {
+      "kind": "text",
+      "value": "模拟"
+    },
+    "creationType.quiz": {
+      "kind": "text",
+      "value": "测验"
+    },
+    "creationType.reading": {
+      "kind": "text",
+      "value": "阅读活动"
+    },
+    "creationType.teacherUtility": {
+      "kind": "text",
+      "value": "教师工具"
+    },
+    "creationSection.games": {
+      "kind": "text",
+      "value": "游戏"
+    },
+    "creationSection.storybooks": {
+      "kind": "text",
+      "value": "故事书"
+    },
+    "creationSection.questionSets": {
+      "kind": "text",
+      "value": "题集"
+    },
+    "creationSection.classroomTools": {
+      "kind": "text",
+      "value": "课堂工具"
+    },
+    "creationSection.activities": {
+      "kind": "text",
+      "value": "互动活动"
+    },
+    "creationSection.presentations": {
+      "kind": "text",
+      "value": "演示文稿"
+    },
+    "creationSection.simulations": {
+      "kind": "text",
+      "value": "模拟"
+    },
+    "creationSection.quizzes": {
+      "kind": "text",
+      "value": "测验"
+    },
+    "creationSection.reading": {
+      "kind": "text",
+      "value": "阅读活动"
+    },
+    "creationSection.teacherUtilities": {
+      "kind": "text",
+      "value": "教师工具"
+    },
+    "classroomMode.wholeClass": {
+      "kind": "text",
+      "value": "全班（一人操作）"
+    },
+    "classroomMode.teams": {
+      "kind": "text",
+      "value": "小组"
+    },
+    "classroomMode.hybridMovement": {
+      "kind": "text",
+      "value": "混合活动"
+    },
+    "status.published": {
+      "kind": "text",
+      "value": "已发布"
+    },
+    "status.pendingReview": {
+      "kind": "text",
+      "value": "待审核"
+    },
+    "status.draft": {
+      "kind": "text",
+      "value": "草稿"
+    },
+    "status.quarantined": {
+      "kind": "text",
+      "value": "已隔离"
+    },
+    "status.unpublished": {
+      "kind": "text",
+      "value": "未发布"
+    },
+    "status.archived": {
+      "kind": "text",
+      "value": "已归档"
+    },
+    "licence.ccBy.name": {
+      "kind": "text",
+      "value": "CC BY 4.0"
+    },
+    "licence.ccBy.summary": {
+      "kind": "text",
+      "value": "署名后即可复制、改编和分享。"
+    },
+    "licence.ccBySa.name": {
+      "kind": "text",
+      "value": "CC BY-SA 4.0"
+    },
+    "licence.ccBySa.summary": {
+      "kind": "text",
+      "value": "署名改编，并以相同许可分享。"
+    },
+    "licence.cc0.name": {
+      "kind": "text",
+      "value": "CC0 1.0"
+    },
+    "licence.cc0.summary": {
+      "kind": "text",
+      "value": "贡献至公共领域，可自由再用。"
+    },
+    "licence.mit.name": {
+      "kind": "text",
+      "value": "MIT 许可"
+    },
+    "licence.mit.summary": {
+      "kind": "text",
+      "value": "宽松的开放许可，须保留署名声明。"
+    },
+    "licence.viewOnly.name": {
+      "kind": "text",
+      "value": "仅供查看和玩"
+    },
+    "licence.viewOnly.summary": {
+      "kind": "text",
+      "value": "可以玩，不能复制源代码。"
+    },
+    "category.esl.name": {
+      "kind": "text",
+      "value": "ESL / EFL"
+    },
+    "category.esl.description": {
+      "kind": "text",
+      "value": "英语学习游戏"
+    },
+    "category.kindergarten.name": {
+      "kind": "text",
+      "value": "幼儿园"
+    },
+    "category.kindergarten.description": {
+      "kind": "text",
+      "value": "幼儿课堂游戏"
+    },
+    "category.primary.name": {
+      "kind": "text",
+      "value": "小学"
+    },
+    "category.primary.description": {
+      "kind": "text",
+      "value": "小学活动"
+    },
+    "category.vocabulary.name": {
+      "kind": "text",
+      "value": "词汇"
+    },
+    "category.vocabulary.description": {
+      "kind": "text",
+      "value": "词语、闪卡、拼写"
+    },
+    "category.grammar.name": {
+      "kind": "text",
+      "value": "语法"
+    },
+    "category.grammar.description": {
+      "kind": "text",
+      "value": "结构和句式"
+    },
+    "category.phonics.name": {
+      "kind": "text",
+      "value": "自然拼读"
+    },
+    "category.phonics.description": {
+      "kind": "text",
+      "value": "读音和解码"
+    },
+    "category.maths.name": {
+      "kind": "text",
+      "value": "数学"
+    },
+    "category.maths.description": {
+      "kind": "text",
+      "value": "数字和解决问题"
+    },
+    "category.science.name": {
+      "kind": "text",
+      "value": "科学"
+    },
+    "category.science.description": {
+      "kind": "text",
+      "value": "科学探究"
+    },
+    "category.teamGames.name": {
+      "kind": "text",
+      "value": "团队游戏"
+    },
+    "category.teamGames.description": {
+      "kind": "text",
+      "value": "全班竞赛"
+    },
+    "category.hybrid.name": {
+      "kind": "text",
+      "value": "混合／活动"
+    },
+    "category.hybrid.description": {
+      "kind": "text",
+      "value": "屏幕，加上教室里的参与"
+    },
+    "category.warmup.name": {
+      "kind": "text",
+      "value": "热身"
+    },
+    "category.warmup.description": {
+      "kind": "text",
+      "value": "开课活动"
+    },
+    "category.review.name": {
+      "kind": "text",
+      "value": "复习"
+    },
+    "category.review.description": {
+      "kind": "text",
+      "value": "复习和练习"
+    },
+    "category.iwb.name": {
+      "kind": "text",
+      "value": "交互式白板"
+    },
+    "category.iwb.description": {
+      "kind": "text",
+      "value": "以白板为主的体验"
+    },
+    "about.title": {
+      "kind": "metadata",
+      "value": "关于"
+    },
+    "about.kicker": {
+      "kind": "text",
+      "value": "教师做的，给教师用"
+    },
+    "about.heading": {
+      "kind": "text",
+      "value": "关于创作者门户"
+    },
+    "about.lede": {
+      "kind": "text",
+      "value": "Teachers.games 是教师主导的课堂游戏之家，尤其适合交互式白板、投影仪和全班一起参与。"
+    },
+    "about.body": {
+      "kind": "text",
+      "value": "教师可以用自己喜欢的工具创作，把代码、文件或公开链接放进同一个库，并围绕自己的作品布置空间。已有的托管、受限播放器、下载和注明出处的改编，仍可用于上传的项目。"
+    },
+    "about.exploreGames": {
+      "kind": "text",
+      "value": "浏览游戏"
+    },
+    "about.visitMain": {
+      "kind": "text",
+      "value": "访问 classboardgames.com"
+    },
+    "about.point1.title": {
+      "kind": "text",
+      "value": "代码放在这里"
+    },
+    "about.point1.body": {
+      "kind": "text",
+      "value": "上传的项目会把代码、素材和已保存的版本留在 Teachers.games。以公开链接加入的作品仍由原站点托管。"
+    },
+    "about.point2.title": {
+      "kind": "text",
+      "value": "从设计上就安全"
+    },
+    "about.point2.body": {
+      "kind": "text",
+      "value": "上传的游戏和嵌入视图使用受限框架。跳转到外部的链接会清楚标出目的地。上传的代码从不会在我们的服务器上执行。"
+    },
+    "about.point3.title": {
+      "kind": "text",
+      "value": "默认开放"
+    },
+    "about.point3.body": {
+      "kind": "text",
+      "value": "我们建议使用开放许可，让一位教师的想法长成一百节更好的课。"
+    },
+    "about.ethos.kicker": {
+      "kind": "text",
+      "value": "我们的理念"
+    },
+    "about.ethos.heading": {
+      "kind": "text",
+      "value": "老师的创意，每间教室都能免费使用。"
+    },
+    "about.ethos.body": {
+      "kind": "text",
+      "value": "老师们在许多平台上做出很棒的作品，有些平台还要付费，但太多创意只留在一间教室里。今天的工具让老师能为点子加上更多形式、个性与心意。Teachers.games 让这些作品走得更远：快速找到、直接在白板上使用，还能免费组合进自己的播放列表。"
+    },
+    "about.ethos.free": {
+      "kind": "text",
+      "value": "免费找、免费玩"
+    },
+    "about.ethos.credit": {
+      "kind": "text",
+      "value": "署名永远属于创作者"
+    },
+    "about.ethos.fast": {
+      "kind": "text",
+      "value": "搜索快速，不必翻遍大卡片"
+    },
+    "about.ethos.lessons": {
+      "kind": "text",
+      "value": "组成播放列表，不再散落各处"
+    },
+    "about.ethos.agents": {
+      "kind": "text",
+      "value": "即将推出：AI 智能体免费把你要的资源送到你需要的地方"
+    },
+    "about.ethos.link": {
+      "kind": "text",
+      "value": "用几款游戏创建播放列表"
+    },
+    "how.title": {
+      "kind": "metadata",
+      "value": "使用说明"
+    },
+    "how.kicker": {
+      "kind": "text",
+      "value": "从 AI 对话到课堂屏幕"
+    },
+    "how.heading": {
+      "kind": "text",
+      "value": "Teachers.games 如何运作"
+    },
+    "how.lede": {
+      "kind": "text",
+      "value": "带来代码、项目文件或作品的公开 URL。每条路径都会到一个 Teachers.games 页面，带上你的身份和课堂情境。"
+    },
+    "how.step1.title": {
+      "kind": "text",
+      "value": "随处创作"
+    },
+    "how.step1.body": {
+      "kind": "text",
+      "value": "用 ChatGPT、Claude、Gemini、Grok、Codex 聊着做出游戏，也可以亲手写。任何能生成 HTML 的工具都可以。"
+    },
+    "how.step2.title": {
+      "kind": "text",
+      "value": "加入并验证"
+    },
+    "how.step2.body": {
+      "kind": "text",
+      "value": "创建免费账户并确认电子邮件。登录后会直接进入上传工作台。"
+    },
+    "how.step3.title": {
+      "kind": "text",
+      "value": "上传并发布"
+    },
+    "how.step3.body": {
+      "kind": "text",
+      "value": "直接选择游戏文件夹，上传 ZIP，粘贴完整的 HTML 文档，或添加公开的 HTTPS 作品 URL。再写简短说明、年龄范围和学习目标。"
+    },
+    "how.step4.title": {
+      "kind": "text",
+      "value": "大家来玩"
+    },
+    "how.step4.body": {
+      "kind": "text",
+      "value": "教师在库里或你的个人空间里找到你的作品。上传的代码在我们的受限播放器里玩。外部链接在原站点打开；若支持嵌入，也可以在框架里打开。"
+    },
+    "how.formats.title": {
+      "kind": "text",
+      "value": "两种可靠的浏览器格式"
+    },
+    "how.formats.body": {
+      "kind": "text",
+      "value": "请使用一份完整的 HTML 文档，或把可直接运行的文件夹打成 ZIP：其中恰好有一份名为 index.html 的 HTML 文档，以及相对路径的非 HTML 素材。React、Vite 及类似项目必须先构建：上传可部署的 dist 输出，不要上传源码依赖或 node_modules。已发布的游戏支持明确写出的 HTTPS 脚本和样式表；不支持远程 API、服务器端语言，以及上传的构建命令。"
+    },
+    "how.uploaded.title": {
+      "kind": "text",
+      "value": "上传的代码会怎样"
+    },
+    "how.uploaded.li1": {
+      "kind": "text",
+      "value": "保存在 Teachers.games 的服务器上，并保留版本。更新游戏会生成 v2、v3……旧版本仍会保存。"
+    },
+    "how.uploaded.li2": {
+      "kind": "text",
+      "value": "在隔离的沙箱播放器里玩，碰不到任何人的账户。"
+    },
+    "how.uploaded.li3": {
+      "kind": "text",
+      "value": "可以下载可玩的 HTML 入口或完整 ZIP。你始终可以下载；许可允许时，其他人也可以。"
+    },
+    "how.uploaded.li4": {
+      "kind": "text",
+      "value": "若你选择开放许可（我们建议 CC BY 4.0），别人可以改编，并自动注明出处。"
+    },
+    "how.external.title": {
+      "kind": "text",
+      "value": "公开链接也有位置"
+    },
+    "how.external.body": {
+      "kind": "text",
+      "value": "从你喜欢的创作平台或网站带来公开链接。Teachers.games 保存条目和 URL 历史；内容和是否可用由原站点决定。嵌入视图始终带有“打开原页面”按钮。链接不会提供可下载的源文件，也不能在这里直接改编。"
+    },
+    "how.ready.title": {
+      "kind": "text",
+      "value": "准备好了吗？"
+    },
+    "how.ready.body": {
+      "kind": "text",
+      "value": "从粘贴到能玩，大约两分钟。"
+    },
+    "publishGuide.title": {
+      "kind": "metadata",
+      "value": "发布指南"
+    },
+    "publishGuide.kicker": {
+      "kind": "text",
+      "value": "让它适合课堂"
+    },
+    "publishGuide.lede": {
+      "kind": "text",
+      "value": "游戏要简单、适合白板，并且不要包含学生的私密数据。下面有一份可以直接交给 AI 工具的清单。"
+    },
+    "publishGuide.tips.title": {
+      "kind": "text",
+      "value": "适合课堂的提示"
+    },
+    "publishGuide.tips.li1": {
+      "kind": "text",
+      "value": "按钮和文字要大，教室后排也能看清"
+    },
+    "publishGuide.tips.li2": {
+      "kind": "text",
+      "value": "优先做横向布局，适合交互式白板和投影仪"
+    },
+    "publishGuide.tips.li3": {
+      "kind": "text",
+      "value": "游戏里不要登录，也不要收集个人信息"
+    },
+    "publishGuide.tips.li4": {
+      "kind": "text",
+      "value": "单文件游戏请把样式、脚本和数据都嵌进去，这样最可靠"
+    },
+    "publishGuide.tips.li5": {
+      "kind": "text",
+      "value": "多文件游戏请把构建好的文件夹打成 ZIP，其中恰好有一份名为 index.html 的 HTML 文档"
+    },
+    "publishGuide.tips.li6": {
+      "kind": "text",
+      "value": "已发布的游戏支持 HTTPS 脚本和样式。远程 API 会被阻止；追踪、登录和个人信息收集是禁止的。检查无法证明第三方代码没有追踪，外部提供方会收到它们自己的资源请求。"
+    },
+    "publishGuide.tips.li7": {
+      "kind": "text",
+      "value": "目标要方便触摸——很多白板就是巨大的触摸屏"
+    },
+    "publishGuide.tips.li8": {
+      "kind": "text",
+      "value": "选择与你希望的改编开放程度相符的许可"
+    },
+    "publishGuide.prompt.label": {
+      "kind": "text",
+      "value": "生成之前，把这段话粘贴到你的 AI 工具里"
+    },
+    "common.actions.copy": {
+      "kind": "text",
+      "value": "复制"
+    },
+    "publishGuide.prompt.body": {
+      "kind": "text",
+      "value": "请把课堂游戏做成一份完整、自包含的 HTML 文件。\n要求：\n- 全部内嵌：CSS 放在 <style> 里，JavaScript 放在 <script> 里，数据也嵌在文件中。\n- 优先使用内嵌素材。如有需要，只用 HTTPS 脚本和样式；不要调用 API。不需要服务器。\n- 为交互式白板使用横向布局；按钮要大，方便触摸。\n- 文字要让教室后排也能看清。\n- 不要加入登录、追踪或个人信息收集。\n- 从 <!DOCTYPE html> 开始，以 </html> 结束。"
+    },
+    "publishGuide.accept.title": {
+      "kind": "text",
+      "value": "我们接受什么"
+    },
+    "publishGuide.accept.html": {
+      "kind": "text",
+      "value": "一份 HTML 文档：粘贴，或载入本地 .html 文件，最大 {max_size}。"
+    },
+    "publishGuide.accept.folder": {
+      "kind": "text",
+      "value": "普通游戏文件夹：直接选择文件夹，包括图片、声音和其他文件。不必制作 ZIP 或 RAR。请选择带有 index.html 起始页的完成文件夹；含文件名在内不超过 {max_size}。"
+    },
+    "publishGuide.accept.zip": {
+      "kind": "text",
+      "value": "可在浏览器中直接使用的 ZIP：恰好包含一份名为 index.html 的 HTML 文档，以及放在根目录或一个顶层文件夹中的相对路径非 HTML 素材。"
+    },
+    "publishGuide.accept.https": {
+      "kind": "text",
+      "value": "HTTPS 依赖：可以加载远程脚本、样式、图片、字体和媒体；不可以有远程 API、密钥、外部嵌入和服务器运行环境。"
+    },
+    "publishGuide.accept.safety": {
+      "kind": "text",
+      "value": "适合课堂的内容：禁止追踪、收集凭据、收集学生个人信息、强制下载，以及试图离开播放器。静态检查无法证明任意第三方 JavaScript 没有追踪。"
+    },
+    "publishGuide.startPublishing": {
+      "kind": "text",
+      "value": "开始发布"
+    },
+    "publishGuide.external.title": {
+      "kind": "text",
+      "value": "导入公开链接"
+    },
+    "publishGuide.external.body": {
+      "kind": "text",
+      "value": "在“添加作品”里选择“导入公开链接”。粘贴公开的 HTTPS URL，选择打开方式，并填写标题、作品类型和学习目标。发布前，请在未登录的状态下检查链接。不需要导出源代码。"
+    },
+    "publishGuide.external.hint": {
+      "kind": "text",
+      "value": "原提供方控制是否可用，也可能阻止嵌入。“打开原页面”始终可用。URL 版本保存的是地址，不是远程内容的副本；下载和在这里改编都需要已上传的源文件。"
+    },
+    "publishGuide.preview.title": {
+      "kind": "text",
+      "value": "你的游戏预览"
+    },
+    "publishGuide.preview.autoOn": {
+      "kind": "text",
+      "value": "保存之后，Teachers.games 会在服务器上安全地打开你的游戏，并自动生成预览图。游戏保存后，你可以离开上传页面。有些作品会先显示标题画面，直到有人按下“玩”；这个开场画面会成为预览。如果你愿意，也可以上传自己的截图。"
+    },
+    "publishGuide.preview.autoOff": {
+      "kind": "text",
+      "value": "此部署环境还不能自动生成游戏预览。如果你愿意，也可以上传自己的截图。"
+    },
+    "legal.policyEyebrow": {
+      "kind": "text",
+      "value": "平台政策"
+    },
+    "legal.terms.title": {
+      "kind": "metadata",
+      "value": "使用条款"
+    },
+    "legal.terms.heading": {
+      "kind": "text",
+      "value": "使用条款"
+    },
+    "legal.terms.lede": {
+      "kind": "text",
+      "value": "2026 年 8 月 9 日生效 · 版本 2026-08-09"
+    },
+    "legal.terms.s1.heading": {
+      "kind": "text",
+      "value": "1. 本服务"
+    },
+    "legal.terms.s1.body": {
+      "kind": "text",
+      "value": "Teachers.games 让教育者发布 HTML 和可在浏览器中直接使用的 ZIP 课堂游戏，在隔离的浏览器播放器里玩，并按所选许可分享或改编。公开浏览和玩不需要创作者账户。"
+    },
+    "legal.terms.s2.heading": {
+      "kind": "text",
+      "value": "2. 创作者账户"
+    },
+    "legal.terms.s2.body": {
+      "kind": "text",
+      "value": "创作者账户面向教师和教育专业人员。你须对自己的账户、已发布的材料以及登录信息的保密负责。学生不应创建创作者账户，也不应通过游戏提交个人信息。"
+    },
+    "legal.terms.s3.heading": {
+      "kind": "text",
+      "value": "3. 你的内容和许可"
+    },
+    "legal.terms.s3.body": {
+      "kind": "text",
+      "value": "对于你有权发布的内容，所有权仍归你。发布时，你确认作品由你创作，或你已获许使用其中每一项内容。你选择的许可会告诉其他用户能否查看、复制、下载或改编。你也授予 Teachers.games 一项有限许可，以便在本服务中存储、复制、保护、展示、备份并提供该游戏。"
+    },
+    "legal.terms.s4.heading": {
+      "kind": "text",
+      "value": "4. 安全发布"
+    },
+    "legal.terms.s4.body": {
+      "kind": "text",
+      "value": "请勿上传恶意代码、旨在识别学生的追踪、凭据收集、违法内容、骚扰、仇恨、露骨材料，或侵犯他人权利的内容。请勿试图逃出播放器沙箱、探查账户、使服务过载，或干扰审核。"
+    },
+    "legal.terms.s5.heading": {
+      "kind": "text",
+      "value": "5. 审核与可用性"
+    },
+    "legal.terms.s5.body": {
+      "kind": "text",
+      "value": "为了安全、权利、可靠性或遵守法律，在合理必要时，我们可以审核、隔离、取消发布或移除材料，并停用账户。本服务仍在发展，不保证不间断可用。创作者应自行保留每个游戏的下载副本。"
+    },
+    "legal.terms.s6.heading": {
+      "kind": "text",
+      "value": "6. 教学判断"
+    },
+    "legal.terms.s6.body": {
+      "kind": "text",
+      "value": "游戏由独立创作者提供。教师在课堂上使用之前，仍须自行检查游戏是否准确、适合该年龄、无障碍，并适合自己的学生。"
+    },
+    "legal.terms.s7.heading": {
+      "kind": "text",
+      "value": "7. 变更"
+    },
+    "legal.terms.s7.body": {
+      "kind": "text",
+      "value": "重要变更会以新的条款版本体现。继续发布可能需要接受更新后的版本。"
+    },
+    "legal.privacy.title": {
+      "kind": "metadata",
+      "value": "隐私"
+    },
+    "legal.privacy.heading": {
+      "kind": "text",
+      "value": "隐私声明"
+    },
+    "legal.privacy.lede": {
+      "kind": "text",
+      "value": "2026 年 8 月 9 日生效"
+    },
+    "legal.privacy.stores.heading": {
+      "kind": "text",
+      "value": "门户保存什么"
+    },
+    "legal.privacy.stores.body": {
+      "kind": "text",
+      "value": "对于创作者账户，门户保存用户名、电子邮件地址、密码哈希、个人资料、账户状态、接受记录、登录和安全时间戳，以及你发布的游戏和元数据。为安全运营本服务，也会保留审核和审计记录。"
+    },
+    "legal.privacy.technical.heading": {
+      "kind": "text",
+      "value": "技术信息"
+    },
+    "legal.privacy.technical.body": {
+      "kind": "text",
+      "value": "为了登录、防止滥用、排查问题和保证可靠，本服务会处理 IP 地址、请求时间、浏览器信息、安全事件，以及短期有效的会话 Cookie。密码只以单向哈希保存。验证和重置令牌以哈希形式保存。"
+    },
+    "legal.privacy.hosting.heading": {
+      "kind": "text",
+      "value": "托管和服务提供方"
+    },
+    "legal.privacy.hosting.body": {
+      "kind": "text",
+      "value": "初始应用程序和数据库使用 Spaceship 的基础设施，托管在新加坡。Cloudflare 可能为 DNS、安全、缓存和传输处理网络流量。电子邮件提供方处理账户验证和密码重置邮件。这些提供方只在提供其服务所需的范围内处理数据。"
+    },
+    "legal.privacy.thirdParty.heading": {
+      "kind": "text",
+      "value": "游戏的第三方依赖"
+    },
+    "legal.privacy.thirdParty.body": {
+      "kind": "text",
+      "value": "已发布的游戏可以加载明确声明的、来自第三方的 HTTPS 脚本、样式表、图片、字体或媒体。这些提供方会收到它们自己的资源请求，并可能按其自身政策处理 IP 地址和浏览器细节等网络信息。游戏内禁止追踪和收集个人信息，但静态检查无法证明任意第三方代码没有追踪。草稿预览会阻止第三方资源；在上传的代码加载之前，会先交换受信任的所有者引导数据，以取得一项短期有效的已签名资源权限，以及一个仅限该主机的独立 HttpOnly 预览 Cookie。"
+    },
+    "legal.privacy.children.heading": {
+      "kind": "text",
+      "value": "学生和儿童"
+    },
+    "legal.privacy.children.body": {
+      "kind": "text",
+      "value": "创作者账户给教育者使用，不给学生使用。游戏不得要求学生输入姓名、电子邮件地址、照片、录音、精确位置、账户凭据或其他可识别身份的信息。教师若发现此类游戏，应当举报。"
+    },
+    "legal.privacy.retention.heading": {
+      "kind": "text",
+      "value": "保留与选择"
+    },
+    "legal.privacy.retention.body": {
+      "kind": "text",
+      "value": "账户、游戏、审计和审核记录会在运营、保护和记录本平台所需期间保留。创作者可以取消发布自己的游戏，并通过 Teachers.games 主网站上的联系渠道请求账户协助。某些安全、权利或备份记录可能在合理需要时继续保留。"
+    },
+    "legal.privacy.cookies.heading": {
+      "kind": "text",
+      "value": "Cookie"
+    },
+    "legal.privacy.cookies.body": {
+      "kind": "text",
+      "value": "创作者门户使用安全的会话 Cookie 和防伪令牌。沙箱中的游戏代码读不到该 Cookie。建议使用的专用播放器主机名也不配置门户凭据，从而多出一道独立的来源边界。初始版本不需要广告 Cookie。"
+    },
+    "legal.privacy.external.heading": {
+      "kind": "text",
+      "value": "公开链接"
+    },
+    "legal.privacy.external.body": {
+      "kind": "text",
+      "value": "打开外部作品（包括嵌入式画面）会让你的浏览器连接到原始服务提供者。该服务可能接收网络与浏览器信息，并应用自己的 Cookie、登录要求与隐私政策。提交网址时，Teachers.games 不会获取或复制该外部作品。外部链接与创作者选择的页面配色会保存在作品信息及教学作品集中。"
+    },
+    "legal.community.title": {
+      "kind": "metadata",
+      "value": "社区准则"
+    },
+    "legal.community.eyebrow": {
+      "kind": "text",
+      "value": "负责任地发布"
+    },
+    "legal.community.heading": {
+      "kind": "text",
+      "value": "社区准则"
+    },
+    "legal.community.lede": {
+      "kind": "text",
+      "value": "Teachers.games 用来分享好玩、实用、由教师制作的学习体验。"
+    },
+    "legal.community.share.heading": {
+      "kind": "text",
+      "value": "只发布你可以分享的内容"
+    },
+    "legal.community.share.li1": {
+      "kind": "text",
+      "value": "上传你创作的、或你有权发布的游戏。"
+    },
+    "legal.community.share.li2": {
+      "kind": "text",
+      "value": "许可要求时，请注明素材来源和先前的游戏。"
+    },
+    "legal.community.share.li3": {
+      "kind": "text",
+      "value": "选择能准确说明别人可以复制或改编什么的许可。"
+    },
+    "legal.community.protect.heading": {
+      "kind": "text",
+      "value": "保护学生"
+    },
+    "legal.community.protect.li1": {
+      "kind": "text",
+      "value": "不要收集学生的姓名、联系方式、凭据、图像、录音或精确位置。"
+    },
+    "legal.community.protect.li2": {
+      "kind": "text",
+      "value": "不要加入追踪、行为广告、隐藏的网络请求或浏览器指纹识别。"
+    },
+    "legal.community.protect.li3": {
+      "kind": "text",
+      "value": "请检查内容的年龄适宜性、无障碍、准确性，以及课堂安全。"
+    },
+    "legal.community.code.heading": {
+      "kind": "text",
+      "value": "让代码保持安全"
+    },
+    "legal.community.code.li1": {
+      "kind": "text",
+      "value": "游戏必须是可在浏览器中直接使用的 HTML 或 ZIP，并且只打算在播放器沙箱内运行。"
+    },
+    "legal.community.code.li2": {
+      "kind": "text",
+      "value": "不得包含恶意软件、钓鱼、加密货币挖矿、强制下载、滥用弹窗、试图逃出沙箱，或对本平台的攻击。"
+    },
+    "legal.community.code.li3": {
+      "kind": "text",
+      "value": "不要冒充其他创作者，也不要掩饰游戏的真实用途。"
+    },
+    "legal.community.moderation.heading": {
+      "kind": "text",
+      "value": "审核"
+    },
+    "legal.community.moderation.body": {
+      "kind": "text",
+      "value": "若有安全、隐私、权利或可靠性方面的问题，请使用游戏页面上的举报。审核员可以在审查期间隔离内容。严重或屡次违规可能导致账户停用。"
+    },
+    "game.meta.description": {
+      "kind": "metadata",
+      "value": "{title_or_summary} — Teachers.games 上由教师制作的课堂作品。"
+    },
+    "game.badge.featured": {
+      "kind": "text",
+      "value": "★ 精选"
+    },
+    "game.byline.playsRemixes": {
+      "kind": "text",
+      "value": "▶ {plays} 次打开 · ⑂ {remixes} 次改编"
+    },
+    "game.by": {
+      "kind": "text",
+      "value": "作者"
+    },
+    "game.playNow": {
+      "kind": "text",
+      "value": "▶ 立即玩"
+    },
+    "game.shareLink": {
+      "kind": "text",
+      "value": "分享这个游戏"
+    },
+    "game.copyLink": {
+      "kind": "text",
+      "value": "复制链接"
+    },
+    "game.shareHint": {
+      "kind": "text",
+      "value": "拿到此链接的人都可以打开这个已发布的游戏。"
+    },
+    "game.viewPackageSource": {
+      "kind": "text",
+      "value": "查看包源代码"
+    },
+    "game.viewCopyCode": {
+      "kind": "text",
+      "value": "查看并复制代码"
+    },
+    "game.downloadEntryHtml": {
+      "kind": "text",
+      "value": "⬇ 下载入口 HTML"
+    },
+    "game.downloadHtml": {
+      "kind": "text",
+      "value": "⬇ 下载 HTML"
+    },
+    "game.downloadCompletePackage": {
+      "kind": "text",
+      "value": "⬇ 下载完整包"
+    },
+    "game.downloadZip": {
+      "kind": "text",
+      "value": "⬇ 下载 ZIP"
+    },
+    "game.remixThis": {
+      "kind": "text",
+      "value": "⑂ 改编这个游戏"
+    },
+    "game.signInToRemix": {
+      "kind": "text",
+      "value": "登录后改编"
+    },
+    "game.editGame": {
+      "kind": "text",
+      "value": "编辑游戏"
+    },
+    "game.remixedFrom": {
+      "kind": "text",
+      "value": "⑂ 改编自 {title}，作者 @{username}"
+    },
+    "game.originalGame": {
+      "kind": "text",
+      "value": "原游戏：{title}，作者 @{username}"
+    },
+    "game.thumbnailAlt": {
+      "kind": "accessibility",
+      "value": "{title} 的缩略图"
+    },
+    "game.classroomFit": {
+      "kind": "text",
+      "value": "课堂适用"
+    },
+    "game.meta.ageLevel": {
+      "kind": "text",
+      "value": "年龄／水平"
+    },
+    "game.meta.subjectFocus": {
+      "kind": "text",
+      "value": "学科重点"
+    },
+    "game.meta.classroomMode": {
+      "kind": "text",
+      "value": "课堂模式"
+    },
+    "game.meta.licence": {
+      "kind": "text",
+      "value": "许可"
+    },
+    "game.meta.currentVersion": {
+      "kind": "text",
+      "value": "当前版本"
+    },
+    "game.attributionRequired": {
+      "kind": "text",
+      "value": "再用此游戏时需要署名。"
+    },
+    "game.createdWith": {
+      "kind": "text",
+      "value": "使用 {tool} 制作"
+    },
+    "game.hostedExternally": {
+      "kind": "text",
+      "value": "由外部托管 · {provider}。是否可用和内容取决于原站点。源文件不保存在这里。"
+    },
+    "game.hostedExternallyNoProvider": {
+      "kind": "text",
+      "value": "由外部托管。是否可用和内容取决于原站点。源文件不保存在这里。"
+    },
+    "game.hostedOnClassboard": {
+      "kind": "text",
+      "value": "托管在 Teachers.games，并保存代码和版本历史。"
+    },
+    "game.createdUpdated": {
+      "kind": "text",
+      "value": "创建于 {created} · 更新于 {updated}"
+    },
+    "game.learningObjective": {
+      "kind": "text",
+      "value": "学习目标"
+    },
+    "game.aboutThisCreation": {
+      "kind": "text",
+      "value": "关于此作品"
+    },
+    "game.remixesHeading": {
+      "kind": "text",
+      "value": "这个游戏的改编"
+    },
+    "game.report.heading": {
+      "kind": "text",
+      "value": "举报对此游戏的疑虑"
+    },
+    "game.report.reason": {
+      "kind": "text",
+      "value": "原因"
+    },
+    "game.report.chooseReason": {
+      "kind": "text",
+      "value": "选择原因"
+    },
+    "game.report.unsafe": {
+      "kind": "text",
+      "value": "不安全或不适当的内容"
+    },
+    "game.report.copyright": {
+      "kind": "text",
+      "value": "版权或许可问题"
+    },
+    "game.report.privacy": {
+      "kind": "text",
+      "value": "隐私或个人信息"
+    },
+    "game.report.broken": {
+      "kind": "text",
+      "value": "游戏损坏或有误导"
+    },
+    "game.report.other": {
+      "kind": "text",
+      "value": "其他疑虑"
+    },
+    "game.report.details": {
+      "kind": "text",
+      "value": "详情"
+    },
+    "game.report.noStudentInfo": {
+      "kind": "text",
+      "value": "请不要包含学生的个人信息。"
+    },
+    "game.report.placeholder": {
+      "kind": "text",
+      "value": "帮助审核团队了解需要检查什么。"
+    },
+    "game.report.send": {
+      "kind": "text",
+      "value": "发送举报"
+    },
+    "game.report.signIn": {
+      "kind": "text",
+      "value": "请登录后再提交审核举报。"
+    },
+    "game.report.signInLink": {
+      "kind": "text",
+      "value": "登录"
+    },
+    "play.lede.hosted": {
+      "kind": "text",
+      "value": "作者 @{username} · 在隔离的 Teachers.games 播放器中运行"
+    },
+    "play.lede.external": {
+      "kind": "text",
+      "value": "作者 @{username} · Teachers.games 上的一件公开链接作品"
+    },
+    "play.backToDetails": {
+      "kind": "text",
+      "value": "← 游戏详情"
+    },
+    "play.embedFallbackTitle": {
+      "kind": "text",
+      "value": "如果嵌入视图无法使用，请打开原页面"
+    },
+    "play.readyTitle": {
+      "kind": "text",
+      "value": "可以玩了"
+    },
+    "play.opensOn": {
+      "kind": "text",
+      "value": "此作品在 {host} 上打开。你的 Teachers.games 页面仍留在这里。"
+    },
+    "play.openOriginal": {
+      "kind": "text",
+      "value": "打开原页面 ↗"
+    },
+    "play.playOnOriginal": {
+      "kind": "text",
+      "value": "在原站点玩 ↗"
+    },
+    "play.linkUnavailable.title": {
+      "kind": "text",
+      "value": "此链接不可用"
+    },
+    "play.linkUnavailable.body": {
+      "kind": "text",
+      "value": "创作者需要更新外部 URL。你可以在作品页面举报失效链接。"
+    },
+    "play.iframeTitle": {
+      "kind": "accessibility",
+      "value": "玩 {title}"
+    },
+    "play.bar.external": {
+      "kind": "text",
+      "value": "Teachers.games · 公开链接"
+    },
+    "play.bar.player": {
+      "kind": "text",
+      "value": "Teachers.games 播放器"
+    },
+    "play.fullscreen": {
+      "kind": "text",
+      "value": "⛶ 全屏"
+    },
+    "play.details": {
+      "kind": "text",
+      "value": "详情"
+    },
+    "play.embedHint": {
+      "kind": "text",
+      "value": "有些站点会阻止嵌入。如果画面是空白的、被拦住了，或要求你登录，请使用上面的“打开原页面”。"
+    },
+    "play.soundHint": {
+      "kind": "text",
+      "value": "如果这个游戏有声音，请在里面点击或点按。在你这样做之前，浏览器可能会阻止声音。"
+    },
+    "play.sandboxHint": {
+      "kind": "text",
+      "value": "游戏在我们服务器上的沙箱框架里运行。它们的代码读不到你的 Teachers.games 账户，也不能接管周围的门户页面。"
+    },
+    "source.packageTitle": {
+      "kind": "text",
+      "value": "包源代码 · {title}"
+    },
+    "source.codeTitle": {
+      "kind": "text",
+      "value": "代码 · {title}"
+    },
+    "source.credit": {
+      "kind": "text",
+      "value": "请注明 @{username}"
+    },
+    "source.takeIt.title": {
+      "kind": "text",
+      "value": "拿走它，改编它，用它来教"
+    },
+    "source.takeIt.package": {
+      "kind": "text",
+      "value": "下面的代码只是这个包里可玩的入口 HTML。请下载完整 ZIP，才能连同全部相对路径素材一起编辑或改编。"
+    },
+    "source.takeIt.html": {
+      "kind": "text",
+      "value": "把下面的代码复制到 ChatGPT、Claude、Gemini、Grok，或任何你喜欢的工具里，按你的班级修改，再把改编作品注明出处后发布回这里。"
+    },
+    "source.copyEntryHtml": {
+      "kind": "text",
+      "value": "复制入口 HTML"
+    },
+    "source.copyFullCode": {
+      "kind": "text",
+      "value": "复制全部代码"
+    },
+    "source.copyAiPrompt": {
+      "kind": "text",
+      "value": "复制 AI 修改提示"
+    },
+    "source.aiPromptLabel": {
+      "kind": "text",
+      "value": "AI 修改提示的开头"
+    },
+    "source.aiPrompt.package": {
+      "kind": "text",
+      "value": "请为交互式白板修改这个课堂游戏。保留大的触摸目标和全班一起玩的方式。禁止追踪、登录、收集个人信息以及远程 API 调用。请使用下载的完整 ZIP，不要只用下面显示的入口 HTML，并保留可在浏览器中直接使用的文件夹结构。请保留教学目标。原创作者：Teachers.games 上的 @{username}（{licence}）。"
+    },
+    "source.aiPrompt.html": {
+      "kind": "text",
+      "value": "请为交互式白板修改这个课堂游戏。保留大的触摸目标和全班一起玩的方式。禁止追踪、登录、收集个人信息以及远程 API 调用。请保留它的单 HTML 结构。请保留教学目标。原创作者：Teachers.games 上的 @{username}（{licence}）。"
+    },
+    "source.entryHtmlOnly": {
+      "kind": "text",
+      "value": "仅入口 HTML · {entry}"
+    },
+    "teacher.spaceTitle": {
+      "kind": "metadata",
+      "value": "{name} · 教学作品集"
+    },
+    "teacher.coverAria": {
+      "kind": "accessibility",
+      "value": "课堂封面"
+    },
+    "teacher.editCover": {
+      "kind": "text",
+      "value": "编辑封面"
+    },
+    "teacher.profilePictureAlt": {
+      "kind": "accessibility",
+      "value": "{name} 的头像"
+    },
+    "teacher.joined": {
+      "kind": "text",
+      "value": "{date} 加入"
+    },
+    "teacher.statsAria": {
+      "kind": "accessibility",
+      "value": "创作者统计"
+    },
+    "teacher.creationsCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} 件作品",
+        "other": "{count} 件作品"
+      }
+    },
+    "teacher.playsCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} 次打开",
+        "other": "{count} 次打开"
+      }
+    },
+    "teacher.personalise": {
+      "kind": "text",
+      "value": "自定义我的作品集"
+    },
+    "teacher.about": {
+      "kind": "text",
+      "value": "关于"
+    },
+    "teacher.emptyBio": {
+      "kind": "text",
+      "value": "这位教师还没有写简介。"
+    },
+    "teacher.sectionsAria": {
+      "kind": "accessibility",
+      "value": "作品分区"
+    },
+    "teacher.allCreations": {
+      "kind": "text",
+      "value": "全部作品"
+    },
+    "teacher.showingRange": {
+      "kind": "text",
+      "value": "显示第 {first}–{last} 项，共 {total} 件匹配的作品"
+    },
+    "teacher.searchThisCreator": {
+      "kind": "text",
+      "value": "搜索这位创作者的作品"
+    },
+    "teacher.noMatch": {
+      "kind": "text",
+      "value": "没有作品符合这些筛选。"
+    },
+    "teacher.showAll": {
+      "kind": "text",
+      "value": "显示全部作品"
+    },
+    "teacher.emptyTitle": {
+      "kind": "text",
+      "value": "还没有已发布的作品"
+    },
+    "teacher.emptyBody": {
+      "kind": "text",
+      "value": "这位教师的课堂作品会出现在这里。"
+    },
+    "category.eyebrow": {
+      "kind": "text",
+      "value": "分类"
+    },
+    "category.backAll": {
+      "kind": "text",
+      "value": "← 全部游戏"
+    },
+    "category.showing": {
+      "kind": "text",
+      "value": "显示第 {first}–{last} 项，共 {total} 件作品"
+    },
+    "category.searchFilter": {
+      "kind": "text",
+      "value": "搜索并筛选此分类"
+    },
+    "category.emptyTitle": {
+      "kind": "text",
+      "value": "此分类还没有游戏"
+    },
+    "category.emptyBody": {
+      "kind": "text",
+      "value": "你的游戏可以成为这个架子上的第一个。"
+    },
+    "category.publishAGame": {
+      "kind": "text",
+      "value": "发布一个游戏"
+    },
+    "cover.defaultHello": {
+      "kind": "text",
+      "value": "你好，我是 {name}。\n欢迎来到我的课堂。"
+    },
+    "auth.login.title": {
+      "kind": "metadata",
+      "value": "登录"
+    },
+    "auth.login.heading": {
+      "kind": "text",
+      "value": "欢迎回来"
+    },
+    "auth.login.lede": {
+      "kind": "text",
+      "value": "登录后会直接进入上传页面。"
+    },
+    "auth.login.usernameOrEmail": {
+      "kind": "text",
+      "value": "用户名或电子邮件"
+    },
+    "auth.field.password": {
+      "kind": "text",
+      "value": "密码"
+    },
+    "auth.toggle.show": {
+      "kind": "text",
+      "value": "显示"
+    },
+    "auth.toggle.hide": {
+      "kind": "text",
+      "value": "隐藏"
+    },
+    "auth.login.submit": {
+      "kind": "text",
+      "value": "登录"
+    },
+    "auth.login.forgot": {
+      "kind": "text",
+      "value": "忘记密码？"
+    },
+    "auth.login.resend": {
+      "kind": "text",
+      "value": "重新发送验证"
+    },
+    "auth.login.newHere": {
+      "kind": "text",
+      "value": "第一次来？创建免费账户"
+    },
+    "auth.register.title": {
+      "kind": "metadata",
+      "value": "免费加入"
+    },
+    "auth.register.heading": {
+      "kind": "text",
+      "value": "创建你的账户"
+    },
+    "auth.register.lede": {
+      "kind": "text",
+      "value": "发布游戏，分享代码，改编时注明出处。"
+    },
+    "auth.field.username": {
+      "kind": "text",
+      "value": "用户名"
+    },
+    "auth.username.hint": {
+      "kind": "text",
+      "value": "3–30 个字符。字母、数字、下划线。以字母开头。"
+    },
+    "auth.field.displayName": {
+      "kind": "text",
+      "value": "显示名"
+    },
+    "auth.displayName.hint": {
+      "kind": "text",
+      "value": "显示在你的游戏上"
+    },
+    "auth.field.email": {
+      "kind": "text",
+      "value": "电子邮件"
+    },
+    "auth.email.hint": {
+      "kind": "text",
+      "value": "我们只发送一条验证链接。除非你要求，否则不发通讯邮件。"
+    },
+    "auth.password.hint": {
+      "kind": "text",
+      "value": "至少 10 个字符，并包含大写字母、小写字母、数字和符号。欢迎使用密码管理器。"
+    },
+    "auth.field.confirmPassword": {
+      "kind": "text",
+      "value": "确认密码"
+    },
+    "auth.register.accept": {
+      "kind": "text",
+      "value": "我接受 Teachers.games 的条款和社区准则，并确认只发布原创或已获许可的内容。协议 {terms_version}"
+    },
+    "auth.register.submit": {
+      "kind": "text",
+      "value": "创建账户"
+    },
+    "auth.register.already": {
+      "kind": "text",
+      "value": "已经注册？登录"
+    },
+    "auth.forgot.title": {
+      "kind": "metadata",
+      "value": "忘记密码"
+    },
+    "auth.forgot.heading": {
+      "kind": "text",
+      "value": "忘记密码"
+    },
+    "auth.forgot.mailUnavailable": {
+      "kind": "text",
+      "value": "密码重置邮件暂时无法发送。请稍后再试。"
+    },
+    "auth.backToSignIn": {
+      "kind": "text",
+      "value": "返回登录"
+    },
+    "auth.forgot.genericSent": {
+      "kind": "text",
+      "value": "如果该电子邮件对应一个账户，重置链接已经发出。"
+    },
+    "auth.forgot.linkHint": {
+      "kind": "text",
+      "value": "链接有效期为 1 小时。请查看收件箱和垃圾邮件文件夹。只有最新的链接有效。"
+    },
+    "auth.forgot.submit": {
+      "kind": "text",
+      "value": "发送重置链接"
+    },
+    "auth.reset.title": {
+      "kind": "metadata",
+      "value": "重置密码"
+    },
+    "auth.reset.invalid": {
+      "kind": "text",
+      "value": "此重置链接无效、已过期或已经使用过。"
+    },
+    "auth.reset.requestNew": {
+      "kind": "text",
+      "value": "请求新的重置链接"
+    },
+    "auth.reset.lede": {
+      "kind": "text",
+      "value": "请设置 10–256 个字符的新密码。你在其他浏览器上的登录会被退出。"
+    },
+    "auth.field.newPassword": {
+      "kind": "text",
+      "value": "新密码"
+    },
+    "auth.field.confirm": {
+      "kind": "text",
+      "value": "确认"
+    },
+    "auth.reset.submit": {
+      "kind": "text",
+      "value": "更新密码"
+    },
+    "auth.verify.title": {
+      "kind": "metadata",
+      "value": "验证电子邮件"
+    },
+    "auth.verify.heading": {
+      "kind": "text",
+      "value": "电子邮件验证"
+    },
+    "auth.verify.ok": {
+      "kind": "text",
+      "value": "电子邮件已验证。现在可以登录。"
+    },
+    "auth.home": {
+      "kind": "text",
+      "value": "首页"
+    },
+    "auth.resend.title": {
+      "kind": "metadata",
+      "value": "重新发送验证"
+    },
+    "auth.resend.heading": {
+      "kind": "text",
+      "value": "重新发送验证邮件"
+    },
+    "auth.resend.hint": {
+      "kind": "text",
+      "value": "请输入注册时使用的电子邮件或用户名。如果有匹配的未验证账户，我们会发送新链接。"
+    },
+    "auth.field.emailOrUsername": {
+      "kind": "text",
+      "value": "电子邮件或用户名"
+    },
+    "auth.resend.submit": {
+      "kind": "text",
+      "value": "发送验证邮件"
+    },
+    "auth.resend.generic": {
+      "kind": "text",
+      "value": "如果有未验证账户与这些信息匹配，新的验证邮件已经发出。"
+    },
+    "auth.flash.welcomeBack": {
+      "kind": "text",
+      "value": "欢迎回来，{username}。"
+    },
+    "auth.flash.signedOut": {
+      "kind": "text",
+      "value": "你已退出。"
+    },
+    "auth.flash.pleaseSignInContinue": {
+      "kind": "text",
+      "value": "请登录后继续。"
+    },
+    "auth.flash.pleaseSignIn": {
+      "kind": "text",
+      "value": "请登录。"
+    },
+    "auth.flash.passwordUpdated": {
+      "kind": "text",
+      "value": "密码已更新。现在可以登录。"
+    },
+    "auth.flash.registerGeneric": {
+      "kind": "text",
+      "value": "如果这次注册可以继续，验证邮件已经发出。请查看收件箱和垃圾邮件文件夹。如果已有账户，请改为登录。"
+    },
+    "auth.error.passwordsDoNotMatch": {
+      "kind": "text",
+      "value": "两次输入的密码不一致。"
+    },
+    "auth.error.acceptTerms": {
+      "kind": "text",
+      "value": "请接受社区准则和条款后再继续。"
+    },
+    "auth.error.usernameFormat": {
+      "kind": "text",
+      "value": "用户名必须以字母开头，并由 3–30 个字母、数字或下划线组成。"
+    },
+    "auth.error.validEmail": {
+      "kind": "text",
+      "value": "请输入有效的电子邮件地址。"
+    },
+    "auth.error.tooManyRegister": {
+      "kind": "text",
+      "value": "注册尝试过多。请稍后再试。"
+    },
+    "auth.error.mailNotConfigured": {
+      "kind": "text",
+      "value": "电子邮件发送尚未配置，注册暂时不可用。请稍后再试。"
+    },
+    "auth.error.mailSendFailed": {
+      "kind": "text",
+      "value": "验证邮件未能发出，注册暂时不可用。请稍后再试。"
+    },
+    "auth.error.verifyInvalid": {
+      "kind": "text",
+      "value": "此验证链接无效或已经使用过。"
+    },
+    "auth.error.verifyExpired": {
+      "kind": "text",
+      "value": "此验证链接已过期。你可以请求一个新链接。"
+    },
+    "auth.error.cannotActivate": {
+      "kind": "text",
+      "value": "此账户无法激活。"
+    },
+    "auth.error.incorrectCredentials": {
+      "kind": "text",
+      "value": "用户名、电子邮件或密码不正确。"
+    },
+    "auth.error.tooManySignIn": {
+      "kind": "text",
+      "value": "登录尝试过多。请稍后再试。"
+    },
+    "auth.error.suspended": {
+      "kind": "text",
+      "value": "此账户已停用。"
+    },
+    "auth.error.verifyBeforeSignIn": {
+      "kind": "text",
+      "value": "请先验证电子邮件再登录。请查看收件箱和垃圾邮件文件夹，或请求新的验证邮件。"
+    },
+    "auth.error.newPasswordsDoNotMatch": {
+      "kind": "text",
+      "value": "两次输入的新密码不一致。"
+    },
+    "auth.error.currentPasswordIncorrect": {
+      "kind": "text",
+      "value": "当前密码不正确。"
+    },
+    "auth.error.resetInvalid": {
+      "kind": "text",
+      "value": "此重置链接无效或已过期。"
+    },
+    "auth.error.resetFailed": {
+      "kind": "text",
+      "value": "重置失败。"
+    },
+    "auth.password.max256": {
+      "kind": "text",
+      "value": "请不要超过 256 个字符。"
+    },
+    "auth.password.min10": {
+      "kind": "text",
+      "value": "请至少使用 10 个字符。"
+    },
+    "auth.password.uppercase": {
+      "kind": "text",
+      "value": "请加上一个大写字母。"
+    },
+    "auth.password.lowercase": {
+      "kind": "text",
+      "value": "请加上一个小写字母。"
+    },
+    "auth.password.number": {
+      "kind": "text",
+      "value": "请加上一个数字。"
+    },
+    "auth.password.symbol": {
+      "kind": "text",
+      "value": "请加上一个符号（例如 ! ? #）。"
+    },
+    "auth.password.common": {
+      "kind": "text",
+      "value": "请换一个不那么常见的。"
+    },
+    "auth.strength.prefix": {
+      "kind": "text",
+      "value": "强度：{label}"
+    },
+    "auth.strength.tooShort": {
+      "kind": "text",
+      "value": "太短"
+    },
+    "auth.strength.weak": {
+      "kind": "text",
+      "value": "弱"
+    },
+    "auth.strength.fair": {
+      "kind": "text",
+      "value": "一般"
+    },
+    "auth.strength.good": {
+      "kind": "text",
+      "value": "良好"
+    },
+    "auth.strength.strong": {
+      "kind": "text",
+      "value": "强"
+    },
+    "auth.strength.excellent": {
+      "kind": "text",
+      "value": "极好"
+    },
+    "auth.capsLock": {
+      "kind": "text",
+      "value": "大写锁定已打开"
+    },
+    "email.verify.subject": {
+      "kind": "email",
+      "value": "验证你的 Teachers.games 教师账户"
+    },
+    "email.verify.body": {
+      "kind": "email",
+      "value": "{username}，你好：\n\n请验证你在 Teachers.games 创作者门户使用的电子邮件：\n\n{link}\n\n此链接将在 24 小时后失效，且只能使用一次。\n\n如果这不是你创建的账户，可以忽略这封邮件。\n\n— Teachers.games\n"
+    },
+    "email.reset.subject": {
+      "kind": "email",
+      "value": "重置你的 Teachers.games 密码"
+    },
+    "email.reset.body": {
+      "kind": "email",
+      "value": "{username}，你好：\n\n我们收到了重置你的 Teachers.games 密码的请求。\n\n{link}\n\n此链接将在 1 小时后失效，且只能使用一次。\n如果你没有请求重置，可以忽略这封邮件。\n\n— Teachers.games\n"
+    },
+    "dash.title": {
+      "kind": "metadata",
+      "value": "工作台"
+    },
+    "dash.hello": {
+      "kind": "text",
+      "value": "{name}，你好"
+    },
+    "dash.lede": {
+      "kind": "text",
+      "value": "发布新游戏，更新代码，并看着课堂打开次数增长。"
+    },
+    "dash.stat.yourGames": {
+      "kind": "text",
+      "value": "你的游戏"
+    },
+    "dash.stat.published": {
+      "kind": "text",
+      "value": "已发布"
+    },
+    "dash.stat.drafts": {
+      "kind": "text",
+      "value": "草稿"
+    },
+    "dash.stat.totalPlays": {
+      "kind": "text",
+      "value": "总打开次数"
+    },
+    "dash.recentGames": {
+      "kind": "text",
+      "value": "最近的游戏"
+    },
+    "dash.col.title": {
+      "kind": "text",
+      "value": "标题"
+    },
+    "dash.col.status": {
+      "kind": "text",
+      "value": "状态"
+    },
+    "dash.col.plays": {
+      "kind": "text",
+      "value": "打开次数"
+    },
+    "dash.col.updated": {
+      "kind": "text",
+      "value": "更新时间"
+    },
+    "dash.col.actions": {
+      "kind": "text",
+      "value": "操作"
+    },
+    "dash.action.edit": {
+      "kind": "text",
+      "value": "编辑"
+    },
+    "dash.action.play": {
+      "kind": "text",
+      "value": "玩"
+    },
+    "dash.emptyFixThat": {
+      "kind": "text",
+      "value": "你的创作空间从这里开始"
+    },
+    "dash.emptyPaste": {
+      "kind": "text",
+      "value": "上传完成的文件夹或 ZIP，粘贴完整的 HTML 页面，或添加公开链接。发布之前可以先保存草稿。"
+    },
+    "dash.publishFirst": {
+      "kind": "text",
+      "value": "添加你的第一件作品"
+    },
+    "dash.account": {
+      "kind": "text",
+      "value": "账户"
+    },
+    "dash.editProfile": {
+      "kind": "text",
+      "value": "自定义我的作品集"
+    },
+    "dash.changePassword": {
+      "kind": "text",
+      "value": "更改密码"
+    },
+    "dash.viewPublicProfile": {
+      "kind": "text",
+      "value": "查看我的作品集"
+    },
+    "dash.games.title": {
+      "kind": "metadata",
+      "value": "我的游戏"
+    },
+    "dash.games.heading": {
+      "kind": "text",
+      "value": "我的游戏"
+    },
+    "dash.col.version": {
+      "kind": "text",
+      "value": "版本"
+    },
+    "dash.col.remixes": {
+      "kind": "text",
+      "value": "改编"
+    },
+    "dash.action.download": {
+      "kind": "text",
+      "value": "下载"
+    },
+    "dash.games.empty": {
+      "kind": "text",
+      "value": "还没有游戏"
+    },
+    "creator.new.title": {
+      "kind": "metadata",
+      "value": "添加作品"
+    },
+    "creator.new.noscript": {
+      "kind": "text",
+      "value": "先选择一种格式，再填写下面的字段。其他格式的字段请留空。"
+    },
+    "creator.new.heading": {
+      "kind": "text",
+      "value": "添加课堂作品"
+    },
+    "creator.new.lede": {
+      "kind": "text",
+      "value": "上传项目、粘贴代码，或带来作品的公开链接。在 Teachers.games 的库里给它一个位置，并分享给其他教育者。"
+    },
+    "creator.aboutGame": {
+      "kind": "text",
+      "value": "介绍一下你的游戏"
+    },
+    "creator.addYourGame": {
+      "kind": "text",
+      "value": "添加你的游戏"
+    },
+    "creator.formatAria": {
+      "kind": "accessibility",
+      "value": "选择游戏格式"
+    },
+    "creator.ingest.folder.title": {
+      "kind": "text",
+      "value": "直接上传普通文件夹"
+    },
+    "creator.ingest.folder.desc": {
+      "kind": "text",
+      "value": "选择你的游戏文件夹。文件由我们处理。"
+    },
+    "creator.ingest.zip.title": {
+      "kind": "text",
+      "value": "上传可在浏览器中直接使用的 ZIP"
+    },
+    "creator.ingest.zip.desc": {
+      "kind": "text",
+      "value": "选择你已有的 ZIP，其中包含游戏和支持文件。"
+    },
+    "creator.ingest.paste.title": {
+      "kind": "text",
+      "value": "粘贴代码"
+    },
+    "creator.ingest.paste.desc": {
+      "kind": "text",
+      "value": "粘贴一份完整文档，或载入 .html 文件。支持内嵌代码和 HTTPS 脚本、样式。"
+    },
+    "creator.ingest.external.title": {
+      "kind": "text",
+      "value": "导入公开链接"
+    },
+    "creator.ingest.external.platforms": {
+      "kind": "text",
+      "value": "从 ChatGPT Sites、Claude Artifacts、Gemini Canvas、Canva Code、Lovable、Base44、Replit、v0 或你自己的网站带来公开链接。"
+    },
+    "creator.field.gameHtml": {
+      "kind": "text",
+      "value": "游戏 HTML"
+    },
+    "creator.field.gameHtmlHint": {
+      "kind": "text",
+      "value": "完整文档，从 <!DOCTYPE html> 到 </html>"
+    },
+    "creator.loadHtmlFile": {
+      "kind": "text",
+      "value": "载入 .html 文件"
+    },
+    "creator.htmlPlaceholder": {
+      "kind": "text",
+      "value": "<!DOCTYPE html>\n<html>\n  …把整个游戏粘贴到这里…\n</html>\n\n提示：也可以把 .html 文件直接拖进这个框。"
+    },
+    "creator.htmlHint": {
+      "kind": "text",
+      "value": "已发布的游戏可以远程加载 HTTPS 脚本、样式表、图片、字体和媒体。远程 API 会被阻止；禁止追踪、登录、收集个人信息、服务器代码和密钥。检查无法证明第三方代码没有追踪，外部提供方会收到它们自己的资源请求。最大：{max_size}。"
+    },
+    "creator.htmlNotKept": {
+      "kind": "text",
+      "value": "出错后不会保留你的 HTML。请重新选择文件，或再粘贴一次代码。"
+    },
+    "creator.publishingOptions": {
+      "kind": "text",
+      "value": "发布选项"
+    },
+    "creator.categoriesOptional": {
+      "kind": "text",
+      "value": "分类和补充信息（可选）"
+    },
+    "creator.field.languageFocus": {
+      "kind": "text",
+      "value": "语言／学科重点"
+    },
+    "creator.languageFocus.placeholder": {
+      "kind": "text",
+      "value": "例如：自然拼读：长元音"
+    },
+    "creator.field.categories": {
+      "kind": "text",
+      "value": "分类"
+    },
+    "creator.licence.heart": {
+      "kind": "text",
+      "value": "开放许可是 Teachers.games 的核心。其他教师可以复制你的代码，并发布注明出处的改编。我们默认建议 CC BY 4.0。想让代码保持不公开？请选择“仅供查看和玩”。"
+    },
+    "creator.licence.openBadge": {
+      "kind": "text",
+      "value": "开放"
+    },
+    "creator.licence.recommended": {
+      "kind": "text",
+      "value": "推荐"
+    },
+    "creator.ownership": {
+      "kind": "text",
+      "value": "我确认我有权发布此游戏及其中的素材，并且其中没有学生的私密数据或密钥。"
+    },
+    "creator.classroomNotes": {
+      "kind": "text",
+      "value": "课堂备注"
+    },
+    "creator.saveDraft": {
+      "kind": "text",
+      "value": "保存草稿"
+    },
+    "creator.publishCreation": {
+      "kind": "text",
+      "value": "发布作品"
+    },
+    "creator.field.title": {
+      "kind": "text",
+      "value": "游戏标题"
+    },
+    "creator.title.placeholder": {
+      "kind": "text",
+      "value": "例如：自然拼读火箭赛"
+    },
+    "creator.field.madeWith": {
+      "kind": "text",
+      "value": "制作工具"
+    },
+    "creator.optional": {
+      "kind": "text",
+      "value": "可选"
+    },
+    "creator.madeWith.placeholder": {
+      "kind": "text",
+      "value": "ChatGPT Sites、Claude Artifacts、Canva…"
+    },
+    "creator.field.summary": {
+      "kind": "text",
+      "value": "简短说明"
+    },
+    "creator.summary.placeholder": {
+      "kind": "text",
+      "value": "用一句话，帮助其他教师决定要不要选你的游戏。"
+    },
+    "creator.summary.hint": {
+      "kind": "text",
+      "value": "这句话会出现在游戏卡片上。"
+    },
+    "creator.field.ageLevel": {
+      "kind": "text",
+      "value": "年龄段"
+    },
+    "creator.field.minAge": {
+      "kind": "text",
+      "value": "最小年龄"
+    },
+    "creator.field.maxAge": {
+      "kind": "text",
+      "value": "最大年龄"
+    },
+    "creator.chooseAge": {
+      "kind": "text",
+      "value": "选择年龄"
+    },
+    "creator.ageTo": {
+      "kind": "text",
+      "value": "至"
+    },
+    "creator.ageHelp": {
+      "kind": "text",
+      "value": "年龄按岁计算，从 0 到 150。"
+    },
+    "creator.ageLegacy": {
+      "kind": "text",
+      "value": "当前年龄段：{band}。在你选择范围之前，这项会一直保存。"
+    },
+    "creator.field.classroomMode": {
+      "kind": "text",
+      "value": "课堂模式"
+    },
+    "creator.chooseClassroomMode": {
+      "kind": "text",
+      "value": "选择课堂模式"
+    },
+    "creator.existingMode": {
+      "kind": "text",
+      "value": "{mode}（现有）"
+    },
+    "creator.field.creationType": {
+      "kind": "text",
+      "value": "作品类型"
+    },
+    "creator.field.howToPlay": {
+      "kind": "text",
+      "value": "怎么玩"
+    },
+    "creator.howToPlay.placeholder": {
+      "kind": "text",
+      "value": "给教师和学生的几条简单说明。"
+    },
+    "creator.field.learningObjective": {
+      "kind": "text",
+      "value": "学习目标"
+    },
+    "creator.learningObjective.placeholder": {
+      "kind": "text",
+      "value": "学生会练习什么，或能够做到什么？"
+    },
+    "creator.external.url": {
+      "kind": "text",
+      "value": "作品公开 URL"
+    },
+    "creator.external.urlHelp": {
+      "kind": "text",
+      "value": "使用平台上的发布或分享选项，然后粘贴可玩作品的公开 HTTPS 链接。请在未登录时测试它能否打开。Teachers.games 会把它加入你的库；原平台负责托管，也可能更改或移除它。"
+    },
+    "creator.external.howOpen": {
+      "kind": "text",
+      "value": "要怎么打开？"
+    },
+    "creator.external.launch": {
+      "kind": "text",
+      "value": "在原站点打开（推荐）"
+    },
+    "creator.external.embed": {
+      "kind": "text",
+      "value": "尝试在 Teachers.games 页面内打开"
+    },
+    "creator.external.openHint": {
+      "kind": "text",
+      "value": "有些平台会阻止嵌入视图，或需要框架无法提供的功能。“打开原页面”按钮始终可用。URL 不会导入可供下载或改编的源文件。"
+    },
+    "creator.folder.choose": {
+      "kind": "text",
+      "value": "选择你的游戏文件夹"
+    },
+    "creator.folder.hint": {
+      "kind": "text",
+      "value": "选择包含游戏的普通文件夹。请带上图片、声音和其他文件。不需要 ZIP 或 RAR。"
+    },
+    "creator.folder.none": {
+      "kind": "text",
+      "value": "尚未选择文件夹。"
+    },
+    "creator.folder.limit": {
+      "kind": "text",
+      "value": "选择能在浏览器中打开游戏的文件夹，并带有 index.html 起始页。含文件名在内不超过 {max_size}。"
+    },
+    "creator.zip.choose": {
+      "kind": "text",
+      "value": "上传可在浏览器中直接使用的 ZIP"
+    },
+    "creator.zip.hint": {
+      "kind": "text",
+      "value": "游戏已经是 ZIP？在这里选择它，并包含全部图片、声音和其他文件。"
+    },
+    "creator.zip.limit": {
+      "kind": "text",
+      "value": "ZIP 需要有 index.html 起始页和支持文件。压缩后最大 {max_size}。"
+    },
+    "creator.screenshot.title": {
+      "kind": "text",
+      "value": "游戏预览"
+    },
+    "creator.screenshot.autoOn": {
+      "kind": "text",
+      "value": "保存之后，Teachers.games 会在服务器上安全地打开你的游戏，并自动生成预览图。游戏保存后，你可以关闭此页。"
+    },
+    "creator.screenshot.checking": {
+      "kind": "text",
+      "value": "正在检查自动预览…"
+    },
+    "creator.screenshot.retry": {
+      "kind": "text",
+      "value": "重试自动预览"
+    },
+    "creator.screenshot.autoOff": {
+      "kind": "text",
+      "value": "自动预览目前不可用。游戏仍可保存。你可以在下面添加图片，或稍后再来。"
+    },
+    "creator.screenshot.alt": {
+      "kind": "accessibility",
+      "value": "游戏卡片截图"
+    },
+    "creator.screenshot.uploadOptional": {
+      "kind": "text",
+      "value": "上传你自己的截图（可选）"
+    },
+    "creator.screenshot.uploadLabel": {
+      "kind": "text",
+      "value": "上传截图：PNG、JPEG、WebP 或 GIF · 最大 2 MB"
+    },
+    "creator.screenshot.priorityHint": {
+      "kind": "text",
+      "value": "你选择的图片优先于自动预览。有些外部站点需要登录或会阻止预览；这些情况可以用你自己的图片。"
+    },
+    "edit.lede": {
+      "kind": "text",
+      "value": "更新信息，添加新的代码或 URL 版本，或管理较早的版本。"
+    },
+    "edit.preview": {
+      "kind": "text",
+      "value": "▶ 预览"
+    },
+    "edit.publicPage": {
+      "kind": "text",
+      "value": "公开页面"
+    },
+    "edit.notice.published.title": {
+      "kind": "text",
+      "value": "已发布 · 在全部游戏中可见"
+    },
+    "edit.notice.published.body": {
+      "kind": "text",
+      "value": "你的游戏现在已经列出。截图可以稍后单独完成。"
+    },
+    "edit.notice.findInAllGames": {
+      "kind": "text",
+      "value": "在全部游戏中找到这个游戏 →"
+    },
+    "edit.notice.pending.title": {
+      "kind": "text",
+      "value": "已上传 · 等待审核"
+    },
+    "edit.notice.pending.body": {
+      "kind": "text",
+      "value": "你的游戏已保存。管理员批准后，它会出现在“所有游戏”、分类与你的教学作品集中。"
+    },
+    "edit.notice.draft.title": {
+      "kind": "text",
+      "value": "已保存为不公开的草稿"
+    },
+    "edit.notice.draft.body": {
+      "kind": "text",
+      "value": "准备好后，选择下面的发布。草稿只在你的工作台可见，不会出现在全部游戏中。"
+    },
+    "edit.notice.quarantined.title": {
+      "kind": "text",
+      "value": "已被审核员限制"
+    },
+    "edit.notice.quarantined.body": {
+      "kind": "text",
+      "value": "在审核员解除限制之前，此游戏不会出现在公开目录中。"
+    },
+    "edit.notice.hidden.title": {
+      "kind": "text",
+      "value": "已从全部游戏中隐藏 · {status}"
+    },
+    "edit.notice.hidden.body": {
+      "kind": "text",
+      "value": "已保存的游戏和较早的版本仍留在你的工作台。"
+    },
+    "edit.openStagingTerminal": {
+      "kind": "text",
+      "value": "打开暂存终端"
+    },
+    "edit.quarantineNotice": {
+      "kind": "text",
+      "value": "审核员已限制此游戏。你可以编辑并保存改正后的代码；必须由审核员解除限制，才能再次发布。"
+    },
+    "edit.details": {
+      "kind": "text",
+      "value": "详情"
+    },
+    "edit.categoriesExtra": {
+      "kind": "text",
+      "value": "分类和补充信息"
+    },
+    "edit.field.licence": {
+      "kind": "text",
+      "value": "许可"
+    },
+    "edit.publish": {
+      "kind": "text",
+      "value": "发布"
+    },
+    "edit.unpublish": {
+      "kind": "text",
+      "value": "取消发布"
+    },
+    "edit.archive": {
+      "kind": "text",
+      "value": "归档"
+    },
+    "edit.archiveConfirm": {
+      "kind": "text",
+      "value": "归档这个游戏？它会从公开库中消失，但不会删除任何内容。"
+    },
+    "edit.deleteGame": {
+      "kind": "text",
+      "value": "永久删除游戏"
+    },
+    "edit.deleteZoneTitle": {
+      "kind": "text",
+      "value": "永久移除"
+    },
+    "edit.deleteZoneHint": {
+      "kind": "text",
+      "value": "归档会保留游戏和版本。确认后，删除会把它们从正在运行的门户中移除。"
+    },
+    "delete.metaTitle": {
+      "kind": "text",
+      "value": "删除 {title}"
+    },
+    "delete.eyebrow": {
+      "kind": "text",
+      "value": "永久删除"
+    },
+    "delete.title": {
+      "kind": "text",
+      "value": "删除这个游戏？"
+    },
+    "delete.intro": {
+      "kind": "text",
+      "value": "你即将从 Teachers.games 删除“{title}”。"
+    },
+    "delete.consequences": {
+      "kind": "text",
+      "value": "这会从正在运行的门户中移除该游戏及其全部版本，因此公开链接将失效。上传的文件会在清理时移除；如果清理失败，文件会保持不公开，直到运维人员完成清理。备份、审计记录和已提交的审核举报可能仍然保留。链接到的外部网站不会被删除。"
+    },
+    "delete.typeLabel": {
+      "kind": "text",
+      "value": "请输入完整的游戏标题以确认："
+    },
+    "delete.submit": {
+      "kind": "text",
+      "value": "永久删除游戏"
+    },
+    "delete.cancel": {
+      "kind": "text",
+      "value": "保留这个游戏"
+    },
+    "delete.blocked.remixes": {
+      "kind": "text",
+      "value": "其他作品依赖这个游戏。只要它们还在，就不能删除，这样它们的内容和署名才能保持完整。"
+    },
+    "delete.blocked.terminal": {
+      "kind": "text",
+      "value": "此游戏关联着沙箱中的工作。在这项工作处理完之前，不能删除。"
+    },
+    "delete.blocked.storage": {
+      "kind": "text",
+      "value": "无法安全核对这些游戏文件。删除已被阻止。"
+    },
+    "delete.blocked.busy": {
+      "kind": "text",
+      "value": "正在处理此游戏的截图。请稍后再试着删除。"
+    },
+    "edit.newVersion.title": {
+      "kind": "text",
+      "value": "添加新版本：将创建版本 {next}，较早的代码和 URL 版本仍会保存"
+    },
+    "edit.replaceFormatAria": {
+      "kind": "accessibility",
+      "value": "选择替换格式"
+    },
+    "edit.ingest.folder.desc": {
+      "kind": "text",
+      "value": "选择包含更新后游戏的文件夹。"
+    },
+    "edit.ingest.zip.desc": {
+      "kind": "text",
+      "value": "上传可在浏览器中直接使用的 ZIP，其中恰好有一份名为 index.html 的 HTML 文档。"
+    },
+    "edit.ingest.paste.title": {
+      "kind": "text",
+      "value": "单个 HTML"
+    },
+    "edit.ingest.paste.desc": {
+      "kind": "text",
+      "value": "粘贴新的完整 HTML 文档，或载入 .html 文件。"
+    },
+    "edit.ingest.external.title": {
+      "kind": "text",
+      "value": "公开链接"
+    },
+    "edit.newHtml": {
+      "kind": "text",
+      "value": "新的游戏 HTML"
+    },
+    "edit.newHtmlPlaceholder": {
+      "kind": "text",
+      "value": "把更新后的 HTML 粘贴到这里，或把文件拖进来。"
+    },
+    "edit.changelog": {
+      "kind": "text",
+      "value": "改了什么？"
+    },
+    "edit.changelogHint": {
+      "kind": "text",
+      "value": "显示在版本历史中"
+    },
+    "edit.changelogPlaceholder": {
+      "kind": "text",
+      "value": "例如：按钮更大、修好了计时器、增加了第 3 关"
+    },
+    "edit.ownershipVersion": {
+      "kind": "text",
+      "value": "我确认我有权发布这个新游戏版本及其中的素材，并且其中没有学生的私密数据或密钥。"
+    },
+    "edit.saveNewVersion": {
+      "kind": "text",
+      "value": "另存为新版本"
+    },
+    "edit.versionHistory": {
+      "kind": "text",
+      "value": "版本历史"
+    },
+    "edit.live": {
+      "kind": "text",
+      "value": "使用中"
+    },
+    "edit.noNotes": {
+      "kind": "text",
+      "value": "没有说明"
+    },
+    "edit.externalEmbedded": {
+      "kind": "text",
+      "value": "外部链接 · 嵌入视图"
+    },
+    "edit.externalOpensOriginal": {
+      "kind": "text",
+      "value": "外部链接 · 打开原页面"
+    },
+    "edit.makeLive": {
+      "kind": "text",
+      "value": "设为当前版本"
+    },
+    "edit.yourDownloads": {
+      "kind": "text",
+      "value": "你的下载"
+    },
+    "edit.downloadsHint": {
+      "kind": "text",
+      "value": "作为创作者，无论状态或许可如何，你始终可以下载自己的游戏。"
+    },
+    "edit.viewCode": {
+      "kind": "text",
+      "value": "查看代码"
+    },
+    "edit.externalNoSource": {
+      "kind": "text",
+      "value": "此版本是一条公开链接。源文件由原平台托管。请选择较早的已托管版本，才能下载。"
+    },
+    "profile.title": {
+      "kind": "metadata",
+      "value": "自定义我的作品集"
+    },
+    "profile.eyebrow": {
+      "kind": "text",
+      "value": "你的 Teachers.games 身份"
+    },
+    "profile.heading": {
+      "kind": "text",
+      "value": "自定义我的作品集"
+    },
+    "profile.cover.kicker": {
+      "kind": "text",
+      "value": "你的课堂，你的欢迎"
+    },
+    "profile.cover.title": {
+      "kind": "text",
+      "value": "封面画板"
+    },
+    "profile.cover.lede": {
+      "kind": "text",
+      "value": "在白板、黑板、绿板或电子白板上写一句短短的介绍，然后拍张照片。带上一点真实的课堂，这个空间就是你的。"
+    },
+    "profile.cover.choose": {
+      "kind": "text",
+      "value": "选择你的封面"
+    },
+    "profile.cover.keep": {
+      "kind": "text",
+      "value": "保留当前封面"
+    },
+    "profile.cover.uploadPhoto": {
+      "kind": "text",
+      "value": "上传一张板面照片"
+    },
+    "profile.cover.boardPhoto": {
+      "kind": "text",
+      "value": "板面照片"
+    },
+    "profile.cover.photoHint": {
+      "kind": "text",
+      "value": "JPEG、PNG 或 WebP · 最大 5 MB、12 百万像素。请用横向照片；我们会裁成 1600 × 520。文字尽量写在中间。"
+    },
+    "profile.cover.useSaved": {
+      "kind": "text",
+      "value": "使用已保存的板面照片"
+    },
+    "profile.cover.greenBoard": {
+      "kind": "text",
+      "value": "做一块白字绿板"
+    },
+    "profile.cover.introduction": {
+      "kind": "text",
+      "value": "板上的介绍"
+    },
+    "profile.cover.introHint": {
+      "kind": "text",
+      "value": "一句简短的问候、你教什么，或你喜欢学什么。最多五行。如果使用照片，这段文字也会作为照片的文字说明。"
+    },
+    "profile.cover.charCount": {
+      "kind": "text",
+      "value": "{count} / 240 个字符"
+    },
+    "profile.cover.createBoard": {
+      "kind": "text",
+      "value": "生成板面封面"
+    },
+    "profile.cover.previewHint": {
+      "kind": "text",
+      "value": "封面预览 · 点击“保存我的作品集”公开变更"
+    },
+    "profile.cover.previewAlt": {
+      "kind": "accessibility",
+      "value": "你的板面封面预览"
+    },
+    "profile.cover.arialHint": {
+      "kind": "text",
+      "value": "绿板上的字使用 Arial。你的头像会叠在封面的下边缘。"
+    },
+    "profile.aboutYou": {
+      "kind": "text",
+      "value": "关于你"
+    },
+    "profile.aboutLede": {
+      "kind": "text",
+      "value": "你的名字、简介和照片是公开的。分享你的教学兴趣，以及你喜欢做的游戏。"
+    },
+    "profile.nameHint": {
+      "kind": "text",
+      "value": "最多 80 个字符。留空则使用你的用户名。"
+    },
+    "profile.bio": {
+      "kind": "text",
+      "value": "简介"
+    },
+    "profile.bioHint": {
+      "kind": "text",
+      "value": "向其他教师简单介绍一下自己。请不要写私人联系方式。"
+    },
+    "profile.bioCount": {
+      "kind": "text",
+      "value": "{count} / 800 个字符"
+    },
+    "profile.pictureTitle": {
+      "kind": "text",
+      "value": "头像"
+    },
+    "profile.pictureAlt": {
+      "kind": "accessibility",
+      "value": "你的头像"
+    },
+    "profile.pictureLede": {
+      "kind": "text",
+      "value": "选择一张照片，或我们的一个 Teachers.games 角色。"
+    },
+    "profile.pictureOptions": {
+      "kind": "text",
+      "value": "图片选项"
+    },
+    "profile.picture.keep": {
+      "kind": "text",
+      "value": "保留当前图片"
+    },
+    "profile.picture.upload": {
+      "kind": "text",
+      "value": "上传照片"
+    },
+    "profile.picture.chooseImage": {
+      "kind": "text",
+      "value": "选择图片"
+    },
+    "profile.picture.uploadHint": {
+      "kind": "text",
+      "value": "JPEG、PNG 或 WebP · 最大 2 MB。我们会居中裁切并优化你的照片。仅限静止图片，最多 12 百万像素。"
+    },
+    "profile.picture.chooseAvatar": {
+      "kind": "text",
+      "value": "选择一个 Teachers.games 头像"
+    },
+    "profile.picture.surprise": {
+      "kind": "text",
+      "value": "换一个不同的 Teachers.games 头像给我惊喜"
+    },
+    "profile.picture.replaceHint": {
+      "kind": "text",
+      "value": "保存时，选择角色会替换你上传的照片。"
+    },
+    "profile.theme.kicker": {
+      "kind": "text",
+      "value": "让这个空间属于你"
+    },
+    "profile.theme.title": {
+      "kind": "text",
+      "value": "页面颜色"
+    },
+    "profile.theme.lede": {
+      "kind": "text",
+      "value": "使用预设，或打开完整的颜色选择器。每种颜色都由你来定。"
+    },
+    "profile.theme.background": {
+      "kind": "text",
+      "value": "背景"
+    },
+    "profile.theme.accent": {
+      "kind": "text",
+      "value": "强调色和按钮"
+    },
+    "profile.theme.card": {
+      "kind": "text",
+      "value": "卡片"
+    },
+    "profile.theme.text": {
+      "kind": "text",
+      "value": "文字"
+    },
+    "profile.theme.customColour": {
+      "kind": "text",
+      "value": "自定义颜色"
+    },
+    "profile.theme.hex": {
+      "kind": "text",
+      "value": "HEX"
+    },
+    "profile.theme.livePreview": {
+      "kind": "text",
+      "value": "实时预览 · 点击“保存我的作品集”公开配色"
+    },
+    "profile.theme.previewEyebrow": {
+      "kind": "text",
+      "value": "教学作品集"
+    },
+    "profile.theme.previewKind": {
+      "kind": "text",
+      "value": "课堂作品"
+    },
+    "profile.theme.previewCardTitle": {
+      "kind": "text",
+      "value": "有件很棒的东西可以学"
+    },
+    "profile.theme.previewCardBody": {
+      "kind": "text",
+      "value": "游戏、故事和明亮的想法，都在你自己的空间里。"
+    },
+    "profile.theme.playCreation": {
+      "kind": "text",
+      "value": "玩这个作品"
+    },
+    "profile.theme.suggest": {
+      "kind": "text",
+      "value": "建议易读的文字颜色"
+    },
+    "profile.theme.contrastHint": {
+      "kind": "text",
+      "value": "文字对比度偏低时我们会提醒，并自动为按钮选择易读的文字。你选择的颜色仍由你决定。"
+    },
+    "profile.theme.noscript": {
+      "kind": "text",
+      "value": "实时预览和对比度建议需要 JavaScript。你仍可以输入 HEX 颜色并保存。"
+    },
+    "profile.save": {
+      "kind": "text",
+      "value": "保存我的作品集"
+    },
+    "profile.saveHint": {
+      "kind": "text",
+      "value": "变更会显示在你的作品集与游戏中。"
+    },
+    "security.title": {
+      "kind": "metadata",
+      "value": "安全"
+    },
+    "security.heading": {
+      "kind": "text",
+      "value": "安全"
+    },
+    "security.hint": {
+      "kind": "text",
+      "value": "更改密码后，这个浏览器会保持登录，使用你账户的其他浏览器都会退出。"
+    },
+    "security.currentPassword": {
+      "kind": "text",
+      "value": "当前密码"
+    },
+    "security.passwordHint": {
+      "kind": "text",
+      "value": "至少 10 个字符，并包含大写、小写、数字和符号。长口令也很好用。"
+    },
+    "security.confirmNew": {
+      "kind": "text",
+      "value": "确认新密码"
+    },
+    "flash.gameDraft": {
+      "kind": "text",
+      "value": "游戏已保存为草稿。在你发布之前，它是不公开的。"
+    },
+    "flash.gamePending": {
+      "kind": "text",
+      "value": "游戏已上传并提交审核。通过后会出现在全部游戏中。"
+    },
+    "flash.gamePublished": {
+      "kind": "text",
+      "value": "游戏已发布！现在可在“所有游戏”及你的教学作品集中看到。"
+    },
+    "flash.gameUpdated": {
+      "kind": "text",
+      "value": "游戏已更新。"
+    },
+    "flash.gameDeleted": {
+      "kind": "text",
+      "value": "游戏已从正在运行的门户中永久删除。"
+    },
+    "flash.gameDeleteCleanupPending": {
+      "kind": "text",
+      "value": "游戏已从门户中移除，但文件清理需要运维人员处理。"
+    },
+    "flash.deleteTitleMismatch": {
+      "kind": "text",
+      "value": "标题不一致。请输入完整的游戏标题以确认删除。"
+    },
+    "flash.deleteBlocked": {
+      "kind": "text",
+      "value": "此游戏现在还不能删除。没有移除任何游戏数据。"
+    },
+    "flash.gameSubmittedReview": {
+      "kind": "text",
+      "value": "游戏已提交审核。通过后会出现在全部游戏中。"
+    },
+    "flash.versionSelected": {
+      "kind": "text",
+      "value": "已选择版本 {version}。"
+    },
+    "flash.versionSelectedReview": {
+      "kind": "text",
+      "value": "已选择版本 {version}。正在等待审核员审核。"
+    },
+    "flash.versionMissing": {
+      "kind": "text",
+      "value": "该版本不存在。"
+    },
+    "flash.versionSaved": {
+      "kind": "text",
+      "value": "版本 {version} 已保存。"
+    },
+    "flash.versionSavedReview": {
+      "kind": "text",
+      "value": "版本 {version} 已保存。正在等待审核员审核。"
+    },
+    "flash.remixDraft": {
+      "kind": "text",
+      "value": "改编草稿已创建。修改代码，把它变成你的，准备好再发布。"
+    },
+    "flash.profileUpdated": {
+      "kind": "text",
+      "value": "你的作品集已保存。"
+    },
+    "flash.passwordChanged": {
+      "kind": "text",
+      "value": "密码已更改。其他已登录的浏览器已退出。"
+    },
+    "flash.reportDuplicate": {
+      "kind": "text",
+      "value": "你已经有一条针对此游戏的未处理举报。"
+    },
+    "flash.reportReceived": {
+      "kind": "text",
+      "value": "已收到举报。审核员现在可以审查。"
+    },
+    "admin.title": {
+      "kind": "metadata",
+      "value": "管理"
+    },
+    "admin.heading": {
+      "kind": "text",
+      "value": "管理"
+    },
+    "admin.stat.users": {
+      "kind": "text",
+      "value": "用户"
+    },
+    "admin.stat.pending": {
+      "kind": "text",
+      "value": "待审核"
+    },
+    "admin.stat.quarantined": {
+      "kind": "text",
+      "value": "已隔离"
+    },
+    "admin.stat.openReports": {
+      "kind": "text",
+      "value": "未处理举报"
+    },
+    "admin.nav.users": {
+      "kind": "text",
+      "value": "用户"
+    },
+    "admin.nav.games": {
+      "kind": "text",
+      "value": "游戏"
+    },
+    "admin.nav.categories": {
+      "kind": "text",
+      "value": "分类"
+    },
+    "admin.nav.reports": {
+      "kind": "text",
+      "value": "举报"
+    },
+    "admin.nav.audit": {
+      "kind": "text",
+      "value": "审计日志"
+    },
+    "admin.recentActivity": {
+      "kind": "text",
+      "value": "最近的管理活动"
+    },
+    "admin.col.when": {
+      "kind": "text",
+      "value": "时间"
+    },
+    "admin.col.who": {
+      "kind": "text",
+      "value": "谁"
+    },
+    "admin.col.action": {
+      "kind": "text",
+      "value": "操作"
+    },
+    "admin.col.entity": {
+      "kind": "text",
+      "value": "对象"
+    },
+    "admin.noEvents": {
+      "kind": "text",
+      "value": "还没有事件。"
+    },
+    "admin.homeLink": {
+      "kind": "text",
+      "value": "管理首页"
+    },
+    "admin.users.heading": {
+      "kind": "text",
+      "value": "用户"
+    },
+    "admin.col.id": {
+      "kind": "text",
+      "value": "ID"
+    },
+    "admin.col.user": {
+      "kind": "text",
+      "value": "用户"
+    },
+    "admin.col.email": {
+      "kind": "text",
+      "value": "电子邮件"
+    },
+    "admin.col.role": {
+      "kind": "text",
+      "value": "角色"
+    },
+    "admin.suspend": {
+      "kind": "text",
+      "value": "停用"
+    },
+    "admin.reactivate": {
+      "kind": "text",
+      "value": "重新启用"
+    },
+    "admin.games.heading": {
+      "kind": "text",
+      "value": "游戏"
+    },
+    "admin.col.owner": {
+      "kind": "text",
+      "value": "所有者"
+    },
+    "admin.col.featured": {
+      "kind": "text",
+      "value": "精选"
+    },
+    "admin.yes": {
+      "kind": "text",
+      "value": "是"
+    },
+    "admin.no": {
+      "kind": "text",
+      "value": "否"
+    },
+    "admin.notFeatured": {
+      "kind": "text",
+      "value": "未精选"
+    },
+    "admin.featured": {
+      "kind": "text",
+      "value": "精选"
+    },
+    "admin.update": {
+      "kind": "text",
+      "value": "更新"
+    },
+    "admin.categories.heading": {
+      "kind": "text",
+      "value": "分类"
+    },
+    "admin.col.name": {
+      "kind": "text",
+      "value": "名称"
+    },
+    "admin.col.slug": {
+      "kind": "text",
+      "value": "别名"
+    },
+    "admin.col.order": {
+      "kind": "text",
+      "value": "顺序"
+    },
+    "admin.addCategory": {
+      "kind": "text",
+      "value": "添加分类"
+    },
+    "admin.field.description": {
+      "kind": "text",
+      "value": "描述"
+    },
+    "admin.field.sortOrder": {
+      "kind": "text",
+      "value": "排序"
+    },
+    "admin.add": {
+      "kind": "text",
+      "value": "添加"
+    },
+    "admin.reports.heading": {
+      "kind": "text",
+      "value": "举报"
+    },
+    "admin.reports.lede": {
+      "kind": "text",
+      "value": "审查社区提出的问题，并记录清楚的结果。"
+    },
+    "admin.col.game": {
+      "kind": "text",
+      "value": "游戏"
+    },
+    "admin.col.report": {
+      "kind": "text",
+      "value": "举报"
+    },
+    "admin.col.reporter": {
+      "kind": "text",
+      "value": "举报人"
+    },
+    "admin.removedGame": {
+      "kind": "text",
+      "value": "已移除的游戏 #{id}"
+    },
+    "admin.removedGameUnknown": {
+      "kind": "text",
+      "value": "已移除的游戏"
+    },
+    "admin.accountRemoved": {
+      "kind": "text",
+      "value": "账户已移除"
+    },
+    "admin.reportStatusAria": {
+      "kind": "accessibility",
+      "value": "举报 {id} 的状态"
+    },
+    "admin.reportStatus.open": {
+      "kind": "text",
+      "value": "未处理"
+    },
+    "admin.reportStatus.reviewing": {
+      "kind": "text",
+      "value": "审查中"
+    },
+    "admin.reportStatus.resolved": {
+      "kind": "text",
+      "value": "已解决"
+    },
+    "admin.reportStatus.dismissed": {
+      "kind": "text",
+      "value": "已驳回"
+    },
+    "admin.noReports": {
+      "kind": "text",
+      "value": "还没有举报。"
+    },
+    "admin.audit.heading": {
+      "kind": "text",
+      "value": "审计日志"
+    },
+    "flash.userUpdated": {
+      "kind": "text",
+      "value": "用户已更新。"
+    },
+    "flash.adminGameUpdated": {
+      "kind": "text",
+      "value": "游戏已更新。"
+    },
+    "flash.categoryAdded": {
+      "kind": "text",
+      "value": "分类已添加。"
+    },
+    "flash.reportStatusUpdated": {
+      "kind": "text",
+      "value": "举报状态已更新。"
+    },
+    "errors.400.title": {
+      "kind": "metadata",
+      "value": "错误请求"
+    },
+    "errors.400.heading": {
+      "kind": "text",
+      "value": "无法处理此请求"
+    },
+    "errors.400.default": {
+      "kind": "text",
+      "value": "安全令牌无效或缺失。请返回后再试。"
+    },
+    "errors.csrf": {
+      "kind": "text",
+      "value": "CSRF 令牌无效或缺失。"
+    },
+    "errors.403.title": {
+      "kind": "metadata",
+      "value": "禁止访问"
+    },
+    "errors.403.heading": {
+      "kind": "text",
+      "value": "拒绝访问"
+    },
+    "errors.403.body": {
+      "kind": "text",
+      "value": "你没有查看此页面的权限。"
+    },
+    "errors.404.title": {
+      "kind": "metadata",
+      "value": "未找到"
+    },
+    "errors.404.heading": {
+      "kind": "text",
+      "value": "找不到页面"
+    },
+    "errors.404.body": {
+      "kind": "text",
+      "value": "没有这个门户页面。"
+    },
+    "errors.404.home": {
+      "kind": "text",
+      "value": "创作者门户首页"
+    },
+    "errors.429.title": {
+      "kind": "metadata",
+      "value": "请慢一点"
+    },
+    "errors.429.eyebrow": {
+      "kind": "text",
+      "value": "已达到请求上限"
+    },
+    "errors.429.body": {
+      "kind": "text",
+      "value": "你在短时间内发出了多次请求。请稍等片刻再试。"
+    },
+    "errors.429.return": {
+      "kind": "text",
+      "value": "返回 Teachers.games"
+    },
+    "errors.500.title": {
+      "kind": "metadata",
+      "value": "服务器错误"
+    },
+    "errors.500.heading": {
+      "kind": "text",
+      "value": "出了点问题"
+    },
+    "errors.500.body": {
+      "kind": "text",
+      "value": "请再试一次。这里故意不显示任何机密信息。"
+    },
+    "errors.methodNotAllowed": {
+      "kind": "text",
+      "value": "不允许这种请求方法。"
+    },
+    "errors.uploadTooLargeProfile": {
+      "kind": "text",
+      "value": "头像必须不超过 2 MB，封面照片必须不超过 5 MB。"
+    },
+    "errors.uploadTooLargeGame": {
+      "kind": "text",
+      "value": "上传的文件过大。游戏包最大为 50 MB；可选缩略图最大为 2 MB。"
+    },
+    "errors.requestTooLarge": {
+      "kind": "text",
+      "value": "此请求过大。"
+    },
+    "errors.unsupportedMedia": {
+      "kind": "text",
+      "value": "不支持这种媒体类型。"
+    },
+    "errors.conflict": {
+      "kind": "text",
+      "value": "此请求无法完成。"
+    },
+    "errors.reportReason": {
+      "kind": "text",
+      "value": "请选择有效的举报原因。"
+    },
+    "errors.reportDetails": {
+      "kind": "text",
+      "value": "请简要说明这项疑虑。"
+    },
+    "errors.tooManyReports": {
+      "kind": "text",
+      "value": "举报过多。请大约 {minutes} 分钟后再试。"
+    },
+    "player.unavailable": {
+      "kind": "text",
+      "value": "播放器资源不可用。"
+    },
+    "player.worker.method": {
+      "kind": "text",
+      "value": "不允许此方法"
+    },
+    "player.worker.mount": {
+      "kind": "text",
+      "value": "播放器挂载配置不正确"
+    },
+    "player.worker.activeBlocked": {
+      "kind": "text",
+      "value": "已阻止可运行的资源类型"
+    },
+    "router.notConfigured": {
+      "kind": "text",
+      "value": "站点路由尚未配置。"
+    },
+    "router.unknownSite": {
+      "kind": "text",
+      "value": "未知站点。"
+    },
+    "router.invalidPath": {
+      "kind": "text",
+      "value": "路径无效。"
+    },
+    "router.portalMoved": {
+      "kind": "text",
+      "value": "创作者门户已迁移。请打开 https://portal.classboardgames.com 并登录后再试。"
+    },
+    "router.notFound": {
+      "kind": "text",
+      "value": "未找到。"
+    },
+    "upload.placeholder.title": {
+      "kind": "metadata",
+      "value": "Teachers.games · 创作者门户"
+    },
+    "upload.placeholder.heading": {
+      "kind": "text",
+      "value": "创作者门户"
+    },
+    "upload.placeholder.body1": {
+      "kind": "text",
+      "value": "创作者门户由挂载在 /upload 的 Python 应用程序提供。"
+    },
+    "upload.placeholder.body2": {
+      "kind": "text",
+      "value": "如果你能看到此页，说明现在显示的是静态占位页，而不是 Flask 应用。请为门户文件夹配置 cPanel 的 Setup Python App，然后重新启动。"
+    },
+    "upload.placeholder.return": {
+      "kind": "text",
+      "value": "返回 classboardgames.com"
+    },
+    "js.copy.copied": {
+      "kind": "text",
+      "value": "已复制！"
+    },
+    "js.copy.manual": {
+      "kind": "text",
+      "value": "请手动选择并复制"
+    },
+    "js.screenshot.queued": {
+      "kind": "text",
+      "value": "截图已排队。它会自动出现，你可以离开此页。"
+    },
+    "js.screenshot.processing": {
+      "kind": "text",
+      "value": "Classboard 正在截取画面。它会出现在这里和你的游戏卡片上。"
+    },
+    "js.screenshot.failed": {
+      "kind": "text",
+      "value": "Classboard 未能截下这个游戏。你可以重试，或上传自己的截图。"
+    },
+    "js.screenshot.unavailable": {
+      "kind": "text",
+      "value": "自动截图暂时不可用。游戏已保存；你可以上传图片，或稍后再查看。"
+    },
+    "js.screenshot.paused": {
+      "kind": "text",
+      "value": "此作品被限制或归档时，自动截图会暂停。"
+    },
+    "js.screenshot.autoReady": {
+      "kind": "text",
+      "value": "自动截图已就绪。你随时可以用自己的图片替换它。"
+    },
+    "js.screenshot.chosenSaved": {
+      "kind": "text",
+      "value": "你选择的截图已保存。Classboard 会保留它。"
+    },
+    "js.screenshot.statusUnavailable": {
+      "kind": "text",
+      "value": "游戏已保存。截图状态暂时不可用。"
+    },
+    "js.screenshot.tryAgain": {
+      "kind": "text",
+      "value": "请稍后再试。当前截图没有变化。"
+    },
+    "js.cover.fileType": {
+      "kind": "text",
+      "value": "请选择不超过 5 MB 的 JPEG、PNG 或 WebP 照片。"
+    },
+    "js.cover.defaultText": {
+      "kind": "text",
+      "value": "你好！\n欢迎来到我的课堂。"
+    },
+    "js.cover.fiveLines": {
+      "kind": "text",
+      "value": "介绍最多写五行。"
+    },
+    "js.cover.boardReady": {
+      "kind": "text",
+      "value": "板面已准备好。保存资料后，就会用在你的页面上。"
+    },
+    "js.thumb.fileType": {
+      "kind": "text",
+      "value": "请选择不超过 2 MB 的 PNG、JPEG、WebP 或 GIF。"
+    },
+    "js.thumb.selected": {
+      "kind": "text",
+      "value": "已选择截图。保存作品后，就会用在它的卡片上。"
+    },
+    "js.folder.noSupport": {
+      "kind": "text",
+      "value": "此浏览器不能选择文件夹。请使用较新的浏览器，或选择上传 ZIP 或粘贴代码。"
+    },
+    "js.folder.noStructure": {
+      "kind": "text",
+      "value": "此浏览器没有带上文件夹结构。请重新选择文件夹，或改用 ZIP 上传。"
+    },
+    "js.folder.fileTooBig": {
+      "kind": "text",
+      "value": "其中有文件超过了每个文件 25 MB 的上限。"
+    },
+    "js.folder.folderTooBig": {
+      "kind": "text",
+      "value": "此文件夹含文件名在内超过 50 MB。请选择更小的文件夹，或使用可在浏览器中直接打开的 ZIP。"
+    },
+    "js.folder.ready": {
+      "kind": "text",
+      "value": "{name} · {files} 个文件 · {size_mb} MB。可以上传了。"
+    },
+    "js.folder.uploading": {
+      "kind": "text",
+      "value": "正在上传文件夹。请保持此页打开，直到游戏保存完成。"
+    },
+    "js.age.both": {
+      "kind": "text",
+      "value": "请同时选择最小年龄和最大年龄。"
+    },
+    "js.age.order": {
+      "kind": "text",
+      "value": "最大年龄不能小于最小年龄。"
+    },
+    "js.theme.hex": {
+      "kind": "text",
+      "value": "请输入六位 HEX 颜色，例如 #18324A。"
+    },
+    "js.theme.contrastLow": {
+      "kind": "text",
+      "value": "⚠ 文字对比度偏低。背景 {bg}:1 · 卡片 {card}:1。建议至少达到 4.5:1。"
+    },
+    "js.theme.contrastGood": {
+      "kind": "text",
+      "value": "文字对比度看起来合适。背景 {bg}:1 · 卡片 {card}:1。建议至少达到 4.5:1。"
+    },
+    "js.theme.previewName": {
+      "kind": "text",
+      "value": "你的创作空间"
+    },
+    "js.avatar.fileType": {
+      "kind": "text",
+      "value": "请选择不超过 2 MB 的 JPEG、PNG 或 WebP 图片。"
+    },
+    "terminal.title": {
+      "kind": "metadata",
+      "value": "正在打开终端 · Teachers.games"
+    },
+    "terminal.eyebrow": {
+      "kind": "text",
+      "value": "临时工作区"
+    },
+    "terminal.heading": {
+      "kind": "text",
+      "value": "正在打开 {project}…"
+    },
+    "terminal.expiry": {
+      "kind": "text",
+      "value": "你的已签名启动许可将在几分钟后失效，且只能接受一次。"
+    },
+    "terminal.continue": {
+      "kind": "text",
+      "value": "继续前往终端"
+    },
+    "terminal.hint": {
+      "kind": "text",
+      "value": "如果工作区没有自动打开，请使用上面的按钮。"
+    },
+    "terminal.activeExists": {
+      "kind": "text",
+      "value": "此账户已有一个正在使用的工作区。"
+    },
+    "val.chooseFolderOption": {
+      "kind": "text",
+      "value": "要提交文件夹，请选择“直接上传普通文件夹”。"
+    },
+    "val.chooseOnePayload": {
+      "kind": "text",
+      "value": "请为此版本选择 URL、粘贴的代码或 ZIP 包。"
+    },
+    "val.chooseHowOpen": {
+      "kind": "text",
+      "value": "请选择公开链接的打开方式。"
+    },
+    "val.chooseExternalOption": {
+      "kind": "text",
+      "value": "要提交 URL，请选择公开链接选项。"
+    },
+    "val.notBothHtmlZip": {
+      "kind": "text",
+      "value": "请选择单个 HTML 或 ZIP 包，不要两者都选。"
+    },
+    "val.htmlFileOrPaste": {
+      "kind": "text",
+      "value": "请选择 .html 文件或粘贴的代码，不要两者都用。"
+    },
+    "val.oneUploadOption": {
+      "kind": "text",
+      "value": "请选择一种上传方式：文件夹、ZIP 或粘贴的代码。"
+    },
+    "val.chooseZip": {
+      "kind": "text",
+      "value": "请选择包含 index.html 的、可在浏览器中直接使用的 .zip 文件。"
+    },
+    "val.mustBeZip": {
+      "kind": "text",
+      "value": "多文件游戏必须以 .zip 文件上传。"
+    },
+    "val.chooseAnyIngest": {
+      "kind": "text",
+      "value": "请选择文件夹、ZIP、粘贴的代码，或公开链接 URL。"
+    },
+    "val.validLicence": {
+      "kind": "text",
+      "value": "请选择一项当前有效的许可。"
+    },
+    "val.categoriesFromList": {
+      "kind": "text",
+      "value": "请从现有列表中选择分类。"
+    },
+    "val.titleMax120": {
+      "kind": "text",
+      "value": "标题不能超过 120 个字符。"
+    },
+    "val.titleMin3": {
+      "kind": "text",
+      "value": "请给游戏一个清楚的标题（至少 3 个字符）。"
+    },
+    "val.confirmRights": {
+      "kind": "text",
+      "value": "请确认你有权发布此游戏。"
+    },
+    "val.creationType": {
+      "kind": "text",
+      "value": "请选择支持的作品类型。"
+    },
+    "val.learningObjectiveLen": {
+      "kind": "text",
+      "value": "学习目标请控制在 600 个字符以内。"
+    },
+    "val.ageRange": {
+      "kind": "text",
+      "value": "请选择 0 到 150 之间的两个年龄。最大年龄不能小于最小年龄。"
+    },
+    "val.publicHttpsUrl": {
+      "kind": "text",
+      "value": "请输入公开的 HTTPS 作品 URL（最多 2,048 个字符）。"
+    },
+    "val.externalPublicHttps": {
+      "kind": "text",
+      "value": "请使用不带登录、本地地址或自定义端口的外部公开 HTTPS 链接。"
+    },
+    "val.packageMax50": {
+      "kind": "text",
+      "value": "游戏包最大为 50 MB。"
+    },
+    "val.pasteHtml": {
+      "kind": "text",
+      "value": "请粘贴一份完整的 HTML 文档。"
+    },
+    "val.htmlUnicode": {
+      "kind": "text",
+      "value": "HTML 含有无效的 Unicode，不能发布。"
+    },
+    "val.htmlNull": {
+      "kind": "text",
+      "value": "HTML 含有空字节，不能发布。"
+    },
+    "val.htmlComplete": {
+      "kind": "text",
+      "value": "请上传包含 <!DOCTYPE html> 或 <html> 元素的完整 HTML 文档。"
+    },
+    "val.htmlSecret": {
+      "kind": "text",
+      "value": "这份 HTML 似乎包含私钥或 API 凭据。请先移除机密信息再发布。"
+    },
+    "val.warn.noScripts": {
+      "kind": "text",
+      "value": "未检测到脚本。如果游戏只是 HTML/CSS，这样也可以。"
+    },
+    "val.warn.popups": {
+      "kind": "text",
+      "value": "课堂播放器会阻止弹出窗口。"
+    },
+    "val.warn.navigation": {
+      "kind": "text",
+      "value": "课堂播放器会阻止离开游戏框架的导航。"
+    },
+    "val.warn.network": {
+      "kind": "text",
+      "value": "除非是普通的脚本、样式表、图片、字体或媒体加载，课堂播放器会阻止网络请求。"
+    },
+    "val.warn.httpsDeps": {
+      "kind": "text",
+      "value": "检测到远程 HTTPS 依赖。已发布的播放支持它们，但其是否可用和隐私做法仍由外部提供方控制；草稿预览会阻止它们，以保护预览权限。"
+    },
+    "val.httpsOnly": {
+      "kind": "text",
+      "value": "远程依赖必须使用明确的 HTTPS URL；不允许 HTTP 和协议相对 URL。"
+    },
+    "val.relativePaths": {
+      "kind": "text",
+      "value": "游戏包中的素材必须使用相对路径；请用相对基础路径重新构建游戏。"
+    },
+    "val.noRemoteApi": {
+      "kind": "text",
+      "value": "课堂播放器不支持远程 API 和实时数据请求。请把需要的数据放进游戏包。"
+    },
+    "val.noRefresh": {
+      "kind": "text",
+      "value": "不允许自动页面跳转。"
+    },
+    "val.noJavascriptUrl": {
+      "kind": "text",
+      "value": "不允许使用 javascript: URL。"
+    },
+    "val.noDataHtml": {
+      "kind": "text",
+      "value": "不允许使用 data:text/html URL。"
+    },
+    "val.noDataExec": {
+      "kind": "text",
+      "value": "不允许使用可执行的 data: URL。"
+    },
+    "val.formScheme": {
+      "kind": "text",
+      "value": "表单提交地址必须是相对路径或 HTTPS；不允许其他协议。"
+    },
+    "val.noIframe": {
+      "kind": "text",
+      "value": "不允许使用嵌入的 <iframe> 元素。"
+    },
+    "val.noObject": {
+      "kind": "text",
+      "value": "不允许使用嵌入的 <object> 元素。"
+    },
+    "val.noEmbed": {
+      "kind": "text",
+      "value": "不允许使用嵌入的 <embed> 元素。"
+    },
+    "val.noBase": {
+      "kind": "text",
+      "value": "不允许使用 <base> 标签。"
+    },
+    "val.htmlParse": {
+      "kind": "text",
+      "value": "无法安全解析 HTML。"
+    },
+    "val.zip.unsafePath": {
+      "kind": "text",
+      "value": "不安全或被禁止的路径：{filename}"
+    },
+    "val.zip.duplicate": {
+      "kind": "text",
+      "value": "不允许重复的压缩包路径：{path}"
+    },
+    "val.zip.collision": {
+      "kind": "text",
+      "value": "不允许压缩包中文件与目录路径冲突：{path}"
+    },
+    "val.zip.encrypted": {
+      "kind": "text",
+      "value": "不支持加密的压缩包条目：{filename}"
+    },
+    "val.zip.compression": {
+      "kind": "text",
+      "value": "不支持的 ZIP 压缩方法：{filename}"
+    },
+    "val.zip.zip64": {
+      "kind": "text",
+      "value": "可在浏览器中直接使用的游戏不支持 ZIP64 压缩包。"
+    },
+    "val.zip.needIndex": {
+      "kind": "text",
+      "value": "请在 ZIP 根目录或一个顶层文件夹中放入 index.html 起始页。"
+    },
+    "val.zip.integrity": {
+      "kind": "text",
+      "value": "ZIP 完整性检查失败；请上传新建的压缩包。"
+    },
+    "val.zip.tooLargeUncompressed": {
+      "kind": "text",
+      "value": "解压后的压缩包过大（可能是压缩炸弹）。"
+    },
+    "val.zip.suspiciousRatio": {
+      "kind": "text",
+      "value": "压缩包的压缩比可疑（可能是压缩炸弹）。"
+    },
+    "val.zip.fileType": {
+      "kind": "text",
+      "value": "可在浏览器中直接使用的 ZIP 不允许此文件类型：{path}"
+    },
+    "val.zip.nested": {
+      "kind": "text",
+      "value": "{path}：不允许嵌套压缩包。"
+    },
+    "val.zip.executable": {
+      "kind": "text",
+      "value": "{path}：不允许本机可执行文件。"
+    },
+    "val.zip.secretInFile": {
+      "kind": "text",
+      "value": "{path}：文件似乎包含私钥或 API 凭据。"
+    },
+    "val.thumb.empty": {
+      "kind": "text",
+      "value": "图片文件是空的。"
+    },
+    "val.thumb.tooLarge": {
+      "kind": "text",
+      "value": "图片过大（最大 {max_mb} MB）。"
+    },
+    "val.thumb.type": {
+      "kind": "text",
+      "value": "缩略图必须是 PNG、JPEG、WebP 或 GIF 图片。"
+    },
+    "val.folder.empty": {
+      "kind": "text",
+      "value": "请选择包含游戏及其文件的文件夹。"
+    },
+    "val.folder.tooManyFiles": {
+      "kind": "text",
+      "value": "请选择不超过 {max_files} 个文件的文件夹。"
+    },
+    "val.folder.listTooLarge": {
+      "kind": "text",
+      "value": "文件夹的文件列表过大。"
+    },
+    "val.folder.listUnreadable": {
+      "kind": "text",
+      "value": "请重新选择文件夹；无法读取它的文件列表。"
+    },
+    "val.folder.listIncomplete": {
+      "kind": "text",
+      "value": "请重新选择文件夹；它的文件列表不完整。"
+    },
+    "val.folder.unsafePath": {
+      "kind": "text",
+      "value": "文件夹中有不安全或不匹配的文件路径。请选择你导出的游戏文件夹。"
+    },
+    "val.folder.file25": {
+      "kind": "text",
+      "value": "此文件夹中有文件超过了每个文件 25 MB 的上限。"
+    },
+    "val.folder.smaller50": {
+      "kind": "text",
+      "value": "请选择小于 50 MB 的游戏文件夹，或使用可在浏览器中直接打开的 ZIP。"
+    },
+    "val.folder.names50": {
+      "kind": "text",
+      "value": "此文件夹含文件名在内超过 50 MB。请使用更小的文件夹，或可在浏览器中直接打开的 ZIP。"
+    },
+    "val.avatar.cover5": {
+      "kind": "text",
+      "value": "封面照片必须不超过 5 MB。"
+    },
+    "val.avatar.pic2": {
+      "kind": "text",
+      "value": "头像必须不超过 2 MB。"
+    },
+    "val.avatar.chooseImage": {
+      "kind": "text",
+      "value": "请选择 JPEG、PNG 或 WebP 图片。"
+    },
+    "val.avatar.typeMismatch": {
+      "kind": "text",
+      "value": "文件类型与内容不符。请使用 JPEG、PNG 或 WebP 图片。"
+    },
+    "val.avatar.pixels": {
+      "kind": "text",
+      "value": "请选择最多 12 百万像素、每边不超过 8,192 像素的图片。"
+    },
+    "val.avatar.still": {
+      "kind": "text",
+      "value": "请选择静止图片。不支持动态头像。"
+    },
+    "val.avatar.unreadable": {
+      "kind": "text",
+      "value": "无法读取此图片。请导出为 JPEG、PNG 或 WebP 后再试。"
+    },
+    "val.avatar.nameBioLen": {
+      "kind": "text",
+      "value": "名字最多 80 个字符，简介最多 800 个字符。"
+    },
+    "val.avatar.pictureOption": {
+      "kind": "text",
+      "value": "请选择一个头像选项。"
+    },
+    "val.avatar.chooseCharacter": {
+      "kind": "text",
+      "value": "请选择一个 Teachers.games 头像。"
+    },
+    "val.avatar.coverOption": {
+      "kind": "text",
+      "value": "请选择一个封面选项。"
+    },
+    "val.avatar.boardLen": {
+      "kind": "text",
+      "value": "板上的介绍请控制在 240 个字符和五行以内。"
+    },
+    "val.avatar.plainText": {
+      "kind": "text",
+      "value": "板上的介绍请使用纯文本。"
+    },
+    "val.avatar.chooseCoverPhoto": {
+      "kind": "text",
+      "value": "请选择要上传的封面照片。"
+    },
+    "val.avatar.chooseUpload": {
+      "kind": "text",
+      "value": "请选择要上传的图片。"
+    },
+    "val.avatar.signInAgain": {
+      "kind": "text",
+      "value": "请重新登录后再更新资料。"
+    },
+    "val.avatar.needPhotoOrBoard": {
+      "kind": "text",
+      "value": "请先上传课堂板面照片，或使用绿板。"
+    },
+    "val.profile.tooMany": {
+      "kind": "text",
+      "value": "资料更新过于频繁。请过几分钟再试。"
+    },
+    "val.profile.pictureSave": {
+      "kind": "text",
+      "value": "图片未能保存。请再试一次。"
+    },
+    "val.theme.hexField": {
+      "kind": "text",
+      "value": "请为 {field} 使用六位 HEX 颜色，例如 #18324A。"
+    },
+    "common.language.apply": {
+      "kind": "text",
+      "value": "更改语言"
+    },
+    "common.language.unsavedChanges": {
+      "kind": "text",
+      "value": "更改语言会离开此页。请先保存更改或已选文件。继续吗？"
+    },
+    "common.language.ready": {
+      "kind": "text",
+      "value": "语言已更新。"
+    },
+    "js.code.size": {
+      "kind": "text",
+      "value": "{size} KB"
+    },
+    "js.code.overLimit": {
+      "kind": "text",
+      "value": "{size} KB — 超过 50 MB 的游戏包上限"
+    },
+    "source.metaTitle": {
+      "kind": "text",
+      "value": "源代码 · {title}"
+    },
+    "play.metaTitle": {
+      "kind": "text",
+      "value": "玩 · {title}"
+    },
+    "edit.metaTitle": {
+      "kind": "text",
+      "value": "编辑 · {title}"
+    },
+    "admin.reports.resolvedBy": {
+      "kind": "text",
+      "value": "由 @{username}"
+    },
+    "creator.htmlDocumentHint": {
+      "kind": "text",
+      "value": "— 完整文档，从 <!DOCTYPE html> 到 </html>"
+    },
+    "edit.ownership": {
+      "kind": "text",
+      "value": "我确认我有权发布此游戏及其中的素材，并且其中没有学生的私密数据或密钥。"
+    },
+    "edit.htmlHint": {
+      "kind": "text",
+      "value": "已发布的游戏支持 HTTPS 脚本和样式。远程 API 会被阻止；禁止追踪、登录、收集个人信息和密钥。检查无法证明第三方代码没有追踪，外部提供方会收到它们自己的资源请求。最大：{max_size}。"
+    },
+    "profile.theme.popularAria": {
+      "kind": "text",
+      "value": "{label} 的常用颜色"
+    },
+    "profile.theme.setAria": {
+      "kind": "text",
+      "value": "将 {label} 设为 {colour}"
+    },
+    "profile.theme.pickerAria": {
+      "kind": "text",
+      "value": "{label} 颜色选择器"
+    },
+    "profile.theme.hexAria": {
+      "kind": "text",
+      "value": "{label} 的 HEX 值"
+    },
+    "status.active": {
+      "kind": "text",
+      "value": "正常"
+    },
+    "status.pending": {
+      "kind": "text",
+      "value": "待处理"
+    },
+    "status.suspended": {
+      "kind": "text",
+      "value": "已停用"
+    },
+    "role.teacher": {
+      "kind": "text",
+      "value": "教师"
+    },
+    "role.admin": {
+      "kind": "text",
+      "value": "管理员"
+    },
+    "role.moderator": {
+      "kind": "text",
+      "value": "审核员"
+    },
+    "creationType.creation": {
+      "kind": "text",
+      "value": "作品"
+    },
+    "game.remixCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} 次改编",
+        "other": "{count} 次改编"
+      }
+    },
+    "play.exitFullscreen": {
+      "kind": "text",
+      "value": "⛶ 退出全屏"
+    },
+    "val.folder.needIndex": {
+      "kind": "text",
+      "value": "请在游戏文件夹根目录或一个顶层文件夹中放入 index.html 起始页。"
+    },
+    "admin.nav.ratings": {
+      "kind": "text",
+      "value": "评分"
+    },
+    "admin.ratings.heading": {
+      "kind": "text",
+      "value": "教师评分"
+    },
+    "admin.ratings.lede": {
+      "kind": "text",
+      "value": "先检查留言，再让其他教师看到。"
+    },
+    "admin.ratings.pending": {
+      "kind": "text",
+      "value": "等待检查的留言"
+    },
+    "admin.ratings.visible": {
+      "kind": "text",
+      "value": "最近的留言"
+    },
+    "admin.ratings.hidden": {
+      "kind": "text",
+      "value": "已隐藏的评分"
+    },
+    "admin.ratings.approve": {
+      "kind": "text",
+      "value": "通过"
+    },
+    "admin.ratings.hideComment": {
+      "kind": "text",
+      "value": "隐藏留言"
+    },
+    "admin.ratings.hideRating": {
+      "kind": "text",
+      "value": "隐藏评分"
+    },
+    "admin.ratings.restore": {
+      "kind": "text",
+      "value": "还原"
+    },
+    "admin.ratings.empty": {
+      "kind": "text",
+      "value": "目前没有待处理项目。"
+    },
+    "admin.ratings.updated": {
+      "kind": "text",
+      "value": "评分已更新。"
+    },
+    "admin.ratings.teacher": {
+      "kind": "text",
+      "value": "教师"
+    },
+    "admin.nav.feedback": {
+      "kind": "text",
+      "value": "留言与表扬"
+    },
+    "admin.feedback.heading": {
+      "kind": "text",
+      "value": "留言与表扬"
+    },
+    "admin.feedback.lede": {
+      "kind": "text",
+      "value": "新留言要先在这里检查才会显示。被举报的留言也会回到这里。若有游戏被恶意刷表扬，可以隐藏访客的表扬。"
+    },
+    "admin.feedback.pending": {
+      "kind": "text",
+      "value": "等待检查"
+    },
+    "admin.feedback.visible": {
+      "kind": "text",
+      "value": "已显示在游戏页面"
+    },
+    "admin.feedback.hidden": {
+      "kind": "text",
+      "value": "已隐藏"
+    },
+    "admin.feedback.empty": {
+      "kind": "text",
+      "value": "目前没有项目。"
+    },
+    "admin.feedback.comment": {
+      "kind": "text",
+      "value": "留言"
+    },
+    "admin.feedback.teacher": {
+      "kind": "text",
+      "value": "教师"
+    },
+    "admin.feedback.reports": {
+      "kind": "text",
+      "value": "举报：{count}"
+    },
+    "admin.feedback.reasonNew": {
+      "kind": "text",
+      "value": "新留言"
+    },
+    "admin.feedback.reasonReported": {
+      "kind": "text",
+      "value": "被举报"
+    },
+    "admin.feedback.approve": {
+      "kind": "text",
+      "value": "通过"
+    },
+    "admin.feedback.hide": {
+      "kind": "text",
+      "value": "隐藏"
+    },
+    "admin.feedback.delete": {
+      "kind": "text",
+      "value": "删除"
+    },
+    "admin.feedback.updated": {
+      "kind": "text",
+      "value": "已更新。"
+    },
+    "admin.feedback.starsHeading": {
+      "kind": "text",
+      "value": "表扬"
+    },
+    "admin.feedback.starsLede": {
+      "kind": "text",
+      "value": "每个游戏的表扬数。访客的表扬来自未登录的浏览器；已隐藏的表扬不计入。"
+    },
+    "admin.feedback.votes": {
+      "kind": "text",
+      "value": "表扬数"
+    },
+    "admin.feedback.visitorVotes": {
+      "kind": "text",
+      "value": "访客的表扬"
+    },
+    "admin.feedback.hiddenVotes": {
+      "kind": "text",
+      "value": "已隐藏的表扬"
+    },
+    "admin.feedback.since": {
+      "kind": "text",
+      "value": "起始日期（可选）"
+    },
+    "admin.feedback.hideVisitors": {
+      "kind": "text",
+      "value": "隐藏访客的表扬"
+    },
+    "admin.feedback.restoreVotes": {
+      "kind": "text",
+      "value": "还原已隐藏的表扬"
+    },
+    "admin.feedback.noVotes": {
+      "kind": "text",
+      "value": "还没有表扬。"
+    },
+    "admin.col.carousel": {
+      "kind": "text",
+      "value": "游戏旋转木马"
+    },
+    "admin.inCarousel": {
+      "kind": "text",
+      "value": "在旋转木马中"
+    },
+    "admin.notInCarousel": {
+      "kind": "text",
+      "value": "不在旋转木马中"
+    },
+    "admin.carouselOnlyGames": {
+      "kind": "text",
+      "value": "只有直接在 Teachers.games 上游玩的游戏才能放进旋转木马。"
+    },
+    "game.signInToDownload": {
+      "kind": "text",
+      "value": "登录后下载"
+    },
+    "play.signInTitle": {
+      "kind": "text",
+      "value": "登录后游玩"
+    },
+    "play.signInBody": {
+      "kind": "text",
+      "value": "拥有 Teachers.games 账户的老师可以免费玩这个游戏。"
+    },
+    "edit.carouselHostedOnly": {
+      "kind": "text",
+      "value": "这个游戏在游戏旋转木马中，旋转木马只放直接在 Teachers.games 上游玩的游戏。请管理员先把它移出旋转木马。"
+    },
+    "creator.field.moments": {
+      "kind": "text",
+      "value": "课堂时机"
+    },
+    "creator.moments.hint": {
+      "kind": "text",
+      "value": "勾选适合使用这个游戏的课堂时机，老师可以在首页的“快速开始”找到它。"
+    },
+    "creator.moment.warmup": {
+      "kind": "text",
+      "value": "热身"
+    },
+    "creator.moment.team": {
+      "kind": "text",
+      "value": "分组竞赛"
+    },
+    "creator.moment.moving": {
+      "kind": "text",
+      "value": "动起来"
+    },
+    "creator.moment.review": {
+      "kind": "text",
+      "value": "复习"
+    }
+  }
+}

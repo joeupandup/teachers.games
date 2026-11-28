@@ -1,0 +1,4468 @@
+{
+  "schema_version": 1,
+  "locale": "ja",
+  "html_lang": "ja",
+  "messages": {
+    "common.language.label": {
+      "kind": "accessibility",
+      "value": "言語"
+    },
+    "common.language.option.en": {
+      "kind": "text",
+      "value": "English"
+    },
+    "common.language.option.zhTW": {
+      "kind": "text",
+      "value": "國語"
+    },
+    "common.language.option.es": {
+      "kind": "text",
+      "value": "Español"
+    },
+    "common.language.option.ru": {
+      "kind": "text",
+      "value": "Русский"
+    },
+    "brand.name.classboardGames": {
+      "kind": "text",
+      "value": "Teachers.games"
+    },
+    "brand.name.classroomBoardGames": {
+      "kind": "text",
+      "value": "Teachers.games"
+    },
+    "brand.tag.creatorPortal": {
+      "kind": "text",
+      "value": "クリエイターポータル"
+    },
+    "brand.slogan": {
+      "kind": "slogan",
+      "value": "AIで教室をゲームにする",
+      "emphasis": "AIで"
+    },
+    "common.skipToContent": {
+      "kind": "accessibility",
+      "value": "本文へスキップ"
+    },
+    "common.nav.primary": {
+      "kind": "accessibility",
+      "value": "メインナビゲーション"
+    },
+    "common.nav.mobilePrimary": {
+      "kind": "accessibility",
+      "value": "モバイルのメインナビ"
+    },
+    "common.nav.openMenu": {
+      "kind": "accessibility",
+      "value": "メニューを開く"
+    },
+    "common.nav.menu": {
+      "kind": "text",
+      "value": "メニュー"
+    },
+    "common.nav.allGames": {
+      "kind": "text",
+      "value": "すべてのゲーム"
+    },
+    "common.nav.howItWorks": {
+      "kind": "text",
+      "value": "使い方"
+    },
+    "common.nav.publishGuide": {
+      "kind": "text",
+      "value": "公開ガイド"
+    },
+    "common.nav.dashboard": {
+      "kind": "text",
+      "value": "ダッシュボード"
+    },
+    "common.nav.admin": {
+      "kind": "text",
+      "value": "管理"
+    },
+    "common.nav.whyItWorks": {
+      "kind": "text",
+      "value": "うまくいく理由"
+    },
+    "common.nav.creatorStudio": {
+      "kind": "text",
+      "value": "クリエイタースタジオ"
+    },
+    "common.actions.addCreation": {
+      "kind": "text",
+      "value": "作品を追加"
+    },
+    "common.actions.signIn": {
+      "kind": "text",
+      "value": "ログイン"
+    },
+    "common.actions.signOut": {
+      "kind": "text",
+      "value": "ログアウト"
+    },
+    "common.actions.joinFree": {
+      "kind": "text",
+      "value": "無料ではじめる"
+    },
+    "common.actions.save": {
+      "kind": "text",
+      "value": "変更を保存"
+    },
+    "common.actions.search": {
+      "kind": "text",
+      "value": "検索"
+    },
+    "common.pagination.aria": {
+      "kind": "accessibility",
+      "value": "ページ"
+    },
+    "common.aria.creatorPortalBrand": {
+      "kind": "accessibility",
+      "value": "Teachers.games クリエイターポータル"
+    },
+    "common.header.yourCreatorSpace": {
+      "kind": "text",
+      "value": "教育ポートフォリオ：@{username}"
+    },
+    "common.footer.portal": {
+      "kind": "text",
+      "value": "ポータル"
+    },
+    "common.footer.aboutPortal": {
+      "kind": "text",
+      "value": "ポータルについて"
+    },
+    "common.footer.communityGuidelines": {
+      "kind": "text",
+      "value": "コミュニティガイドライン"
+    },
+    "common.footer.terms": {
+      "kind": "text",
+      "value": "利用規約"
+    },
+    "common.footer.privacy": {
+      "kind": "text",
+      "value": "プライバシー"
+    },
+    "common.footer.copyright": {
+      "kind": "text",
+      "value": "© {year} Teachers.games · クリエイターポータル v{version}"
+    },
+    "common.meta.defaultDescription": {
+      "kind": "metadata",
+      "value": "AIで教室をゲームにする。どこでも作り、Teachers.gamesで公開し、ほかの先生の作品を見つけよう。"
+    },
+    "common.title.creatorPortalSuffix": {
+      "kind": "metadata",
+      "value": "{page} · Teachers.games"
+    },
+    "common.title.default": {
+      "kind": "metadata",
+      "value": "クリエイターポータル"
+    },
+    "site.meta.title": {
+      "kind": "metadata",
+      "value": "Teachers.games | AIで教室をゲームにする"
+    },
+    "site.meta.description": {
+      "kind": "metadata",
+      "value": "AIで教室をゲームにする。先生が作った教室ゲームを作り、公開し、遊び、共有し、リミックスできます。"
+    },
+    "site.meta.layoutTitleDefault": {
+      "kind": "metadata",
+      "value": "Teachers.games"
+    },
+    "site.meta.layoutTitleTemplate": {
+      "kind": "metadata",
+      "value": "{title} — Teachers.games"
+    },
+    "site.meta.layoutDescription": {
+      "kind": "metadata",
+      "value": "AIで教室をゲームにする。先生が作った教室ゲーム。すぐ遊べて、共有して、リミックスできる。"
+    },
+    "site.meta.ogDescription": {
+      "kind": "metadata",
+      "value": "AIで教室をゲームにする"
+    },
+    "site.wellesley.entryAria": {
+      "kind": "accessibility",
+      "value": "Wellesleyポータルを開く"
+    },
+    "site.wellesley.entryAlt": {
+      "kind": "accessibility",
+      "value": "Wellesleyポータル"
+    },
+    "site.wellesley.entryCta": {
+      "kind": "text",
+      "value": "ひらめきを見る"
+    },
+    "site.hero.kicker": {
+      "kind": "text",
+      "value": "生きた教室のゲームスタジオ"
+    },
+    "site.hero.lede": {
+      "kind": "text",
+      "value": "画面のプリントではなく、教室が活気づく、先生が作ったゲームです。自分で作り、ほかの人へ公開し、次の授業をみんなが遊べるものにしてください。"
+    },
+    "site.hero.browseAllGames": {
+      "kind": "text",
+      "value": "すべてのゲームを見る"
+    },
+    "site.hero.openCreatorStudio": {
+      "kind": "text",
+      "value": "クリエイタースタジオを開く"
+    },
+    "site.hero.proofAria": {
+      "kind": "accessibility",
+      "value": "プラットフォームの機能"
+    },
+    "site.hero.proof.teacherBuilt": {
+      "kind": "text",
+      "value": "先生が作成"
+    },
+    "site.hero.proof.classroomTested": {
+      "kind": "text",
+      "value": "教室で検証済み"
+    },
+    "site.hero.proof.openToRemix": {
+      "kind": "text",
+      "value": "リミックスできる"
+    },
+    "site.hero.artworkAria": {
+      "kind": "accessibility",
+      "value": "Teachers.gamesの画像"
+    },
+    "site.hero.windowTagline": {
+      "kind": "text",
+      "value": "作る。共有する。遊ぶ。"
+    },
+    "site.hero.chip.create": {
+      "kind": "text",
+      "value": "作る"
+    },
+    "site.hero.chip.remix": {
+      "kind": "text",
+      "value": "リミックス"
+    },
+    "site.marquee.aria": {
+      "kind": "accessibility",
+      "value": "プラットフォームの約束"
+    },
+    "site.marquee.createAnywhere": {
+      "kind": "text",
+      "value": "どこでも作る"
+    },
+    "site.marquee.publishHere": {
+      "kind": "text",
+      "value": "ここで公開"
+    },
+    "site.marquee.playInstantly": {
+      "kind": "text",
+      "value": "すぐに遊ぶ"
+    },
+    "site.marquee.remixTogether": {
+      "kind": "text",
+      "value": "一緒にリミックス"
+    },
+    "site.manifesto.kicker": {
+      "kind": "text",
+      "value": "教室のために設計"
+    },
+    "site.manifesto.headline": {
+      "kind": "text",
+      "value": "画面は目的地ではありません。発射台です。"
+    },
+    "site.manifesto.emphasis": {
+      "kind": "text",
+      "value": "それが発射台です。"
+    },
+    "site.manifesto.body": {
+      "kind": "text",
+      "value": "最もよい教室の技術は、授業の中に溶け込みます。一つの共有画面が、話し、探し、競い、作り、笑い、一緒に取り組む理由になります。"
+    },
+    "site.manifesto.seePublishing": {
+      "kind": "text",
+      "value": "公開のしくみを見る"
+    },
+    "site.principle.01.title": {
+      "kind": "text",
+      "value": "先生が作る"
+    },
+    "site.principle.01.body": {
+      "kind": "text",
+      "value": "実際の授業の流れ、現実、楽しさに合わせた実践的な体験です。"
+    },
+    "site.principle.02.title": {
+      "kind": "text",
+      "value": "すぐに始められる"
+    },
+    "site.principle.02.body": {
+      "kind": "text",
+      "value": "ゲームを開き、黒板に映すと、教室全体がコントローラーになります。"
+    },
+    "site.principle.03.title": {
+      "kind": "text",
+      "value": "持ち出せる設計"
+    },
+    "site.principle.03.body": {
+      "kind": "text",
+      "value": "うまくいくものを共有し、児童・生徒に合わせて変え、良いアイデアを一つの教室の外へ広げます。"
+    },
+    "site.callout.kicker": {
+      "kind": "text",
+      "value": "あなたのゲームの居場所も、ここです"
+    },
+    "site.callout.headline": {
+      "kind": "text",
+      "value": "アイデアから始め、遊べる作品を持ち帰れます。"
+    },
+    "site.callout.codeLives": {
+      "kind": "text",
+      "value": "ゲームのコードはここにあり、どこでも遊べます。"
+    },
+    "site.callout.buildAndPublish": {
+      "kind": "text",
+      "value": "作って公開"
+    },
+    "site.notFound.title": {
+      "kind": "text",
+      "value": "ページが見つかりません"
+    },
+    "site.notFound.body": {
+      "kind": "text",
+      "value": "その扉は別の場所へ続いています。"
+    },
+    "site.notFound.return": {
+      "kind": "text",
+      "value": "Teachers.gamesに戻る"
+    },
+    "asset.og.badge": {
+      "kind": "asset",
+      "value": "先生が作成"
+    },
+    "asset.og.headline": {
+      "kind": "asset",
+      "value": "作る。共有する。リミックスする。"
+    },
+    "asset.og.subhead": {
+      "kind": "asset",
+      "value": "きれいな教室ゲーム。すぐ遊べる。"
+    },
+    "portal.home.title": {
+      "kind": "metadata",
+      "value": "ホーム"
+    },
+    "portal.home.kicker": {
+      "kind": "text",
+      "value": "教室の作品を探して共有"
+    },
+    "portal.home.lede": {
+      "kind": "text",
+      "value": "教室のゲームや活動を探し、作ったものを共有できます。準備ができたら、完成したファイルか公開リンクを追加してください。"
+    },
+    "portal.home.joinPublish": {
+      "kind": "text",
+      "value": "作品を共有"
+    },
+    "portal.home.exploreLibrary": {
+      "kind": "text",
+      "value": "作品を探す"
+    },
+    "portal.home.spotlight": {
+      "kind": "text",
+      "value": "公開済みの作品を見る"
+    },
+    "portal.home.stat.creations": {
+      "kind": "text",
+      "value": "公開された作品"
+    },
+    "portal.home.stat.creators": {
+      "kind": "text",
+      "value": "制作者"
+    },
+    "portal.home.stat.plays": {
+      "kind": "text",
+      "value": "ページを開いた回数"
+    },
+    "portal.home.step1.title": {
+      "kind": "text",
+      "value": "クラスのために作る"
+    },
+    "portal.home.step1.body": {
+      "kind": "text",
+      "value": "好きなAIツールやエディターで、ゲーム、物語、クイズ、教室ツールを作ってください。"
+    },
+    "portal.home.step2.title": {
+      "kind": "text",
+      "value": "Teachers.gamesに追加"
+    },
+    "portal.home.step2.body": {
+      "kind": "text",
+      "value": "完成したフォルダーかZIPをアップロードするか、完全なHTMLページを貼り付けるか、公開リンクを追加してください。短い要約と学習目標も入れてください。"
+    },
+    "portal.home.step3.title": {
+      "kind": "text",
+      "value": "先生と共有する"
+    },
+    "portal.home.step3.body": {
+      "kind": "text",
+      "value": "公開作品はライブラリと教育ポートフォリオに表示されます。アップロードした作品はライセンスが許す場合にダウンロードや改作ができます。リンクした作品は元のサイトで開きます。"
+    },
+    "portal.home.featuredTitle": {
+      "kind": "text",
+      "value": "教室から"
+    },
+    "portal.home.featuredLede": {
+      "kind": "text",
+      "value": "Teachers.gamesライブラリの公開済み作品を探してください。"
+    },
+    "portal.home.viewAll": {
+      "kind": "text",
+      "value": "すべて見る →"
+    },
+    "portal.home.emptyTitle": {
+      "kind": "text",
+      "value": "棚は用意できています"
+    },
+    "portal.home.emptyBody": {
+      "kind": "text",
+      "value": "最初の作品を共有してください。完成したフォルダーかZIPをアップロードするか、HTMLページを貼り付けるか、公開リンクを追加してください。"
+    },
+    "portal.home.publishFirst": {
+      "kind": "text",
+      "value": "最初の作品を共有"
+    },
+    "portal.home.mostPlayed": {
+      "kind": "text",
+      "value": "よく開かれた"
+    },
+    "portal.home.mostPlayedLede": {
+      "kind": "text",
+      "value": "各プレイページが開かれた回数で並べています。"
+    },
+    "portal.home.browseNeed": {
+      "kind": "text",
+      "value": "教室の目的から探す"
+    },
+    "portal.home.openDefault.title": {
+      "kind": "text",
+      "value": "標準はオープン"
+    },
+    "portal.home.openDefault.body": {
+      "kind": "text",
+      "value": "公開するゲームには、自分で選んだライセンスが付きます。CC BY 4.0のようなオープンライセンスを推奨します。ほかの先生がコードをコピーし、児童・生徒向けに変え、クレジット付きのリミックスを公開できます。一つの良いアイデアが、百のより良い授業になります。作品には常にあなたの名前が残り、希望すれば閲覧のみのライセンスも選べます。"
+    },
+    "portal.home.howSharingWorks": {
+      "kind": "text",
+      "value": "共有のしくみ"
+    },
+    "catalog.title": {
+      "kind": "metadata",
+      "value": "すべてのゲーム"
+    },
+    "catalog.shelfCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "棚に{count}件の作品",
+        "other": "棚に{count}件の作品"
+      }
+    },
+    "catalog.lede": {
+      "kind": "text",
+      "value": "先生が作ったゲーム、物語、クイズ、教室ツールです。どこでも作り、ここで一緒に見つけられます。"
+    },
+    "catalog.search.label": {
+      "kind": "text",
+      "value": "次の教室ゲームを探す"
+    },
+    "catalog.search.placeholder": {
+      "kind": "text",
+      "value": "ゲーム、スキル、学習目標、先生を検索…"
+    },
+    "catalog.filter.creationType": {
+      "kind": "text",
+      "value": "作品の種類"
+    },
+    "catalog.filter.allCreationTypes": {
+      "kind": "text",
+      "value": "すべての種類"
+    },
+    "catalog.filter.category": {
+      "kind": "text",
+      "value": "カテゴリ"
+    },
+    "catalog.filter.allCategories": {
+      "kind": "text",
+      "value": "すべてのカテゴリ"
+    },
+    "catalog.filter.ageLevel": {
+      "kind": "text",
+      "value": "年齢"
+    },
+    "catalog.filter.allAgeLevels": {
+      "kind": "text",
+      "value": "すべての年齢"
+    },
+    "catalog.filter.sortBy": {
+      "kind": "text",
+      "value": "並び替え"
+    },
+    "catalog.sort.discover": {
+      "kind": "text",
+      "value": "ランダム表示"
+    },
+    "catalog.discover.note": {
+      "kind": "text",
+      "value": "同じリンクを開いた人には、同じゲームの並びが表示されます。「もう一度シャッフル」を押すと別の並びになります。個人向けのおすすめではありません。"
+    },
+    "catalog.discover.shuffle": {
+      "kind": "text",
+      "value": "もう一度シャッフル"
+    },
+    "catalog.discover.shuffleAria": {
+      "kind": "text",
+      "value": "現在の検索と絞り込みを保ったまま、別の並びを表示します"
+    },
+    "catalog.creatorAria": {
+      "kind": "text",
+      "value": "{name}の作品"
+    },
+    "catalog.filter.short": {
+      "kind": "text",
+      "value": "絞り込み"
+    },
+    "catalog.filter.activeAria": {
+      "kind": "text",
+      "value": "絞り込み、{count}件適用中"
+    },
+    "catalog.filter.clearShort": {
+      "kind": "text",
+      "value": "クリア"
+    },
+    "catalog.categoriesAria": {
+      "kind": "text",
+      "value": "カテゴリ"
+    },
+    "catalog.sort.newest": {
+      "kind": "text",
+      "value": "新しいアップロード"
+    },
+    "catalog.sort.updated": {
+      "kind": "text",
+      "value": "最近の更新"
+    },
+    "catalog.sort.popular": {
+      "kind": "text",
+      "value": "よく開かれた"
+    },
+    "catalog.sort.remixed": {
+      "kind": "text",
+      "value": "リミックスが多い"
+    },
+    "catalog.sort.title": {
+      "kind": "text",
+      "value": "タイトル A–Z"
+    },
+    "catalog.filter.more": {
+      "kind": "text",
+      "value": "教室の形態、教科、制作者"
+    },
+    "catalog.filter.classroomMode": {
+      "kind": "text",
+      "value": "教室の形態"
+    },
+    "catalog.filter.allClassroomModes": {
+      "kind": "text",
+      "value": "すべての形態"
+    },
+    "catalog.filter.subject": {
+      "kind": "text",
+      "value": "教科または言語"
+    },
+    "catalog.filter.subjectPlaceholder": {
+      "kind": "text",
+      "value": "例: 分数、フォニックス、英語"
+    },
+    "catalog.filter.creator": {
+      "kind": "text",
+      "value": "制作者のユーザー名"
+    },
+    "catalog.filter.creatorPlaceholder": {
+      "kind": "text",
+      "value": "例: mrsmith"
+    },
+    "catalog.filter.apply": {
+      "kind": "text",
+      "value": "絞り込む"
+    },
+    "catalog.filter.clear": {
+      "kind": "text",
+      "value": "絞り込みをクリア"
+    },
+    "catalog.results.showing": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count}件中 {first}–{last}件の作品を表示",
+        "other": "{count}件中 {first}–{last}件の作品を表示"
+      }
+    },
+    "catalog.results.none": {
+      "kind": "text",
+      "value": "一致する作品はありません"
+    },
+    "catalog.results.seeNewest": {
+      "kind": "text",
+      "value": "新しいアップロードを見る"
+    },
+    "catalog.empty.title": {
+      "kind": "text",
+      "value": "その条件に合う作品はありません"
+    },
+    "catalog.empty.body": {
+      "kind": "text",
+      "value": "検索を広げるか、絞り込みをクリアしてください。下書きと審査待ちのゲームは、公開まで制作者のダッシュボードにあります。"
+    },
+    "catalog.empty.showAll": {
+      "kind": "text",
+      "value": "すべてのゲームを表示"
+    },
+    "catalog.filterChip.search": {
+      "kind": "text",
+      "value": "検索"
+    },
+    "catalog.filterChip.type": {
+      "kind": "text",
+      "value": "種類"
+    },
+    "catalog.filterChip.age": {
+      "kind": "text",
+      "value": "年齢"
+    },
+    "catalog.filterChip.mode": {
+      "kind": "text",
+      "value": "形態"
+    },
+    "catalog.filterChip.subject": {
+      "kind": "text",
+      "value": "教科"
+    },
+    "catalog.filterChip.creator": {
+      "kind": "text",
+      "value": "制作者"
+    },
+    "catalog.currentFiltersAria": {
+      "kind": "accessibility",
+      "value": "現在の絞り込み"
+    },
+    "creationType.game": {
+      "kind": "text",
+      "value": "ゲーム"
+    },
+    "creationType.storybook": {
+      "kind": "text",
+      "value": "ストーリーブック"
+    },
+    "creationType.questionSet": {
+      "kind": "text",
+      "value": "問題セット"
+    },
+    "creationType.flashcards": {
+      "kind": "text",
+      "value": "フラッシュカード"
+    },
+    "creationType.classroomTool": {
+      "kind": "text",
+      "value": "教室ツール"
+    },
+    "creationType.activity": {
+      "kind": "text",
+      "value": "インタラクティブ活動"
+    },
+    "creationType.presentation": {
+      "kind": "text",
+      "value": "プレゼンテーション"
+    },
+    "creationType.simulation": {
+      "kind": "text",
+      "value": "シミュレーション"
+    },
+    "creationType.quiz": {
+      "kind": "text",
+      "value": "クイズ"
+    },
+    "creationType.reading": {
+      "kind": "text",
+      "value": "読みの活動"
+    },
+    "creationType.teacherUtility": {
+      "kind": "text",
+      "value": "先生用ツール"
+    },
+    "creationSection.games": {
+      "kind": "text",
+      "value": "ゲーム"
+    },
+    "creationSection.storybooks": {
+      "kind": "text",
+      "value": "ストーリーブック"
+    },
+    "creationSection.questionSets": {
+      "kind": "text",
+      "value": "問題セット"
+    },
+    "creationSection.classroomTools": {
+      "kind": "text",
+      "value": "教室ツール"
+    },
+    "creationSection.activities": {
+      "kind": "text",
+      "value": "インタラクティブ活動"
+    },
+    "creationSection.presentations": {
+      "kind": "text",
+      "value": "プレゼンテーション"
+    },
+    "creationSection.simulations": {
+      "kind": "text",
+      "value": "シミュレーション"
+    },
+    "creationSection.quizzes": {
+      "kind": "text",
+      "value": "クイズ"
+    },
+    "creationSection.reading": {
+      "kind": "text",
+      "value": "読みの活動"
+    },
+    "creationSection.teacherUtilities": {
+      "kind": "text",
+      "value": "先生用ツール"
+    },
+    "classroomMode.wholeClass": {
+      "kind": "text",
+      "value": "学級全体（1人で操作）"
+    },
+    "classroomMode.teams": {
+      "kind": "text",
+      "value": "チーム"
+    },
+    "classroomMode.hybridMovement": {
+      "kind": "text",
+      "value": "動きのあるハイブリッド"
+    },
+    "status.published": {
+      "kind": "text",
+      "value": "公開済み"
+    },
+    "status.pendingReview": {
+      "kind": "text",
+      "value": "審査待ち"
+    },
+    "status.draft": {
+      "kind": "text",
+      "value": "下書き"
+    },
+    "status.quarantined": {
+      "kind": "text",
+      "value": "隔離中"
+    },
+    "status.unpublished": {
+      "kind": "text",
+      "value": "非公開"
+    },
+    "status.archived": {
+      "kind": "text",
+      "value": "アーカイブ済み"
+    },
+    "licence.ccBy.name": {
+      "kind": "text",
+      "value": "CC BY 4.0"
+    },
+    "licence.ccBy.summary": {
+      "kind": "text",
+      "value": "クレジットを示せば、コピー、リミックス、共有ができます。"
+    },
+    "licence.ccBySa.name": {
+      "kind": "text",
+      "value": "CC BY-SA 4.0"
+    },
+    "licence.ccBySa.summary": {
+      "kind": "text",
+      "value": "クレジットと継承付きのリミックスです。"
+    },
+    "licence.cc0.name": {
+      "kind": "text",
+      "value": "CC0 1.0"
+    },
+    "licence.cc0.summary": {
+      "kind": "text",
+      "value": "パブリックドメインへの提供です。自由に再利用できます。"
+    },
+    "licence.mit.name": {
+      "kind": "text",
+      "value": "MITライセンス"
+    },
+    "licence.mit.summary": {
+      "kind": "text",
+      "value": "クレジット表示のある、制限のゆるいオープンライセンスです。"
+    },
+    "licence.viewOnly.name": {
+      "kind": "text",
+      "value": "見る・遊ぶのみ"
+    },
+    "licence.viewOnly.summary": {
+      "kind": "text",
+      "value": "遊ぶことはできます。ソースのコピーはできません。"
+    },
+    "category.esl.name": {
+      "kind": "text",
+      "value": "ESL / EFL"
+    },
+    "category.esl.description": {
+      "kind": "text",
+      "value": "英語学習のゲーム"
+    },
+    "category.kindergarten.name": {
+      "kind": "text",
+      "value": "幼稚園"
+    },
+    "category.kindergarten.description": {
+      "kind": "text",
+      "value": "幼児向けの教室ゲーム"
+    },
+    "category.primary.name": {
+      "kind": "text",
+      "value": "小学校"
+    },
+    "category.primary.description": {
+      "kind": "text",
+      "value": "小学校の活動"
+    },
+    "category.vocabulary.name": {
+      "kind": "text",
+      "value": "語彙"
+    },
+    "category.vocabulary.description": {
+      "kind": "text",
+      "value": "単語、フラッシュカード、つづり"
+    },
+    "category.grammar.name": {
+      "kind": "text",
+      "value": "文法"
+    },
+    "category.grammar.description": {
+      "kind": "text",
+      "value": "文のしくみとパターン"
+    },
+    "category.phonics.name": {
+      "kind": "text",
+      "value": "フォニックス"
+    },
+    "category.phonics.description": {
+      "kind": "text",
+      "value": "音と読み"
+    },
+    "category.maths.name": {
+      "kind": "text",
+      "value": "算数"
+    },
+    "category.maths.description": {
+      "kind": "text",
+      "value": "数と問題解決"
+    },
+    "category.science.name": {
+      "kind": "text",
+      "value": "理科"
+    },
+    "category.science.description": {
+      "kind": "text",
+      "value": "理科の探究"
+    },
+    "category.teamGames.name": {
+      "kind": "text",
+      "value": "チームゲーム"
+    },
+    "category.teamGames.description": {
+      "kind": "text",
+      "value": "学級全体での対戦"
+    },
+    "category.hybrid.name": {
+      "kind": "text",
+      "value": "ハイブリッド／動き"
+    },
+    "category.hybrid.description": {
+      "kind": "text",
+      "value": "画面と教室内の参加"
+    },
+    "category.warmup.name": {
+      "kind": "text",
+      "value": "ウォームアップ"
+    },
+    "category.warmup.description": {
+      "kind": "text",
+      "value": "授業の導入"
+    },
+    "category.review.name": {
+      "kind": "text",
+      "value": "復習"
+    },
+    "category.review.description": {
+      "kind": "text",
+      "value": "復習と練習"
+    },
+    "category.iwb.name": {
+      "kind": "text",
+      "value": "電子黒板"
+    },
+    "category.iwb.description": {
+      "kind": "text",
+      "value": "黒板中心の体験"
+    },
+    "about.title": {
+      "kind": "metadata",
+      "value": "紹介"
+    },
+    "about.kicker": {
+      "kind": "text",
+      "value": "先生による、先生のための"
+    },
+    "about.heading": {
+      "kind": "text",
+      "value": "クリエイターポータルについて"
+    },
+    "about.lede": {
+      "kind": "text",
+      "value": "Teachers.gamesは、先生が主導する教室ゲームの居場所です。電子黒板、プロジェクター、学級全体の参加に特に向いています。"
+    },
+    "about.body": {
+      "kind": "text",
+      "value": "先生は好きなツールで作り、コード、ファイル、公開リンクを一つのライブラリに集め、作品に合わせたスペースを整えられます。アップロードしたプロジェクトには、これまでどおりのホスティング、制限付きプレーヤー、ダウンロード、クレジット付きリミックスを使えます。"
+    },
+    "about.exploreGames": {
+      "kind": "text",
+      "value": "ゲームを探す"
+    },
+    "about.visitMain": {
+      "kind": "text",
+      "value": "classboardgames.comを見る"
+    },
+    "about.point1.title": {
+      "kind": "text",
+      "value": "コードはここにある"
+    },
+    "about.point1.body": {
+      "kind": "text",
+      "value": "アップロードしたプロジェクトのコード、素材、保存したバージョンはTeachers.gamesに残ります。外部の作品は、元のホストのままです。"
+    },
+    "about.point2.title": {
+      "kind": "text",
+      "value": "設計から安全"
+    },
+    "about.point2.body": {
+      "kind": "text",
+      "value": "アップロードしたゲームと埋め込み表示は、制限付きフレームを使います。外部への起動リンクは、行き先を明確に示します。アップロードしたコードは、当社のサーバーでは実行しません。"
+    },
+    "about.point3.title": {
+      "kind": "text",
+      "value": "標準はオープン"
+    },
+    "about.point3.body": {
+      "kind": "text",
+      "value": "一人の先生のアイデアが百のより良い授業に育つよう、オープンライセンスを推奨します。"
+    },
+    "about.ethos.kicker": {
+      "kind": "text",
+      "value": "わたしたちの考え方"
+    },
+    "about.ethos.heading": {
+      "kind": "text",
+      "value": "先生の創意工夫を、すべての教室に無料で。"
+    },
+    "about.ethos.body": {
+      "kind": "text",
+      "value": "先生たちはすでに、有料のものも含めたさまざまなプラットフォームですばらしい教材をつくっています。でも、その創意工夫の多くは一つの教室にとどまったままです。いまのツールを使えば、アイデアにもっと形と個性と心を込められます。Teachers.games はその作品を遠くまで届けます。すばやく見つけ、ボードでそのまま使い、自分のプレイリストに無料で組み込めます。"
+    },
+    "about.ethos.free": {
+      "kind": "text",
+      "value": "探すのも遊ぶのも無料"
+    },
+    "about.ethos.credit": {
+      "kind": "text",
+      "value": "クレジットはいつも作者に"
+    },
+    "about.ethos.fast": {
+      "kind": "text",
+      "value": "果てしないタイルではなく、すばやい検索"
+    },
+    "about.ethos.lessons": {
+      "kind": "text",
+      "value": "フォルダーに埋もれず、プレイリストになる"
+    },
+    "about.ethos.agents": {
+      "kind": "text",
+      "value": "近日公開：AIエージェントが必要なものを、必要な場所へ無料で届けます"
+    },
+    "about.ethos.link": {
+      "kind": "text",
+      "value": "いくつかのゲームでプレイリストをつくる"
+    },
+    "how.title": {
+      "kind": "metadata",
+      "value": "使い方"
+    },
+    "how.kicker": {
+      "kind": "text",
+      "value": "AIのチャットから教室の画面へ"
+    },
+    "how.heading": {
+      "kind": "text",
+      "value": "Teachers.gamesのしくみ"
+    },
+    "how.lede": {
+      "kind": "text",
+      "value": "コード、プロジェクトファイル、または公開作品のURLを持ち込んでください。どの方法でも、あなたと教室の情報を添えたClassBoardのページになります。"
+    },
+    "how.step1.title": {
+      "kind": "text",
+      "value": "どこでも作る"
+    },
+    "how.step1.body": {
+      "kind": "text",
+      "value": "ChatGPT、Claude、Gemini、Grok、CodexなどのAIでゲームを作るか、手で書いてください。HTMLを出せるツールなら使えます。"
+    },
+    "how.step2.title": {
+      "kind": "text",
+      "value": "登録して確認"
+    },
+    "how.step2.body": {
+      "kind": "text",
+      "value": "無料アカウントを作り、メールを確認してください。ログインすると、アップロード用のダッシュボードへ直接進みます。"
+    },
+    "how.step3.title": {
+      "kind": "text",
+      "value": "アップロードして公開"
+    },
+    "how.step3.body": {
+      "kind": "text",
+      "value": "ゲームフォルダーを直接選ぶか、ZIPをアップロードするか、完全なHTML文書を貼り付けるか、公開HTTPSの作品URLを追加してください。短い要約、年齢の範囲、学習目標も入れてください。"
+    },
+    "how.step4.title": {
+      "kind": "text",
+      "value": "世界中で遊ぶ"
+    },
+    "how.step4.body": {
+      "kind": "text",
+      "value": "先生はライブラリか、整えられたあなたのスペースで作品を見つけます。アップロードしたコードは、制限付きプレーヤーで動きます。外部リンクは元のサイトで開くか、対応している場合はフレーム内で開きます。"
+    },
+    "how.formats.title": {
+      "kind": "text",
+      "value": "頼れるブラウザー形式は二つ"
+    },
+    "how.formats.body": {
+      "kind": "text",
+      "value": "完全なHTML文書を一つ使うか、index.htmlという名前のHTML文書をちょうど一つと、相対パスのHTML以外の素材を入れた、すぐ動くフォルダーをZIPにしてください。React、Viteなどのプロジェクトは先にビルドします。配布用のdist出力をアップロードし、ソースの依存関係やnode_modulesは入れないでください。公開済みゲームでは、明示したHTTPSのスクリプトとスタイルシートに対応します。遠隔API、サーバー側の言語、アップロードされたビルド命令には対応しません。"
+    },
+    "how.uploaded.title": {
+      "kind": "text",
+      "value": "アップロードしたコードの扱い"
+    },
+    "how.uploaded.li1": {
+      "kind": "text",
+      "value": "Teachers.gamesのサーバーに保存し、バージョン管理します。更新するとv2、v3…ができ、古いバージョンも残ります。"
+    },
+    "how.uploaded.li2": {
+      "kind": "text",
+      "value": "隔離されたサンドボックスのプレーヤーで動き、だれのアカウントにも触れません。"
+    },
+    "how.uploaded.li3": {
+      "kind": "text",
+      "value": "遊べるHTMLの入口、または完全なZIPとしてダウンロードできます。制作者は常にダウンロードでき、ライセンスが許せばだれでもできます。"
+    },
+    "how.uploaded.li4": {
+      "kind": "text",
+      "value": "オープンライセンスを選ぶと、クレジット付きでリミックスできます（CC BY 4.0を推奨します）。"
+    },
+    "how.external.title": {
+      "kind": "text",
+      "value": "外部の作品にも居場所があります"
+    },
+    "how.external.body": {
+      "kind": "text",
+      "value": "好きな作成プラットフォームやウェブサイトの公開リンクを持ち込んでください。Teachers.gamesは掲載情報とURLの履歴を保持し、内容と提供状況は元のサイトが管理します。埋め込み表示には、常に「元のページを開く」ボタンがあります。リンクだけでは、ダウンロードできるソースや、その場でのリミックスは提供されません。"
+    },
+    "how.ready.title": {
+      "kind": "text",
+      "value": "準備はいいですか？"
+    },
+    "how.ready.body": {
+      "kind": "text",
+      "value": "貼り付けから遊べるまで、2分です。"
+    },
+    "publishGuide.title": {
+      "kind": "metadata",
+      "value": "公開ガイド"
+    },
+    "publishGuide.kicker": {
+      "kind": "text",
+      "value": "教室で映える作品に"
+    },
+    "publishGuide.lede": {
+      "kind": "text",
+      "value": "ゲームは単純で、黒板で使いやすく、児童・生徒の個人情報を含まないようにしてください。AIツールに貼れる確認リストを下に置いています。"
+    },
+    "publishGuide.tips.title": {
+      "kind": "text",
+      "value": "教室ですぐ使えるヒント"
+    },
+    "publishGuide.tips.li1": {
+      "kind": "text",
+      "value": "教室の後ろから読める、大きなボタンと文字"
+    },
+    "publishGuide.tips.li2": {
+      "kind": "text",
+      "value": "電子黒板とプロジェクター向けに、横長を基本にする"
+    },
+    "publishGuide.tips.li3": {
+      "kind": "text",
+      "value": "ゲーム内にログインや個人情報の収集を置かない"
+    },
+    "publishGuide.tips.li4": {
+      "kind": "text",
+      "value": "1ファイルのゲームでは、信頼性を高めるためスタイル、スクリプト、データを埋め込む"
+    },
+    "publishGuide.tips.li5": {
+      "kind": "text",
+      "value": "複数ファイルのゲームでは、index.htmlというHTML文書をちょうど一つ含むビルド済みフォルダーをZIPでアップロードする"
+    },
+    "publishGuide.tips.li6": {
+      "kind": "text",
+      "value": "公開済みゲームではHTTPSのスクリプトとスタイルに対応します。遠隔APIはブロックされます。トラッキング、ログイン、個人情報の収集は禁止です。検証では第三者コードにトラッキングがないことを証明できず、外部の提供者は自らのリソース要求を受け取ります。"
+    },
+    "publishGuide.tips.li7": {
+      "kind": "text",
+      "value": "タッチしやすい対象。多くの黒板は大きなタッチ画面です"
+    },
+    "publishGuide.tips.li8": {
+      "kind": "text",
+      "value": "リミックスをどこまで開くかに合うライセンスを選ぶ"
+    },
+    "publishGuide.prompt.label": {
+      "kind": "text",
+      "value": "生成する前に、これをAIツールへ貼り付け"
+    },
+    "common.actions.copy": {
+      "kind": "text",
+      "value": "コピー"
+    },
+    "publishGuide.prompt.body": {
+      "kind": "text",
+      "value": "教室用ゲームを、自己完結したHTMLファイル1つとして作ってください。\n要件:\n- すべてインラインにする。CSSは<style>、JavaScriptは<script>、データは埋め込む。\n- 素材は埋め込みを優先する。必要な場合はHTTPSのスクリプトとスタイルだけを使い、API呼び出しはしない。サーバーは不要。\n- 電子黒板向けの横長レイアウト。タッチしやすい大きなボタン。\n- 教室の後ろから読める文字サイズ。\n- ログイン、トラッキング、個人情報の収集は入れない。\n- <!DOCTYPE html>から始め、</html>で終える。"
+    },
+    "publishGuide.accept.title": {
+      "kind": "text",
+      "value": "受け付けるもの"
+    },
+    "publishGuide.accept.html": {
+      "kind": "text",
+      "value": "HTML文書一つ。貼り付けるか、ローカルの.htmlファイルを読み込みます。上限は{max_size}です。"
+    },
+    "publishGuide.accept.folder": {
+      "kind": "text",
+      "value": "通常のゲームフォルダー。画像、音声、その他のファイルを含め、フォルダーを直接選んでください。ZIPやRARは不要です。index.htmlの開始ページがある完成フォルダーを選びます。ファイル名を含めて上限は{max_size}です。"
+    },
+    "publishGuide.accept.zip": {
+      "kind": "text",
+      "value": "ブラウザーで動くZIP。index.htmlという名前のHTML文書をちょうど一つと、相対パスのHTML以外の素材を、ルートか一つの最上位フォルダーに含めてください。"
+    },
+    "publishGuide.accept.https": {
+      "kind": "text",
+      "value": "HTTPSの依存関係。遠隔のスクリプト、スタイル、画像、フォント、メディアは読み込めます。遠隔API、秘密鍵、外部の埋め込み、サーバー実行環境は使えません。"
+    },
+    "publishGuide.accept.safety": {
+      "kind": "text",
+      "value": "教室に安全な内容。トラッキング、認証情報の収集、児童・生徒の個人情報、強制ダウンロード、プレーヤーから出ようとする試みは禁止です。静的な検査では、任意の第三者JavaScriptにトラッキングがないことを証明できません。"
+    },
+    "publishGuide.startPublishing": {
+      "kind": "text",
+      "value": "公開を始める"
+    },
+    "publishGuide.external.title": {
+      "kind": "text",
+      "value": "外部の作品を取り込む"
+    },
+    "publishGuide.external.body": {
+      "kind": "text",
+      "value": "作品の追加で「外部の作品を取り込む」を選んでください。公開HTTPSのURLを貼り、開き方を選び、タイトル、作品の種類、学習目標を追加します。公開前に、ログアウトした状態でリンクを確認してください。ソースコードの書き出しは不要です。"
+    },
+    "publishGuide.external.hint": {
+      "kind": "text",
+      "value": "元の提供者が提供状況を管理し、埋め込みをブロックすることがあります。「元のページを開く」は残ります。URLのバージョンはアドレスを保存し、遠隔の内容のコピーは保存しません。ダウンロードと、その場でのリミックスには、アップロードしたソースファイルが必要です。"
+    },
+    "publishGuide.preview.title": {
+      "kind": "text",
+      "value": "ゲームのプレビュー"
+    },
+    "publishGuide.preview.autoOn": {
+      "kind": "text",
+      "value": "保存後、Teachers.gamesはサーバー上でゲームを安全に開き、プレビュー画像を自動で作ります。ゲームが保存されたら、アップロードページを離れてもかまいません。作品によっては、だれかが「遊ぶ」を押すまでタイトル画面が出ます。その開始画面がプレビューになります。必要なら、自分のスクリーンショットもアップロードできます。"
+    },
+    "publishGuide.preview.autoOff": {
+      "kind": "text",
+      "value": "この環境では、ゲームの自動プレビューはまだ使えません。必要なら、自分のスクリーンショットもアップロードできます。"
+    },
+    "legal.policyEyebrow": {
+      "kind": "text",
+      "value": "プラットフォームの方針"
+    },
+    "legal.terms.title": {
+      "kind": "metadata",
+      "value": "利用規約"
+    },
+    "legal.terms.heading": {
+      "kind": "text",
+      "value": "利用規約"
+    },
+    "legal.terms.lede": {
+      "kind": "text",
+      "value": "2026年8月9日施行 · バージョン 2026-08-09"
+    },
+    "legal.terms.s1.heading": {
+      "kind": "text",
+      "value": "1. サービス"
+    },
+    "legal.terms.s1.body": {
+      "kind": "text",
+      "value": "Teachers.gamesでは、教育者がHTMLおよびブラウザーで動くZIPの教室ゲームを公開し、隔離されたブラウザープレーヤーで遊び、選んだライセンスに従って共有またはリミックスできます。公開された作品を見て遊ぶために、制作者アカウントは不要です。"
+    },
+    "legal.terms.s2.heading": {
+      "kind": "text",
+      "value": "2. 制作者アカウント"
+    },
+    "legal.terms.s2.body": {
+      "kind": "text",
+      "value": "制作者アカウントは、先生および教育関係者向けです。あなたは、自分のアカウントと公開した内容に責任を持ち、ログイン情報を非公開に保ちます。児童・生徒は、制作者アカウントを作ったり、ゲームを通じて個人情報を送ったりしないでください。"
+    },
+    "legal.terms.s3.heading": {
+      "kind": "text",
+      "value": "3. あなたの内容とライセンス"
+    },
+    "legal.terms.s3.body": {
+      "kind": "text",
+      "value": "公開する権利のある内容の所有権は、あなたに残ります。公開するとき、あなたは、作品を自分で作ったこと、または含まれるすべての要素を使う許可があることを確認します。選んだライセンスは、ほかのユーザーが見ること、コピー、ダウンロード、リミックスの可否を示します。また、サービスの一部としてゲームを保存、複製、保護、表示、バックアップ、配信するために必要な限られた許可を、Teachers.gamesに与えます。"
+    },
+    "legal.terms.s4.heading": {
+      "kind": "text",
+      "value": "4. 安全な公開"
+    },
+    "legal.terms.s4.body": {
+      "kind": "text",
+      "value": "悪意のあるコード、児童・生徒を特定するためのトラッキング、認証情報の収集、違法な内容、嫌がらせ、憎悪、露骨な内容、または他人の権利を侵害する内容をアップロードしないでください。プレーヤーのサンドボックスから出ること、アカウントを探ること、サービスに過負荷をかけること、またはモデレーションを妨げることを試みないでください。"
+    },
+    "legal.terms.s5.heading": {
+      "kind": "text",
+      "value": "5. モデレーションと提供状況"
+    },
+    "legal.terms.s5.body": {
+      "kind": "text",
+      "value": "安全、権利、信頼性、または法令遵守のために合理的に必要な場合、内容の審査、隔離、非公開化、削除、およびアカウントの停止を行うことがあります。サービスは発展中のため、中断のない提供は保証されません。制作者は、すべてのゲームについて自分でダウンロードしたコピーを保管してください。"
+    },
+    "legal.terms.s6.heading": {
+      "kind": "text",
+      "value": "6. 教育上の判断"
+    },
+    "legal.terms.s6.body": {
+      "kind": "text",
+      "value": "ゲームは、独立した制作者から提供されます。教室で使う前に、そのゲームが正確で、年齢に合い、利用しやすく、児童・生徒に適しているかを確認する責任は先生にあります。"
+    },
+    "legal.terms.s7.heading": {
+      "kind": "text",
+      "value": "7. 変更"
+    },
+    "legal.terms.s7.body": {
+      "kind": "text",
+      "value": "重要な変更は、新しい規約のバージョンに反映されます。公開を続けるには、更新されたバージョンへの同意が必要になることがあります。"
+    },
+    "legal.privacy.title": {
+      "kind": "metadata",
+      "value": "プライバシー"
+    },
+    "legal.privacy.heading": {
+      "kind": "text",
+      "value": "プライバシー通知"
+    },
+    "legal.privacy.lede": {
+      "kind": "text",
+      "value": "2026年8月9日施行"
+    },
+    "legal.privacy.stores.heading": {
+      "kind": "text",
+      "value": "ポータルが保存するもの"
+    },
+    "legal.privacy.stores.body": {
+      "kind": "text",
+      "value": "制作者アカウントについて、ポータルはユーザー名、メールアドレス、パスワードのハッシュ、プロフィール情報、アカウントの状態、同意の記録、ログインとセキュリティの日時、および公開したゲームとメタデータを保存します。サービスを安全に運用するために必要なモデレーションと監査の記録も保持します。"
+    },
+    "legal.privacy.technical.heading": {
+      "kind": "text",
+      "value": "技術情報"
+    },
+    "legal.privacy.technical.body": {
+      "kind": "text",
+      "value": "サービスは、ログイン、不正防止、障害対応、信頼性のために、IPアドレス、リクエスト時刻、ブラウザー情報、セキュリティイベント、および有効期間の短いセッションクッキーを処理します。パスワードは一方向ハッシュとしてのみ保存します。確認用と再設定用のトークンは、ハッシュ化した形で保存します。"
+    },
+    "legal.privacy.hosting.heading": {
+      "kind": "text",
+      "value": "ホスティングとサービス提供者"
+    },
+    "legal.privacy.hosting.body": {
+      "kind": "text",
+      "value": "初期のアプリケーションとデータベースは、Spaceshipのインフラを用いてシンガポールでホストしています。Cloudflareは、DNS、セキュリティ、キャッシュ、配信のためにウェブトラフィックを処理することがあります。メール提供者は、アカウント確認とパスワード再設定のメッセージを処理します。これらの提供者は、自らのサービス提供に必要な範囲でのみデータを扱います。"
+    },
+    "legal.privacy.thirdParty.heading": {
+      "kind": "text",
+      "value": "第三者のゲーム依存関係"
+    },
+    "legal.privacy.thirdParty.body": {
+      "kind": "text",
+      "value": "公開済みゲームは、明示したHTTPSのスクリプト、スタイルシート、画像、フォント、またはメディアを第三者の提供者から読み込むことがあります。それらの提供者は自らのリソース要求を受け取り、自らの方針に従ってIPアドレスやブラウザー情報などのネットワーク情報を処理することがあります。ゲーム内のトラッキングと個人情報の収集は禁止していますが、静的な検証では、どの第三者コードについても、トラッキングがないとは証明できません。下書きのプレビューは第三者のリソースをブロックします。信頼された所有者向けの起動情報は、アップロードしたコードが読み込まれる前に交換され、短時間だけ有効な署名付きアセット権限と、ホスト限定の別のHttpOnlyプレビュークッキーを受け取ります。"
+    },
+    "legal.privacy.children.heading": {
+      "kind": "text",
+      "value": "児童・生徒"
+    },
+    "legal.privacy.children.body": {
+      "kind": "text",
+      "value": "制作者アカウントは教育者向けであり、児童・生徒向けではありません。ゲームは、児童・生徒に氏名、メールアドレス、写真、音声、正確な位置情報、アカウントの認証情報、その他の識別情報の入力を求めてはなりません。そのようなゲームを見つけた先生は、報告してください。"
+    },
+    "legal.privacy.retention.heading": {
+      "kind": "text",
+      "value": "保存期間と選択"
+    },
+    "legal.privacy.retention.body": {
+      "kind": "text",
+      "value": "アカウント、ゲーム、監査、モデレーションの記録は、プラットフォームの運用、保護、記録のために必要な期間保持します。制作者はゲームを非公開にし、Teachers.gamesのメインサイトにある連絡手段からアカウントの支援を依頼できます。セキュリティ、権利、またはバックアップの記録は、合理的に必要な場合に保持することがあります。"
+    },
+    "legal.privacy.cookies.heading": {
+      "kind": "text",
+      "value": "クッキー"
+    },
+    "legal.privacy.cookies.body": {
+      "kind": "text",
+      "value": "クリエイターポータルは、安全なセッションクッキーと偽造防止トークンを使います。サンドボックス内のゲームコードは、そのクッキーを読めません。推奨される専用プレーヤーのホスト名も、ポータルの認証情報なしで設定され、別のオリジン境界を加えます。初期リリースに広告クッキーは不要です。"
+    },
+    "legal.privacy.external.heading": {
+      "kind": "text",
+      "value": "外部作品のリンク"
+    },
+    "legal.privacy.external.body": {
+      "kind": "text",
+      "value": "外部作品を開くと、埋め込み表示も含めて、ブラウザーが元の提供元に接続します。提供元はネットワークやブラウザーの情報を受け取り、独自のCookie、ログイン要件、プライバシーポリシーを適用する場合があります。Teachers.gamesはURLの送信時に外部作品を取得したりコピーしたりしません。外部リンクと作者が選んだページの配色は、作品情報と教育ポートフォリオの一部として保存されます。"
+    },
+    "legal.community.title": {
+      "kind": "metadata",
+      "value": "コミュニティガイドライン"
+    },
+    "legal.community.eyebrow": {
+      "kind": "text",
+      "value": "責任を持って公開"
+    },
+    "legal.community.heading": {
+      "kind": "text",
+      "value": "コミュニティガイドライン"
+    },
+    "legal.community.lede": {
+      "kind": "text",
+      "value": "Teachers.gamesは、遊び心があり実用的な、先生が作った学びの体験のための場所です。"
+    },
+    "legal.community.share.heading": {
+      "kind": "text",
+      "value": "共有してよいものだけを公開"
+    },
+    "legal.community.share.li1": {
+      "kind": "text",
+      "value": "自分で作ったゲーム、または公開の許可があるゲームをアップロードしてください。"
+    },
+    "legal.community.share.li2": {
+      "kind": "text",
+      "value": "ライセンスが求めるときは、元の素材と以前のゲームのクレジットを示してください。"
+    },
+    "legal.community.share.li3": {
+      "kind": "text",
+      "value": "ほかの人がコピーまたはリミックスできる内容を正しく示すライセンスを選んでください。"
+    },
+    "legal.community.protect.heading": {
+      "kind": "text",
+      "value": "児童・生徒を守る"
+    },
+    "legal.community.protect.li1": {
+      "kind": "text",
+      "value": "児童・生徒の氏名、連絡先、認証情報、画像、録音、正確な位置情報を集めないでください。"
+    },
+    "legal.community.protect.li2": {
+      "kind": "text",
+      "value": "トラッキング、行動に基づく広告、隠れたネットワーク要求、フィンガープリントを入れないでください。"
+    },
+    "legal.community.protect.li3": {
+      "kind": "text",
+      "value": "年齢への適合、利用しやすさ、正確さ、教室での安全を確認してください。"
+    },
+    "legal.community.code.heading": {
+      "kind": "text",
+      "value": "コードを安全に保つ"
+    },
+    "legal.community.code.li1": {
+      "kind": "text",
+      "value": "ゲームは、プレーヤーのサンドボックス内だけで動かす、ブラウザーで動くHTMLまたはZIPパッケージにしてください。"
+    },
+    "legal.community.code.li2": {
+      "kind": "text",
+      "value": "マルウェア、フィッシング、暗号資産の採掘、強制ダウンロード、ポップアップの悪用、サンドボックスからの脱出、プラットフォームへの攻撃を入れないでください。"
+    },
+    "legal.community.code.li3": {
+      "kind": "text",
+      "value": "ほかの制作者になりすましたり、ゲームの本当の目的を隠したりしないでください。"
+    },
+    "legal.community.moderation.heading": {
+      "kind": "text",
+      "value": "モデレーション"
+    },
+    "legal.community.moderation.body": {
+      "kind": "text",
+      "value": "安全、プライバシー、権利、信頼性の懸念は、ゲームのページにある報告を使ってください。モデレーターは、審査中に内容を隔離することがあります。重大な違反や繰り返しの違反は、アカウントの停止につながる場合があります。"
+    },
+    "game.meta.description": {
+      "kind": "metadata",
+      "value": "{title_or_summary} — Teachers.gamesの、先生が作った教室の作品。"
+    },
+    "game.badge.featured": {
+      "kind": "text",
+      "value": "★ おすすめ"
+    },
+    "game.byline.playsRemixes": {
+      "kind": "text",
+      "value": "▶ 開いた回数 {plays} · ⑂ リミックス {remixes}"
+    },
+    "game.by": {
+      "kind": "text",
+      "value": "作者"
+    },
+    "game.playNow": {
+      "kind": "text",
+      "value": "▶ 今すぐ遊ぶ"
+    },
+    "game.shareLink": {
+      "kind": "text",
+      "value": "このゲームを共有"
+    },
+    "game.copyLink": {
+      "kind": "text",
+      "value": "リンクをコピー"
+    },
+    "game.shareHint": {
+      "kind": "text",
+      "value": "このリンクを知っている人は、この公開済みゲームを開けます。"
+    },
+    "game.viewPackageSource": {
+      "kind": "text",
+      "value": "パッケージのソースを見る"
+    },
+    "game.viewCopyCode": {
+      "kind": "text",
+      "value": "コードを見てコピー"
+    },
+    "game.downloadEntryHtml": {
+      "kind": "text",
+      "value": "⬇ 入口のHTMLをダウンロード"
+    },
+    "game.downloadHtml": {
+      "kind": "text",
+      "value": "⬇ HTMLをダウンロード"
+    },
+    "game.downloadCompletePackage": {
+      "kind": "text",
+      "value": "⬇ 完全なパッケージをダウンロード"
+    },
+    "game.downloadZip": {
+      "kind": "text",
+      "value": "⬇ ZIPをダウンロード"
+    },
+    "game.remixThis": {
+      "kind": "text",
+      "value": "⑂ このゲームをリミックス"
+    },
+    "game.signInToRemix": {
+      "kind": "text",
+      "value": "ログインしてリミックス"
+    },
+    "game.editGame": {
+      "kind": "text",
+      "value": "ゲームを編集"
+    },
+    "game.remixedFrom": {
+      "kind": "text",
+      "value": "⑂ {title}（@{username}）からのリミックス"
+    },
+    "game.originalGame": {
+      "kind": "text",
+      "value": "元のゲーム: {title}（@{username}）"
+    },
+    "game.thumbnailAlt": {
+      "kind": "accessibility",
+      "value": "{title}のサムネイル"
+    },
+    "game.classroomFit": {
+      "kind": "text",
+      "value": "教室への合い方"
+    },
+    "game.meta.ageLevel": {
+      "kind": "text",
+      "value": "年齢／段階"
+    },
+    "game.meta.subjectFocus": {
+      "kind": "text",
+      "value": "教科の重点"
+    },
+    "game.meta.classroomMode": {
+      "kind": "text",
+      "value": "教室の形態"
+    },
+    "game.meta.licence": {
+      "kind": "text",
+      "value": "ライセンス"
+    },
+    "game.meta.currentVersion": {
+      "kind": "text",
+      "value": "現在のバージョン"
+    },
+    "game.attributionRequired": {
+      "kind": "text",
+      "value": "このゲームを再利用するときは、クレジットが必要です。"
+    },
+    "game.createdWith": {
+      "kind": "text",
+      "value": "{tool}で作成"
+    },
+    "game.hostedExternally": {
+      "kind": "text",
+      "value": "外部でホスト · {provider}。提供状況と内容は、元のサイトによります。ソースファイルはここには保存されません。"
+    },
+    "game.hostedExternallyNoProvider": {
+      "kind": "text",
+      "value": "外部でホストしています。提供状況と内容は、元のサイトによります。ソースファイルはここには保存されません。"
+    },
+    "game.hostedOnClassboard": {
+      "kind": "text",
+      "value": "Teachers.gamesでホストしています。コードとバージョン履歴を保存します。"
+    },
+    "game.createdUpdated": {
+      "kind": "text",
+      "value": "作成 {created} · 更新 {updated}"
+    },
+    "game.learningObjective": {
+      "kind": "text",
+      "value": "学習目標"
+    },
+    "game.aboutThisCreation": {
+      "kind": "text",
+      "value": "この作品について"
+    },
+    "game.remixesHeading": {
+      "kind": "text",
+      "value": "このゲームのリミックス"
+    },
+    "game.report.heading": {
+      "kind": "text",
+      "value": "このゲームの懸念を報告"
+    },
+    "game.report.reason": {
+      "kind": "text",
+      "value": "理由"
+    },
+    "game.report.chooseReason": {
+      "kind": "text",
+      "value": "理由を選ぶ"
+    },
+    "game.report.unsafe": {
+      "kind": "text",
+      "value": "安全でない、または不適切な内容"
+    },
+    "game.report.copyright": {
+      "kind": "text",
+      "value": "著作権またはライセンスの懸念"
+    },
+    "game.report.privacy": {
+      "kind": "text",
+      "value": "プライバシーまたは個人情報"
+    },
+    "game.report.broken": {
+      "kind": "text",
+      "value": "壊れている、または誤解を招くゲーム"
+    },
+    "game.report.other": {
+      "kind": "text",
+      "value": "その他の懸念"
+    },
+    "game.report.details": {
+      "kind": "text",
+      "value": "詳細"
+    },
+    "game.report.noStudentInfo": {
+      "kind": "text",
+      "value": "児童・生徒の個人情報は入れないでください。"
+    },
+    "game.report.placeholder": {
+      "kind": "text",
+      "value": "何を審査すべきか、モデレーション担当が分かるように書いてください。"
+    },
+    "game.report.send": {
+      "kind": "text",
+      "value": "報告を送る"
+    },
+    "game.report.signIn": {
+      "kind": "text",
+      "value": "モデレーション報告を送るには、ログインしてください。"
+    },
+    "game.report.signInLink": {
+      "kind": "text",
+      "value": "ログイン"
+    },
+    "play.lede.hosted": {
+      "kind": "text",
+      "value": "@{username} 作 · 隔離されたTeachers.gamesプレーヤーで動作"
+    },
+    "play.lede.external": {
+      "kind": "text",
+      "value": "@{username} 作 · Teachers.gamesの外部作品"
+    },
+    "play.backToDetails": {
+      "kind": "text",
+      "value": "← ゲームの詳細"
+    },
+    "play.embedFallbackTitle": {
+      "kind": "text",
+      "value": "埋め込みが動かないときは、元のページを開く"
+    },
+    "play.readyTitle": {
+      "kind": "text",
+      "value": "遊ぶ準備ができました"
+    },
+    "play.opensOn": {
+      "kind": "text",
+      "value": "この作品は{host}で開きます。Teachers.gamesのページはここに開いたままです。"
+    },
+    "play.openOriginal": {
+      "kind": "text",
+      "value": "元のページを開く ↗"
+    },
+    "play.playOnOriginal": {
+      "kind": "text",
+      "value": "元のサイトで遊ぶ ↗"
+    },
+    "play.linkUnavailable.title": {
+      "kind": "text",
+      "value": "このリンクは利用できません"
+    },
+    "play.linkUnavailable.body": {
+      "kind": "text",
+      "value": "制作者が外部URLを更新する必要があります。作品ページから、壊れたリンクを報告できます。"
+    },
+    "play.iframeTitle": {
+      "kind": "accessibility",
+      "value": "{title}を遊ぶ"
+    },
+    "play.bar.external": {
+      "kind": "text",
+      "value": "Teachers.games · 外部の作品"
+    },
+    "play.bar.player": {
+      "kind": "text",
+      "value": "Teachers.gamesプレーヤー"
+    },
+    "play.fullscreen": {
+      "kind": "text",
+      "value": "⛶ 全画面"
+    },
+    "play.details": {
+      "kind": "text",
+      "value": "詳細"
+    },
+    "play.embedHint": {
+      "kind": "text",
+      "value": "埋め込みをブロックするサイトがあります。表示が空白、ブロック、またはログインを求めるときは、上の「元のページを開く」を使ってください。"
+    },
+    "play.soundHint": {
+      "kind": "text",
+      "value": "このゲームに音がある場合は、中をクリックまたはタップしてください。それまでブラウザーが音をブロックすることがあります。"
+    },
+    "play.sandboxHint": {
+      "kind": "text",
+      "value": "ゲームは、当社のサーバー上のサンドボックスフレームで動きます。そのコードは、Teachers.gamesのアカウントを読んだり、周囲のポータルページを乗っ取ったりできません。"
+    },
+    "source.packageTitle": {
+      "kind": "text",
+      "value": "パッケージのソース · {title}"
+    },
+    "source.codeTitle": {
+      "kind": "text",
+      "value": "コード · {title}"
+    },
+    "source.credit": {
+      "kind": "text",
+      "value": "@{username}のクレジットを残してください"
+    },
+    "source.takeIt.title": {
+      "kind": "text",
+      "value": "持っていく。リミックスする。授業で使う。"
+    },
+    "source.takeIt.package": {
+      "kind": "text",
+      "value": "下のコードは、パッケージの遊べる入口HTMLだけです。相対パスの素材をすべて含めて編集またはリミックスするには、完全なZIPをダウンロードしてください。"
+    },
+    "source.takeIt.html": {
+      "kind": "text",
+      "value": "下のコードをChatGPT、Claude、Gemini、Grokなど好きなツールにコピーし、クラス向けに変えてから、クレジット付きでリミックスをここに公開してください。"
+    },
+    "source.copyEntryHtml": {
+      "kind": "text",
+      "value": "入口HTMLをコピー"
+    },
+    "source.copyFullCode": {
+      "kind": "text",
+      "value": "コード全体をコピー"
+    },
+    "source.copyAiPrompt": {
+      "kind": "text",
+      "value": "AI編集プロンプトをコピー"
+    },
+    "source.aiPromptLabel": {
+      "kind": "text",
+      "value": "AI編集プロンプトの下書き"
+    },
+    "source.aiPrompt.package": {
+      "kind": "text",
+      "value": "この教室ゲームを電子黒板向けに編集してください。大きなタッチ対象と学級全体での遊びを保ってください。トラッキング、ログイン、個人情報の収集、遠隔APIの呼び出しは禁止です。下に表示された入口HTMLだけでなく、ダウンロードした完全なZIPを使い、ブラウザーで動くフォルダー構成を保ってください。教育目標は保ってください。元の制作者: Teachers.gamesの@{username}（{licence}）。"
+    },
+    "source.aiPrompt.html": {
+      "kind": "text",
+      "value": "この教室ゲームを電子黒板向けに編集してください。大きなタッチ対象と学級全体での遊びを保ってください。トラッキング、ログイン、個人情報の収集、遠隔APIの呼び出しは禁止です。単一HTMLの構成を保ってください。教育目標は保ってください。元の制作者: Teachers.gamesの@{username}（{licence}）。"
+    },
+    "source.entryHtmlOnly": {
+      "kind": "text",
+      "value": "入口HTMLのみ · {entry}"
+    },
+    "teacher.spaceTitle": {
+      "kind": "metadata",
+      "value": "{name} · 教育ポートフォリオ"
+    },
+    "teacher.coverAria": {
+      "kind": "accessibility",
+      "value": "教室のカバー"
+    },
+    "teacher.editCover": {
+      "kind": "text",
+      "value": "カバーを編集"
+    },
+    "teacher.profilePictureAlt": {
+      "kind": "accessibility",
+      "value": "{name}のプロフィール画像"
+    },
+    "teacher.joined": {
+      "kind": "text",
+      "value": "{date}に参加"
+    },
+    "teacher.statsAria": {
+      "kind": "accessibility",
+      "value": "制作者の統計"
+    },
+    "teacher.creationsCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "作品{count}件",
+        "other": "作品{count}件"
+      }
+    },
+    "teacher.playsCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "開いた回数 {count}",
+        "other": "開いた回数 {count}"
+      }
+    },
+    "teacher.personalise": {
+      "kind": "text",
+      "value": "自分のポートフォリオをカスタマイズ"
+    },
+    "teacher.about": {
+      "kind": "text",
+      "value": "紹介"
+    },
+    "teacher.emptyBio": {
+      "kind": "text",
+      "value": "この先生は、まだ自己紹介を追加していません。"
+    },
+    "teacher.sectionsAria": {
+      "kind": "accessibility",
+      "value": "作品の区分"
+    },
+    "teacher.allCreations": {
+      "kind": "text",
+      "value": "すべての作品"
+    },
+    "teacher.showingRange": {
+      "kind": "text",
+      "value": "一致する作品 {total}件中 {first}–{last}件を表示"
+    },
+    "teacher.searchThisCreator": {
+      "kind": "text",
+      "value": "この制作者の作品を検索"
+    },
+    "teacher.noMatch": {
+      "kind": "text",
+      "value": "この条件に合う作品はありません。"
+    },
+    "teacher.showAll": {
+      "kind": "text",
+      "value": "すべての作品を表示"
+    },
+    "teacher.emptyTitle": {
+      "kind": "text",
+      "value": "公開済みの作品はまだありません"
+    },
+    "teacher.emptyBody": {
+      "kind": "text",
+      "value": "教室の作品がここに表示されます。"
+    },
+    "category.eyebrow": {
+      "kind": "text",
+      "value": "カテゴリ"
+    },
+    "category.backAll": {
+      "kind": "text",
+      "value": "← すべてのゲーム"
+    },
+    "category.showing": {
+      "kind": "text",
+      "value": "作品 {total}件中 {first}–{last}件を表示"
+    },
+    "category.searchFilter": {
+      "kind": "text",
+      "value": "このカテゴリを検索して絞り込む"
+    },
+    "category.emptyTitle": {
+      "kind": "text",
+      "value": "このカテゴリにはまだゲームがありません"
+    },
+    "category.emptyBody": {
+      "kind": "text",
+      "value": "この棚の最初の作品は、あなたが公開できます。"
+    },
+    "category.publishAGame": {
+      "kind": "text",
+      "value": "ゲームを公開"
+    },
+    "cover.defaultHello": {
+      "kind": "text",
+      "value": "こんにちは、{name}です。\n私の教室へようこそ。"
+    },
+    "auth.login.title": {
+      "kind": "metadata",
+      "value": "ログイン"
+    },
+    "auth.login.heading": {
+      "kind": "text",
+      "value": "おかえりなさい"
+    },
+    "auth.login.lede": {
+      "kind": "text",
+      "value": "ログインすると、アップロードページへ直接進みます。"
+    },
+    "auth.login.usernameOrEmail": {
+      "kind": "text",
+      "value": "ユーザー名またはメール"
+    },
+    "auth.field.password": {
+      "kind": "text",
+      "value": "パスワード"
+    },
+    "auth.toggle.show": {
+      "kind": "text",
+      "value": "表示"
+    },
+    "auth.toggle.hide": {
+      "kind": "text",
+      "value": "非表示"
+    },
+    "auth.login.submit": {
+      "kind": "text",
+      "value": "ログイン"
+    },
+    "auth.login.forgot": {
+      "kind": "text",
+      "value": "パスワードを忘れましたか？"
+    },
+    "auth.login.resend": {
+      "kind": "text",
+      "value": "確認メールを再送"
+    },
+    "auth.login.newHere": {
+      "kind": "text",
+      "value": "初めてですか？無料アカウントを作成"
+    },
+    "auth.register.title": {
+      "kind": "metadata",
+      "value": "無料ではじめる"
+    },
+    "auth.register.heading": {
+      "kind": "text",
+      "value": "アカウントを作成"
+    },
+    "auth.register.lede": {
+      "kind": "text",
+      "value": "ゲームを公開し、コードを共有し、クレジット付きでリミックスします。"
+    },
+    "auth.field.username": {
+      "kind": "text",
+      "value": "ユーザー名"
+    },
+    "auth.username.hint": {
+      "kind": "text",
+      "value": "3〜30文字。英字、数字、アンダースコア。先頭は英字です。"
+    },
+    "auth.field.displayName": {
+      "kind": "text",
+      "value": "表示名"
+    },
+    "auth.displayName.hint": {
+      "kind": "text",
+      "value": "ゲームに表示されます"
+    },
+    "auth.field.email": {
+      "kind": "text",
+      "value": "メール"
+    },
+    "auth.email.hint": {
+      "kind": "text",
+      "value": "確認リンクを1通送ります。依頼がない限り、ニュースレターは送りません。"
+    },
+    "auth.password.hint": {
+      "kind": "text",
+      "value": "10文字以上で、大文字、小文字、数字、記号を含めてください。パスワードマネージャーも使えます。"
+    },
+    "auth.field.confirmPassword": {
+      "kind": "text",
+      "value": "パスワードの確認"
+    },
+    "auth.register.accept": {
+      "kind": "text",
+      "value": "Teachers.gamesの利用規約とコミュニティガイドラインに同意し、オリジナルまたは許可された内容だけを公開することを確認します。同意 {terms_version}"
+    },
+    "auth.register.submit": {
+      "kind": "text",
+      "value": "アカウントを作成"
+    },
+    "auth.register.already": {
+      "kind": "text",
+      "value": "登録済みですか？ログイン"
+    },
+    "auth.forgot.title": {
+      "kind": "metadata",
+      "value": "パスワードを忘れた場合"
+    },
+    "auth.forgot.heading": {
+      "kind": "text",
+      "value": "パスワードを忘れた場合"
+    },
+    "auth.forgot.mailUnavailable": {
+      "kind": "text",
+      "value": "パスワード再設定のメールは一時的に送れません。あとでもう一度お試しください。"
+    },
+    "auth.backToSignIn": {
+      "kind": "text",
+      "value": "ログインに戻る"
+    },
+    "auth.forgot.genericSent": {
+      "kind": "text",
+      "value": "そのメールのアカウントがある場合、パスワード再設定のリンクを送りました。"
+    },
+    "auth.forgot.linkHint": {
+      "kind": "text",
+      "value": "リンクの有効期限は1時間です。受信箱と迷惑メールを確認してください。最新のリンクだけが使えます。"
+    },
+    "auth.forgot.submit": {
+      "kind": "text",
+      "value": "再設定リンクを送る"
+    },
+    "auth.reset.title": {
+      "kind": "metadata",
+      "value": "パスワードを再設定"
+    },
+    "auth.reset.invalid": {
+      "kind": "text",
+      "value": "この再設定リンクは無効、期限切れ、または使用済みです。"
+    },
+    "auth.reset.requestNew": {
+      "kind": "text",
+      "value": "新しい再設定リンクを依頼"
+    },
+    "auth.reset.lede": {
+      "kind": "text",
+      "value": "10〜256文字の新しいパスワードを選んでください。ほかのログイン中のブラウザーはログアウトします。"
+    },
+    "auth.field.newPassword": {
+      "kind": "text",
+      "value": "新しいパスワード"
+    },
+    "auth.field.confirm": {
+      "kind": "text",
+      "value": "確認"
+    },
+    "auth.reset.submit": {
+      "kind": "text",
+      "value": "パスワードを更新"
+    },
+    "auth.verify.title": {
+      "kind": "metadata",
+      "value": "メールを確認"
+    },
+    "auth.verify.heading": {
+      "kind": "text",
+      "value": "メールの確認"
+    },
+    "auth.verify.ok": {
+      "kind": "text",
+      "value": "メールを確認しました。ログインできます。"
+    },
+    "auth.home": {
+      "kind": "text",
+      "value": "ホーム"
+    },
+    "auth.resend.title": {
+      "kind": "metadata",
+      "value": "確認メールを再送"
+    },
+    "auth.resend.heading": {
+      "kind": "text",
+      "value": "確認メールを再送"
+    },
+    "auth.resend.hint": {
+      "kind": "text",
+      "value": "登録時のメールまたはユーザー名を入力してください。未確認のアカウントが一致すれば、新しいリンクを送ります。"
+    },
+    "auth.field.emailOrUsername": {
+      "kind": "text",
+      "value": "メールまたはユーザー名"
+    },
+    "auth.resend.submit": {
+      "kind": "text",
+      "value": "確認メールを送る"
+    },
+    "auth.resend.generic": {
+      "kind": "text",
+      "value": "その情報に未確認のアカウントが一致する場合、新しい確認メールを送りました。"
+    },
+    "auth.flash.welcomeBack": {
+      "kind": "text",
+      "value": "おかえりなさい、{username}さん。"
+    },
+    "auth.flash.signedOut": {
+      "kind": "text",
+      "value": "ログアウトしました。"
+    },
+    "auth.flash.pleaseSignInContinue": {
+      "kind": "text",
+      "value": "続けるにはログインしてください。"
+    },
+    "auth.flash.pleaseSignIn": {
+      "kind": "text",
+      "value": "ログインしてください。"
+    },
+    "auth.flash.passwordUpdated": {
+      "kind": "text",
+      "value": "パスワードを更新しました。ログインできます。"
+    },
+    "auth.flash.registerGeneric": {
+      "kind": "text",
+      "value": "この登録を進められる場合、確認メールを送りました。受信箱と迷惑メールを確認してください。すでにアカウントがある場合は、ログインしてください。"
+    },
+    "auth.error.passwordsDoNotMatch": {
+      "kind": "text",
+      "value": "パスワードが一致しません。"
+    },
+    "auth.error.acceptTerms": {
+      "kind": "text",
+      "value": "続けるには、コミュニティガイドラインと利用規約に同意してください。"
+    },
+    "auth.error.usernameFormat": {
+      "kind": "text",
+      "value": "ユーザー名は英字で始め、英字、数字、アンダースコアを3〜30文字使ってください。"
+    },
+    "auth.error.validEmail": {
+      "kind": "text",
+      "value": "有効なメールアドレスを入力してください。"
+    },
+    "auth.error.tooManyRegister": {
+      "kind": "text",
+      "value": "登録の試行が多すぎます。あとでもう一度お試しください。"
+    },
+    "auth.error.mailNotConfigured": {
+      "kind": "text",
+      "value": "メール配信が設定されていないため、登録は一時的にできません。あとでもう一度お試しください。"
+    },
+    "auth.error.mailSendFailed": {
+      "kind": "text",
+      "value": "確認メールを送れなかったため、登録は一時的にできません。あとでもう一度お試しください。"
+    },
+    "auth.error.verifyInvalid": {
+      "kind": "text",
+      "value": "この確認リンクは無効か、すでに使用されています。"
+    },
+    "auth.error.verifyExpired": {
+      "kind": "text",
+      "value": "この確認リンクは期限切れです。新しいリンクを依頼できます。"
+    },
+    "auth.error.cannotActivate": {
+      "kind": "text",
+      "value": "このアカウントは有効化できません。"
+    },
+    "auth.error.incorrectCredentials": {
+      "kind": "text",
+      "value": "ユーザー名、メール、またはパスワードが正しくありません。"
+    },
+    "auth.error.tooManySignIn": {
+      "kind": "text",
+      "value": "ログインの試行が多すぎます。あとでもう一度お試しください。"
+    },
+    "auth.error.suspended": {
+      "kind": "text",
+      "value": "このアカウントは停止されています。"
+    },
+    "auth.error.verifyBeforeSignIn": {
+      "kind": "text",
+      "value": "ログインする前にメールを確認してください。受信箱と迷惑メールを見るか、新しい確認メールを依頼してください。"
+    },
+    "auth.error.newPasswordsDoNotMatch": {
+      "kind": "text",
+      "value": "新しいパスワードが一致しません。"
+    },
+    "auth.error.currentPasswordIncorrect": {
+      "kind": "text",
+      "value": "現在のパスワードが正しくありません。"
+    },
+    "auth.error.resetInvalid": {
+      "kind": "text",
+      "value": "この再設定リンクは無効か、期限切れです。"
+    },
+    "auth.error.resetFailed": {
+      "kind": "text",
+      "value": "再設定に失敗しました。"
+    },
+    "auth.password.max256": {
+      "kind": "text",
+      "value": "256文字以内にしてください。"
+    },
+    "auth.password.min10": {
+      "kind": "text",
+      "value": "10文字以上にしてください。"
+    },
+    "auth.password.uppercase": {
+      "kind": "text",
+      "value": "大文字を1字入れてください。"
+    },
+    "auth.password.lowercase": {
+      "kind": "text",
+      "value": "小文字を1字入れてください。"
+    },
+    "auth.password.number": {
+      "kind": "text",
+      "value": "数字を1字入れてください。"
+    },
+    "auth.password.symbol": {
+      "kind": "text",
+      "value": "記号を1字入れてください（例: ! ? #）。"
+    },
+    "auth.password.common": {
+      "kind": "text",
+      "value": "もっと珍しいものにしてください。"
+    },
+    "auth.strength.prefix": {
+      "kind": "text",
+      "value": "強さ: {label}"
+    },
+    "auth.strength.tooShort": {
+      "kind": "text",
+      "value": "短すぎ"
+    },
+    "auth.strength.weak": {
+      "kind": "text",
+      "value": "弱い"
+    },
+    "auth.strength.fair": {
+      "kind": "text",
+      "value": "ふつう"
+    },
+    "auth.strength.good": {
+      "kind": "text",
+      "value": "良い"
+    },
+    "auth.strength.strong": {
+      "kind": "text",
+      "value": "強い"
+    },
+    "auth.strength.excellent": {
+      "kind": "text",
+      "value": "非常に強い"
+    },
+    "auth.capsLock": {
+      "kind": "text",
+      "value": "Caps Lockがオンです"
+    },
+    "email.verify.subject": {
+      "kind": "email",
+      "value": "Teachers.gamesの先生アカウントを確認してください"
+    },
+    "email.verify.body": {
+      "kind": "email",
+      "value": "{username} さん\n\nTeachers.gamesクリエイターポータルのメールアドレスを確認してください。\n\n{link}\n\nこのリンクの有効期限は24時間で、一度だけ使えます。\n\nアカウントを作成していない場合は、このメールを無視してください。\n\n— Teachers.games\n"
+    },
+    "email.reset.subject": {
+      "kind": "email",
+      "value": "Teachers.gamesのパスワードを再設定してください"
+    },
+    "email.reset.body": {
+      "kind": "email",
+      "value": "{username} さん\n\nTeachers.gamesのパスワード再設定の依頼を受け付けました。\n\n{link}\n\nこのリンクの有効期限は1時間で、一度だけ使えます。\n再設定を依頼していない場合は、このメールを無視してください。\n\n— Teachers.games\n"
+    },
+    "dash.title": {
+      "kind": "metadata",
+      "value": "ダッシュボード"
+    },
+    "dash.hello": {
+      "kind": "text",
+      "value": "こんにちは、{name}さん"
+    },
+    "dash.lede": {
+      "kind": "text",
+      "value": "新しいゲームを公開し、コードを更新し、教室で開かれた回数の伸びを見てください。"
+    },
+    "dash.stat.yourGames": {
+      "kind": "text",
+      "value": "あなたのゲーム"
+    },
+    "dash.stat.published": {
+      "kind": "text",
+      "value": "公開済み"
+    },
+    "dash.stat.drafts": {
+      "kind": "text",
+      "value": "下書き"
+    },
+    "dash.stat.totalPlays": {
+      "kind": "text",
+      "value": "開いた回数の合計"
+    },
+    "dash.recentGames": {
+      "kind": "text",
+      "value": "最近のゲーム"
+    },
+    "dash.col.title": {
+      "kind": "text",
+      "value": "タイトル"
+    },
+    "dash.col.status": {
+      "kind": "text",
+      "value": "状態"
+    },
+    "dash.col.plays": {
+      "kind": "text",
+      "value": "開いた回数"
+    },
+    "dash.col.updated": {
+      "kind": "text",
+      "value": "更新"
+    },
+    "dash.col.actions": {
+      "kind": "text",
+      "value": "操作"
+    },
+    "dash.action.edit": {
+      "kind": "text",
+      "value": "編集"
+    },
+    "dash.action.play": {
+      "kind": "text",
+      "value": "遊ぶ"
+    },
+    "dash.emptyFixThat": {
+      "kind": "text",
+      "value": "制作者スペースはここから始まります"
+    },
+    "dash.emptyPaste": {
+      "kind": "text",
+      "value": "完成したフォルダーかZIPをアップロードするか、完全なHTMLページを貼り付けるか、公開リンクを追加してください。公開前に下書きを保存できます。"
+    },
+    "dash.publishFirst": {
+      "kind": "text",
+      "value": "最初の作品を追加"
+    },
+    "dash.account": {
+      "kind": "text",
+      "value": "アカウント"
+    },
+    "dash.editProfile": {
+      "kind": "text",
+      "value": "自分のポートフォリオをカスタマイズ"
+    },
+    "dash.changePassword": {
+      "kind": "text",
+      "value": "パスワードを変更"
+    },
+    "dash.viewPublicProfile": {
+      "kind": "text",
+      "value": "自分のポートフォリオを見る"
+    },
+    "dash.games.title": {
+      "kind": "metadata",
+      "value": "自分のゲーム"
+    },
+    "dash.games.heading": {
+      "kind": "text",
+      "value": "自分のゲーム"
+    },
+    "dash.col.version": {
+      "kind": "text",
+      "value": "バージョン"
+    },
+    "dash.col.remixes": {
+      "kind": "text",
+      "value": "リミックス"
+    },
+    "dash.action.download": {
+      "kind": "text",
+      "value": "ダウンロード"
+    },
+    "dash.games.empty": {
+      "kind": "text",
+      "value": "ゲームはまだありません"
+    },
+    "creator.new.title": {
+      "kind": "metadata",
+      "value": "作品を追加"
+    },
+    "creator.new.noscript": {
+      "kind": "text",
+      "value": "形式を選び、下の欄を入力してください。ほかの形式の欄は空のままにしてください。"
+    },
+    "creator.new.heading": {
+      "kind": "text",
+      "value": "教室の作品を追加"
+    },
+    "creator.new.lede": {
+      "kind": "text",
+      "value": "プロジェクトをアップロードするか、コードを貼り付けるか、作品の公開リンクを持ち込んでください。Teachers.gamesライブラリに居場所を作り、ほかの先生と共有できます。"
+    },
+    "creator.aboutGame": {
+      "kind": "text",
+      "value": "ゲームについて教えてください"
+    },
+    "creator.addYourGame": {
+      "kind": "text",
+      "value": "ゲームを追加"
+    },
+    "creator.formatAria": {
+      "kind": "accessibility",
+      "value": "ゲームの形式を選ぶ"
+    },
+    "creator.ingest.folder.title": {
+      "kind": "text",
+      "value": "通常のフォルダーを直接アップロード"
+    },
+    "creator.ingest.folder.desc": {
+      "kind": "text",
+      "value": "ゲームフォルダーを選んでください。ファイルはこちらで扱います。"
+    },
+    "creator.ingest.zip.title": {
+      "kind": "text",
+      "value": "ブラウザーで動くZIPをアップロード"
+    },
+    "creator.ingest.zip.desc": {
+      "kind": "text",
+      "value": "すでに持っているZIPを、ゲームと付属ファイルごと選んでください。"
+    },
+    "creator.ingest.paste.title": {
+      "kind": "text",
+      "value": "コードを貼り付け"
+    },
+    "creator.ingest.paste.desc": {
+      "kind": "text",
+      "value": "完全な文書を一つ貼り付けるか、.htmlファイルを読み込んでください。インラインのコードとHTTPSのスクリプトとスタイルに対応します。"
+    },
+    "creator.ingest.external.title": {
+      "kind": "text",
+      "value": "外部の作品を取り込む"
+    },
+    "creator.ingest.external.platforms": {
+      "kind": "text",
+      "value": "ChatGPT Sites、Claude Artifacts、Gemini Canvas、Canva Code、Lovable、Base44、Replit、v0、または自分のウェブサイトの公開リンクを持ち込んでください。"
+    },
+    "creator.field.gameHtml": {
+      "kind": "text",
+      "value": "ゲームのHTML"
+    },
+    "creator.field.gameHtmlHint": {
+      "kind": "text",
+      "value": "<!DOCTYPE html>から</html>までの文書全体"
+    },
+    "creator.loadHtmlFile": {
+      "kind": "text",
+      "value": ".htmlファイルを読み込む"
+    },
+    "creator.htmlPlaceholder": {
+      "kind": "text",
+      "value": "<!DOCTYPE html>\n<html>\n  …ゲーム全体をここに貼り付け…\n</html>\n\nヒント: .htmlファイルをこの欄に直接ドラッグすることもできます。"
+    },
+    "creator.htmlHint": {
+      "kind": "text",
+      "value": "公開済みゲームでは、HTTPSのスクリプト、スタイルシート、画像、フォント、メディアを遠隔から読み込めます。遠隔APIはブロックされます。トラッキング、ログイン、個人情報の収集、サーバーコード、秘密鍵は禁止です。検証では第三者コードにトラッキングがないことを証明できず、外部の提供者は自らのリソース要求を受け取ります。上限: {max_size}。"
+    },
+    "creator.htmlNotKept": {
+      "kind": "text",
+      "value": "エラーの後はHTMLが保持されません。ファイルを選び直すか、コードをもう一度貼り付けてください。"
+    },
+    "creator.publishingOptions": {
+      "kind": "text",
+      "value": "公開の設定"
+    },
+    "creator.categoriesOptional": {
+      "kind": "text",
+      "value": "カテゴリと追加情報（任意）"
+    },
+    "creator.field.languageFocus": {
+      "kind": "text",
+      "value": "言語／教科の重点"
+    },
+    "creator.languageFocus.placeholder": {
+      "kind": "text",
+      "value": "例: フォニックス（長母音）"
+    },
+    "creator.field.categories": {
+      "kind": "text",
+      "value": "カテゴリ"
+    },
+    "creator.licence.heart": {
+      "kind": "text",
+      "value": "オープンライセンスはTeachers.gamesの中心です。ほかの先生がコードをコピーし、クレジット付きのリミックスを公開できます。推奨の初期値はCC BY 4.0です。コードを非公開にしたい場合は、「見る・遊ぶのみ」を選んでください。"
+    },
+    "creator.licence.openBadge": {
+      "kind": "text",
+      "value": "オープン"
+    },
+    "creator.licence.recommended": {
+      "kind": "text",
+      "value": "推奨"
+    },
+    "creator.ownership": {
+      "kind": "text",
+      "value": "このゲームと含まれる素材を公開する権利があること、および児童・生徒の非公開データや秘密鍵を含まないことを確認します。"
+    },
+    "creator.classroomNotes": {
+      "kind": "text",
+      "value": "教室メモ"
+    },
+    "creator.saveDraft": {
+      "kind": "text",
+      "value": "下書きを保存"
+    },
+    "creator.publishCreation": {
+      "kind": "text",
+      "value": "作品を公開"
+    },
+    "creator.field.title": {
+      "kind": "text",
+      "value": "ゲームのタイトル"
+    },
+    "creator.title.placeholder": {
+      "kind": "text",
+      "value": "例: フォニックス・ロケットレース"
+    },
+    "creator.field.madeWith": {
+      "kind": "text",
+      "value": "作成ツール"
+    },
+    "creator.optional": {
+      "kind": "text",
+      "value": "任意"
+    },
+    "creator.madeWith.placeholder": {
+      "kind": "text",
+      "value": "ChatGPT Sites、Claude Artifacts、Canva…"
+    },
+    "creator.field.summary": {
+      "kind": "text",
+      "value": "短い要約"
+    },
+    "creator.summary.placeholder": {
+      "kind": "text",
+      "value": "ほかの先生がゲームを選ぶための一文です。"
+    },
+    "creator.summary.hint": {
+      "kind": "text",
+      "value": "ゲームカードに表示されます。"
+    },
+    "creator.field.ageLevel": {
+      "kind": "text",
+      "value": "年齢"
+    },
+    "creator.field.minAge": {
+      "kind": "text",
+      "value": "最低年齢"
+    },
+    "creator.field.maxAge": {
+      "kind": "text",
+      "value": "最高年齢"
+    },
+    "creator.chooseAge": {
+      "kind": "text",
+      "value": "年齢を選ぶ"
+    },
+    "creator.ageTo": {
+      "kind": "text",
+      "value": "〜"
+    },
+    "creator.ageHelp": {
+      "kind": "text",
+      "value": "年齢は0から150までの年数です。"
+    },
+    "creator.ageLegacy": {
+      "kind": "text",
+      "value": "現在の年齢区分: {band}。範囲を選ぶまで、この値は保存されたままです。"
+    },
+    "creator.field.classroomMode": {
+      "kind": "text",
+      "value": "教室の形態"
+    },
+    "creator.chooseClassroomMode": {
+      "kind": "text",
+      "value": "教室の形態を選ぶ"
+    },
+    "creator.existingMode": {
+      "kind": "text",
+      "value": "{mode}（既存）"
+    },
+    "creator.field.creationType": {
+      "kind": "text",
+      "value": "作品の種類"
+    },
+    "creator.field.howToPlay": {
+      "kind": "text",
+      "value": "遊び方"
+    },
+    "creator.howToPlay.placeholder": {
+      "kind": "text",
+      "value": "先生と児童・生徒向けの、簡単な説明です。"
+    },
+    "creator.field.learningObjective": {
+      "kind": "text",
+      "value": "学習目標"
+    },
+    "creator.learningObjective.placeholder": {
+      "kind": "text",
+      "value": "児童・生徒は何を練習し、何ができるようになりますか？"
+    },
+    "creator.external.url": {
+      "kind": "text",
+      "value": "作品の公開URL"
+    },
+    "creator.external.urlHelp": {
+      "kind": "text",
+      "value": "プラットフォームの公開または共有を使い、遊べる作品の公開HTTPSリンクを貼り付けてください。ログアウトした状態で開くことを確認してください。Teachers.gamesはライブラリに追加します。ホストは元のプラットフォームで、変更または削除されることがあります。"
+    },
+    "creator.external.howOpen": {
+      "kind": "text",
+      "value": "どのように開きますか？"
+    },
+    "creator.external.launch": {
+      "kind": "text",
+      "value": "元のサイトで開く（推奨）"
+    },
+    "creator.external.embed": {
+      "kind": "text",
+      "value": "Teachers.gamesのページ内で試す"
+    },
+    "creator.external.openHint": {
+      "kind": "text",
+      "value": "埋め込みをブロックしたり、フレームでは提供できない機能を求めたりするプラットフォームがあります。「元のページを開く」は常に使えます。URLでは、ダウンロードやリミックス用のソースファイルは取り込めません。"
+    },
+    "creator.folder.choose": {
+      "kind": "text",
+      "value": "ゲームフォルダーを選ぶ"
+    },
+    "creator.folder.hint": {
+      "kind": "text",
+      "value": "ゲームが入った通常のフォルダーを選んでください。画像、音声、その他のファイルを含めます。ZIPやRARは不要です。"
+    },
+    "creator.folder.none": {
+      "kind": "text",
+      "value": "フォルダーはまだ選ばれていません。"
+    },
+    "creator.folder.limit": {
+      "kind": "text",
+      "value": "ブラウザーでゲームを開くフォルダーを、index.htmlの開始ページとともに選んでください。ファイル名を含めて上限は{max_size}です。"
+    },
+    "creator.zip.choose": {
+      "kind": "text",
+      "value": "ブラウザーで動くZIPをアップロード"
+    },
+    "creator.zip.hint": {
+      "kind": "text",
+      "value": "ゲームがすでにZIPですか？画像、音声、その他のファイルを含めて、ここで選んでください。"
+    },
+    "creator.zip.limit": {
+      "kind": "text",
+      "value": "ZIPにはindex.htmlの開始ページと付属ファイルが必要です。圧縮後の上限: {max_size}。"
+    },
+    "creator.screenshot.title": {
+      "kind": "text",
+      "value": "ゲームのプレビュー"
+    },
+    "creator.screenshot.autoOn": {
+      "kind": "text",
+      "value": "保存後、Teachers.gamesはサーバー上でゲームを安全に開き、プレビュー画像を自動で作ります。ゲームが保存されたら、このページを閉じてもかまいません。"
+    },
+    "creator.screenshot.checking": {
+      "kind": "text",
+      "value": "自動プレビューを確認しています…"
+    },
+    "creator.screenshot.retry": {
+      "kind": "text",
+      "value": "自動プレビューを再試行"
+    },
+    "creator.screenshot.autoOff": {
+      "kind": "text",
+      "value": "自動プレビューは現在使えません。ゲームは保存できます。下に画像を追加するか、あとで戻ってください。"
+    },
+    "creator.screenshot.alt": {
+      "kind": "accessibility",
+      "value": "ゲームカードのスクリーンショット"
+    },
+    "creator.screenshot.uploadOptional": {
+      "kind": "text",
+      "value": "自分のスクリーンショットをアップロード（任意）"
+    },
+    "creator.screenshot.uploadLabel": {
+      "kind": "text",
+      "value": "スクリーンショットをアップロード — PNG、JPEG、WebP、GIF · 2 MBまで"
+    },
+    "creator.screenshot.priorityHint": {
+      "kind": "text",
+      "value": "選んだ画像は自動プレビューより優先されます。ログインが必要、またはプレビューをブロックする外部サイトでは、自分の画像を使えます。"
+    },
+    "edit.lede": {
+      "kind": "text",
+      "value": "詳細を更新するか、コードまたはURLの新しいバージョンを追加するか、以前のバージョンを管理してください。"
+    },
+    "edit.preview": {
+      "kind": "text",
+      "value": "▶ プレビュー"
+    },
+    "edit.publicPage": {
+      "kind": "text",
+      "value": "公開ページ"
+    },
+    "edit.notice.published.title": {
+      "kind": "text",
+      "value": "公開済み · すべてのゲームに表示"
+    },
+    "edit.notice.published.body": {
+      "kind": "text",
+      "value": "ゲームは掲載されています。スクリーンショットは別に完了できます。"
+    },
+    "edit.notice.findInAllGames": {
+      "kind": "text",
+      "value": "すべてのゲームでこのゲームを見る →"
+    },
+    "edit.notice.pending.title": {
+      "kind": "text",
+      "value": "アップロード済み · 審査待ち"
+    },
+    "edit.notice.pending.body": {
+      "kind": "text",
+      "value": "ゲームを保存しました。モデレーターが承認すると、「すべてのゲーム」、カテゴリー、教育ポートフォリオに表示されます。"
+    },
+    "edit.notice.draft.title": {
+      "kind": "text",
+      "value": "非公開の下書きとして保存しました"
+    },
+    "edit.notice.draft.body": {
+      "kind": "text",
+      "value": "準備ができたら、下の公開を選んでください。下書きはダッシュボードに表示され、すべてのゲームには出ません。"
+    },
+    "edit.notice.quarantined.title": {
+      "kind": "text",
+      "value": "モデレーターにより制限"
+    },
+    "edit.notice.quarantined.body": {
+      "kind": "text",
+      "value": "モデレーターが解除するまで、このゲームは公開カタログに表示されません。"
+    },
+    "edit.notice.hidden.title": {
+      "kind": "text",
+      "value": "すべてのゲームから非表示 · {status}"
+    },
+    "edit.notice.hidden.body": {
+      "kind": "text",
+      "value": "保存したゲームと以前のバージョンは、ダッシュボードに残ります。"
+    },
+    "edit.openStagingTerminal": {
+      "kind": "text",
+      "value": "ステージングターミナルを開く"
+    },
+    "edit.quarantineNotice": {
+      "kind": "text",
+      "value": "モデレーターがこのゲームを制限しました。編集して修正したコードを保存できます。再び公開するには、モデレーターの解除が必要です。"
+    },
+    "edit.details": {
+      "kind": "text",
+      "value": "詳細"
+    },
+    "edit.categoriesExtra": {
+      "kind": "text",
+      "value": "カテゴリと追加情報"
+    },
+    "edit.field.licence": {
+      "kind": "text",
+      "value": "ライセンス"
+    },
+    "edit.publish": {
+      "kind": "text",
+      "value": "公開"
+    },
+    "edit.unpublish": {
+      "kind": "text",
+      "value": "非公開にする"
+    },
+    "edit.archive": {
+      "kind": "text",
+      "value": "アーカイブ"
+    },
+    "edit.archiveConfirm": {
+      "kind": "text",
+      "value": "このゲームをアーカイブしますか？公開ライブラリから消えますが、削除はされません。"
+    },
+    "edit.deleteGame": {
+      "kind": "text",
+      "value": "ゲームを完全に削除"
+    },
+    "edit.deleteZoneTitle": {
+      "kind": "text",
+      "value": "完全な削除"
+    },
+    "edit.deleteZoneHint": {
+      "kind": "text",
+      "value": "アーカイブはゲームとバージョンを残します。削除は確認後、稼働中のポータルから取り除きます。"
+    },
+    "delete.metaTitle": {
+      "kind": "text",
+      "value": "{title}を削除"
+    },
+    "delete.eyebrow": {
+      "kind": "text",
+      "value": "完全な削除"
+    },
+    "delete.title": {
+      "kind": "text",
+      "value": "このゲームを削除しますか？"
+    },
+    "delete.intro": {
+      "kind": "text",
+      "value": "Teachers.gamesから「{title}」を削除しようとしています。"
+    },
+    "delete.consequences": {
+      "kind": "text",
+      "value": "これにより、ゲームとそのすべてのバージョンが稼働中のポータルから取り除かれ、公開リンクは使えなくなります。アップロードしたファイルは、システムの後処理で削除されます。後処理に失敗した場合、運用担当が終えるまで非公開のまま残ります。バックアップ、監査記録、送信済みのモデレーション報告は残ることがあります。リンク先の外部ウェブサイトは削除されません。"
+    },
+    "delete.typeLabel": {
+      "kind": "text",
+      "value": "確認のため、ゲームのタイトルを正確に入力してください。"
+    },
+    "delete.submit": {
+      "kind": "text",
+      "value": "ゲームを完全に削除"
+    },
+    "delete.cancel": {
+      "kind": "text",
+      "value": "このゲームを残す"
+    },
+    "delete.blocked.remixes": {
+      "kind": "text",
+      "value": "ほかの作品がこのゲームに依存しています。その作品とクレジットを保つため、それらがある間は削除できません。"
+    },
+    "delete.blocked.terminal": {
+      "kind": "text",
+      "value": "このゲームにはサンドボックスの作業が付いています。その作業が解決するまで削除できません。"
+    },
+    "delete.blocked.storage": {
+      "kind": "text",
+      "value": "ゲームファイルを安全に確認できませんでした。削除はブロックされています。"
+    },
+    "delete.blocked.busy": {
+      "kind": "text",
+      "value": "このゲームのスクリーンショットを処理中です。しばらくしてから、もう一度削除してください。"
+    },
+    "edit.newVersion.title": {
+      "kind": "text",
+      "value": "新しいバージョンを追加 — バージョン{next}を作り、以前のコードとURLのバージョンは保存されたままです"
+    },
+    "edit.replaceFormatAria": {
+      "kind": "accessibility",
+      "value": "置き換える形式を選ぶ"
+    },
+    "edit.ingest.folder.desc": {
+      "kind": "text",
+      "value": "更新したゲームが入ったフォルダーを選んでください。"
+    },
+    "edit.ingest.zip.desc": {
+      "kind": "text",
+      "value": "index.htmlという名前のHTML文書をちょうど一つ含む、ブラウザーで動くZIPをアップロードしてください。"
+    },
+    "edit.ingest.paste.title": {
+      "kind": "text",
+      "value": "単一HTML"
+    },
+    "edit.ingest.paste.desc": {
+      "kind": "text",
+      "value": "新しい完全なHTML文書を貼り付けるか、.htmlファイルを読み込んでください。"
+    },
+    "edit.ingest.external.title": {
+      "kind": "text",
+      "value": "外部の作品"
+    },
+    "edit.newHtml": {
+      "kind": "text",
+      "value": "新しいゲームのHTML"
+    },
+    "edit.newHtmlPlaceholder": {
+      "kind": "text",
+      "value": "更新したHTMLをここに貼り付けるか、ファイルをドラッグしてください。"
+    },
+    "edit.changelog": {
+      "kind": "text",
+      "value": "何が変わりましたか？"
+    },
+    "edit.changelogHint": {
+      "kind": "text",
+      "value": "バージョン履歴に表示されます"
+    },
+    "edit.changelogPlaceholder": {
+      "kind": "text",
+      "value": "例: ボタンを大きくし、タイマーを直し、レベル3を追加"
+    },
+    "edit.ownershipVersion": {
+      "kind": "text",
+      "value": "この新しいゲームバージョンと含まれる素材を公開する権利があること、および児童・生徒の非公開データや秘密鍵を含まないことを確認します。"
+    },
+    "edit.saveNewVersion": {
+      "kind": "text",
+      "value": "新しいバージョンとして保存"
+    },
+    "edit.versionHistory": {
+      "kind": "text",
+      "value": "バージョン履歴"
+    },
+    "edit.live": {
+      "kind": "text",
+      "value": "公開中"
+    },
+    "edit.noNotes": {
+      "kind": "text",
+      "value": "メモなし"
+    },
+    "edit.externalEmbedded": {
+      "kind": "text",
+      "value": "外部リンク · 埋め込み表示"
+    },
+    "edit.externalOpensOriginal": {
+      "kind": "text",
+      "value": "外部リンク · 元のページで開く"
+    },
+    "edit.makeLive": {
+      "kind": "text",
+      "value": "公開中にする"
+    },
+    "edit.yourDownloads": {
+      "kind": "text",
+      "value": "あなたのダウンロード"
+    },
+    "edit.downloadsHint": {
+      "kind": "text",
+      "value": "制作者は、状態やライセンスに関係なく、自分のゲームを常にダウンロードできます。"
+    },
+    "edit.viewCode": {
+      "kind": "text",
+      "value": "コードを見る"
+    },
+    "edit.externalNoSource": {
+      "kind": "text",
+      "value": "このバージョンは外部の作品へリンクしています。ソースファイルは元のプラットフォームがホストしています。ダウンロードするには、以前のホスト済みバージョンを選んでください。"
+    },
+    "profile.title": {
+      "kind": "metadata",
+      "value": "自分のポートフォリオをカスタマイズ"
+    },
+    "profile.eyebrow": {
+      "kind": "text",
+      "value": "Teachers.gamesでのあなた"
+    },
+    "profile.heading": {
+      "kind": "text",
+      "value": "自分のポートフォリオをカスタマイズ"
+    },
+    "profile.cover.kicker": {
+      "kind": "text",
+      "value": "あなたの教室からの歓迎"
+    },
+    "profile.cover.title": {
+      "kind": "text",
+      "value": "カバーの黒板"
+    },
+    "profile.cover.lede": {
+      "kind": "text",
+      "value": "ホワイトボード、黒板、グリーンボード、電子黒板に短い紹介を書き、写真を撮ってください。実際の教室が少しあると、このスペースがあなたのものになります。"
+    },
+    "profile.cover.choose": {
+      "kind": "text",
+      "value": "カバーを選ぶ"
+    },
+    "profile.cover.keep": {
+      "kind": "text",
+      "value": "現在のカバーを維持"
+    },
+    "profile.cover.uploadPhoto": {
+      "kind": "text",
+      "value": "黒板の写真をアップロード"
+    },
+    "profile.cover.boardPhoto": {
+      "kind": "text",
+      "value": "黒板の写真"
+    },
+    "profile.cover.photoHint": {
+      "kind": "text",
+      "value": "JPEG、PNG、WebP · 5 MBまで、1200万画素まで。横長の写真を使ってください。1600 × 520に切り抜きます。文字は中央付近に置いてください。"
+    },
+    "profile.cover.useSaved": {
+      "kind": "text",
+      "value": "保存済みの黒板写真を使う"
+    },
+    "profile.cover.greenBoard": {
+      "kind": "text",
+      "value": "白文字のグリーンボードを作る"
+    },
+    "profile.cover.introduction": {
+      "kind": "text",
+      "value": "黒板の紹介文"
+    },
+    "profile.cover.introHint": {
+      "kind": "text",
+      "value": "短いあいさつ、教える内容、学ぶのが好きなことです。5行までです。写真がある場合は、そのテキスト説明にもなります。"
+    },
+    "profile.cover.charCount": {
+      "kind": "text",
+      "value": "{count} / 240文字"
+    },
+    "profile.cover.createBoard": {
+      "kind": "text",
+      "value": "黒板カバーを作成"
+    },
+    "profile.cover.previewHint": {
+      "kind": "text",
+      "value": "カバープレビュー · 自分のポートフォリオを保存して公開"
+    },
+    "profile.cover.previewAlt": {
+      "kind": "accessibility",
+      "value": "黒板カバーのプレビュー"
+    },
+    "profile.cover.arialHint": {
+      "kind": "text",
+      "value": "グリーンボードの文字はArialを使います。プロフィール画像は、カバーの下端に重なります。"
+    },
+    "profile.aboutYou": {
+      "kind": "text",
+      "value": "あなたについて"
+    },
+    "profile.aboutLede": {
+      "kind": "text",
+      "value": "名前、自己紹介、画像は公開されます。教えることへの関心と、作るのが好きなゲームを共有してください。"
+    },
+    "profile.nameHint": {
+      "kind": "text",
+      "value": "80文字までです。空欄にするとユーザー名を使います。"
+    },
+    "profile.bio": {
+      "kind": "text",
+      "value": "自己紹介"
+    },
+    "profile.bioHint": {
+      "kind": "text",
+      "value": "ほかの先生に、自分のことを少し書いてください。個人の連絡先は避けてください。"
+    },
+    "profile.bioCount": {
+      "kind": "text",
+      "value": "{count} / 800文字"
+    },
+    "profile.pictureTitle": {
+      "kind": "text",
+      "value": "プロフィール画像"
+    },
+    "profile.pictureAlt": {
+      "kind": "accessibility",
+      "value": "あなたのプロフィール画像"
+    },
+    "profile.pictureLede": {
+      "kind": "text",
+      "value": "写真か、Teachers.gamesのキャラクターを選んでください。"
+    },
+    "profile.pictureOptions": {
+      "kind": "text",
+      "value": "画像の選択肢"
+    },
+    "profile.picture.keep": {
+      "kind": "text",
+      "value": "現在の画像を維持"
+    },
+    "profile.picture.upload": {
+      "kind": "text",
+      "value": "写真をアップロード"
+    },
+    "profile.picture.chooseImage": {
+      "kind": "text",
+      "value": "画像を選ぶ"
+    },
+    "profile.picture.uploadHint": {
+      "kind": "text",
+      "value": "JPEG、PNG、WebP · 最大2 MB。写真は中央で切り抜き、最適化します。静止画のみ、1200万画素までです。"
+    },
+    "profile.picture.chooseAvatar": {
+      "kind": "text",
+      "value": "Teachers.gamesのアバターを選ぶ"
+    },
+    "profile.picture.surprise": {
+      "kind": "text",
+      "value": "別のClassBoardアバターにする"
+    },
+    "profile.picture.replaceHint": {
+      "kind": "text",
+      "value": "キャラクターを選ぶと、保存時にアップロードした写真が置き換わります。"
+    },
+    "profile.theme.kicker": {
+      "kind": "text",
+      "value": "このスペースをあなたのものに"
+    },
+    "profile.theme.title": {
+      "kind": "text",
+      "value": "ページの色"
+    },
+    "profile.theme.lede": {
+      "kind": "text",
+      "value": "プリセットを使うか、すべての色から選んでください。色はすべて自分で選べます。"
+    },
+    "profile.theme.background": {
+      "kind": "text",
+      "value": "背景"
+    },
+    "profile.theme.accent": {
+      "kind": "text",
+      "value": "アクセントとボタン"
+    },
+    "profile.theme.card": {
+      "kind": "text",
+      "value": "カード"
+    },
+    "profile.theme.text": {
+      "kind": "text",
+      "value": "文字"
+    },
+    "profile.theme.customColour": {
+      "kind": "text",
+      "value": "指定した色"
+    },
+    "profile.theme.hex": {
+      "kind": "text",
+      "value": "HEX"
+    },
+    "profile.theme.livePreview": {
+      "kind": "text",
+      "value": "ライブプレビュー · 自分のポートフォリオを保存して配色を公開"
+    },
+    "profile.theme.previewEyebrow": {
+      "kind": "text",
+      "value": "教育ポートフォリオ"
+    },
+    "profile.theme.previewKind": {
+      "kind": "text",
+      "value": "教室の作品"
+    },
+    "profile.theme.previewCardTitle": {
+      "kind": "text",
+      "value": "学ぶのが楽しみになるもの"
+    },
+    "profile.theme.previewCardBody": {
+      "kind": "text",
+      "value": "ゲーム、物語、明るいアイデア。すべてあなたのスペースにあります。"
+    },
+    "profile.theme.playCreation": {
+      "kind": "text",
+      "value": "作品を遊ぶ"
+    },
+    "profile.theme.suggest": {
+      "kind": "text",
+      "value": "読みやすい文字色を提案"
+    },
+    "profile.theme.contrastHint": {
+      "kind": "text",
+      "value": "文字のコントラストが低いときは警告し、読みやすいボタン文字を自動で選びます。選んだ色の決定権はあなたにあります。"
+    },
+    "profile.theme.noscript": {
+      "kind": "text",
+      "value": "ライブプレビューとコントラストの提案にはJavaScriptが必要です。HEXカラーを入力して保存することは、それでもできます。"
+    },
+    "profile.save": {
+      "kind": "text",
+      "value": "自分のポートフォリオを保存"
+    },
+    "profile.saveHint": {
+      "kind": "text",
+      "value": "変更はポートフォリオとゲームに反映されます。"
+    },
+    "security.title": {
+      "kind": "metadata",
+      "value": "セキュリティ"
+    },
+    "security.heading": {
+      "kind": "text",
+      "value": "セキュリティ"
+    },
+    "security.hint": {
+      "kind": "text",
+      "value": "パスワードを変えると、このブラウザーはログインしたままになり、同じアカウントを使うほかのブラウザーはログアウトします。"
+    },
+    "security.currentPassword": {
+      "kind": "text",
+      "value": "現在のパスワード"
+    },
+    "security.passwordHint": {
+      "kind": "text",
+      "value": "大文字、小文字、数字、記号を含む10文字以上です。長いパスフレーズが向いています。"
+    },
+    "security.confirmNew": {
+      "kind": "text",
+      "value": "新しいパスワードの確認"
+    },
+    "flash.gameDraft": {
+      "kind": "text",
+      "value": "ゲームを下書きとして保存しました。公開するまで非公開です。"
+    },
+    "flash.gamePending": {
+      "kind": "text",
+      "value": "ゲームをアップロードし、審査に提出しました。承認後、すべてのゲームに表示されます。"
+    },
+    "flash.gamePublished": {
+      "kind": "text",
+      "value": "ゲームを公開しました！「すべてのゲーム」と教育ポートフォリオに表示されます。"
+    },
+    "flash.gameUpdated": {
+      "kind": "text",
+      "value": "ゲームを更新しました。"
+    },
+    "flash.gameDeleted": {
+      "kind": "text",
+      "value": "ゲームを稼働中のポータルから完全に削除しました。"
+    },
+    "flash.gameDeleteCleanupPending": {
+      "kind": "text",
+      "value": "ゲームはポータルから取り除きましたが、ファイルの後処理には運用担当の対応が必要です。"
+    },
+    "flash.deleteTitleMismatch": {
+      "kind": "text",
+      "value": "タイトルが一致しませんでした。削除を確認するには、ゲームのタイトルを正確に入力してください。"
+    },
+    "flash.deleteBlocked": {
+      "kind": "text",
+      "value": "このゲームはまだ削除できません。ゲームデータは取り除いていません。"
+    },
+    "flash.gameSubmittedReview": {
+      "kind": "text",
+      "value": "ゲームを審査に提出しました。承認後、すべてのゲームに表示されます。"
+    },
+    "flash.versionSelected": {
+      "kind": "text",
+      "value": "バージョン{version}を選択しました。"
+    },
+    "flash.versionSelectedReview": {
+      "kind": "text",
+      "value": "バージョン{version}を選択しました。モデレーターの審査を待っています。"
+    },
+    "flash.versionMissing": {
+      "kind": "text",
+      "value": "そのバージョンは存在しません。"
+    },
+    "flash.versionSaved": {
+      "kind": "text",
+      "value": "バージョン{version}を保存しました。"
+    },
+    "flash.versionSavedReview": {
+      "kind": "text",
+      "value": "バージョン{version}を保存しました。モデレーターの審査を待っています。"
+    },
+    "flash.remixDraft": {
+      "kind": "text",
+      "value": "リミックスの下書きを作成しました。コードを編集し、自分のものにして、準備ができたら公開してください。"
+    },
+    "flash.profileUpdated": {
+      "kind": "text",
+      "value": "ポートフォリオを保存しました。"
+    },
+    "flash.passwordChanged": {
+      "kind": "text",
+      "value": "パスワードを変更しました。ほかのログイン中のブラウザーはログアウトしました。"
+    },
+    "flash.reportDuplicate": {
+      "kind": "text",
+      "value": "このゲームには、すでに未対応の報告があります。"
+    },
+    "flash.reportReceived": {
+      "kind": "text",
+      "value": "報告を受け付けました。モデレーターが審査できます。"
+    },
+    "admin.title": {
+      "kind": "metadata",
+      "value": "管理"
+    },
+    "admin.heading": {
+      "kind": "text",
+      "value": "管理"
+    },
+    "admin.stat.users": {
+      "kind": "text",
+      "value": "ユーザー"
+    },
+    "admin.stat.pending": {
+      "kind": "text",
+      "value": "審査待ち"
+    },
+    "admin.stat.quarantined": {
+      "kind": "text",
+      "value": "隔離中"
+    },
+    "admin.stat.openReports": {
+      "kind": "text",
+      "value": "未対応の報告"
+    },
+    "admin.nav.users": {
+      "kind": "text",
+      "value": "ユーザー"
+    },
+    "admin.nav.games": {
+      "kind": "text",
+      "value": "ゲーム"
+    },
+    "admin.nav.categories": {
+      "kind": "text",
+      "value": "カテゴリ"
+    },
+    "admin.nav.reports": {
+      "kind": "text",
+      "value": "報告"
+    },
+    "admin.nav.audit": {
+      "kind": "text",
+      "value": "監査ログ"
+    },
+    "admin.recentActivity": {
+      "kind": "text",
+      "value": "最近の管理操作"
+    },
+    "admin.col.when": {
+      "kind": "text",
+      "value": "日時"
+    },
+    "admin.col.who": {
+      "kind": "text",
+      "value": "だれ"
+    },
+    "admin.col.action": {
+      "kind": "text",
+      "value": "操作"
+    },
+    "admin.col.entity": {
+      "kind": "text",
+      "value": "対象"
+    },
+    "admin.noEvents": {
+      "kind": "text",
+      "value": "イベントはまだありません。"
+    },
+    "admin.homeLink": {
+      "kind": "text",
+      "value": "管理ホーム"
+    },
+    "admin.users.heading": {
+      "kind": "text",
+      "value": "ユーザー"
+    },
+    "admin.col.id": {
+      "kind": "text",
+      "value": "ID"
+    },
+    "admin.col.user": {
+      "kind": "text",
+      "value": "ユーザー"
+    },
+    "admin.col.email": {
+      "kind": "text",
+      "value": "メール"
+    },
+    "admin.col.role": {
+      "kind": "text",
+      "value": "役割"
+    },
+    "admin.suspend": {
+      "kind": "text",
+      "value": "停止"
+    },
+    "admin.reactivate": {
+      "kind": "text",
+      "value": "再開"
+    },
+    "admin.games.heading": {
+      "kind": "text",
+      "value": "ゲーム"
+    },
+    "admin.col.owner": {
+      "kind": "text",
+      "value": "所有者"
+    },
+    "admin.col.featured": {
+      "kind": "text",
+      "value": "おすすめ"
+    },
+    "admin.yes": {
+      "kind": "text",
+      "value": "はい"
+    },
+    "admin.no": {
+      "kind": "text",
+      "value": "いいえ"
+    },
+    "admin.notFeatured": {
+      "kind": "text",
+      "value": "おすすめではない"
+    },
+    "admin.featured": {
+      "kind": "text",
+      "value": "おすすめ"
+    },
+    "admin.update": {
+      "kind": "text",
+      "value": "更新"
+    },
+    "admin.categories.heading": {
+      "kind": "text",
+      "value": "カテゴリ"
+    },
+    "admin.col.name": {
+      "kind": "text",
+      "value": "名前"
+    },
+    "admin.col.slug": {
+      "kind": "text",
+      "value": "スラッグ"
+    },
+    "admin.col.order": {
+      "kind": "text",
+      "value": "順序"
+    },
+    "admin.addCategory": {
+      "kind": "text",
+      "value": "カテゴリを追加"
+    },
+    "admin.field.description": {
+      "kind": "text",
+      "value": "説明"
+    },
+    "admin.field.sortOrder": {
+      "kind": "text",
+      "value": "並び順"
+    },
+    "admin.add": {
+      "kind": "text",
+      "value": "追加"
+    },
+    "admin.reports.heading": {
+      "kind": "text",
+      "value": "報告"
+    },
+    "admin.reports.lede": {
+      "kind": "text",
+      "value": "コミュニティの懸念を審査し、明確な結果を記録してください。"
+    },
+    "admin.col.game": {
+      "kind": "text",
+      "value": "ゲーム"
+    },
+    "admin.col.report": {
+      "kind": "text",
+      "value": "報告"
+    },
+    "admin.col.reporter": {
+      "kind": "text",
+      "value": "報告者"
+    },
+    "admin.removedGame": {
+      "kind": "text",
+      "value": "削除されたゲーム #{id}"
+    },
+    "admin.removedGameUnknown": {
+      "kind": "text",
+      "value": "削除されたゲーム"
+    },
+    "admin.accountRemoved": {
+      "kind": "text",
+      "value": "アカウントは削除されました"
+    },
+    "admin.reportStatusAria": {
+      "kind": "accessibility",
+      "value": "報告{id}の状態"
+    },
+    "admin.reportStatus.open": {
+      "kind": "text",
+      "value": "未対応"
+    },
+    "admin.reportStatus.reviewing": {
+      "kind": "text",
+      "value": "審査中"
+    },
+    "admin.reportStatus.resolved": {
+      "kind": "text",
+      "value": "解決済み"
+    },
+    "admin.reportStatus.dismissed": {
+      "kind": "text",
+      "value": "却下"
+    },
+    "admin.noReports": {
+      "kind": "text",
+      "value": "報告はまだありません。"
+    },
+    "admin.audit.heading": {
+      "kind": "text",
+      "value": "監査ログ"
+    },
+    "flash.userUpdated": {
+      "kind": "text",
+      "value": "ユーザーを更新しました。"
+    },
+    "flash.adminGameUpdated": {
+      "kind": "text",
+      "value": "ゲームを更新しました。"
+    },
+    "flash.categoryAdded": {
+      "kind": "text",
+      "value": "カテゴリを追加しました。"
+    },
+    "flash.reportStatusUpdated": {
+      "kind": "text",
+      "value": "報告の状態を更新しました。"
+    },
+    "errors.400.title": {
+      "kind": "metadata",
+      "value": "不正なリクエスト"
+    },
+    "errors.400.heading": {
+      "kind": "text",
+      "value": "リクエストを処理できませんでした"
+    },
+    "errors.400.default": {
+      "kind": "text",
+      "value": "セキュリティトークンが無効か、ありません。戻ってもう一度お試しください。"
+    },
+    "errors.csrf": {
+      "kind": "text",
+      "value": "CSRFトークンが無効か、ありません。"
+    },
+    "errors.403.title": {
+      "kind": "metadata",
+      "value": "禁止"
+    },
+    "errors.403.heading": {
+      "kind": "text",
+      "value": "アクセスは拒否されました"
+    },
+    "errors.403.body": {
+      "kind": "text",
+      "value": "このページを見る権限がありません。"
+    },
+    "errors.404.title": {
+      "kind": "metadata",
+      "value": "見つかりません"
+    },
+    "errors.404.heading": {
+      "kind": "text",
+      "value": "ページが見つかりません"
+    },
+    "errors.404.body": {
+      "kind": "text",
+      "value": "そのポータルページは存在しません。"
+    },
+    "errors.404.home": {
+      "kind": "text",
+      "value": "クリエイターポータルのホーム"
+    },
+    "errors.429.title": {
+      "kind": "metadata",
+      "value": "少し間を置いてください"
+    },
+    "errors.429.eyebrow": {
+      "kind": "text",
+      "value": "リクエストの上限に達しました"
+    },
+    "errors.429.body": {
+      "kind": "text",
+      "value": "短時間に何度もリクエストしました。少し待ってから、もう一度お試しください。"
+    },
+    "errors.429.return": {
+      "kind": "text",
+      "value": "Teachers.gamesに戻る"
+    },
+    "errors.500.title": {
+      "kind": "metadata",
+      "value": "サーバーエラー"
+    },
+    "errors.500.heading": {
+      "kind": "text",
+      "value": "問題が起きました"
+    },
+    "errors.500.body": {
+      "kind": "text",
+      "value": "もう一度お試しください。秘密情報は、意図的にここへ表示しません。"
+    },
+    "errors.methodNotAllowed": {
+      "kind": "text",
+      "value": "そのリクエスト方法は許可されていません。"
+    },
+    "errors.uploadTooLargeProfile": {
+      "kind": "text",
+      "value": "プロフィール画像は2 MB以下、カバー写真は5 MB以下にしてください。"
+    },
+    "errors.uploadTooLargeGame": {
+      "kind": "text",
+      "value": "そのアップロードは大きすぎます。ゲームパッケージの上限は50 MBで、任意のサムネイルは2 MBまでです。"
+    },
+    "errors.requestTooLarge": {
+      "kind": "text",
+      "value": "そのリクエストは大きすぎます。"
+    },
+    "errors.unsupportedMedia": {
+      "kind": "text",
+      "value": "そのメディア形式には対応していません。"
+    },
+    "errors.conflict": {
+      "kind": "text",
+      "value": "そのリクエストは完了できませんでした。"
+    },
+    "errors.reportReason": {
+      "kind": "text",
+      "value": "有効な報告理由を選んでください。"
+    },
+    "errors.reportDetails": {
+      "kind": "text",
+      "value": "懸念を短く説明してください。"
+    },
+    "errors.tooManyReports": {
+      "kind": "text",
+      "value": "報告が多すぎます。約{minutes}分後にもう一度お試しください。"
+    },
+    "player.unavailable": {
+      "kind": "text",
+      "value": "プレーヤーのリソースは利用できません。"
+    },
+    "player.worker.method": {
+      "kind": "text",
+      "value": "許可されていない方法です"
+    },
+    "player.worker.mount": {
+      "kind": "text",
+      "value": "プレーヤーのマウント設定が正しくありません"
+    },
+    "player.worker.activeBlocked": {
+      "kind": "text",
+      "value": "実行系のアセット種類はブロックされました"
+    },
+    "router.notConfigured": {
+      "kind": "text",
+      "value": "サイトの経路が設定されていません。"
+    },
+    "router.unknownSite": {
+      "kind": "text",
+      "value": "不明なサイトです。"
+    },
+    "router.invalidPath": {
+      "kind": "text",
+      "value": "無効なパスです。"
+    },
+    "router.portalMoved": {
+      "kind": "text",
+      "value": "クリエイターポータルは移動しました。https://portal.classboardgames.com を開き、ログインしてからもう一度お試しください。"
+    },
+    "router.notFound": {
+      "kind": "text",
+      "value": "見つかりません。"
+    },
+    "upload.placeholder.title": {
+      "kind": "metadata",
+      "value": "Teachers.games · クリエイターポータル"
+    },
+    "upload.placeholder.heading": {
+      "kind": "text",
+      "value": "クリエイターポータル"
+    },
+    "upload.placeholder.body1": {
+      "kind": "text",
+      "value": "クリエイターポータルは、/upload にマウントされたPythonアプリケーションが提供します。"
+    },
+    "upload.placeholder.body2": {
+      "kind": "text",
+      "value": "このページが表示される場合、Flaskアプリの代わりに静的な仮ページが出ています。ポータルフォルダー向けにcPanelのSetup Python Appを設定し、再起動してください。"
+    },
+    "upload.placeholder.return": {
+      "kind": "text",
+      "value": "classboardgames.comに戻る"
+    },
+    "js.copy.copied": {
+      "kind": "text",
+      "value": "コピーしました"
+    },
+    "js.copy.manual": {
+      "kind": "text",
+      "value": "選んで手動でコピー"
+    },
+    "js.screenshot.queued": {
+      "kind": "text",
+      "value": "スクリーンショットは待ち行列に入りました。自動で表示されるので、このページを離れてもかまいません。"
+    },
+    "js.screenshot.processing": {
+      "kind": "text",
+      "value": "Teachers.gamesがスクリーンショットを撮っています。ここおよびゲームカードに表示されます。"
+    },
+    "js.screenshot.failed": {
+      "kind": "text",
+      "value": "Teachers.gamesはこのゲームを撮影できませんでした。再試行するか、自分のスクリーンショットをアップロードしてください。"
+    },
+    "js.screenshot.unavailable": {
+      "kind": "text",
+      "value": "自動スクリーンショットは一時的に使えません。ゲームは保存されています。画像をアップロードするか、あとで確認してください。"
+    },
+    "js.screenshot.paused": {
+      "kind": "text",
+      "value": "この作品が制限中またはアーカイブ中は、自動スクリーンショットを一時停止します。"
+    },
+    "js.screenshot.autoReady": {
+      "kind": "text",
+      "value": "自動スクリーンショットの準備ができました。いつでも自分の画像に置き換えられます。"
+    },
+    "js.screenshot.chosenSaved": {
+      "kind": "text",
+      "value": "選んだスクリーンショットを保存しました。Teachers.gamesはこれを保持します。"
+    },
+    "js.screenshot.statusUnavailable": {
+      "kind": "text",
+      "value": "ゲームは保存されています。スクリーンショットの状態は一時的に確認できません。"
+    },
+    "js.screenshot.tryAgain": {
+      "kind": "text",
+      "value": "しばらくしてからもう一度お試しください。現在のスクリーンショットは変わっていません。"
+    },
+    "js.cover.fileType": {
+      "kind": "text",
+      "value": "5 MBまでのJPEG、PNG、WebP写真を選んでください。"
+    },
+    "js.cover.defaultText": {
+      "kind": "text",
+      "value": "こんにちは！\n私の教室へようこそ。"
+    },
+    "js.cover.fiveLines": {
+      "kind": "text",
+      "value": "紹介は5行以内にしてください。"
+    },
+    "js.cover.boardReady": {
+      "kind": "text",
+      "value": "黒板の準備ができました。ページで使うには、プロフィールを保存してください。"
+    },
+    "js.thumb.fileType": {
+      "kind": "text",
+      "value": "2 MBまでのPNG、JPEG、WebP、GIFを選んでください。"
+    },
+    "js.thumb.selected": {
+      "kind": "text",
+      "value": "スクリーンショットを選びました。カードで使うには、作品を保存してください。"
+    },
+    "js.folder.noSupport": {
+      "kind": "text",
+      "value": "このブラウザーはフォルダーを選べません。最新のブラウザーを使うか、ZIPのアップロードかコードの貼り付けを選んでください。"
+    },
+    "js.folder.noStructure": {
+      "kind": "text",
+      "value": "このブラウザーはフォルダー構成を含めませんでした。フォルダーを選び直すか、ZIPのアップロードを使ってください。"
+    },
+    "js.folder.fileTooBig": {
+      "kind": "text",
+      "value": "いずれかのファイルが、1ファイル25 MBの上限を超えています。"
+    },
+    "js.folder.folderTooBig": {
+      "kind": "text",
+      "value": "このフォルダーは、ファイル名を含めて50 MBを超えています。より小さいフォルダーを選ぶか、ブラウザーで動くZIPを使ってください。"
+    },
+    "js.folder.ready": {
+      "kind": "text",
+      "value": "{name} · {files}ファイル · {size_mb} MB。アップロードできます。"
+    },
+    "js.folder.uploading": {
+      "kind": "text",
+      "value": "フォルダーをアップロードしています。ゲームが保存されるまで、このページを開いたままにしてください。"
+    },
+    "js.age.both": {
+      "kind": "text",
+      "value": "最低年齢と最高年齢の両方を選んでください。"
+    },
+    "js.age.order": {
+      "kind": "text",
+      "value": "最高年齢は最低年齢以上にしてください。"
+    },
+    "js.theme.hex": {
+      "kind": "text",
+      "value": "#18324Aのような6桁のHEXカラーを入力してください。"
+    },
+    "js.theme.contrastLow": {
+      "kind": "text",
+      "value": "⚠ 文字のコントラストが低いです。背景 {bg}:1 · カード {card}:1。4.5:1以上を目指してください。"
+    },
+    "js.theme.contrastGood": {
+      "kind": "text",
+      "value": "文字のコントラストは良好です。背景 {bg}:1 · カード {card}:1。4.5:1以上を目指してください。"
+    },
+    "js.theme.previewName": {
+      "kind": "text",
+      "value": "あなたの制作者スペース"
+    },
+    "js.avatar.fileType": {
+      "kind": "text",
+      "value": "2 MB以下のJPEG、PNG、WebP画像を選んでください。"
+    },
+    "terminal.title": {
+      "kind": "metadata",
+      "value": "ターミナルを開いています · Teachers.games"
+    },
+    "terminal.eyebrow": {
+      "kind": "text",
+      "value": "一時的な作業スペース"
+    },
+    "terminal.heading": {
+      "kind": "text",
+      "value": "{project}を開いています…"
+    },
+    "terminal.expiry": {
+      "kind": "text",
+      "value": "署名付きの起動許可は数分で期限が切れ、一度だけ受け付けられます。"
+    },
+    "terminal.continue": {
+      "kind": "text",
+      "value": "ターミナルへ進む"
+    },
+    "terminal.hint": {
+      "kind": "text",
+      "value": "作業スペースが自動で開かない場合は、上のボタンを使ってください。"
+    },
+    "terminal.activeExists": {
+      "kind": "text",
+      "value": "このアカウントには、すでに有効な作業スペースがあります。"
+    },
+    "val.chooseFolderOption": {
+      "kind": "text",
+      "value": "フォルダーを送るには、「通常のフォルダーを直接アップロード」を選んでください。"
+    },
+    "val.chooseOnePayload": {
+      "kind": "text",
+      "value": "このバージョンには、URL、貼り付けたコード、またはZIPパッケージを選んでください。"
+    },
+    "val.chooseHowOpen": {
+      "kind": "text",
+      "value": "外部の作品の開き方を選んでください。"
+    },
+    "val.chooseExternalOption": {
+      "kind": "text",
+      "value": "URLを送るには、外部の作品の選択肢を選んでください。"
+    },
+    "val.notBothHtmlZip": {
+      "kind": "text",
+      "value": "単一HTMLかZIPパッケージのどちらか一方を選んでください。"
+    },
+    "val.htmlFileOrPaste": {
+      "kind": "text",
+      "value": ".htmlファイルか貼り付けたコードのどちらか一方を選んでください。"
+    },
+    "val.oneUploadOption": {
+      "kind": "text",
+      "value": "アップロードは一つ選んでください。フォルダー、ZIP、または貼り付けたコードです。"
+    },
+    "val.chooseZip": {
+      "kind": "text",
+      "value": "index.htmlを含む、ブラウザーで動く.zipファイルを選んでください。"
+    },
+    "val.mustBeZip": {
+      "kind": "text",
+      "value": "複数ファイルのゲームは、.zipファイルとしてアップロードしてください。"
+    },
+    "val.chooseAnyIngest": {
+      "kind": "text",
+      "value": "フォルダー、ZIP、貼り付けたコード、または外部作品のURLを選んでください。"
+    },
+    "val.validLicence": {
+      "kind": "text",
+      "value": "有効で使用中のライセンスを選んでください。"
+    },
+    "val.categoriesFromList": {
+      "kind": "text",
+      "value": "利用できる一覧からカテゴリを選んでください。"
+    },
+    "val.titleMax120": {
+      "kind": "text",
+      "value": "タイトルは120文字以内にしてください。"
+    },
+    "val.titleMin3": {
+      "kind": "text",
+      "value": "ゲームに分かりやすいタイトルを付けてください（3文字以上）。"
+    },
+    "val.confirmRights": {
+      "kind": "text",
+      "value": "このゲームを公開する権利があることを確認してください。"
+    },
+    "val.creationType": {
+      "kind": "text",
+      "value": "対応している作品の種類を選んでください。"
+    },
+    "val.learningObjectiveLen": {
+      "kind": "text",
+      "value": "学習目標は600文字以内にしてください。"
+    },
+    "val.ageRange": {
+      "kind": "text",
+      "value": "0から150までの年齢を両方選んでください。最高年齢は最低年齢以上にしてください。"
+    },
+    "val.publicHttpsUrl": {
+      "kind": "text",
+      "value": "公開HTTPSの作品URLを入力してください（2,048文字まで）。"
+    },
+    "val.externalPublicHttps": {
+      "kind": "text",
+      "value": "ログイン、ローカルアドレス、独自ポートのない、外部の公開HTTPSリンクを使ってください。"
+    },
+    "val.packageMax50": {
+      "kind": "text",
+      "value": "ゲームパッケージの上限は50 MBです。"
+    },
+    "val.pasteHtml": {
+      "kind": "text",
+      "value": "完全なHTML文書を貼り付けてください。"
+    },
+    "val.htmlUnicode": {
+      "kind": "text",
+      "value": "HTMLに無効なUnicodeが含まれているため、公開できません。"
+    },
+    "val.htmlNull": {
+      "kind": "text",
+      "value": "HTMLにヌルバイトが含まれているため、公開できません。"
+    },
+    "val.htmlComplete": {
+      "kind": "text",
+      "value": "<!DOCTYPE html>または<html>要素を含む、完全なHTML文書をアップロードしてください。"
+    },
+    "val.htmlSecret": {
+      "kind": "text",
+      "value": "HTMLに秘密鍵またはAPI認証情報が含まれているようです。公開前に秘密情報を削除してください。"
+    },
+    "val.warn.noScripts": {
+      "kind": "text",
+      "value": "スクリプトは見つかりませんでした。HTMLとCSSだけのゲームなら問題ありません。"
+    },
+    "val.warn.popups": {
+      "kind": "text",
+      "value": "ポップアップウィンドウは、教室プレーヤーによってブロックされます。"
+    },
+    "val.warn.navigation": {
+      "kind": "text",
+      "value": "ゲームフレームの外への移動は、教室プレーヤーによってブロックされます。"
+    },
+    "val.warn.network": {
+      "kind": "text",
+      "value": "通常のスクリプト、スタイルシート、画像、フォント、メディアの読み込み以外のネットワーク要求は、教室プレーヤーによってブロックされます。"
+    },
+    "val.warn.httpsDeps": {
+      "kind": "text",
+      "value": "遠隔のHTTPS依存関係が見つかりました。公開後の再生は対応しますが、利用できるかとプライバシーの扱いは外部の提供者が管理します。プレビュー権限を守るため、下書きのプレビューはそれらをブロックします。"
+    },
+    "val.httpsOnly": {
+      "kind": "text",
+      "value": "遠隔の依存関係は、明示したHTTPSのURLを使ってください。HTTPとプロトコル相対URLは許可されません。"
+    },
+    "val.relativePaths": {
+      "kind": "text",
+      "value": "ゲームパッケージの素材は相対パスを使ってください。相対ベースパスでゲームを再ビルドしてください。"
+    },
+    "val.noRemoteApi": {
+      "kind": "text",
+      "value": "教室プレーヤーは、遠隔APIとライブデータの要求に対応していません。必要なデータはゲームパッケージに含めてください。"
+    },
+    "val.noRefresh": {
+      "kind": "text",
+      "value": "ページの自動転送は許可されません。"
+    },
+    "val.noJavascriptUrl": {
+      "kind": "text",
+      "value": "javascript: のURLは許可されません。"
+    },
+    "val.noDataHtml": {
+      "kind": "text",
+      "value": "data:text/html のURLは許可されません。"
+    },
+    "val.noDataExec": {
+      "kind": "text",
+      "value": "実行可能な data: のURLは許可されません。"
+    },
+    "val.formScheme": {
+      "kind": "text",
+      "value": "フォームの送信先URLは相対かHTTPSにしてください。ほかの方式は許可されません。"
+    },
+    "val.noIframe": {
+      "kind": "text",
+      "value": "埋め込みの<iframe>要素は許可されません。"
+    },
+    "val.noObject": {
+      "kind": "text",
+      "value": "埋め込みの<object>要素は許可されません。"
+    },
+    "val.noEmbed": {
+      "kind": "text",
+      "value": "埋め込みの<embed>要素は許可されません。"
+    },
+    "val.noBase": {
+      "kind": "text",
+      "value": "<base>タグは許可されません。"
+    },
+    "val.htmlParse": {
+      "kind": "text",
+      "value": "HTMLを安全に解析できませんでした。"
+    },
+    "val.zip.unsafePath": {
+      "kind": "text",
+      "value": "安全でない、または禁止されたパス: {filename}"
+    },
+    "val.zip.duplicate": {
+      "kind": "text",
+      "value": "アーカイブ内の重複パスは許可されません: {path}"
+    },
+    "val.zip.collision": {
+      "kind": "text",
+      "value": "アーカイブのファイルとディレクトリのパス衝突は許可されません: {path}"
+    },
+    "val.zip.encrypted": {
+      "kind": "text",
+      "value": "暗号化されたアーカイブ項目には対応していません: {filename}"
+    },
+    "val.zip.compression": {
+      "kind": "text",
+      "value": "対応していないZIP圧縮方式: {filename}"
+    },
+    "val.zip.zip64": {
+      "kind": "text",
+      "value": "ブラウザーで動くゲームに、ZIP64アーカイブは対応していません。"
+    },
+    "val.zip.needIndex": {
+      "kind": "text",
+      "value": "ZIPのルートか一つの最上位フォルダーに、開始ページ index.html を入れてください。"
+    },
+    "val.zip.integrity": {
+      "kind": "text",
+      "value": "ZIPの整合性確認に失敗しました。新しく作ったアーカイブをアップロードしてください。"
+    },
+    "val.zip.tooLargeUncompressed": {
+      "kind": "text",
+      "value": "展開後のアーカイブが大きすぎます（ZIP爆弾の可能性があります）。"
+    },
+    "val.zip.suspiciousRatio": {
+      "kind": "text",
+      "value": "アーカイブの圧縮率が疑わしいです（ZIP爆弾の可能性があります）。"
+    },
+    "val.zip.fileType": {
+      "kind": "text",
+      "value": "ブラウザーで動くZIPでは許可されないファイルの種類: {path}"
+    },
+    "val.zip.nested": {
+      "kind": "text",
+      "value": "{path}: 入れ子のアーカイブは許可されません。"
+    },
+    "val.zip.executable": {
+      "kind": "text",
+      "value": "{path}: ネイティブの実行ファイルは許可されません。"
+    },
+    "val.zip.secretInFile": {
+      "kind": "text",
+      "value": "{path}: ファイルに秘密鍵またはAPI認証情報が含まれているようです。"
+    },
+    "val.thumb.empty": {
+      "kind": "text",
+      "value": "画像ファイルが空です。"
+    },
+    "val.thumb.tooLarge": {
+      "kind": "text",
+      "value": "画像が大きすぎます（最大 {max_mb} MB）。"
+    },
+    "val.thumb.type": {
+      "kind": "text",
+      "value": "サムネイルはPNG、JPEG、WebP、GIF画像にしてください。"
+    },
+    "val.folder.empty": {
+      "kind": "text",
+      "value": "ゲームとそのファイルが入ったフォルダーを選んでください。"
+    },
+    "val.folder.tooManyFiles": {
+      "kind": "text",
+      "value": "ファイル数が{max_files}以下のフォルダーを選んでください。"
+    },
+    "val.folder.listTooLarge": {
+      "kind": "text",
+      "value": "フォルダーのファイル一覧が大きすぎます。"
+    },
+    "val.folder.listUnreadable": {
+      "kind": "text",
+      "value": "フォルダーを選び直してください。ファイル一覧を読めませんでした。"
+    },
+    "val.folder.listIncomplete": {
+      "kind": "text",
+      "value": "フォルダーを選び直してください。ファイル一覧が不完全です。"
+    },
+    "val.folder.unsafePath": {
+      "kind": "text",
+      "value": "フォルダーに、安全でない、または一致しないファイルパスがあります。書き出したゲームフォルダーを選んでください。"
+    },
+    "val.folder.file25": {
+      "kind": "text",
+      "value": "このフォルダー内のファイルが、1ファイル25 MBの上限を超えています。"
+    },
+    "val.folder.smaller50": {
+      "kind": "text",
+      "value": "50 MB未満のゲームフォルダーを選ぶか、ブラウザーで動くZIPを使ってください。"
+    },
+    "val.folder.names50": {
+      "kind": "text",
+      "value": "このフォルダーは、ファイル名を含めて50 MBを超えています。より小さいフォルダーか、ブラウザーで動くZIPを使ってください。"
+    },
+    "val.avatar.cover5": {
+      "kind": "text",
+      "value": "カバー写真は5 MB以下にしてください。"
+    },
+    "val.avatar.pic2": {
+      "kind": "text",
+      "value": "プロフィール画像は2 MB以下にしてください。"
+    },
+    "val.avatar.chooseImage": {
+      "kind": "text",
+      "value": "JPEG、PNG、WebP画像を選んでください。"
+    },
+    "val.avatar.typeMismatch": {
+      "kind": "text",
+      "value": "ファイルの種類と中身が一致しません。JPEG、PNG、WebP画像を使ってください。"
+    },
+    "val.avatar.pixels": {
+      "kind": "text",
+      "value": "1200万画素以下、一辺8,192ピクセル以下の画像を選んでください。"
+    },
+    "val.avatar.still": {
+      "kind": "text",
+      "value": "静止画を選んでください。動くプロフィール画像には対応していません。"
+    },
+    "val.avatar.unreadable": {
+      "kind": "text",
+      "value": "この画像を読めませんでした。JPEG、PNG、WebPとして書き出し、もう一度お試しください。"
+    },
+    "val.avatar.nameBioLen": {
+      "kind": "text",
+      "value": "名前は80文字まで、自己紹介は800文字までにしてください。"
+    },
+    "val.avatar.pictureOption": {
+      "kind": "text",
+      "value": "プロフィール画像の選択肢を選んでください。"
+    },
+    "val.avatar.chooseCharacter": {
+      "kind": "text",
+      "value": "Teachers.gamesのアバターを一つ選んでください。"
+    },
+    "val.avatar.coverOption": {
+      "kind": "text",
+      "value": "カバーの選択肢を選んでください。"
+    },
+    "val.avatar.boardLen": {
+      "kind": "text",
+      "value": "黒板の紹介は240文字、5行以内にしてください。"
+    },
+    "val.avatar.plainText": {
+      "kind": "text",
+      "value": "黒板の紹介はプレーンテキストにしてください。"
+    },
+    "val.avatar.chooseCoverPhoto": {
+      "kind": "text",
+      "value": "アップロードするカバー写真を選んでください。"
+    },
+    "val.avatar.chooseUpload": {
+      "kind": "text",
+      "value": "アップロードする画像を選んでください。"
+    },
+    "val.avatar.signInAgain": {
+      "kind": "text",
+      "value": "プロフィールを更新するには、もう一度ログインしてください。"
+    },
+    "val.avatar.needPhotoOrBoard": {
+      "kind": "text",
+      "value": "先に教室の黒板写真をアップロードするか、グリーンボードを使ってください。"
+    },
+    "val.profile.tooMany": {
+      "kind": "text",
+      "value": "プロフィールの更新が多すぎます。数分後にもう一度お試しください。"
+    },
+    "val.profile.pictureSave": {
+      "kind": "text",
+      "value": "画像を保存できませんでした。もう一度お試しください。"
+    },
+    "val.theme.hexField": {
+      "kind": "text",
+      "value": "{field}には、#18324Aのような6桁のHEXカラーを使ってください。"
+    },
+    "common.language.apply": {
+      "kind": "text",
+      "value": "言語を変更"
+    },
+    "common.language.unsavedChanges": {
+      "kind": "text",
+      "value": "言語を変えるとこのページを離れます。変更内容か選んだファイルを先に保存してください。続けますか？"
+    },
+    "common.language.ready": {
+      "kind": "text",
+      "value": "言語を更新しました。"
+    },
+    "js.code.size": {
+      "kind": "text",
+      "value": "{size} KB"
+    },
+    "js.code.overLimit": {
+      "kind": "text",
+      "value": "{size} KB — ゲームパッケージの上限50 MBを超えています"
+    },
+    "source.metaTitle": {
+      "kind": "text",
+      "value": "ソース · {title}"
+    },
+    "play.metaTitle": {
+      "kind": "text",
+      "value": "遊ぶ · {title}"
+    },
+    "edit.metaTitle": {
+      "kind": "text",
+      "value": "編集 · {title}"
+    },
+    "admin.reports.resolvedBy": {
+      "kind": "text",
+      "value": "@{username} による"
+    },
+    "creator.htmlDocumentHint": {
+      "kind": "text",
+      "value": "— <!DOCTYPE html>から</html>までの文書全体"
+    },
+    "edit.ownership": {
+      "kind": "text",
+      "value": "このゲームと含まれる素材を公開する権利があること、および児童・生徒の非公開データや秘密鍵を含まないことを確認します。"
+    },
+    "edit.htmlHint": {
+      "kind": "text",
+      "value": "公開済みゲームではHTTPSのスクリプトとスタイルに対応します。遠隔APIはブロックされます。トラッキング、ログイン、個人情報の収集、秘密鍵は禁止です。検証では第三者コードにトラッキングがないことを証明できず、外部の提供者は自らのリソース要求を受け取ります。上限: {max_size}。"
+    },
+    "profile.theme.popularAria": {
+      "kind": "text",
+      "value": "{label}のよく使われる色"
+    },
+    "profile.theme.setAria": {
+      "kind": "text",
+      "value": "{label}を{colour}に設定"
+    },
+    "profile.theme.pickerAria": {
+      "kind": "text",
+      "value": "{label}の色の選択"
+    },
+    "profile.theme.hexAria": {
+      "kind": "text",
+      "value": "{label}のHEX値"
+    },
+    "status.active": {
+      "kind": "text",
+      "value": "有効"
+    },
+    "status.pending": {
+      "kind": "text",
+      "value": "保留"
+    },
+    "status.suspended": {
+      "kind": "text",
+      "value": "停止中"
+    },
+    "role.teacher": {
+      "kind": "text",
+      "value": "先生"
+    },
+    "role.admin": {
+      "kind": "text",
+      "value": "管理"
+    },
+    "role.moderator": {
+      "kind": "text",
+      "value": "モデレーター"
+    },
+    "creationType.creation": {
+      "kind": "text",
+      "value": "作品"
+    },
+    "game.remixCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "リミックス{count}件",
+        "other": "リミックス{count}件"
+      }
+    },
+    "play.exitFullscreen": {
+      "kind": "text",
+      "value": "⛶ 全画面を終了"
+    },
+    "val.folder.needIndex": {
+      "kind": "text",
+      "value": "ゲームフォルダーのルートか一つの最上位フォルダーに、開始ページ index.html を入れてください。"
+    },
+    "admin.nav.ratings": {
+      "kind": "text",
+      "value": "評価"
+    },
+    "admin.ratings.heading": {
+      "kind": "text",
+      "value": "先生の評価"
+    },
+    "admin.ratings.lede": {
+      "kind": "text",
+      "value": "他の先生に見える前にコメントを確認してください。"
+    },
+    "admin.ratings.pending": {
+      "kind": "text",
+      "value": "確認待ちのコメント"
+    },
+    "admin.ratings.visible": {
+      "kind": "text",
+      "value": "最近のコメント"
+    },
+    "admin.ratings.hidden": {
+      "kind": "text",
+      "value": "非表示の評価"
+    },
+    "admin.ratings.approve": {
+      "kind": "text",
+      "value": "承認"
+    },
+    "admin.ratings.hideComment": {
+      "kind": "text",
+      "value": "コメントを隠す"
+    },
+    "admin.ratings.hideRating": {
+      "kind": "text",
+      "value": "評価を隠す"
+    },
+    "admin.ratings.restore": {
+      "kind": "text",
+      "value": "元に戻す"
+    },
+    "admin.ratings.empty": {
+      "kind": "text",
+      "value": "待っているものはありません。"
+    },
+    "admin.ratings.updated": {
+      "kind": "text",
+      "value": "評価を更新しました。"
+    },
+    "admin.ratings.teacher": {
+      "kind": "text",
+      "value": "先生"
+    },
+    "admin.nav.feedback": {
+      "kind": "text",
+      "value": "コメントと花丸"
+    },
+    "admin.feedback.heading": {
+      "kind": "text",
+      "value": "コメントと花丸"
+    },
+    "admin.feedback.lede": {
+      "kind": "text",
+      "value": "新しいコメントは表示前にここで確認します。報告されたコメントもここに戻ります。ゲームが標的にされている場合は訪問者の花丸を非表示にします。"
+    },
+    "admin.feedback.pending": {
+      "kind": "text",
+      "value": "確認待ち"
+    },
+    "admin.feedback.visible": {
+      "kind": "text",
+      "value": "ゲームに表示中"
+    },
+    "admin.feedback.hidden": {
+      "kind": "text",
+      "value": "非表示"
+    },
+    "admin.feedback.empty": {
+      "kind": "text",
+      "value": "項目はありません。"
+    },
+    "admin.feedback.comment": {
+      "kind": "text",
+      "value": "コメント"
+    },
+    "admin.feedback.teacher": {
+      "kind": "text",
+      "value": "先生"
+    },
+    "admin.feedback.reports": {
+      "kind": "text",
+      "value": "報告: {count}"
+    },
+    "admin.feedback.reasonNew": {
+      "kind": "text",
+      "value": "新しいコメント"
+    },
+    "admin.feedback.reasonReported": {
+      "kind": "text",
+      "value": "報告あり"
+    },
+    "admin.feedback.approve": {
+      "kind": "text",
+      "value": "承認"
+    },
+    "admin.feedback.hide": {
+      "kind": "text",
+      "value": "非表示にする"
+    },
+    "admin.feedback.delete": {
+      "kind": "text",
+      "value": "削除"
+    },
+    "admin.feedback.updated": {
+      "kind": "text",
+      "value": "更新しました。"
+    },
+    "admin.feedback.starsHeading": {
+      "kind": "text",
+      "value": "花丸"
+    },
+    "admin.feedback.starsLede": {
+      "kind": "text",
+      "value": "ゲームごとの花丸の数です。訪問者の花丸はアカウントのないブラウザーからのものです。非表示の花丸は数えません。"
+    },
+    "admin.feedback.votes": {
+      "kind": "text",
+      "value": "花丸の数"
+    },
+    "admin.feedback.visitorVotes": {
+      "kind": "text",
+      "value": "訪問者の花丸"
+    },
+    "admin.feedback.hiddenVotes": {
+      "kind": "text",
+      "value": "非表示の花丸"
+    },
+    "admin.feedback.since": {
+      "kind": "text",
+      "value": "開始日（任意）"
+    },
+    "admin.feedback.hideVisitors": {
+      "kind": "text",
+      "value": "訪問者の花丸を非表示"
+    },
+    "admin.feedback.restoreVotes": {
+      "kind": "text",
+      "value": "非表示の花丸を復元"
+    },
+    "admin.feedback.noVotes": {
+      "kind": "text",
+      "value": "まだ花丸はありません。"
+    },
+    "admin.col.carousel": {
+      "kind": "text",
+      "value": "ゲームカルーセル"
+    },
+    "admin.inCarousel": {
+      "kind": "text",
+      "value": "カルーセルに入っている"
+    },
+    "admin.notInCarousel": {
+      "kind": "text",
+      "value": "カルーセルに入っていない"
+    },
+    "admin.carouselOnlyGames": {
+      "kind": "text",
+      "value": "カルーセルに入れられるのは、Teachers.games上で遊ぶゲームだけです。"
+    },
+    "game.signInToDownload": {
+      "kind": "text",
+      "value": "ログインしてダウンロード"
+    },
+    "play.signInTitle": {
+      "kind": "text",
+      "value": "ログインして遊ぶ"
+    },
+    "play.signInBody": {
+      "kind": "text",
+      "value": "Teachers.gamesのアカウントを持つ先生は、このゲームを無料で遊べます。"
+    },
+    "edit.carouselHostedOnly": {
+      "kind": "text",
+      "value": "このゲームはゲームカルーセルに入っています。カルーセルにはClassBoard上で遊ぶゲームしか入れられません。先に管理者にカルーセルから外してもらってください。"
+    },
+    "creator.field.moments": {
+      "kind": "text",
+      "value": "授業の場面"
+    },
+    "creator.moments.hint": {
+      "kind": "text",
+      "value": "このゲームが合う授業の場面にチェックを入れてください。先生はホームの「クイックスタート」から見つけられます。"
+    },
+    "creator.moment.warmup": {
+      "kind": "text",
+      "value": "ウォームアップ"
+    },
+    "creator.moment.team": {
+      "kind": "text",
+      "value": "チーム対戦"
+    },
+    "creator.moment.moving": {
+      "kind": "text",
+      "value": "体を動かす"
+    },
+    "creator.moment.review": {
+      "kind": "text",
+      "value": "復習"
+    }
+  }
+}

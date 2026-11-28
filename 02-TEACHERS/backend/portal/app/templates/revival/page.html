@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="{{ html_lang }}">
+<head>
+  <meta charset="utf-8">
+  {% if request.endpoint == 'revival.make_lesson' %}
+  <script src="{{ url_for('static',filename='revival/lesson-text.js') }}" data-maker-handoff></script>
+  {% endif %}
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="{{ robots }}">
+  <meta name="description" content="{{ page_description }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <title>{{ page_title }}{% if page_title != 'Teachers.games' %} · Teachers.games{% endif %}</title>
+  {% if robots == 'index,follow' %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Teachers.games">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ page_description }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta name="twitter:card" content="{{ 'summary_large_image' if game and game.thumbnail else 'summary' }}">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ page_description }}">
+  {% if game and game.thumbnail %}<meta property="og:image" content="{{ game.thumbnail }}"><meta name="twitter:image" content="{{ game.thumbnail }}">{% endif %}
+  {% endif %}
+  {% include 'revival/_brand_head.html' %}
+  <link rel="stylesheet" data-classic-style href="{{ url_for('static',filename='css/portal.css') }}">
+  <script src="{{ url_for('static',filename='revival/boot.js') }}" data-board></script>
+  <link rel="stylesheet" href="{{ url_for('static',filename='revival/assets/fonts/fonts.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static',filename='revival/styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='revival/teachers-look.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static',filename='revival/lesson-preview.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static',filename='revival/lesson-transfer.css') }}">
+  <script src="{{ url_for('static',filename='revival/i18n.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='revival/i18n-complete.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='revival/qrcode.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='js/locales/' + locale + '.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='js/localization.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='js/portal.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='revival/automatic-screenshot.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='revival/upload-progress.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='revival/picture-cropper.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='revival/collections.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='revival/lessons.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='revival/carousel.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='revival/cartridges.js') }}" defer></script>
+  {% if request.endpoint != 'revival.make_lesson' %}
+  <script src="{{ url_for('static',filename='revival/lesson-text.js') }}" defer></script>
+  {% endif %}
+  <script src="{{ url_for('static',filename='revival/lesson-bridge.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='revival/lesson-preview.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='revival/lesson-share.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='revival/lesson-owner-search.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='revival/board-messages.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='revival/app.js') }}" defer></script>
+</head>
+<body data-classboard-native{% if profile_style %} class="creator-page" style="{{ profile_style }}"{% endif %}>
+  <div id="cbg-config" hidden data-clean-instance="{{ 1 if clean_instance else 0 }}" data-signup="{{ 'closed' if signup_closed else 'open' }}" data-lessons="{{ 1 if lessons_open else 0 }}" data-game-party="{{ 1 if game_party_open else 0 }}" data-surface="{{ 'main' if short_profile_surface else 'portal' }}" data-portal="{{ PUBLIC_BASE_URL }}" data-base="{{ '' if short_profile_surface else BASE_PATH }}" data-auto-screenshots-enabled="{{ '1' if automatic_screenshots_enabled else '0' }}"{% if profile and public_profile_url is defined %} data-profile-url="{{ profile.public_profile_url or public_profile_url(profile.username) }}"{% endif %} {% if make_game_guide %}data-make-game-tools="{{ make_game_json }}" {% endif %}{% if cartridge_prompts_json %}data-cartridge-prompts="{{ cartridge_prompts_json }}" {% endif %}data-lesson-library="{{ 1 if lesson_library_open else 0 }}" data-view="{{ initial.view }}" data-language="{{ initial.language }}" data-id="{{ initial.get('id', '') }}" data-creator="{{ initial.get('creator', '') }}" data-category="{{ initial.get('category', '') }}"></div>
+  <a class="skip" href="#main" data-t="Skip to content">{{ t('common.skipToContent') }}</a>
+  {% include 'revival/_native_header.html' %}
+  <main id="main" tabindex="-1">
+    {% if classroom_setup %}{% include 'revival/_school_it.html' %}{% elif make_game_guide %}{% include 'revival/_make_game.html' %}{% elif legacy_content %}{{ legacy_content }}{% else %}
+    <section class="section"><div class="wrap">
+      <h1>{{ page_title }}</h1><p>{{ page_description }}</p>
+      {% if game %}<p><a href="{{ public_profile_url(game.username) if public_profile_url is defined else url_for('public.teacher_profile',username=game.username) }}">{{ game.display_name or game.username }}</a></p><div class="authored-description">{{ game.description }}</div><a href="{{ url_for('public.game_play',slug=game.slug) }}">{{ t('game.playNow') }}</a>{% endif %}
+      {% if recipe and initial.view == 'recipe' %}<pre>{{ recipe.prompt }}</pre>{% endif %}
+      {% if curriculum %}
+      <p><a href="{{ public_profile_url(curriculum.creator.username) }}">{{ curriculum.creator.display_name or curriculum.creator.username }}</a></p>
+      {% if curriculum.folders %}<h2>{{ rt('Folders and units') }}</h2><ul>{% for folder in curriculum.folders %}<li><a href="{{ url_for('revival.collection',collection_id=folder.public_id,lang=locale) }}">{{ folder.title }}</a></li>{% endfor %}</ul>{% endif %}
+      <h2>{{ rt('Teaching sequence') }}</h2><p>{{ rt('Play these games in order on your classroom board.') }}</p><ol>{% for item in curriculum.sequence %}<li>
+        {% if item.get('game') %}<a href="{{ url_for('public.game_detail',slug=item.game.slug,lang=locale) }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}
+        {% if item.body %}<div class="authored-description">{{ item.body }}</div>{% endif %}
+      </li>{% endfor %}</ol>
+      {% endif %}
+      {% if lesson %}<ol>{% for item in lesson %}<li><a href="{{ url_for('public.game_detail',slug=item.slug,lang=locale) }}">{{ item.title }}</a> · {{ item.display_name or item.username }}</li>{% endfor %}</ol>{% endif %}
+      {% if profile %}<div class="authored-description">{{ profile.bio }}</div>{% endif %}
+      <noscript><a href="{{ classic_url }}">{{ t('common.nav.allGames') }}</a></noscript>
+    </div></section>
+    {% endif %}
+  </main>
+  {% include 'revival/_native_footer.html' %}
+  <dialog id="share-dialog" aria-labelledby="share-heading"></dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-heading"></dialog>
+  <dialog id="report-dialog" aria-labelledby="report-heading"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  {% include 'revival/_lesson_share.html' %}
+</body>
+</html>

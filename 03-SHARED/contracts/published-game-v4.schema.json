@@ -1,0 +1,2491 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:cbg:contract:published-game:4",
+ "title": "Published game record (cbg-published-game/4)",
+ "description": "A listed game published by Teachers.games into a signed ClassBoardGames.com catalogue generation (integration contract v1.3). The producer validates both schemas strictly and applies the contract's privacy and cross-field checks. The consumer ignores unknown display-only fields and skips an unknown play mode or CSP profile. Approval names the exact version and immutable release, metadata, picture and search terms. Every listed record is public, hosted and playable under listed-self-v3. The lesson block requires a per-version staff trust flag. The board facts apply whether or not a game takes lessons. Signals are a separate blob. Companion catalogue, release and operations formats are in $defs. Lesson link formats are in lesson-link-v2.schema.json.",
+ "$comment": "Integration contract v1.3 (21 Nov 2026). Major 4 changes required fields, play policy and frame attributes. The unpublished v1.2 schema and vectors are retained. Listing metadata, creator card and search terms keep their formats and bytes. The release manifest keeps its structure and canonical encoding, with a tighter path grammar and nested HTML entries.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "format_revision",
+  "game_id",
+  "board_code",
+  "slug",
+  "first_published_at",
+  "listing",
+  "approval",
+  "title",
+  "summary",
+  "description",
+  "learning_objective",
+  "classification",
+  "creator",
+  "licence",
+  "lineage",
+  "release",
+  "board",
+  "play",
+  "media",
+  "network",
+  "links"
+ ],
+ "properties": {
+  "format": {
+   "const": "cbg-published-game/4"
+  },
+  "format_revision": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "game_id": {
+   "$ref": "#/$defs/gameId",
+   "description": "games.id in Teachers.games. Immutable, never reused, and kept above every id ever exported, also after a restore (contract section 8.6)."
+  },
+  "board_code": {
+   "type": "string",
+   "pattern": "^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{4,15}$",
+   "description": "short_code(game_id) in capitals, check character included (app/services/game_activity.py:21-45). The lower-case form is the /g/<code> short link. Consumers recompute it and reject a mismatch."
+  },
+  "slug": {
+   "$ref": "#/$defs/slug"
+  },
+  "first_published_at": {
+   "$ref": "#/$defs/timestamp"
+  },
+  "listing": {
+   "$ref": "#/$defs/listing"
+  },
+  "approval": {
+   "$ref": "#/$defs/approval"
+  },
+  "title": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 200
+  },
+  "summary": {
+   "type": "string",
+   "maxLength": 600
+  },
+  "description": {
+   "type": "string",
+   "maxLength": 10000
+  },
+  "learning_objective": {
+   "type": "string",
+   "maxLength": 600
+  },
+  "content_languages": {
+   "type": "array",
+   "maxItems": 10,
+   "uniqueItems": true,
+   "items": {
+    "type": "string",
+    "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$"
+   }
+  },
+  "classification": {
+   "$ref": "#/$defs/classification"
+  },
+  "creator": {
+   "$ref": "#/$defs/creator"
+  },
+  "licence": {
+   "$ref": "#/$defs/licence"
+  },
+  "lineage": {
+   "$ref": "#/$defs/lineage"
+  },
+  "release": {
+   "$ref": "#/$defs/publicRelease"
+  },
+  "play": {
+   "$ref": "#/$defs/publicPlay"
+  },
+  "media": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "card_image"
+   ],
+   "properties": {
+    "card_image": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "$ref": "#/$defs/image"
+      }
+     ]
+    }
+   }
+  },
+  "network": {
+   "$ref": "#/$defs/network"
+  },
+  "links": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "page",
+    "short",
+    "teachers_page",
+    "add_to_playlist",
+    "report",
+    "download",
+    "remix"
+   ],
+   "properties": {
+    "page": {
+     "type": "string",
+     "maxLength": 2048,
+     "pattern": "^https://[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::[0-9]{1,5})?/games/[a-z0-9][a-z0-9-]*$"
+    },
+    "short": {
+     "type": "string",
+     "maxLength": 2048,
+     "pattern": "^https://[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::[0-9]{1,5})?/g/[23456789abcdefghjkmnpqrstuvwxyz]{4,15}$"
+    },
+    "teachers_page": {
+     "type": "string",
+     "pattern": "^https://(?:teachers\\.games|portal\\.classboardgames\\.com)/games/[a-z0-9][a-z0-9-]{0,119}(?![\\s\\S])"
+    },
+    "add_to_playlist": {
+     "type": "string",
+     "maxLength": 2048,
+     "pattern": "^https://(?:teachers\\.games|portal\\.classboardgames\\.com)/lessons\\?add=[a-z0-9][a-z0-9-]{0,119}(?![\\s\\S])",
+     "description": "Top-level link that APPENDS one game to the teacher's playlist builder on Teachers.games (?add=<slug>). The path keeps its frozen /lessons name until the K27 rename; the field is named for what it does (D46). Never the ?games= import, which replaces the whole list."
+    },
+    "report": {
+     "type": "string",
+     "maxLength": 2048,
+     "pattern": "^https://(?:teachers\\.games|portal\\.classboardgames\\.com)/games/[a-z0-9][a-z0-9-]{0,119}/report\\?release=[a-f0-9]{64}&from=cbg(?![\\s\\S])",
+     "description": "Top-level GET link to the Teachers.games report page (no sign-in), naming the listed revision by its release digest. The report is stored against that revision (contract section 12)."
+    },
+    "download": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "string",
+       "pattern": "^https://(?:teachers\\.games|portal\\.classboardgames\\.com)/download/[a-z0-9][a-z0-9-]{0,119}\\.(?:zip|html)(?![\\s\\S])"
+      }
+     ]
+    },
+    "remix": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "string",
+       "pattern": "^https://(?:teachers\\.games|portal\\.classboardgames\\.com)/games/[a-z0-9][a-z0-9-]{0,119}/remix(?![\\s\\S])"
+      }
+     ]
+    }
+   }
+  },
+  "board": {
+   "$ref": "#/$defs/boardFacts"
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "required": [
+     "licence"
+    ],
+    "properties": {
+     "licence": {
+      "required": [
+       "allows_copy"
+      ],
+      "properties": {
+       "allows_copy": {
+        "const": false
+       }
+      }
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "links": {
+      "properties": {
+       "download": {
+        "type": "null"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "licence"
+    ],
+    "properties": {
+     "licence": {
+      "required": [
+       "allows_remix"
+      ],
+      "properties": {
+       "allows_remix": {
+        "const": false
+       }
+      }
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "links": {
+      "properties": {
+       "remix": {
+        "type": "null"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "media"
+    ],
+    "properties": {
+     "media": {
+      "required": [
+       "card_image"
+      ],
+      "properties": {
+       "card_image": {
+        "type": "null"
+       }
+      }
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "approval": {
+      "properties": {
+       "card_image_sha256": {
+        "type": "null"
+       }
+      }
+     }
+    }
+   },
+   "else": {
+    "properties": {
+     "approval": {
+      "properties": {
+       "card_image_sha256": {
+        "$ref": "#/$defs/sha256"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "release": {
+      "properties": {
+       "lesson": {
+        "type": "object",
+        "required": [
+         "turn"
+        ],
+        "properties": {
+         "turn": {
+          "const": true
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "play": {
+      "properties": {
+       "frame_allow": {
+        "const": "autoplay"
+       }
+      }
+     }
+    }
+   },
+   "else": {
+    "properties": {
+     "play": {
+      "properties": {
+       "frame_allow": {
+        "const": "fullscreen; autoplay"
+       }
+      }
+     }
+    }
+   }
+  }
+ ],
+ "$defs": {
+  "timestamp": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?Z$"
+  },
+  "date": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+  },
+  "sha256": {
+   "type": "string",
+   "pattern": "^[a-f0-9]{64}$"
+  },
+  "nullableSha256": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "$ref": "#/$defs/sha256"
+    }
+   ]
+  },
+  "epoch": {
+   "type": "string",
+   "pattern": "^[a-f0-9]{32}$",
+   "description": "Issuer epoch: 128 random bits, new for every database instance and after every restore (contract section 8.6)."
+  },
+  "nullableEpoch": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "$ref": "#/$defs/epoch"
+    }
+   ]
+  },
+  "gameId": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 9007199254740991
+  },
+  "slug": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 120,
+   "pattern": "^[a-z0-9][a-z0-9-]*$"
+  },
+  "httpsOrigin": {
+   "type": "string",
+   "maxLength": 260,
+   "pattern": "^https://[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::[0-9]{1,5})?$"
+  },
+  "handle": {
+   "type": "string",
+   "pattern": "^[A-Za-z][A-Za-z0-9_]{2,29}$"
+  },
+  "token": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 32,
+   "pattern": "^[^\\s]+$"
+  },
+  "listing": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "state",
+    "featured",
+    "listed_at"
+   ],
+   "properties": {
+    "state": {
+     "const": "listed"
+    },
+    "featured": {
+     "type": "boolean"
+    },
+    "listed_at": {
+     "$ref": "#/$defs/timestamp"
+    }
+   },
+   "description": "Every listed record is public (contract section 10): v1.1's listing.access is gone with members-only listing."
+  },
+  "approval": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "mode",
+    "approved_at",
+    "version_number",
+    "release_digest",
+    "metadata_sha256",
+    "card_image_sha256",
+    "search_terms_sha256"
+   ],
+   "properties": {
+    "mode": {
+     "const": "moderator",
+     "description": "Moderator mode is the only mode built (D53)."
+    },
+    "approved_at": {
+     "$ref": "#/$defs/timestamp"
+    },
+    "version_number": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "release_digest": {
+     "$ref": "#/$defs/sha256"
+    },
+    "metadata_sha256": {
+     "$ref": "#/$defs/sha256",
+     "description": "SHA-256 of the canonical cbg-listing-metadata/1 document ($defs/listingMetadata) built from this record's own fields. Consumers can recompute it; contract tests must."
+    },
+    "card_image_sha256": {
+     "$ref": "#/$defs/nullableSha256"
+    },
+    "search_terms_sha256": {
+     "$ref": "#/$defs/sha256",
+     "description": "SHA-256 of the canonical cbg-search-terms/1 document ($defs/searchTermsDocument): the exact content terms (search entry c) the moderator saw. Null for teachers_only."
+    }
+   },
+   "description": "Approval belongs to a revision (version + release digest + metadata digest + card-image digest + search-terms digest), never to a game, and only to the exact tuple the moderator's form displayed. Approval binds bytes, not behaviour (contract sections 3.5 and 6.7)."
+  },
+  "classification": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "creation_type",
+    "categories",
+    "subjects",
+    "lesson_moments",
+    "language_focus",
+    "age",
+    "classroom_mode",
+    "made_with"
+   ],
+   "properties": {
+    "creation_type": {
+     "enum": [
+      "game",
+      "storybook",
+      "question_set",
+      "flashcards",
+      "classroom_tool",
+      "activity",
+      "presentation",
+      "simulation",
+      "quiz",
+      "reading",
+      "teacher_utility"
+     ]
+    },
+    "categories": {
+     "type": "array",
+     "maxItems": 20,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "slug",
+       "name"
+      ],
+      "properties": {
+       "slug": {
+        "type": "string",
+        "maxLength": 60,
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       }
+      }
+     }
+    },
+    "subjects": {
+     "type": "array",
+     "uniqueItems": true,
+     "maxItems": 7,
+     "items": {
+      "enum": [
+       "english",
+       "maths",
+       "phonics",
+       "vocabulary",
+       "mandarin",
+       "geography",
+       "science"
+      ]
+     }
+    },
+    "lesson_moments": {
+     "type": "array",
+     "uniqueItems": true,
+     "maxItems": 4,
+     "items": {
+      "enum": [
+       "warmup",
+       "review",
+       "team",
+       "moving"
+      ]
+     }
+    },
+    "language_focus": {
+     "type": "string",
+     "maxLength": 180
+    },
+    "age": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "min",
+        "max",
+        "label"
+       ],
+       "properties": {
+        "min": {
+         "type": [
+          "integer",
+          "null"
+         ],
+         "minimum": 0,
+         "maximum": 150
+        },
+        "max": {
+         "type": [
+          "integer",
+          "null"
+         ],
+         "minimum": 0,
+         "maximum": 150
+        },
+        "label": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 120
+        }
+       }
+      }
+     ]
+    },
+    "classroom_mode": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "code",
+        "label"
+       ],
+       "properties": {
+        "code": {
+         "enum": [
+          "whole_class",
+          "teams",
+          "hybrid_movement",
+          "other"
+         ]
+        },
+        "label": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 180
+        }
+       }
+      }
+     ]
+    },
+    "made_with": {
+     "type": "string",
+     "maxLength": 120
+    }
+   }
+  },
+  "creator": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "handle",
+    "display_name",
+    "profile_url",
+    "avatar_url",
+    "card_sha256"
+   ],
+   "properties": {
+    "handle": {
+     "$ref": "#/$defs/handle"
+    },
+    "display_name": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 120
+    },
+    "profile_url": {
+     "type": "string",
+     "pattern": "^https://(?:teachers\\.games|portal\\.classboardgames\\.com)/[A-Za-z][A-Za-z0-9_]{2,29}(?![\\s\\S])"
+    },
+    "avatar_url": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "string",
+       "maxLength": 2048,
+       "pattern": "^https://[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::[0-9]{1,5})?/a/[A-Za-z][A-Za-z0-9_]{2,29}/[a-f0-9]{64}\\.webp$"
+      }
+     ],
+     "description": "An immutable, re-encoded copy on the play origin (/a/<handle>/<sha256>.webp) of the approved avatar, or null. Never a Teachers.games URL (Python, no-store, database lookup)."
+    },
+    "card_sha256": {
+     "$ref": "#/$defs/sha256",
+     "description": "SHA-256 of the approved cbg-creator-card/1 document, or of the minimal card (display name = handle, no avatar) that needs no approval after a revocation."
+    }
+   }
+  },
+  "licence": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "slug",
+    "name",
+    "allows_copy",
+    "allows_remix",
+    "requires_attribution"
+   ],
+   "properties": {
+    "slug": {
+     "type": "string",
+     "maxLength": 40,
+     "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 80
+    },
+    "allows_copy": {
+     "type": "boolean"
+    },
+    "allows_remix": {
+     "type": "boolean"
+    },
+    "requires_attribution": {
+     "type": "boolean"
+    }
+   }
+  },
+  "lineage": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "remix_of"
+   ],
+   "properties": {
+    "remix_of": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "game_id",
+        "slug",
+        "title"
+       ],
+       "properties": {
+        "game_id": {
+         "$ref": "#/$defs/gameId"
+        },
+        "slug": {
+         "$ref": "#/$defs/slug"
+        },
+        "title": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 200
+        }
+       }
+      }
+     ],
+     "description": "Null unless the parent is listed in the SAME generation; slug and title are the parent's approved values from that generation's single read. Consumers drop lineage whose parent is not listed (CBG-SEC-023; UnpublishedLineageTests)."
+    }
+   }
+  },
+  "cartridgeNeeds": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "cards",
+    "pictures",
+    "meanings",
+    "sentences",
+    "gaps",
+    "questions"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-cartridge/1"
+    },
+    "cards": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 200
+    },
+    "pictures": {
+     "type": "boolean"
+    },
+    "meanings": {
+     "type": "boolean"
+    },
+    "sentences": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "gaps": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "questions": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 60
+    }
+   }
+  },
+  "nullableCartridge": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "$ref": "#/$defs/cartridgeNeeds"
+    }
+   ]
+  },
+  "publicRelease": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "version_number",
+    "release_digest",
+    "runtime",
+    "entry",
+    "file_count",
+    "byte_size",
+    "largest_file_bytes",
+    "csp_profile",
+    "cartridge",
+    "lesson"
+   ],
+   "properties": {
+    "version_number": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "release_digest": {
+     "$ref": "#/$defs/sha256"
+    },
+    "runtime": {
+     "const": "hosted"
+    },
+    "entry": {
+     "type": "string",
+     "pattern": "^(?:[A-Za-z0-9_][A-Za-z0-9 ._()+,=@-]{0,254}/){0,31}[A-Za-z0-9_][A-Za-z0-9 ._()+,=@-]{0,249}\\.[hH][tT][mM][lL]?(?![\\s\\S])",
+     "maxLength": 768,
+     "description": "One to 32 slash-separated segments. Each starts with an ASCII letter, digit or underscore and contains only those characters plus ASCII space and ._()+,=@-. No percent, backslash, empty, dot or hidden segment. Use the literal path in the manifest. In an entry URL replace each ASCII space with %20."
+    },
+    "file_count": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 5000
+    },
+    "byte_size": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 262144000
+    },
+    "largest_file_bytes": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 52428800,
+     "description": "Largest single file. A one-file release (a single HTML upload) may reach 50 MiB; with two or more files every file is at most 25 MiB (upload_limits.py)."
+    },
+    "csp_profile": {
+     "const": "listed-self-v3",
+     "description": "The release document policy in integration contract section 6.4. Its network sources are bounded to the exact release folder. The browser evidence and WebRTC limitations are documented separately in section 6.7."
+    },
+    "cartridge": {
+     "$ref": "#/$defs/nullableCartridge"
+    },
+    "lesson": {
+     "$ref": "#/$defs/nullableLessonBlock"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "required": [
+       "file_count"
+      ],
+      "properties": {
+       "file_count": {
+        "minimum": 2
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "largest_file_bytes": {
+        "maximum": 26214400
+       }
+      }
+     }
+    }
+   ],
+   "description": "Release manifests are private (contract section 6.1): no manifest URL is published. Served under /r/<release_digest>/ only (no /rx/)."
+  },
+  "publicPlay": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "mode",
+    "url",
+    "frame_sandbox",
+    "frame_allow",
+    "referrer_policy",
+    "fallback_url"
+   ],
+   "properties": {
+    "mode": {
+     "const": "public_release"
+    },
+    "url": {
+     "type": "string",
+     "maxLength": 2048,
+     "pattern": "^https://[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::[0-9]{1,5})?/r/[a-f0-9]{64}/(?:[A-Za-z0-9_](?:[A-Za-z0-9._()+,=@-]|%20){0,254}/){0,31}[A-Za-z0-9_](?:[A-Za-z0-9._()+,=@-]|%20){0,249}\\.[hH][tT][mM][lL]?(?![\\s\\S])",
+     "description": "/r/<release_digest>/<entry> on the configured play origin."
+    },
+    "frame_sandbox": {
+     "const": "allow-scripts",
+     "description": "The only sandbox token in plain and lesson play. The game has an opaque origin."
+    },
+    "frame_allow": {
+     "enum": [
+      "fullscreen; autoplay",
+      "autoplay"
+     ],
+     "description": "Default frame grant. A trusted shared-turn release defaults to lesson play (autoplay only). Other releases default to plain play (fullscreen and autoplay). A board constructing a frame takes the grant from the mode being opened."
+    },
+    "referrer_policy": {
+     "const": "no-referrer"
+    },
+    "fallback_url": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "string",
+       "maxLength": 2048,
+       "pattern": "^https://portal\\.classboardgames\\.com/cbg-fallback/r/[a-f0-9]{64}/(?:[A-Za-z0-9_](?:[A-Za-z0-9._()+,=@-]|%20){0,254}/){0,31}[A-Za-z0-9_](?:[A-Za-z0-9._()+,=@-]|%20){0,249}\\.[hH][tT][mM][lL]?(?![\\s\\S])"
+      }
+     ],
+     "description": "Transition window only: https://portal.classboardgames.com/cbg-fallback/r/<release_digest>/<entry>, a prefix of the Teachers.games app that serves nothing else, sends listed-self-v3 in its fallback form and its own frame-ancestors, and answers 404 unless the game is listed with that digest and not on the kill list (contract section 11.4). Null outside the window."
+    }
+   }
+  },
+  "image": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "url",
+    "width",
+    "height",
+    "bytes",
+    "sha256",
+    "mime",
+    "source"
+   ],
+   "properties": {
+    "url": {
+     "type": "string",
+     "maxLength": 2048,
+     "pattern": "^https://[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::[0-9]{1,5})?/c/[0-9]{1,16}/[a-f0-9]{64}\\.(?:webp|png|jpg)$"
+    },
+    "width": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 8192
+    },
+    "height": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 8192
+    },
+    "bytes": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 2000000
+    },
+    "sha256": {
+     "$ref": "#/$defs/sha256"
+    },
+    "mime": {
+     "enum": [
+      "image/webp",
+      "image/png",
+      "image/jpeg"
+     ]
+    },
+    "source": {
+     "enum": [
+      "automatic",
+      "creator"
+     ]
+    },
+    "alt": {
+     "type": "string",
+     "maxLength": 300
+    }
+   }
+  },
+  "network": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "remote_origins",
+    "evidence",
+    "observed_at"
+   ],
+   "properties": {
+    "remote_origins": {
+     "type": "array",
+     "maxItems": 0,
+     "uniqueItems": true,
+     "items": {
+      "$ref": "#/$defs/httpsOrigin"
+     },
+     "description": "Always empty in a listed record: a revision whose static or observed remote origins are not empty is not listable (contract sections 3.8 rule 7 and 6.6). evidence and observed_at say how that was established."
+    },
+    "evidence": {
+     "const": "static_and_observed"
+    },
+    "observed_at": {
+     "$ref": "#/$defs/timestamp"
+    }
+   }
+  },
+  "listingMetadata": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "game_id",
+    "slug",
+    "access",
+    "title",
+    "summary",
+    "description",
+    "learning_objective",
+    "content_languages",
+    "creation_type",
+    "category_slugs",
+    "lesson_moments",
+    "language_focus",
+    "age",
+    "classroom_mode",
+    "made_with",
+    "licence_slug",
+    "remix_of_game_id"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-listing-metadata/1"
+    },
+    "game_id": {
+     "$ref": "#/$defs/gameId"
+    },
+    "slug": {
+     "$ref": "#/$defs/slug"
+    },
+    "access": {
+     "const": "public",
+     "description": "Always public; kept so the document's bytes, and its golden vector, are unchanged."
+    },
+    "title": {
+     "type": "string"
+    },
+    "summary": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "learning_objective": {
+     "type": "string"
+    },
+    "content_languages": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "creation_type": {
+     "type": "string"
+    },
+    "category_slugs": {
+     "type": "array",
+     "uniqueItems": true,
+     "items": {
+      "type": "string"
+     }
+    },
+    "lesson_moments": {
+     "type": "array",
+     "uniqueItems": true,
+     "items": {
+      "type": "string"
+     }
+    },
+    "language_focus": {
+     "type": "string"
+    },
+    "age": {
+     "$ref": "#/$defs/classification/properties/age"
+    },
+    "classroom_mode": {
+     "$ref": "#/$defs/classification/properties/classroom_mode"
+    },
+    "made_with": {
+     "type": "string"
+    },
+    "licence_slug": {
+     "type": "string"
+    },
+    "remix_of_game_id": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "$ref": "#/$defs/gameId"
+      }
+     ]
+    }
+   },
+   "description": "What approval.metadata_sha256 hashes: RFC 8785 canonical JSON (ASCII keys, integers only, sorted keys, no whitespace, UTF-8), built from the record's own fields; arrays sorted ascending; a missing content_languages is []; teacher text byte-exact."
+  },
+  "searchTermsDocument": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "game_id",
+    "terms"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-search-terms/1"
+    },
+    "game_id": {
+     "$ref": "#/$defs/gameId"
+    },
+    "terms": {
+     "type": "array",
+     "maxItems": 32,
+     "uniqueItems": true,
+     "items": {
+      "$ref": "#/$defs/token"
+     },
+     "description": "Exactly the search entry's c list, sorted by UTF-8 bytes."
+    }
+   },
+   "description": "What approval.search_terms_sha256 hashes (canonical JSON as for listingMetadata). Terms are chosen per revision from the approved release's own text by a corpus-independent rule (contract section 8.5)."
+  },
+  "creatorCard": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "handle",
+    "display_name",
+    "avatar_sha256"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-creator-card/1"
+    },
+    "handle": {
+     "$ref": "#/$defs/handle"
+    },
+    "display_name": {
+     "type": "string"
+    },
+    "avatar_sha256": {
+     "$ref": "#/$defs/nullableSha256"
+    }
+   }
+  },
+  "releaseManifest": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "game_id",
+    "version_number",
+    "entry",
+    "files"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-release-manifest/1"
+    },
+    "game_id": {
+     "$ref": "#/$defs/gameId"
+    },
+    "version_number": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "entry": {
+     "$ref": "#/$defs/publicRelease/properties/entry"
+    },
+    "files": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 5000,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "path",
+       "bytes",
+       "sha256"
+      ],
+      "properties": {
+       "path": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_][A-Za-z0-9 ._()+,=@-]{0,254}(?:/[A-Za-z0-9_][A-Za-z0-9 ._()+,=@-]{0,254}){0,31}(?![\\s\\S])",
+        "maxLength": 1024,
+        "description": "One to 32 slash-separated segments. Each starts with an ASCII letter, digit or underscore and contains only those characters plus ASCII space and ._()+,=@-. No percent, backslash, empty, dot or hidden segment. Use the literal path in the manifest. In an entry URL replace each ASCII space with %20."
+       },
+       "bytes": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 52428800
+       },
+       "sha256": {
+        "$ref": "#/$defs/sha256"
+       }
+      }
+     },
+     "description": "Sorted by the UTF-8 bytes of path, unique, the entry included. The release digest is SHA-256 of this document's canonical bytes."
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "required": [
+       "files"
+      ],
+      "properties": {
+       "files": {
+        "minItems": 2
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "files": {
+        "items": {
+         "properties": {
+          "bytes": {
+           "maximum": 26214400
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "description": "Private: kept in the publication folder outside every docroot (contract section 6.1), never served."
+  },
+  "cataloguePointer": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "epoch",
+    "generation",
+    "manifest",
+    "manifest_sha256",
+    "issued_at"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-catalogue-pointer/4"
+    },
+    "epoch": {
+     "$ref": "#/$defs/epoch"
+    },
+    "generation": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 9007199254740991
+    },
+    "manifest": {
+     "type": "string",
+     "pattern": "^e/[a-f0-9]{32}/g/[1-9][0-9]{0,15}/manifest\\.json$"
+    },
+    "manifest_sha256": {
+     "$ref": "#/$defs/sha256"
+    },
+    "issued_at": {
+     "$ref": "#/$defs/timestamp"
+    }
+   },
+   "description": "/catalogue/v4/current.json (no-store, unsigned). Trust comes only from the signed manifest it names."
+  },
+  "blobEntry": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "role",
+    "path",
+    "bytes",
+    "sha256"
+   ],
+   "properties": {
+    "role": {
+     "enum": [
+      "games",
+      "withdrawn",
+      "categories",
+      "creators",
+      "signals",
+      "lesson-shelves",
+      "lessons-revoked",
+      "search"
+     ]
+    },
+    "path": {
+     "type": "string",
+     "pattern": "^blobs/[a-f0-9]{64}\\.json$",
+     "description": "Relative to /catalogue/v4/; the name is the file's own SHA-256, so unchanged content keeps its name across generations."
+    },
+    "bytes": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 16777216
+    },
+    "sha256": {
+     "$ref": "#/$defs/sha256"
+    }
+   }
+  },
+  "catalogueManifest": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "format_revision",
+    "issuer",
+    "audience",
+    "epoch",
+    "previous_epoch",
+    "generation",
+    "previous_generation",
+    "kind",
+    "issued_at",
+    "fresh_until",
+    "record_format",
+    "counts",
+    "files",
+    "deprecation"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-catalogue/4"
+    },
+    "format_revision": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "issuer": {
+     "const": "https://teachers.games",
+     "description": "Stable signed issuer name even before the Teachers.games cutover."
+    },
+    "audience": {
+     "const": "https://classboardgames.com"
+    },
+    "epoch": {
+     "$ref": "#/$defs/epoch"
+    },
+    "previous_epoch": {
+     "$ref": "#/$defs/nullableEpoch",
+     "description": "On an epoch_start manifest, the epoch it replaces (null only for the very first epoch). Null on every other kind."
+    },
+    "generation": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 9007199254740991
+    },
+    "previous_generation": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 9007199254740991
+    },
+    "kind": {
+     "enum": [
+      "epoch_start",
+      "change",
+      "heartbeat"
+     ]
+    },
+    "issued_at": {
+     "$ref": "#/$defs/timestamp"
+    },
+    "fresh_until": {
+     "$ref": "#/$defs/timestamp"
+    },
+    "record_format": {
+     "const": "cbg-published-game/4"
+    },
+    "counts": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "listed",
+      "withdrawn",
+      "shelf_lessons",
+      "revoked_lessons"
+     ],
+     "properties": {
+      "listed": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "withdrawn": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "shelf_lessons": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "revoked_lessons": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "files": {
+     "type": "array",
+     "minItems": 8,
+     "maxItems": 200,
+     "items": {
+      "$ref": "#/$defs/blobEntry"
+     },
+     "description": "Exactly one games, withdrawn, categories, creators, signals, lesson-shelves and lessons-revoked entry, and one search entry per shard (the consumer checks the counts; contract section 9 step 3).",
+     "uniqueItems": true,
+     "allOf": [
+      {
+       "contains": {
+        "properties": {
+         "role": {
+          "const": "games"
+         }
+        },
+        "required": [
+         "role"
+        ]
+       },
+       "minContains": 1,
+       "maxContains": 1
+      },
+      {
+       "contains": {
+        "properties": {
+         "role": {
+          "const": "withdrawn"
+         }
+        },
+        "required": [
+         "role"
+        ]
+       },
+       "minContains": 1,
+       "maxContains": 1
+      },
+      {
+       "contains": {
+        "properties": {
+         "role": {
+          "const": "categories"
+         }
+        },
+        "required": [
+         "role"
+        ]
+       },
+       "minContains": 1,
+       "maxContains": 1
+      },
+      {
+       "contains": {
+        "properties": {
+         "role": {
+          "const": "creators"
+         }
+        },
+        "required": [
+         "role"
+        ]
+       },
+       "minContains": 1,
+       "maxContains": 1
+      },
+      {
+       "contains": {
+        "properties": {
+         "role": {
+          "const": "signals"
+         }
+        },
+        "required": [
+         "role"
+        ]
+       },
+       "minContains": 1,
+       "maxContains": 1
+      },
+      {
+       "contains": {
+        "properties": {
+         "role": {
+          "const": "lesson-shelves"
+         }
+        },
+        "required": [
+         "role"
+        ]
+       },
+       "minContains": 1,
+       "maxContains": 1
+      },
+      {
+       "contains": {
+        "properties": {
+         "role": {
+          "const": "lessons-revoked"
+         }
+        },
+        "required": [
+         "role"
+        ]
+       },
+       "minContains": 1,
+       "maxContains": 1
+      },
+      {
+       "contains": {
+        "properties": {
+         "role": {
+          "const": "search"
+         }
+        },
+        "required": [
+         "role"
+        ]
+       },
+       "minContains": 1
+      }
+     ]
+    },
+    "deprecation": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "format",
+        "sunset_at",
+        "successor"
+       ],
+       "properties": {
+        "format": {
+         "type": "string"
+        },
+        "sunset_at": {
+         "$ref": "#/$defs/timestamp"
+        },
+        "successor": {
+         "type": "string",
+         "pattern": "^/catalogue/v[0-9]{1,3}/current\\.json$"
+        }
+       }
+      }
+     ]
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "required": [
+       "kind"
+      ],
+      "properties": {
+       "kind": {
+        "not": {
+         "const": "epoch_start"
+        }
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "previous_epoch": {
+        "type": "null"
+       }
+      }
+     }
+    }
+   ],
+   "description": "/catalogue/v4/e/<epoch>/g/<n>/manifest.json (no-store); manifest.sig signs the bytes 'cbg-catalogue/4\\n' + manifest bytes. fresh_until = issued_at + 60 min. Data files are content-addressed blobs at /catalogue/v4/blobs/<sha256>.json; shelf lessons are at /catalogue/v4/lessons/<sha256>.json, named by the lesson-shelves blob."
+  },
+  "catalogueSignature": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "alg",
+    "kid",
+    "sig"
+   ],
+   "properties": {
+    "alg": {
+     "enum": [
+      "HS256",
+      "Ed25519"
+     ]
+    },
+    "kid": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,32}$"
+    },
+    "sig": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{43,86}$"
+    }
+   },
+   "description": "manifest.sig: signs the UTF-8 bytes 'cbg-catalogue/4\\n' followed by the manifest's bytes. The consumer's configuration pins each kid to one (alg, key); a signature whose alg differs from its kid's is rejected before any verification. Phase 1 is HS256 (D53).",
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "alg": {
+        "const": "HS256"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "sig": {
+        "minLength": 43,
+        "maxLength": 43
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "alg": {
+        "const": "Ed25519"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "sig": {
+        "minLength": 86,
+        "maxLength": 86
+       }
+      }
+     }
+    }
+   ]
+  },
+  "withdrawalList": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "entries"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-withdrawals/2"
+    },
+    "entries": {
+     "type": "array",
+     "maxItems": 100000,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "game_id",
+       "withdrawn_on"
+      ],
+      "properties": {
+       "game_id": {
+        "$ref": "#/$defs/gameId"
+       },
+       "withdrawn_on": {
+        "$ref": "#/$defs/date",
+        "description": "UTC day only."
+       }
+      }
+     },
+     "description": "Only games that were listed before; sorted by game_id; each entry stays 14 days after its withdrawal. No slug, board code, reason, digest or exact time."
+    }
+   }
+  },
+  "searchEntry": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "game_id",
+    "t",
+    "m",
+    "c"
+   ],
+   "properties": {
+    "game_id": {
+     "$ref": "#/$defs/gameId"
+    },
+    "t": {
+     "type": "array",
+     "maxItems": 64,
+     "items": {
+      "$ref": "#/$defs/token"
+     }
+    },
+    "m": {
+     "type": "array",
+     "maxItems": 128,
+     "items": {
+      "$ref": "#/$defs/token"
+     }
+    },
+    "c": {
+     "type": "array",
+     "maxItems": 32,
+     "uniqueItems": true,
+     "items": {
+      "$ref": "#/$defs/token"
+     },
+     "description": "The approved content terms (sorted by UTF-8 bytes), exactly as hashed by approval.search_terms_sha256."
+    }
+   }
+  },
+  "searchShard": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "normalisation",
+    "shard",
+    "of",
+    "entries"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-search/3"
+    },
+    "normalisation": {
+     "const": "cbg-search-norm/1"
+    },
+    "shard": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "of": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 999
+    },
+    "entries": {
+     "type": "array",
+     "maxItems": 5000,
+     "items": {
+      "$ref": "#/$defs/searchEntry"
+     }
+    }
+   }
+  },
+  "gamesFile": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "records"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-games/4"
+    },
+    "records": {
+     "type": "array",
+     "maxItems": 100000,
+     "items": {
+      "$ref": "#"
+     },
+     "description": "Every listed game of the generation whose manifest names this blob (full snapshot, sorted by game_id). A game absent here is not listed. No epoch or generation inside, so unchanged content keeps its hash."
+    }
+   }
+  },
+  "creatorsFile": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "entries"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-creators/2"
+    },
+    "entries": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "handle",
+       "display_name",
+       "profile_url",
+       "avatar_url",
+       "card_sha256",
+       "listed_games"
+      ],
+      "properties": {
+       "handle": {
+        "$ref": "#/$defs/handle"
+       },
+       "display_name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+       },
+       "profile_url": {
+        "type": "string",
+        "pattern": "^https://(?:teachers\\.games|portal\\.classboardgames\\.com)/[A-Za-z][A-Za-z0-9_]{2,29}(?![\\s\\S])"
+       },
+       "avatar_url": {
+        "$ref": "#/$defs/creator/properties/avatar_url"
+       },
+       "card_sha256": {
+        "$ref": "#/$defs/sha256"
+       },
+       "listed_games": {
+        "type": "integer",
+        "minimum": 1
+       }
+      }
+     }
+    }
+   }
+  },
+  "categoriesFile": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "entries"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-categories/2"
+    },
+    "entries": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "slug",
+       "name",
+       "listed_games"
+      ],
+      "properties": {
+       "slug": {
+        "type": "string",
+        "maxLength": 60,
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "listed_games": {
+        "type": "integer",
+        "minimum": 0
+       }
+      }
+     }
+    }
+   }
+  },
+  "publicHealth": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "status",
+    "epoch",
+    "generation",
+    "checked_at"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-sync-health/1"
+    },
+    "status": {
+     "enum": [
+      "fresh",
+      "stale",
+      "paused"
+     ]
+    },
+    "epoch": {
+     "$ref": "#/$defs/nullableEpoch"
+    },
+    "generation": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "checked_at": {
+     "$ref": "#/$defs/timestamp"
+    }
+   },
+   "description": "ClassBoardGames.com /_cbg/status/health.json (no-cache, noindex): only what the off-host monitor needs. Rejected records, kill-list counts, held epochs and alert details stay in a private file."
+  },
+  "playsEntry": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "view",
+    "min"
+   ],
+   "properties": {
+    "view": {
+     "enum": [
+      "quiz",
+      "tf",
+      "pairs",
+      "groups",
+      "ordered",
+      "words",
+      "sentences",
+      "cloze",
+      "diagrams",
+      "lists",
+      "numbers",
+      "values",
+      "opinions",
+      "magnets"
+     ]
+    },
+    "qualifier": {
+     "enum": [
+      "multi",
+      "short",
+      "pictured",
+      "letters",
+      "clued",
+      "letters-clued",
+      "scramble",
+      "tiles"
+     ]
+    },
+    "min": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 200
+    },
+    "max": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 200
+    }
+   },
+   "description": "One plays= entry of the readiness line (lessons contract section 6.1, v1's grammar: view[.qualifier]:min[-max])."
+  },
+  "lessonBlock": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "views",
+    "turn",
+    "teams",
+    "plays"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-lesson/1"
+    },
+    "views": {
+     "const": 2
+    },
+    "turn": {
+     "type": "boolean",
+     "description": "true: the game carries the shared turn (turn=1) and plays every lesson."
+    },
+    "teams": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 4,
+     "uniqueItems": true,
+     "items": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+     },
+     "description": "Team counts it seats, ascending; 1 means the whole class (consumers check the order)."
+    },
+    "plays": {
+     "type": "array",
+     "maxItems": 20,
+     "items": {
+      "$ref": "#/$defs/playsEntry"
+     }
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "required": [
+       "turn"
+      ],
+      "properties": {
+       "turn": {
+        "const": false
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "plays": {
+        "minItems": 1
+       }
+      }
+     }
+    }
+   ],
+   "description": "Derived from the approved entry's readiness line while an admin's lesson-trust flag for this exact version is set. Without the flag release.lesson is null. The board uses this block for eligibility and compatibility. The frame's hello cannot confer trust."
+  },
+  "nullableLessonBlock": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "$ref": "#/$defs/lessonBlock"
+    }
+   ]
+  },
+  "signalsFile": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "as_of",
+    "entries"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-signals/1"
+    },
+    "as_of": {
+     "$ref": "#/$defs/timestamp"
+    },
+    "entries": {
+     "type": "array",
+     "maxItems": 100000,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "game_id",
+       "merits",
+       "remixes"
+      ],
+      "properties": {
+       "game_id": {
+        "$ref": "#/$defs/gameId"
+       },
+       "merits": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "plays_7d": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "remixes": {
+        "type": "integer",
+        "minimum": 0
+       }
+      }
+     },
+     "description": "Listed games only, sorted by game_id. plays_7d only while play counting is on (contract section 12)."
+    }
+   },
+   "description": "Merits, plays and remixes in their own small blob, so a signal change never rewrites the games blob (contract section 8.4)."
+  },
+  "heartbeatRecord": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "epoch",
+    "generation",
+    "issued_at",
+    "max_game_id",
+    "kid",
+    "sig"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-heartbeat-record/2"
+    },
+    "epoch": {
+     "$ref": "#/$defs/epoch"
+    },
+    "generation": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 9007199254740991
+    },
+    "issued_at": {
+     "$ref": "#/$defs/timestamp"
+    },
+    "max_game_id": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 9007199254740991,
+     "description": "Highest committed game id ever allocated, including unlisted games."
+    },
+    "kid": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,32}(?![\\s\\S])"
+    },
+    "sig": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{43}(?![\\s\\S])"
+    }
+   },
+   "description": "The off-account high-water record. sig is an unpadded base64url HMAC-SHA-256 over the UTF-8 domain prefix 'cbg-heartbeat-record/2\\n' and RFC 8785 bytes of the whole record without sig. The key is the catalogue keyring's HS256 key pinned to kid. Verify before the record can contribute to restore decisions. The record has no user data."
+  },
+  "witnessBundle": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "made_at",
+    "high_water",
+    "epochs",
+    "withdrawn",
+    "max_listed_game_id",
+    "slug_sha256",
+    "handle_sha256",
+    "revoked_lessons",
+    "latest"
+   ],
+   "properties": {
+    "format": {
+     "const": "cbg-witness-bundle/2"
+    },
+    "made_at": {
+     "$ref": "#/$defs/timestamp"
+    },
+    "high_water": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "epoch",
+      "generation",
+      "issued_at"
+     ],
+     "properties": {
+      "epoch": {
+       "$ref": "#/$defs/epoch"
+      },
+      "generation": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "issued_at": {
+       "$ref": "#/$defs/timestamp"
+      }
+     }
+    },
+    "epochs": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 1000,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "epoch",
+       "previous_epoch",
+       "highest_generation",
+       "highest_issued_at"
+      ],
+      "properties": {
+       "epoch": {
+        "$ref": "#/$defs/epoch"
+       },
+       "previous_epoch": {
+        "$ref": "#/$defs/nullableEpoch"
+       },
+       "highest_generation": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "highest_issued_at": {
+        "$ref": "#/$defs/timestamp"
+       }
+      }
+     }
+    },
+    "withdrawn": {
+     "type": "array",
+     "maxItems": 1000000,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "game_id",
+       "first_seen"
+      ],
+      "properties": {
+       "game_id": {
+        "$ref": "#/$defs/gameId"
+       },
+       "first_seen": {
+        "$ref": "#/$defs/timestamp"
+       }
+      }
+     }
+    },
+    "max_listed_game_id": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "The highest game id seen in public generations. The signed heartbeat carries the allocation high-water for unlisted ids."
+    },
+    "slug_sha256": {
+     "type": "array",
+     "uniqueItems": true,
+     "items": {
+      "$ref": "#/$defs/sha256"
+     }
+    },
+    "handle_sha256": {
+     "type": "array",
+     "uniqueItems": true,
+     "items": {
+      "$ref": "#/$defs/sha256"
+     }
+    },
+    "revoked_lessons": {
+     "type": "array",
+     "maxItems": 1000000,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kind",
+       "id",
+       "first_seen"
+      ],
+      "properties": {
+       "kind": {
+        "enum": [
+         "share",
+         "key",
+         "kid",
+         "code"
+        ]
+       },
+       "id": {
+        "type": "string",
+        "maxLength": 64
+       },
+       "first_seen": {
+        "$ref": "#/$defs/timestamp"
+       }
+      },
+      "allOf": [
+       {
+        "if": {
+         "properties": {
+          "kind": {
+           "const": "code"
+          }
+         }
+        },
+        "then": {
+         "properties": {
+          "id": {
+           "type": "string",
+           "pattern": "^[2-9a-hjkmnp-z]{9}(?![\\s\\S])"
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    "latest": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "manifest",
+      "signature",
+      "withdrawal_blob",
+      "lessons_revoked_blob"
+     ],
+     "properties": {
+      "manifest": {
+       "type": "string",
+       "maxLength": 4000000,
+       "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+       "description": "The file's exact bytes, base64."
+      },
+      "signature": {
+       "type": "string",
+       "maxLength": 4000000,
+       "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+       "description": "The file's exact bytes, base64."
+      },
+      "withdrawal_blob": {
+       "type": "string",
+       "maxLength": 4000000,
+       "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+       "description": "The file's exact bytes, base64."
+      },
+      "lessons_revoked_blob": {
+       "type": "string",
+       "maxLength": 4000000,
+       "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+       "description": "The file's exact bytes, base64."
+      }
+     }
+    }
+   },
+   "description": "What the off-account witness hands the restore runbook (contract sections 8.6.6 and 8.6.8). Derived from public files only; it holds no record, title or lesson."
+  },
+  "boardFacts": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "needs_3d",
+    "reads",
+    "own_pages"
+   ],
+   "properties": {
+    "needs_3d": {
+     "type": "boolean",
+     "description": "Requires WebGL to start."
+    },
+    "reads": {
+     "type": "boolean",
+     "description": "The move needs reading."
+    },
+    "own_pages": {
+     "type": "boolean",
+     "description": "The game navigates among its own inventoried HTML pages."
+    }
+   },
+   "description": "Staff-maintained facts for a listed game, outside the approved revision metadata tuple."
+  }
+ },
+ "examples": [
+  {
+   "format": "cbg-published-game/4",
+   "format_revision": 0,
+   "game_id": 4321,
+   "board_code": "6HE2",
+   "slug": "moon-phonics",
+   "first_published_at": "2026-11-02T03:15:00Z",
+   "listing": {
+    "state": "listed",
+    "featured": false,
+    "listed_at": "2026-11-02T03:20:00Z"
+   },
+   "approval": {
+    "mode": "moderator",
+    "approved_at": "2026-11-10T08:20:00Z",
+    "version_number": 2,
+    "release_digest": "32c31b57d746abc4981ed921f9fb82f08210ed352f124bee0e9ba7f58b1823c3",
+    "metadata_sha256": "3dc280647421b21c63d830484d7f9de9db9579e1bbe7bc489f4d8cdc7d5e8851",
+    "card_image_sha256": "e3badfbf5829636d5f4fcd09666749a705f9ab5a1a836ee17edd6d09c4698808",
+    "search_terms_sha256": "16784b6c521bbc0bb720ff1c00892130947f3000baa610c9b12c6b25cea8211a"
+   },
+   "title": "Moon Phonics",
+   "summary": "Teams race to the moon by reading short-vowel words.",
+   "description": "",
+   "learning_objective": "Read CVC words with short a, e, i, o, u.",
+   "classification": {
+    "creation_type": "game",
+    "categories": [
+     {
+      "slug": "phonics",
+      "name": "Phonics"
+     }
+    ],
+    "subjects": [
+     "phonics"
+    ],
+    "lesson_moments": [
+     "warmup",
+     "team"
+    ],
+    "language_focus": "English",
+    "age": {
+     "min": 6,
+     "max": 8,
+     "label": "6–8 years"
+    },
+    "classroom_mode": {
+     "code": "teams",
+     "label": "Teams"
+    },
+    "made_with": "Claude"
+   },
+   "creator": {
+    "handle": "sample_teacher",
+    "display_name": "Sample Teacher",
+    "profile_url": "https://teachers.games/sample_teacher",
+    "avatar_url": null,
+    "card_sha256": "cdee93da22ccc0c4f878699bd8268463fe2a779a6f2e0dc369be00226fdfe21a"
+   },
+   "licence": {
+    "slug": "cc-by-4",
+    "name": "CC BY 4.0",
+    "allows_copy": true,
+    "allows_remix": true,
+    "requires_attribution": true
+   },
+   "lineage": {
+    "remix_of": null
+   },
+   "release": {
+    "version_number": 2,
+    "release_digest": "32c31b57d746abc4981ed921f9fb82f08210ed352f124bee0e9ba7f58b1823c3",
+    "runtime": "hosted",
+    "entry": "index.html",
+    "file_count": 3,
+    "byte_size": 129925,
+    "largest_file_bytes": 61234,
+    "csp_profile": "listed-self-v3",
+    "cartridge": null,
+    "lesson": {
+     "format": "cbg-lesson/1",
+     "views": 2,
+     "turn": true,
+     "teams": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "plays": [
+      {
+       "view": "quiz",
+       "qualifier": "multi",
+       "min": 3
+      }
+     ]
+    }
+   },
+   "play": {
+    "mode": "public_release",
+    "url": "https://cbg-play.example/r/32c31b57d746abc4981ed921f9fb82f08210ed352f124bee0e9ba7f58b1823c3/index.html",
+    "frame_sandbox": "allow-scripts",
+    "frame_allow": "autoplay",
+    "referrer_policy": "no-referrer",
+    "fallback_url": null
+   },
+   "media": {
+    "card_image": {
+     "url": "https://cbg-play.example/c/4321/e3badfbf5829636d5f4fcd09666749a705f9ab5a1a836ee17edd6d09c4698808.webp",
+     "width": 1280,
+     "height": 720,
+     "bytes": 84211,
+     "sha256": "e3badfbf5829636d5f4fcd09666749a705f9ab5a1a836ee17edd6d09c4698808",
+     "mime": "image/webp",
+     "source": "automatic",
+     "alt": "Moon Phonics title screen"
+    }
+   },
+   "network": {
+    "remote_origins": [],
+    "evidence": "static_and_observed",
+    "observed_at": "2026-11-10T08:05:00Z"
+   },
+   "links": {
+    "page": "https://classboardgames.com/games/moon-phonics",
+    "short": "https://classboardgames.com/g/6he2",
+    "teachers_page": "https://teachers.games/games/moon-phonics",
+    "add_to_playlist": "https://teachers.games/lessons?add=moon-phonics",
+    "report": "https://teachers.games/games/moon-phonics/report?release=32c31b57d746abc4981ed921f9fb82f08210ed352f124bee0e9ba7f58b1823c3&from=cbg",
+    "download": "https://teachers.games/download/moon-phonics.zip",
+    "remix": "https://teachers.games/games/moon-phonics/remix"
+   },
+   "board": {
+    "needs_3d": false,
+    "reads": false,
+    "own_pages": false
+   }
+  }
+ ]
+}

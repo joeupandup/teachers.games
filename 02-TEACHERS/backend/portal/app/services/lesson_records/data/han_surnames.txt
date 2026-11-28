@@ -1,0 +1,7 @@
+# Common Han surnames (Traditional, then the Simplified forms that differ). Used by the name check: a surname followed
+# by one or two characters that are not a dictionary word (陳宥廷, 王小明), or by a title (林老師), looks like a
+# person's name. Written from general knowledge, 14 Nov 2026; a native read should extend it to the top 500.
+陳 林 黃 張 李 王 吳 劉 蔡 楊 許 鄭 謝 郭 洪 曾 邱 廖 賴 周 徐 蘇 葉 莊 呂 江 何 蕭 羅 高 簡 朱 鍾 施 游 詹 沈 彭 胡 余 盧 潘
+顏 梁 趙 柯 翁 魏 方 孫 戴 范 宋 鄧 杜 侯 曹 薛 傅 丁 溫 紀 蔣 歐 藍 連 唐 馬 董 石 卓 程 姚 康 馮 古 姜 湯 汪 白 田 涂 鄒 巫 尤
+鐘 龔 嚴 韓 黎 阮 袁 童 陸 金 錢 邵 夏 甘 喬 姬 秦 梅 毛 孔 崔 譚 段 雷 熊 任 史 鄒 郝 萬 覃 武 賀 文 於 易 齊 靳 牛 馬
+陈 黄 张 刘 杨 许 郑 谢 赖 苏 叶 庄 吕 萧 罗 简 钟 卢 颜 赵 孙 邓 薛 温 纪 蒋 欧 蓝 连 冯 邹 钟 龚 严 韩 陆 钱 乔 谭 贺 万 齐

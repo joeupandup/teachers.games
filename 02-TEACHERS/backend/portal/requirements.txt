@@ -1,0 +1,19 @@
+flask>=3.0.0,<4
+werkzeug>=3.0.0,<4
+python-dotenv>=1.0.0,<2
+itsdangerous>=2.2.0,<3
+
+# MariaDB/MySQL production adapter. PyMySQL is pure Python and therefore a
+# practical cPanel/Passenger driver where compiling mysqlclient is unavailable.
+SQLAlchemy>=2.0.36,<2.1
+PyMySQL>=1.1.1,<2
+
+# Bounded profile-photo decoding and metadata-free WebP output.
+Pillow>=12.3.0,<13
+
+# Pinned lesson record and bridge schemas use Draft 2020-12.
+jsonschema>=4.26.0,<5
+
+# Pinned search and text segmentation inputs, independent of OS dictionaries.
+cmudict==1.1.3
+jieba==0.42.1

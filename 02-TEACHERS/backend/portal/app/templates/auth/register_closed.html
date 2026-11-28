@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{# The page's title and its one sentence come from the phrase books, so a closed page reads in the page's language. #}
+{% block title %}{{ rt(title or "Sign up") }}{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-panel">
+    <h1>{{ rt(title or "Sign up") }}</h1>
+    {% if message %}<p>{{ rt(message) }}</p>{% endif %}
+    <a class="btn btn-primary" href="{{ url_for('auth.login') }}">{{ t('common.actions.signIn') }}</a>
+  </div>
+</div>
+{% endblock %}

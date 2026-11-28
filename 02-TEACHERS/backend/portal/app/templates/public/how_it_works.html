@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ t('how.title') }}{% endblock %}
+{% block content %}
+<div class="section-head">
+  <div>
+    <div class="eyebrow">
+      <span class="eyebrow-line" aria-hidden="true"></span>
+      {{ t('how.kicker') }}
+    </div>
+    <h1>{{ t('how.heading') }}</h1>
+    <p class="lede">{{ t('how.lede') }}</p>
+  </div>
+</div>
+
+<div class="steps" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+  <div class="step"><span class="step-num">1</span><h3>{{ t('how.step1.title') }}</h3><p>{{ t('how.step1.body') }}</p></div>
+  <div class="step"><span class="step-num">2</span><h3>{{ t('how.step2.title') }}</h3><p>{{ t('how.step2.body') }}</p></div>
+  <div class="step"><span class="step-num">3</span><h3>{{ t('how.step3.title') }}</h3><p>{{ t('how.step3.body') }}</p></div>
+  <div class="step"><span class="step-num">4</span><h3>{{ t('how.step4.title') }}</h3><p>{{ t('how.step4.body') }}</p></div>
+</div>
+
+<div class="panel mt-3">
+  <h2>{{ t('how.formats.title') }}</h2>
+  <p class="muted">{{ t('how.formats.body') }}</p>
+</div>
+
+<div class="panel mt-2">
+  <h2>{{ t('how.uploaded.title') }}</h2>
+  <ul style="color:var(--muted);line-height:1.9;margin:0">
+    <li>{{ t('how.uploaded.li1') }}</li>
+    <li>{{ t('how.uploaded.li2') }}</li>
+    <li>{{ t('how.uploaded.li3') }}</li>
+    <li>{{ t('how.uploaded.li4') }}</li>
+  </ul>
+</div>
+
+<div class="panel mt-2"><h2>{{ t('how.external.title') }}</h2><p class="muted">{{ t('how.external.body') }}</p></div>
+<div class="panel mt-2 center">
+  <h2>{{ t('how.ready.title') }}</h2>
+  <p class="muted">{{ t('how.ready.body') }}</p>
+  {% if current_user or not signup_closed %}<a class="btn btn-primary btn-lg" href="{{ url_for('dashboard.games_new') if current_user else url_for('auth.register') }}">{{ t('common.actions.addCreation') }}</a>{% endif %}
+</div>
+{% endblock %}

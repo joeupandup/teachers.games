@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="{{ request.accept_languages.best_match(['en','zh-TW']) or 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <title>Lesson game</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='revival/lesson-wrapper.css') }}">
+  <script defer src="{{ url_for('static', filename='revival/lesson-bridge.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='revival/lesson-wrapper.js') }}"></script>
+</head>
+<body data-game-entry="{{ entry }}"></body>
+</html>

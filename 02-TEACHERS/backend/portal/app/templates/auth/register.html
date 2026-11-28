@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ t('auth.register.title') }}{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-panel">
+    <div class="brand-mini">
+      {% from 'revival/_brand.html' import brand with context %}{{ brand() }}
+    </div>
+    <p class="brand-slogan brand-slogan-auth">{% include "_brand_slogan.html" %}</p>
+    <h1 class="center" style="font-size:1.6rem">{{ t('auth.register.heading') }}</h1>
+    <p class="muted center" style="margin-bottom:1.4rem">{{ t('auth.register.lede') }}</p>
+    {% if errors %}<ul class="error-list">{% for e in errors %}<li>{{ e|platform_message }}</li>{% endfor %}</ul>{% endif %}
+    <form method="post" class="form-grid" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="form-row">
+        <label for="username">{{ t('auth.field.username') }}</label>
+        <input id="username" name="username" required autocomplete="username" value="{{ form.username }}" pattern="[A-Za-z][A-Za-z0-9_]{2,29}">
+        <span class="hint">{{ t('auth.username.hint') }}</span>
+      </div>
+      <div class="form-row">
+        <label for="display_name">{{ t('auth.field.displayName') }} <span class="label-hint">— {{ t('auth.displayName.hint') }}</span></label>
+        <input id="display_name" name="display_name" value="{{ form.display_name }}" autocomplete="nickname" maxlength="80">
+      </div>
+      <div class="form-row">
+        <label for="email">{{ t('auth.field.email') }}</label>
+        <input id="email" type="email" name="email" required autocomplete="email" value="{{ form.email }}">
+        <span class="hint">{{ t('auth.email.hint') }}</span>
+      </div>
+      <div class="form-row">
+        <label for="password">{{ t('auth.field.password') }}</label>
+        <div class="input-wrap">
+          <input id="password" type="password" name="password" required autocomplete="new-password" minlength="10" maxlength="256">
+          <button type="button" class="toggle-pw" data-toggle-password="password" aria-pressed="false">{{ t('auth.toggle.show') }}</button>
+        </div>
+        <div class="strength-meter" id="strength-bar" data-score="0"><span></span></div>
+        <span class="hint" id="strength-label"></span>
+        <span class="hint">{{ t('auth.password.hint') }}</span>
+      </div>
+      <div class="form-row">
+        <label for="password2">{{ t('auth.field.confirmPassword') }}</label>
+        <div class="input-wrap">
+          <input id="password2" type="password" name="password2" required autocomplete="new-password" maxlength="256">
+          <button type="button" class="toggle-pw" data-toggle-password="password2">{{ t('auth.toggle.show') }}</button>
+        </div>
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" name="accept" value="1" required {% if form.accept %}checked{% endif %}>
+        <span>{{ t('auth.register.accept', terms_version=terms_version) }} <a href="{{ url_for('public.terms') }}" target="_blank" rel="noopener">{{ t('common.footer.terms') }}</a> · <a href="{{ url_for('public.community_guidelines') }}" target="_blank" rel="noopener">{{ t('common.footer.communityGuidelines') }}</a></span>
+      </label>
+      <button class="btn btn-primary btn-lg" type="submit" style="width:100%">{{ t('auth.register.submit') }}</button>
+    </form>
+    <p class="auth-alt"><a href="{{ url_for('auth.login') }}">{{ t('auth.register.already') }}</a></p>
+  </div>
+</div>
+{% endblock %}

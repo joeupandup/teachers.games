@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ rt('Report this lesson') }}{% endblock %}
+{% block head %}
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="{{ url_for('static', filename='revival/lesson-library-actions.css') }}">
+{% endblock %}
+{% block content %}
+<section class="lesson-library-form" data-library-form-error="{{ rt('The request could not be completed. Please try again.') }}">
+  <h1>{{ rt('Report this line') if line else rt('Report this lesson') }}</h1>
+  <p><strong>{{ lesson_title }}</strong></p>
+  {% if line_text %}<blockquote>{{ line_text }}</blockquote>{% endif %}
+  <p>{{ rt('No sign-in required. Do not include pupil names or personal information.') }}</p>
+  <form class="panel" method="post" action="{{ BASE_PATH }}/api/community/lesson-reports"
+        data-library-action="fields" data-success="{{ rt('Thank you. Your report has been sent for review.') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="public_id" value="{{ public_id }}">
+    <input type="hidden" name="line" value="{{ line or '' }}">
+    <label class="field">
+      <span>{{ rt('Reason') }}</span>
+      <select name="reason" required>
+        <option value="">{{ rt('Choose a reason') }}</option>
+        {% for value, label in [('wrong_answer','Incorrect answer'),('two_right','More than one right answer'),
+             ('spelling','Spelling'),('unsuitable','Unsuitable lesson content'),('copied','Copied material'),
+             ('personal','Shares personal information'),('spam','Spam or advertising'),('other','Something else')] %}
+        <option value="{{ value }}">{{ rt(label) }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field">{{ rt('What happened?') }}<textarea name="note" rows="4" maxlength="500"></textarea></label>
+    <button class="btn btn-primary" type="submit">{{ rt('Send report') }}</button>
+    <p class="lesson-library-action-status" role="status" data-action-status></p>
+    <p class="error" role="alert" data-action-error hidden></p>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='revival/lesson-library-actions.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,8 @@
+# Mandarin surnames as Taiwanese pupils write them in English (Wade-Giles and Taiwan spellings, plus Hanyu Pinyin):
+# "Chen Yu-ting", "Yu-ting Chen", "Kevin Wu". Used by the name check and protected from spelling repair.
+chen chan tan lin lim huang hwang wong chang zhang cheung li lee wang wu ng liu lau tsai cai choi yang yeung hsu xu
+cheng zheng hsieh xie kuo guo hung hong tseng zeng chiu qiu liao lai chou zhou chow hsiao xiao lu lo luo kao gao
+chien jian chu zhu chung zhong shih shi yu yeh ye chuang zhuang chiang jiang tsao cao fang fong ho he su lu lyu
+pan pang peng tang teng tien tian ting ou ouyang wei weng yen yan yao you yin tu hu ma mao meng shen sun tsou zou
+chao zhao chi ji fan fu han hou hsueh xue kang ko ke ku gu kung gong lan liang lien lian ling lo lou miao niu pai bai
+pi shao song sung tai dai tsui cui tung dong wen yuan yueh yue

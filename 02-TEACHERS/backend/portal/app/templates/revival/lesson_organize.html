@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}{{ rt('My lessons') }}{% endblock %}
+{% block head %}
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="{{ url_for('static', filename='revival/lesson-library-actions.css') }}">
+{% endblock %}
+{% macro class_fields(item) %}
+  <label class="field">{{ rt('Class name') }}<input name="title" value="{{ item.title or '' }}" maxlength="100" required></label>
+  <div class="field-row">
+    <label class="field">{{ rt('Grade') }}<input name="grade" value="{{ item.grade or '' }}" maxlength="24"></label>
+    <label class="field">{{ rt('Book') }}<input name="book" value="{{ item.book or '' }}" maxlength="100"></label>
+    <label class="field">{{ rt('Unit') }}<input name="unit" value="{{ item.unit or '' }}" maxlength="32"></label>
+    <label class="field">{{ rt('Pace') }}<input name="pace" value="{{ item.pace or '' }}" maxlength="60"></label>
+  </div>
+  <button class="btn btn-primary btn-small" type="submit">{{ rt('Save class') }}</button>
+{% endmacro %}
+{% block content %}
+<section class="lesson-library-form" data-library-form-error="{{ rt('The request could not be completed. Please try again.') }}">
+  <a href="{{ url_for('revival.my_lessons', lang=locale) }}">{{ rt('My lessons') }}</a>
+  <nav class="row lesson-organize-links" aria-label="{{ rt('Organize lessons') }}">
+    <a href="#lesson-organize-saved">{{ rt('Saved') }}</a>
+    <a href="#lesson-organize-collections">{{ rt('Collections') }}</a>
+    <a href="#lesson-organize-playlists">{{ rt('Saved Playlists') }}</a>
+    <a href="#lesson-organize-classes">{{ rt('My classes') }}</a>
+  </nav>
+  <h1>{{ rt('Organize lessons') }}</h1>
+
+  <section class="panel lesson-library-submission" id="lesson-organize-saved">
+    <h2>{{ rt('Saved') }}</h2>
+    <ul class="lesson-organize-list">
+      {% for item in saved %}
+      <li class="row">
+        {% if item.available %}<a href="{{ BASE_PATH }}/library/lesson/{{ item.public_id }}">{{ item.title }}</a>
+        {% else %}<span>{{ item.title }} · {{ rt('Unavailable') }}</span>{% endif %}
+        <form method="post" action="{{ BASE_PATH }}/api/community/lesson-library/unsave" data-library-action="fields" data-reload>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="public_id" value="{{ item.public_id }}">
+          <button class="btn btn-outline btn-small" type="submit">{{ rt('Remove from Saved') }}</button>
+          <p class="error" role="alert" data-action-error hidden></p>
+        </form>
+      </li>
+      {% else %}
+      <li>{{ rt('You have no saved library lessons yet.') }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="panel lesson-library-submission" id="lesson-organize-collections">
+    <h2>{{ rt('Collections') }}</h2>
+    <form method="post" action="{{ BASE_PATH }}/api/community/lesson-library/collection" data-library-action="fields" data-reload>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label class="field">{{ rt('Collection name') }}<input name="title" maxlength="120" required></label>
+      <button class="btn btn-primary btn-small" type="submit">{{ rt('Create collection') }}</button>
+      <p class="error" role="alert" data-action-error hidden></p>
+    </form>
+    {% for item in collections %}
+    <details>
+      <summary>{{ item.title }}</summary>
+      <ul class="lesson-organize-list">
+        {% for lesson in item.lessons %}
+        <li>{% if lesson.available %}<a href="{{ BASE_PATH }}/library/lesson/{{ lesson.public_id }}">{{ lesson.title }}</a>
+          {% else %}{{ lesson.title }} · {{ rt('Unavailable') }}{% endif %}</li>
+        {% else %}<li>{{ rt('This collection has no lessons yet.') }}</li>{% endfor %}
+      </ul>
+      {% if saved|selectattr('available')|list %}
+      <form method="post" action="{{ BASE_PATH }}/api/community/lesson-library/collect" data-library-action="fields" data-reload>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="collection_id" value="{{ item.id }}">
+        <label class="field">
+          <span>{{ rt('Add a saved lesson') }}</span>
+          <select name="public_id" required>
+            <option value="">{{ rt('Choose a lesson') }}</option>
+            {% for lesson in saved if lesson.available %}<option value="{{ lesson.public_id }}">{{ lesson.title }}</option>{% endfor %}
+          </select>
+        </label>
+        <button class="btn btn-outline btn-small" type="submit">{{ rt('Add to a collection') }}</button>
+        <p class="error" role="alert" data-action-error hidden></p>
+      </form>
+      {% endif %}
+    </details>
+    {% endfor %}
+  </section>
+
+  <section class="panel lesson-library-submission" id="lesson-organize-playlists">
+    <h2>{{ rt('Saved Playlists') }}</h2>
+    <ul class="lesson-organize-list">
+      {% for playlist in playlists %}
+      <li>{{ playlist.title }}{% if not playlist.available %} · {{ rt('Unavailable') }}{% endif %}</li>
+      {% else %}<li>{{ rt('You have no saved Playlists yet.') }}</li>{% endfor %}
+    </ul>
+    {% if not clean_instance %}<a href="{{ BASE_PATH }}/send">{{ rt('Send to a board') }}</a>{% endif %}
+    <form method="post" action="{{ BASE_PATH }}/api/community/lesson-playlists" data-library-action="playlist" data-reload
+          data-empty-bag="{{ rt('Your bag has no games to save. You can save a suggested run.') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label class="field">
+        <span>{{ rt('Lesson') }}</span>
+        <select name="lesson" required>
+          <option value="standard">{{ rt('Everyday questions') }}</option>
+          {% for item in own_lessons %}<option value="{{ item.id }}">{{ item.title }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="field">{{ rt('Playlist title') }}<input name="title" maxlength="120"></label>
+      <label class="field"><span>{{ rt('Games') }}</span>
+        <select name="games">
+          <option value="suggested">{{ rt('Suggested games') }}</option>
+          <option value="bag">{{ rt('Games from your bag') }}</option>
+        </select>
+      </label>
+      <label class="lesson-review-confirm"><input type="checkbox" name="party">{{ rt('Game Party') }}</label>
+      <button class="btn btn-primary btn-small" type="submit">{{ rt('Save Playlist') }}</button>
+      <p class="error" role="alert" data-action-error hidden></p>
+    </form>
+  </section>
+
+  <section class="panel lesson-library-submission" id="lesson-organize-classes">
+    <h2>{{ rt('My classes') }}</h2>
+    {% for item in classes %}
+    <details>
+      <summary>{{ item.title }}</summary>
+      <form method="post" action="{{ BASE_PATH }}/api/community/lesson-classes/save" data-library-action="fields" data-reload>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="id" value="{{ item.id }}">
+        {{ class_fields(item) }}
+        <p class="error" role="alert" data-action-error hidden></p>
+      </form>
+    </details>
+    {% endfor %}
+    <details{% if not classes %} open{% endif %}>
+      <summary>{{ rt('Add a class') }}</summary>
+      <form method="post" action="{{ BASE_PATH }}/api/community/lesson-classes/save" data-library-action="fields" data-reload>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        {{ class_fields({}) }}
+        <p class="error" role="alert" data-action-error hidden></p>
+      </form>
+    </details>
+  </section>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='revival/lesson-library-actions.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,109 @@
+.lesson-send {
+  max-inline-size: 38rem;
+  margin: clamp(1rem, 3vh, 2rem) auto;
+}
+
+.lesson-send h1 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+}
+
+.lesson-send-status:empty {
+  margin: 0;
+}
+
+.lesson-send-review {
+  max-inline-size: min(38rem, calc(100% - 2rem));
+  max-block-size: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  overflow-wrap: anywhere;
+}
+
+.lesson-send-items {
+  max-block-size: min(38dvh, 20rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: .25rem;
+}
+
+.lesson-send fieldset,
+.lesson-share fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 .75rem;
+  min-inline-size: 0;
+}
+
+.lesson-send legend {
+  font-weight: 800;
+  margin-block-end: .25rem;
+}
+
+.lesson-send-items label,
+.lesson-share fieldset label {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  padding: .5rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.lesson-send-items label {
+  min-block-size: 44px;
+  border-block-end: 1px solid var(--line);
+}
+
+.lesson-send input[type=checkbox],
+.lesson-share input[type=checkbox] {
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin-block-start: .28rem;
+  flex: none;
+}
+
+.lesson-send-actions,
+.lesson-send-proposal {
+  border-block-start: 1px solid var(--line);
+  padding-block-start: .75rem;
+  margin-block-start: .75rem;
+}
+
+.lesson-send-actions output {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lesson-send [data-send-visible-code],
+.lesson-share [data-share-code] {
+  font-family: ui-monospace, monospace;
+  letter-spacing: .08em;
+}
+
+.lesson-share [data-share-code] {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.lesson-share .share-copy {
+  margin-block: .75rem;
+}
+
+.lesson-send [hidden],
+.lesson-share [hidden] {
+  display: none !important;
+}
+.cart-lesson-search {
+  max-inline-size: 34rem;
+  margin-block-end: 1.25rem;
+}
+
+.cart-lesson-search [role="status"]:empty {
+  margin-block-end: 0;
+}
+
+.cart-lesson-search button[hidden],
+.cart-row[hidden] {
+  display: none;
+}

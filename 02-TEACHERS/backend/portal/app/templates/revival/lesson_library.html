@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}{{ library.title }}{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='revival/lesson-library.css') }}">
+{% endblock %}
+{% block content %}
+<div class="lesson-library"
+     data-lesson-library
+     data-search-url="{{ library.search_url }}"
+     data-categories-url="{{ library.categories_url }}"
+     data-entry-base="{{ library.entry_base }}"
+     data-start-search="{{ 'yes' if library.start_search else 'no' }}"
+     data-locked-filters="{{ library.locked_filters_json }}"
+     data-ui-language="{{ locale }}"
+     data-loading="{{ rt('Looking for lessons…') }}"
+     data-search-error="{{ rt('Library search is resting. Please try again.') }}"
+     data-no-results="{{ rt('No lessons found.') }}"
+     data-no-query-results="{{ rt('No lesson has “{query}” yet.') }}"
+     data-short-query="{{ rt('Try a longer word or choose a category.') }}"
+     data-selection-label="{{ rt('Remove {label}') }}"
+     data-fix-label="{{ rt('Read as {word}') }}"
+     data-suggest-label="{{ rt('Did you mean {query}?') }}"
+     data-only-label="{{ rt('Only {label}') }}"
+     data-reading-label="{{ rt('Search for {label} only') }}">
+  <header class="lesson-library-heading">
+    {% if library.home_url %}<a href="{{ library.home_url }}">{{ rt('Lesson library') }}</a>{% endif %}
+    <h1>{{ library.title }}</h1>
+    {% if library.note %}<p class="muted">{{ library.note }}</p>{% endif %}
+  </header>
+  {% if library.doors %}
+  <nav class="lesson-library-doors" aria-label="{{ rt('Browse lessons') }}">
+    {% for door in library.doors %}
+    <a class="btn btn-outline" href="{{ door.url }}">{{ door.label }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+  <form class="lesson-library-search panel" method="post" action="{{ library.search_url }}" data-library-search>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="lesson-library-query">{{ library.search_label or rt('Find a lesson') }}</label>
+    <div class="lesson-library-query">
+      <div class="lesson-library-query-field">
+        <input type="search" id="lesson-library-query" name="query" maxlength="100" autocomplete="off"
+          spellcheck="false" enterkeyhint="search" aria-controls="lesson-library-suggestions"
+          aria-expanded="false" aria-autocomplete="list" role="combobox"
+          placeholder="{{ rt('天氣, past tense, LG2 U3, -at family') }}">
+        <ul id="lesson-library-suggestions" role="listbox" hidden></ul>
+      </div>
+      <button class="btn btn-primary" type="submit">{{ rt('Find a lesson') }}</button>
+    </div>
+    <div class="lesson-library-tools" data-library-tools hidden>
+      <div class="row">
+        <div class="field">
+          <label for="lesson-library-sort">{{ rt('Sort by') }}</label>
+          <select id="lesson-library-sort" name="sort">
+            <option value="relevance">{{ rt('Best match') }}</option>
+            <option value="most-used">{{ rt('Most used in 30 days') }}</option>
+            <option value="newest">{{ rt('Newest') }}</option>
+            <option value="worked">{{ rt('Most worked in class') }}</option>
+          </select>
+        </div>
+        <details data-library-filters hidden>
+          <summary>{{ rt('Filters') }}</summary>
+          <div class="lesson-library-filters" data-library-filter-list></div>
+          <button class="btn btn-outline btn-small" type="submit">{{ rt('Apply filters') }}</button>
+        </details>
+      </div>
+    </div>
+  </form>
+  <noscript><p>{{ rt('Turn on JavaScript to search the library. You can still browse the shelves.') }}</p></noscript>
+  <p class="lesson-library-status" role="status" aria-live="polite" data-library-status></p>
+  <div class="row lesson-library-reading" data-library-reading hidden></div>
+  <div class="row lesson-library-repairs" data-library-repairs hidden>
+    <span data-library-fix></span>
+    <button class="btn btn-outline btn-small" type="button" data-library-undo hidden>{{ rt('Undo') }}</button>
+    <button class="btn btn-outline btn-small" type="button" data-library-suggestion hidden></button>
+  </div>
+
+  <div data-library-results hidden>
+    <section class="lesson-library-tier" data-library-category-matches hidden
+      aria-labelledby="lesson-library-category-matches">
+      <h2 id="lesson-library-category-matches">{{ rt('Matching categories') }}</h2>
+      <div class="lesson-library-doors" data-library-category-links></div>
+    </section>
+    {% for tier, heading in [('exact', 'Exact'), ('close', 'Close results'), ('related', 'Related')] %}
+    <section class="lesson-library-tier" data-library-tier="{{ tier }}" hidden aria-labelledby="lesson-library-{{ tier }}">
+      <h2 id="lesson-library-{{ tier }}">{{ rt(heading) }} <small data-library-tier-count></small></h2>
+      {% if tier == 'close' %}<p class="muted" data-library-close-bands hidden></p>{% endif %}
+      <ul class="lesson-library-entries" data-library-tier-results></ul>
+    </section>
+    {% endfor %}
+    <section class="lesson-library-tier" data-library-apart hidden aria-labelledby="lesson-library-apart">
+      <h2 id="lesson-library-apart">{{ rt('Similar words in other lessons') }}</h2>
+      <ul class="lesson-library-entries" data-library-apart-rows></ul>
+    </section>
+    <p class="lesson-library-make-first" data-library-make-first hidden>
+      <a href="{{ library.maker_url }}">{{ rt('Make the first lesson') }}</a>
+    </p>
+    <button class="btn btn-outline" type="button" data-library-more hidden>{{ rt('More lessons') }}</button>
+  </div>
+
+  <div data-library-browse>
+    {% if library.empty_home %}
+    <p>{{ rt('No shared lessons yet.') }}{{ sentence_gap() }}<a href="{{ library.maker_url }}">{{ rt('Make a lesson') }}</a></p>
+    {% endif %}
+    {% for shelf in library.shelves %}
+    <section class="lesson-library-tier">
+      <h2>{{ shelf.title }}{% if shelf.count is defined %} <small>{{ shelf.count }}</small>{% endif %}</h2>
+      <ul class="lesson-library-entries">
+        {% for lesson in shelf.lessons %}
+        <li class="lesson-library-row">
+          <a href="{{ lesson.url }}">{{ lesson.title }}</a>
+          {% if lesson.detail %}<p>{{ lesson.detail }}</p>{% endif %}
+        </li>
+        {% else %}
+        <li><a href="{{ library.maker_url }}">{{ rt('Make the first lesson') }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+    {% if library.guide_url %}
+    <p><a href="{{ library.guide_url }}">{{ rt('How to make a lesson') }}</a></p>
+    {% endif %}
+  </div>
+  <template data-library-row-template>
+    <li class="lesson-library-row">
+      <a data-library-lesson-link></a>
+      <p data-library-summary hidden></p>
+      <p data-library-section-counts hidden></p>
+      <p data-library-snippet hidden></p>
+      <p data-library-fit hidden></p>
+      <p data-library-alignment hidden></p>
+      <p data-library-trust hidden></p>
+      <p data-library-similar hidden></p>
+    </li>
+  </template>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='revival/lesson-library.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ t('admin.title') }}{% endblock %}
+{% block content %}
+<div class="section-head">
+  <h1>{{ t('admin.heading') }}</h1>
+  <img src="{{ url_for('static', filename='revival/assets/teachers-games-book.svg') }}" alt="" width="64" height="43">
+</div>
+<div class="stat-grid">
+  <div class="stat-card"><strong>{{ stats.users }}</strong><span>{{ t('admin.stat.users') }}</span></div>
+  <div class="stat-card"><strong>{{ stats.published }}</strong><span>{{ t('status.published') }}</span></div>
+  <div class="stat-card"><strong>{{ stats.pending }}</strong><span>{{ t('admin.stat.pending') }}</span></div>
+  <div class="stat-card"><strong>{{ stats.quarantined }}</strong><span>{{ t('admin.stat.quarantined') }}</span></div>
+  <div class="stat-card"><strong>{{ stats.reports }}</strong><span>{{ t('admin.stat.openReports') }}</span></div>
+  <a class="stat-card" href="{{ url_for('admin.copyright') }}"><strong>{{ stats.copyright }}</strong><span>{{ rt('Copyright checks waiting') }}</span></a>
+</div>
+<nav class="mod-nav" aria-label="{{ t('admin.heading') }}">
+  <a class="mod-btn" href="{{ url_for('admin.users') }}">{{ t('admin.stat.users') }}</a>
+  <a class="mod-btn" href="{{ url_for('admin.games') }}">{{ t('admin.nav.games') }}</a>
+  <a class="mod-btn" href="{{ url_for('admin.copyright') }}">{{ rt('Copyright checks') }}</a>
+  <a class="mod-btn" href="{{ url_for('admin.categories') }}">{{ t('admin.nav.categories') }}</a>
+  <a class="mod-btn" href="{{ url_for('admin.reports') }}">{{ t('admin.nav.reports') }}</a>
+  {% if not clean_instance %}<a class="mod-btn" href="{{ url_for('admin.listing_queue') }}">{{ rt('ClassBoardGames.com listing review') }}</a>{% endif %}
+  {% if lesson_library_open %}
+  <a class="mod-btn" href="{{ url_for('lesson_library_moderation.editor_queue', lang=locale) }}">{{ rt('Lesson library review') }}</a>
+  {% endif %}
+  <a class="mod-btn" href="{{ url_for('admin.ratings') }}">{{ t('admin.nav.ratings') }}</a>
+  <a class="mod-btn" href="{{ url_for('admin.feedback') }}">{{ t('admin.nav.feedback') }}</a>
+  <a class="mod-btn" href="{{ url_for('admin.audit_log') }}">{{ t('admin.nav.audit') }}</a>
+</nav>
+<section class="panel mt-2">
+  <h2>{{ rt('Recorded activity') }}</h2>
+  <div class="stat-grid">
+    {% for key,label in [('play_starts','Play starts'),('share_clicks','Share clicks'),('successful_publishing','Games successfully published'),('returning_creators','Creators publishing again')] %}
+    <div class="stat-card"><strong>{{ activity[key] }}</strong><span>{{ rt(label) }}</span></div>
+    {% endfor %}
+  </div>
+  <p class="hint">{{ rt('Since activity tracking began. Share clicks are not confirmed shares. Page opens, play starts and classroom use are different measures.') }}</p>
+</section>
+<div class="panel" style="margin-top:1rem">
+  <h2>{{ t('admin.recentActivity') }}</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{ t('admin.col.when') }}</th><th>{{ t('admin.col.who') }}</th><th>{{ t('admin.col.action') }}</th><th>{{ t('admin.col.entity') }}</th></tr></thead>
+      <tbody>
+        {% for e in recent %}
+        <tr>
+          <td>{{ e.created_at[:19] }}</td>
+          <td>{{ e.username or '—' }}</td>
+          <td>{{ e.action }}</td>
+          <td>{{ e.entity_type }} {{ e.entity_id }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">{{ t('admin.noEvents') }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,4468 @@
+{
+  "schema_version": 1,
+  "locale": "vi",
+  "html_lang": "vi",
+  "messages": {
+    "common.language.label": {
+      "kind": "accessibility",
+      "value": "Ngôn ngữ"
+    },
+    "common.language.option.en": {
+      "kind": "text",
+      "value": "English"
+    },
+    "common.language.option.zhTW": {
+      "kind": "text",
+      "value": "國語"
+    },
+    "common.language.option.es": {
+      "kind": "text",
+      "value": "Español"
+    },
+    "common.language.option.ru": {
+      "kind": "text",
+      "value": "Русский"
+    },
+    "brand.name.classboardGames": {
+      "kind": "text",
+      "value": "Teachers.games"
+    },
+    "brand.name.classroomBoardGames": {
+      "kind": "text",
+      "value": "Teachers.games"
+    },
+    "brand.tag.creatorPortal": {
+      "kind": "text",
+      "value": "Cổng sáng tạo"
+    },
+    "brand.slogan": {
+      "kind": "slogan",
+      "value": "Biến lớp học thành trò chơi bằng AI",
+      "emphasis": "bằng AI"
+    },
+    "common.skipToContent": {
+      "kind": "accessibility",
+      "value": "Chuyển tới nội dung"
+    },
+    "common.nav.primary": {
+      "kind": "accessibility",
+      "value": "Điều hướng chính"
+    },
+    "common.nav.mobilePrimary": {
+      "kind": "accessibility",
+      "value": "Điều hướng chính trên điện thoại"
+    },
+    "common.nav.openMenu": {
+      "kind": "accessibility",
+      "value": "Mở trình đơn"
+    },
+    "common.nav.menu": {
+      "kind": "text",
+      "value": "Trình đơn"
+    },
+    "common.nav.allGames": {
+      "kind": "text",
+      "value": "Mọi trò chơi"
+    },
+    "common.nav.howItWorks": {
+      "kind": "text",
+      "value": "Cách hoạt động"
+    },
+    "common.nav.publishGuide": {
+      "kind": "text",
+      "value": "Hướng dẫn đăng"
+    },
+    "common.nav.dashboard": {
+      "kind": "text",
+      "value": "Bảng điều khiển"
+    },
+    "common.nav.admin": {
+      "kind": "text",
+      "value": "Quản trị"
+    },
+    "common.nav.whyItWorks": {
+      "kind": "text",
+      "value": "Vì sao hiệu quả"
+    },
+    "common.nav.creatorStudio": {
+      "kind": "text",
+      "value": "Xưởng sáng tạo"
+    },
+    "common.actions.addCreation": {
+      "kind": "text",
+      "value": "Thêm tác phẩm"
+    },
+    "common.actions.signIn": {
+      "kind": "text",
+      "value": "Đăng nhập"
+    },
+    "common.actions.signOut": {
+      "kind": "text",
+      "value": "Đăng xuất"
+    },
+    "common.actions.joinFree": {
+      "kind": "text",
+      "value": "Tham gia miễn phí"
+    },
+    "common.actions.save": {
+      "kind": "text",
+      "value": "Lưu thay đổi"
+    },
+    "common.actions.search": {
+      "kind": "text",
+      "value": "Tìm kiếm"
+    },
+    "common.pagination.aria": {
+      "kind": "accessibility",
+      "value": "Các trang"
+    },
+    "common.aria.creatorPortalBrand": {
+      "kind": "accessibility",
+      "value": "Cổng sáng tạo Teachers.games"
+    },
+    "common.header.yourCreatorSpace": {
+      "kind": "text",
+      "value": "Hồ sơ giảng dạy của bạn: @{username}"
+    },
+    "common.footer.portal": {
+      "kind": "text",
+      "value": "Cổng"
+    },
+    "common.footer.aboutPortal": {
+      "kind": "text",
+      "value": "Giới thiệu cổng"
+    },
+    "common.footer.communityGuidelines": {
+      "kind": "text",
+      "value": "Nguyên tắc cộng đồng"
+    },
+    "common.footer.terms": {
+      "kind": "text",
+      "value": "Điều khoản"
+    },
+    "common.footer.privacy": {
+      "kind": "text",
+      "value": "Quyền riêng tư"
+    },
+    "common.footer.copyright": {
+      "kind": "text",
+      "value": "© {year} Teachers.games · Cổng sáng tạo v{version}"
+    },
+    "common.meta.defaultDescription": {
+      "kind": "metadata",
+      "value": "Biến lớp học thành trò chơi bằng AI. Tạo ở bất cứ đâu, đăng qua Teachers.games và khám phá những gì giáo viên khác làm."
+    },
+    "common.title.creatorPortalSuffix": {
+      "kind": "metadata",
+      "value": "{page} · Teachers.games"
+    },
+    "common.title.default": {
+      "kind": "metadata",
+      "value": "Cổng sáng tạo"
+    },
+    "site.meta.title": {
+      "kind": "metadata",
+      "value": "Teachers.games | Biến lớp học thành trò chơi bằng AI"
+    },
+    "site.meta.description": {
+      "kind": "metadata",
+      "value": "Biến lớp học thành trò chơi bằng AI. Tạo, đăng, chơi, chia sẻ và phối lại trò chơi lớp học do giáo viên làm."
+    },
+    "site.meta.layoutTitleDefault": {
+      "kind": "metadata",
+      "value": "Teachers.games"
+    },
+    "site.meta.layoutTitleTemplate": {
+      "kind": "metadata",
+      "value": "{title} — Teachers.games"
+    },
+    "site.meta.layoutDescription": {
+      "kind": "metadata",
+      "value": "Biến lớp học thành trò chơi bằng AI. Trò chơi lớp học do giáo viên làm, sẵn sàng chơi, chia sẻ và phối lại."
+    },
+    "site.meta.ogDescription": {
+      "kind": "metadata",
+      "value": "Biến lớp học thành trò chơi bằng AI"
+    },
+    "site.wellesley.entryAria": {
+      "kind": "accessibility",
+      "value": "Mở cổng Wellesley"
+    },
+    "site.wellesley.entryAlt": {
+      "kind": "accessibility",
+      "value": "Cổng Wellesley"
+    },
+    "site.wellesley.entryCta": {
+      "kind": "text",
+      "value": "Nhấp vào đây để lấy cảm hứng"
+    },
+    "site.hero.kicker": {
+      "kind": "text",
+      "value": "Một xưởng trò chơi lớp học sống động"
+    },
+    "site.hero.lede": {
+      "kind": "text",
+      "value": "Những trò chơi do giáo viên làm, khiến cả phòng đầy năng lượng — không phải thêm một phiếu bài tập trên màn hình. Hãy tự tạo, đăng cho người khác, và biến tiết học tiếp theo thành thứ mọi người cùng chơi được."
+    },
+    "site.hero.browseAllGames": {
+      "kind": "text",
+      "value": "Xem mọi trò chơi"
+    },
+    "site.hero.openCreatorStudio": {
+      "kind": "text",
+      "value": "Mở xưởng sáng tạo"
+    },
+    "site.hero.proofAria": {
+      "kind": "accessibility",
+      "value": "Khả năng của nền tảng"
+    },
+    "site.hero.proof.teacherBuilt": {
+      "kind": "text",
+      "value": "Giáo viên làm"
+    },
+    "site.hero.proof.classroomTested": {
+      "kind": "text",
+      "value": "Đã thử trong lớp"
+    },
+    "site.hero.proof.openToRemix": {
+      "kind": "text",
+      "value": "Mở để phối lại"
+    },
+    "site.hero.artworkAria": {
+      "kind": "accessibility",
+      "value": "Minh họa Teachers.games"
+    },
+    "site.hero.windowTagline": {
+      "kind": "text",
+      "value": "Tạo. Chia sẻ. Chơi."
+    },
+    "site.hero.chip.create": {
+      "kind": "text",
+      "value": "Tạo"
+    },
+    "site.hero.chip.remix": {
+      "kind": "text",
+      "value": "Phối lại"
+    },
+    "site.marquee.aria": {
+      "kind": "accessibility",
+      "value": "Lời hứa của nền tảng"
+    },
+    "site.marquee.createAnywhere": {
+      "kind": "text",
+      "value": "Tạo ở bất cứ đâu"
+    },
+    "site.marquee.publishHere": {
+      "kind": "text",
+      "value": "Đăng tại đây"
+    },
+    "site.marquee.playInstantly": {
+      "kind": "text",
+      "value": "Chơi ngay"
+    },
+    "site.marquee.remixTogether": {
+      "kind": "text",
+      "value": "Cùng phối lại"
+    },
+    "site.manifesto.kicker": {
+      "kind": "text",
+      "value": "Thiết kế cho cả phòng"
+    },
+    "site.manifesto.headline": {
+      "kind": "text",
+      "value": "Màn hình không phải đích đến. Đó là bệ phóng."
+    },
+    "site.manifesto.emphasis": {
+      "kind": "text",
+      "value": "Đó là bệ phóng."
+    },
+    "site.manifesto.body": {
+      "kind": "text",
+      "value": "Công nghệ lớp học hay nhất tan vào bài học. Một màn hình chung trở thành lý do để nói, tìm, đua, dựng, cười và cùng làm."
+    },
+    "site.manifesto.seePublishing": {
+      "kind": "text",
+      "value": "Xem cách đăng diễn ra"
+    },
+    "site.principle.01.title": {
+      "kind": "text",
+      "value": "Do giáo viên làm"
+    },
+    "site.principle.01.body": {
+      "kind": "text",
+      "value": "Những trải nghiệm thiết thực, được dựng theo nhịp, thực tế và niềm vui của một lớp học thật."
+    },
+    "site.principle.02.title": {
+      "kind": "text",
+      "value": "Sẵn sàng ngay"
+    },
+    "site.principle.02.body": {
+      "kind": "text",
+      "value": "Mở một trò chơi, đưa lên bảng, và biến cả phòng thành bộ điều khiển."
+    },
+    "site.principle.03.title": {
+      "kind": "text",
+      "value": "Làm để mang đi"
+    },
+    "site.principle.03.body": {
+      "kind": "text",
+      "value": "Chia sẻ điều đang hiệu quả, chỉnh cho học sinh của bạn, và để những ý hay lớn lên ngoài một phòng học."
+    },
+    "site.callout.kicker": {
+      "kind": "text",
+      "value": "Trò chơi của bạn cũng thuộc về đây"
+    },
+    "site.callout.headline": {
+      "kind": "text",
+      "value": "Bắt đầu từ một ý tưởng. Ra về với thứ chơi được."
+    },
+    "site.callout.codeLives": {
+      "kind": "text",
+      "value": "Mã trò chơi của bạn ở đây — và chơi được mọi nơi."
+    },
+    "site.callout.buildAndPublish": {
+      "kind": "text",
+      "value": "Dựng và đăng"
+    },
+    "site.notFound.title": {
+      "kind": "text",
+      "value": "Không tìm thấy trang"
+    },
+    "site.notFound.body": {
+      "kind": "text",
+      "value": "Cánh cửa đó dẫn tới nơi khác."
+    },
+    "site.notFound.return": {
+      "kind": "text",
+      "value": "Về Teachers.games"
+    },
+    "asset.og.badge": {
+      "kind": "asset",
+      "value": "GIÁO VIÊN LÀM"
+    },
+    "asset.og.headline": {
+      "kind": "asset",
+      "value": "Làm ra. Chia sẻ. Phối lại."
+    },
+    "asset.og.subhead": {
+      "kind": "asset",
+      "value": "Trò chơi lớp học đẹp, sẵn sàng để chơi."
+    },
+    "portal.home.title": {
+      "kind": "metadata",
+      "value": "Trang chủ"
+    },
+    "portal.home.kicker": {
+      "kind": "text",
+      "value": "Khám phá và chia sẻ tác phẩm lớp học"
+    },
+    "portal.home.lede": {
+      "kind": "text",
+      "value": "Khám phá trò chơi và hoạt động lớp học, rồi chia sẻ những gì bạn đã làm. Thêm tệp đã hoàn chỉnh hoặc một liên kết công khai khi bạn sẵn sàng."
+    },
+    "portal.home.joinPublish": {
+      "kind": "text",
+      "value": "Chia sẻ tác phẩm của bạn"
+    },
+    "portal.home.exploreLibrary": {
+      "kind": "text",
+      "value": "Khám phá tác phẩm"
+    },
+    "portal.home.spotlight": {
+      "kind": "text",
+      "value": "Khám phá một tác phẩm đã đăng"
+    },
+    "portal.home.stat.creations": {
+      "kind": "text",
+      "value": "tác phẩm đã đăng"
+    },
+    "portal.home.stat.creators": {
+      "kind": "text",
+      "value": "người tạo"
+    },
+    "portal.home.stat.plays": {
+      "kind": "text",
+      "value": "lượt mở trang chơi"
+    },
+    "portal.home.step1.title": {
+      "kind": "text",
+      "value": "Tạo cho lớp bạn"
+    },
+    "portal.home.step1.body": {
+      "kind": "text",
+      "value": "Làm một trò chơi, câu chuyện, bài đố hoặc công cụ lớp học bằng công cụ AI hay trình soạn bạn thích."
+    },
+    "portal.home.step2.title": {
+      "kind": "text",
+      "value": "Thêm vào Teachers.games"
+    },
+    "portal.home.step2.body": {
+      "kind": "text",
+      "value": "Tải lên thư mục hoặc ZIP đã hoàn chỉnh, dán một trang HTML đầy đủ, hoặc thêm một liên kết công khai. Thêm tóm tắt ngắn và mục tiêu học tập."
+    },
+    "portal.home.step3.title": {
+      "kind": "text",
+      "value": "Chia sẻ với giáo viên"
+    },
+    "portal.home.step3.body": {
+      "kind": "text",
+      "value": "Tác phẩm đã công bố xuất hiện trong thư viện và hồ sơ giảng dạy của bạn. Tác phẩm tải lên có thể được tải xuống hoặc chỉnh sửa nếu giấy phép cho phép; tác phẩm liên kết mở trên trang gốc."
+    },
+    "portal.home.featuredTitle": {
+      "kind": "text",
+      "value": "Từ lớp học"
+    },
+    "portal.home.featuredLede": {
+      "kind": "text",
+      "value": "Khám phá tác phẩm đã đăng trong thư viện Teachers.games."
+    },
+    "portal.home.viewAll": {
+      "kind": "text",
+      "value": "Xem tất cả →"
+    },
+    "portal.home.emptyTitle": {
+      "kind": "text",
+      "value": "Kệ đã sẵn và đang chờ"
+    },
+    "portal.home.emptyBody": {
+      "kind": "text",
+      "value": "Hãy chia sẻ tác phẩm đầu tiên. Tải lên thư mục hoặc ZIP đã hoàn chỉnh, dán một trang HTML, hoặc thêm một liên kết công khai."
+    },
+    "portal.home.publishFirst": {
+      "kind": "text",
+      "value": "Chia sẻ tác phẩm đầu tiên"
+    },
+    "portal.home.mostPlayed": {
+      "kind": "text",
+      "value": "Mở nhiều nhất"
+    },
+    "portal.home.mostPlayedLede": {
+      "kind": "text",
+      "value": "Xếp theo số lần mỗi trang chơi được mở."
+    },
+    "portal.home.browseNeed": {
+      "kind": "text",
+      "value": "Xem theo nhu cầu lớp học"
+    },
+    "portal.home.openDefault.title": {
+      "kind": "text",
+      "value": "Mở theo mặc định"
+    },
+    "portal.home.openDefault.body": {
+      "kind": "text",
+      "value": "Mỗi trò chơi bạn đăng mang một giấy phép do bạn chọn — và chúng tôi khuyên các giấy phép mở như CC BY 4.0 để giáo viên khác sao chép mã của bạn, chỉnh cho người học của họ, và đăng bản phối lại có ghi tên tác giả. Một ý hay thành một trăm bài học hay hơn. Tên bạn luôn ở trên tác phẩm, và bạn có thể chọn giấy phép Chỉ xem và chơi nếu muốn."
+    },
+    "portal.home.howSharingWorks": {
+      "kind": "text",
+      "value": "Cách chia sẻ diễn ra"
+    },
+    "catalog.title": {
+      "kind": "metadata",
+      "value": "Mọi trò chơi"
+    },
+    "catalog.shelfCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} tác phẩm trên kệ",
+        "other": "{count} tác phẩm trên kệ"
+      }
+    },
+    "catalog.lede": {
+      "kind": "text",
+      "value": "Trò chơi, câu chuyện, bài đố và công cụ lớp học từ giáo viên. Tạo ở bất cứ đâu và cùng khám phá tại đây."
+    },
+    "catalog.search.label": {
+      "kind": "text",
+      "value": "Tìm trò chơi lớp học tiếp theo"
+    },
+    "catalog.search.placeholder": {
+      "kind": "text",
+      "value": "Tìm trò chơi, kỹ năng, mục tiêu học tập hoặc giáo viên…"
+    },
+    "catalog.filter.creationType": {
+      "kind": "text",
+      "value": "Loại tác phẩm"
+    },
+    "catalog.filter.allCreationTypes": {
+      "kind": "text",
+      "value": "Mọi loại tác phẩm"
+    },
+    "catalog.filter.category": {
+      "kind": "text",
+      "value": "Danh mục"
+    },
+    "catalog.filter.allCategories": {
+      "kind": "text",
+      "value": "Mọi danh mục"
+    },
+    "catalog.filter.ageLevel": {
+      "kind": "text",
+      "value": "Độ tuổi"
+    },
+    "catalog.filter.allAgeLevels": {
+      "kind": "text",
+      "value": "Mọi độ tuổi"
+    },
+    "catalog.filter.sortBy": {
+      "kind": "text",
+      "value": "Sắp xếp theo"
+    },
+    "catalog.sort.discover": {
+      "kind": "text",
+      "value": "Bản trộn khám phá"
+    },
+    "catalog.discover.note": {
+      "kind": "text",
+      "value": "Một thứ tự xáo chung cho liên kết này. Hãy trộn lại để xem thứ tự khác. Đây không phải gợi ý riêng cho bạn."
+    },
+    "catalog.discover.shuffle": {
+      "kind": "text",
+      "value": "Trộn lại"
+    },
+    "catalog.discover.shuffleAria": {
+      "kind": "text",
+      "value": "Hiện một lần xáo khác và giữ nguyên phần tìm kiếm cùng bộ lọc hiện tại"
+    },
+    "catalog.creatorAria": {
+      "kind": "text",
+      "value": "Tác phẩm của {name}"
+    },
+    "catalog.filter.short": {
+      "kind": "text",
+      "value": "Bộ lọc"
+    },
+    "catalog.filter.activeAria": {
+      "kind": "text",
+      "value": "Bộ lọc, {count} đang bật"
+    },
+    "catalog.filter.clearShort": {
+      "kind": "text",
+      "value": "Xóa"
+    },
+    "catalog.categoriesAria": {
+      "kind": "text",
+      "value": "Danh mục"
+    },
+    "catalog.sort.newest": {
+      "kind": "text",
+      "value": "Mới tải lên"
+    },
+    "catalog.sort.updated": {
+      "kind": "text",
+      "value": "Vừa cập nhật"
+    },
+    "catalog.sort.popular": {
+      "kind": "text",
+      "value": "Mở nhiều nhất"
+    },
+    "catalog.sort.remixed": {
+      "kind": "text",
+      "value": "Được phối lại nhiều nhất"
+    },
+    "catalog.sort.title": {
+      "kind": "text",
+      "value": "Tên A–Z"
+    },
+    "catalog.filter.more": {
+      "kind": "text",
+      "value": "Cách chơi trong lớp, môn học và người tạo"
+    },
+    "catalog.filter.classroomMode": {
+      "kind": "text",
+      "value": "Cách chơi trong lớp"
+    },
+    "catalog.filter.allClassroomModes": {
+      "kind": "text",
+      "value": "Mọi cách chơi trong lớp"
+    },
+    "catalog.filter.subject": {
+      "kind": "text",
+      "value": "Môn học hoặc ngôn ngữ"
+    },
+    "catalog.filter.subjectPlaceholder": {
+      "kind": "text",
+      "value": "ví dụ: phân số, đánh vần, tiếng Anh"
+    },
+    "catalog.filter.creator": {
+      "kind": "text",
+      "value": "Tên người dùng của người tạo"
+    },
+    "catalog.filter.creatorPlaceholder": {
+      "kind": "text",
+      "value": "ví dụ: mrsmith"
+    },
+    "catalog.filter.apply": {
+      "kind": "text",
+      "value": "Áp dụng bộ lọc"
+    },
+    "catalog.filter.clear": {
+      "kind": "text",
+      "value": "Xóa mọi bộ lọc"
+    },
+    "catalog.results.showing": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "Đang hiện {first}–{last} trong {count} tác phẩm",
+        "other": "Đang hiện {first}–{last} trong {count} tác phẩm"
+      }
+    },
+    "catalog.results.none": {
+      "kind": "text",
+      "value": "Không có tác phẩm khớp"
+    },
+    "catalog.results.seeNewest": {
+      "kind": "text",
+      "value": "Xem bản mới tải lên"
+    },
+    "catalog.empty.title": {
+      "kind": "text",
+      "value": "Không có tác phẩm nào khớp các bộ lọc đó"
+    },
+    "catalog.empty.body": {
+      "kind": "text",
+      "value": "Hãy tìm rộng hơn hoặc xóa bộ lọc. Bản nháp và trò chơi đang chờ duyệt hiện trong bảng điều khiển của người tạo cho đến khi được đăng."
+    },
+    "catalog.empty.showAll": {
+      "kind": "text",
+      "value": "Hiện mọi trò chơi"
+    },
+    "catalog.filterChip.search": {
+      "kind": "text",
+      "value": "Tìm kiếm"
+    },
+    "catalog.filterChip.type": {
+      "kind": "text",
+      "value": "Loại"
+    },
+    "catalog.filterChip.age": {
+      "kind": "text",
+      "value": "Tuổi"
+    },
+    "catalog.filterChip.mode": {
+      "kind": "text",
+      "value": "Cách chơi"
+    },
+    "catalog.filterChip.subject": {
+      "kind": "text",
+      "value": "Môn"
+    },
+    "catalog.filterChip.creator": {
+      "kind": "text",
+      "value": "Người tạo"
+    },
+    "catalog.currentFiltersAria": {
+      "kind": "accessibility",
+      "value": "Bộ lọc hiện tại"
+    },
+    "creationType.game": {
+      "kind": "text",
+      "value": "Trò chơi"
+    },
+    "creationType.storybook": {
+      "kind": "text",
+      "value": "Sách truyện"
+    },
+    "creationType.questionSet": {
+      "kind": "text",
+      "value": "Bộ câu hỏi"
+    },
+    "creationType.flashcards": {
+      "kind": "text",
+      "value": "Thẻ ghi nhớ"
+    },
+    "creationType.classroomTool": {
+      "kind": "text",
+      "value": "Công cụ lớp học"
+    },
+    "creationType.activity": {
+      "kind": "text",
+      "value": "Hoạt động tương tác"
+    },
+    "creationType.presentation": {
+      "kind": "text",
+      "value": "Bài trình bày"
+    },
+    "creationType.simulation": {
+      "kind": "text",
+      "value": "Mô phỏng"
+    },
+    "creationType.quiz": {
+      "kind": "text",
+      "value": "Bài đố"
+    },
+    "creationType.reading": {
+      "kind": "text",
+      "value": "Hoạt động đọc"
+    },
+    "creationType.teacherUtility": {
+      "kind": "text",
+      "value": "Tiện ích cho giáo viên"
+    },
+    "creationSection.games": {
+      "kind": "text",
+      "value": "Trò chơi"
+    },
+    "creationSection.storybooks": {
+      "kind": "text",
+      "value": "Sách truyện"
+    },
+    "creationSection.questionSets": {
+      "kind": "text",
+      "value": "Bộ câu hỏi"
+    },
+    "creationSection.classroomTools": {
+      "kind": "text",
+      "value": "Công cụ lớp học"
+    },
+    "creationSection.activities": {
+      "kind": "text",
+      "value": "Hoạt động tương tác"
+    },
+    "creationSection.presentations": {
+      "kind": "text",
+      "value": "Bài trình bày"
+    },
+    "creationSection.simulations": {
+      "kind": "text",
+      "value": "Mô phỏng"
+    },
+    "creationSection.quizzes": {
+      "kind": "text",
+      "value": "Bài đố"
+    },
+    "creationSection.reading": {
+      "kind": "text",
+      "value": "Hoạt động đọc"
+    },
+    "creationSection.teacherUtilities": {
+      "kind": "text",
+      "value": "Tiện ích cho giáo viên"
+    },
+    "classroomMode.wholeClass": {
+      "kind": "text",
+      "value": "Cả lớp (một người chơi)"
+    },
+    "classroomMode.teams": {
+      "kind": "text",
+      "value": "Đồng đội"
+    },
+    "classroomMode.hybridMovement": {
+      "kind": "text",
+      "value": "Vận động kết hợp"
+    },
+    "status.published": {
+      "kind": "text",
+      "value": "Đã đăng"
+    },
+    "status.pendingReview": {
+      "kind": "text",
+      "value": "Chờ duyệt"
+    },
+    "status.draft": {
+      "kind": "text",
+      "value": "Bản nháp"
+    },
+    "status.quarantined": {
+      "kind": "text",
+      "value": "Đã cách ly"
+    },
+    "status.unpublished": {
+      "kind": "text",
+      "value": "Đã gỡ đăng"
+    },
+    "status.archived": {
+      "kind": "text",
+      "value": "Đã lưu trữ"
+    },
+    "licence.ccBy.name": {
+      "kind": "text",
+      "value": "CC BY 4.0"
+    },
+    "licence.ccBy.summary": {
+      "kind": "text",
+      "value": "Sao chép, phối lại và chia sẻ, kèm ghi tên tác giả."
+    },
+    "licence.ccBySa.name": {
+      "kind": "text",
+      "value": "CC BY-SA 4.0"
+    },
+    "licence.ccBySa.summary": {
+      "kind": "text",
+      "value": "Phối lại theo chia sẻ tương tự, kèm ghi tên tác giả."
+    },
+    "licence.cc0.name": {
+      "kind": "text",
+      "value": "CC0 1.0"
+    },
+    "licence.cc0.summary": {
+      "kind": "text",
+      "value": "Hiến tặng vào phạm vi công cộng — tự do dùng lại."
+    },
+    "licence.mit.name": {
+      "kind": "text",
+      "value": "Giấy phép MIT"
+    },
+    "licence.mit.summary": {
+      "kind": "text",
+      "value": "Giấy phép mở dễ dùng, kèm thông báo ghi tên tác giả."
+    },
+    "licence.viewOnly.name": {
+      "kind": "text",
+      "value": "Chỉ xem và chơi"
+    },
+    "licence.viewOnly.summary": {
+      "kind": "text",
+      "value": "Được chơi; không được sao chép mã nguồn."
+    },
+    "category.esl.name": {
+      "kind": "text",
+      "value": "ESL / EFL"
+    },
+    "category.esl.description": {
+      "kind": "text",
+      "value": "Trò chơi học tiếng Anh"
+    },
+    "category.kindergarten.name": {
+      "kind": "text",
+      "value": "Mầm non"
+    },
+    "category.kindergarten.description": {
+      "kind": "text",
+      "value": "Trò chơi lớp học những năm đầu"
+    },
+    "category.primary.name": {
+      "kind": "text",
+      "value": "Tiểu học"
+    },
+    "category.primary.description": {
+      "kind": "text",
+      "value": "Hoạt động tiểu học"
+    },
+    "category.vocabulary.name": {
+      "kind": "text",
+      "value": "Từ vựng"
+    },
+    "category.vocabulary.description": {
+      "kind": "text",
+      "value": "Từ, thẻ ghi nhớ, chính tả"
+    },
+    "category.grammar.name": {
+      "kind": "text",
+      "value": "Ngữ pháp"
+    },
+    "category.grammar.description": {
+      "kind": "text",
+      "value": "Cấu trúc và mẫu câu"
+    },
+    "category.phonics.name": {
+      "kind": "text",
+      "value": "Đánh vần"
+    },
+    "category.phonics.description": {
+      "kind": "text",
+      "value": "Âm và cách đọc chữ"
+    },
+    "category.maths.name": {
+      "kind": "text",
+      "value": "Toán"
+    },
+    "category.maths.description": {
+      "kind": "text",
+      "value": "Số và giải quyết vấn đề"
+    },
+    "category.science.name": {
+      "kind": "text",
+      "value": "Khoa học"
+    },
+    "category.science.description": {
+      "kind": "text",
+      "value": "Khám phá khoa học"
+    },
+    "category.teamGames.name": {
+      "kind": "text",
+      "value": "Trò chơi đồng đội"
+    },
+    "category.teamGames.description": {
+      "kind": "text",
+      "value": "Thi đua cả lớp"
+    },
+    "category.hybrid.name": {
+      "kind": "text",
+      "value": "Kết hợp / Vận động"
+    },
+    "category.hybrid.description": {
+      "kind": "text",
+      "value": "Màn hình và cả phòng cùng tham gia"
+    },
+    "category.warmup.name": {
+      "kind": "text",
+      "value": "Khởi động"
+    },
+    "category.warmup.description": {
+      "kind": "text",
+      "value": "Mở đầu tiết học"
+    },
+    "category.review.name": {
+      "kind": "text",
+      "value": "Ôn tập"
+    },
+    "category.review.description": {
+      "kind": "text",
+      "value": "Ôn và luyện tập"
+    },
+    "category.iwb.name": {
+      "kind": "text",
+      "value": "Bảng tương tác"
+    },
+    "category.iwb.description": {
+      "kind": "text",
+      "value": "Trải nghiệm lấy bảng làm chính"
+    },
+    "about.title": {
+      "kind": "metadata",
+      "value": "Giới thiệu"
+    },
+    "about.kicker": {
+      "kind": "text",
+      "value": "Từ giáo viên, cho giáo viên"
+    },
+    "about.heading": {
+      "kind": "text",
+      "value": "Giới thiệu Cổng sáng tạo"
+    },
+    "about.lede": {
+      "kind": "text",
+      "value": "Teachers.games là nơi ở cho trò chơi lớp học do giáo viên dẫn dắt — nhất là cho bảng tương tác, máy chiếu và cả lớp cùng tham gia."
+    },
+    "about.body": {
+      "kind": "text",
+      "value": "Giáo viên có thể tạo bằng công cụ mình thích, đưa mã, tệp hoặc liên kết công khai vào một thư viện, và cá nhân hóa một không gian quanh tác phẩm của mình. Phần lưu trữ sẵn có, trình chơi hạn chế, bản tải xuống và bản phối lại có ghi tên tác giả vẫn dùng được cho dự án đã tải lên."
+    },
+    "about.exploreGames": {
+      "kind": "text",
+      "value": "Khám phá trò chơi"
+    },
+    "about.visitMain": {
+      "kind": "text",
+      "value": "Vào classboardgames.com"
+    },
+    "about.point1.title": {
+      "kind": "text",
+      "value": "Mã ở ngay đây"
+    },
+    "about.point1.body": {
+      "kind": "text",
+      "value": "Dự án đã tải lên giữ mã, tài sản và các phiên bản đã lưu trên Teachers.games. Liên kết công khai vẫn ở máy chủ gốc."
+    },
+    "about.point2.title": {
+      "kind": "text",
+      "value": "An toàn từ thiết kế"
+    },
+    "about.point2.body": {
+      "kind": "text",
+      "value": "Trò chơi đã tải lên và khung nhúng dùng khung hạn chế. Liên kết mở ra ngoài ghi rõ đích đến. Mã đã tải lên không bao giờ chạy trên máy chủ của chúng tôi."
+    },
+    "about.point3.title": {
+      "kind": "text",
+      "value": "Mở theo mặc định"
+    },
+    "about.point3.body": {
+      "kind": "text",
+      "value": "Chúng tôi khuyên dùng giấy phép mở để một ý của giáo viên có thể lớn thành một trăm bài học hay hơn."
+    },
+    "about.ethos.kicker": {
+      "kind": "text",
+      "value": "Triết lý của chúng tôi"
+    },
+    "about.ethos.heading": {
+      "kind": "text",
+      "value": "Sáng tạo của giáo viên, miễn phí cho mọi lớp học."
+    },
+    "about.ethos.body": {
+      "kind": "text",
+      "value": "Giáo viên đã tạo ra nhiều điều tuyệt vời trên nhiều nền tảng, có nền tảng phải trả phí, nhưng quá nhiều sáng tạo ấy chỉ nằm lại trong một lớp học. Công cụ ngày nay giúp giáo viên cho ý tưởng của mình thêm hình hài, cá tính và tâm huyết. Teachers.games giúp những sản phẩm ấy đi xa hơn: tìm nhanh, dùng ngay trên bảng và ghép vào danh sách phát của chính bạn, miễn phí."
+    },
+    "about.ethos.free": {
+      "kind": "text",
+      "value": "Miễn phí tìm và chơi"
+    },
+    "about.ethos.credit": {
+      "kind": "text",
+      "value": "Công sức luôn được ghi cho người tạo"
+    },
+    "about.ethos.fast": {
+      "kind": "text",
+      "value": "Tìm nhanh, không phải lướt vô tận"
+    },
+    "about.ethos.lessons": {
+      "kind": "text",
+      "value": "Ghép thành danh sách phát, không thất lạc trong thư mục"
+    },
+    "about.ethos.agents": {
+      "kind": "text",
+      "value": "Sắp ra mắt: các tác nhân AI mang miễn phí những gì bạn cần đến nơi bạn cần"
+    },
+    "about.ethos.link": {
+      "kind": "text",
+      "value": "Tạo danh sách phát từ nhiều trò chơi"
+    },
+    "how.title": {
+      "kind": "metadata",
+      "value": "Cách hoạt động"
+    },
+    "how.kicker": {
+      "kind": "text",
+      "value": "Từ cuộc trò chuyện AI tới màn hình lớp học"
+    },
+    "how.heading": {
+      "kind": "text",
+      "value": "Teachers.games hoạt động thế nào"
+    },
+    "how.lede": {
+      "kind": "text",
+      "value": "Mang mã, tệp dự án hoặc URL liên kết công khai tới. Mọi đường đều dẫn tới một trang Teachers.games, với danh tính và bối cảnh lớp học của bạn."
+    },
+    "how.step1.title": {
+      "kind": "text",
+      "value": "Tạo ở bất cứ đâu"
+    },
+    "how.step1.body": {
+      "kind": "text",
+      "value": "Hãy tạo trò chơi cùng ChatGPT, Claude, Gemini, Grok, Codex — hoặc tự viết tay. Công cụ nào cho ra HTML cũng dùng được."
+    },
+    "how.step2.title": {
+      "kind": "text",
+      "value": "Tham gia và xác minh"
+    },
+    "how.step2.body": {
+      "kind": "text",
+      "value": "Tạo tài khoản miễn phí và xác nhận email. Đăng nhập sẽ đưa bạn thẳng tới bảng điều khiển tải lên."
+    },
+    "how.step3.title": {
+      "kind": "text",
+      "value": "Tải lên và đăng"
+    },
+    "how.step3.body": {
+      "kind": "text",
+      "value": "Chọn thẳng thư mục trò chơi, tải lên ZIP, dán một tài liệu HTML hoàn chỉnh, hoặc thêm URL HTTPS của liên kết công khai. Thêm tóm tắt ngắn, độ tuổi và mục tiêu học tập."
+    },
+    "how.step4.title": {
+      "kind": "text",
+      "value": "Cả thế giới cùng chơi"
+    },
+    "how.step4.body": {
+      "kind": "text",
+      "value": "Giáo viên tìm tác phẩm của bạn trong thư viện hoặc không gian đã cá nhân hóa. Mã đã tải lên chạy trong trình chơi hạn chế của chúng tôi. Liên kết bên ngoài mở trên trang gốc hoặc, khi được hỗ trợ, trong một khung."
+    },
+    "how.formats.title": {
+      "kind": "text",
+      "value": "Hai định dạng trình duyệt đáng tin cậy"
+    },
+    "how.formats.body": {
+      "kind": "text",
+      "value": "Dùng một tài liệu HTML hoàn chỉnh, hoặc nén ZIP một thư mục chạy được, có đúng một tài liệu HTML tên index.html và các tài sản không phải HTML đi theo đường dẫn tương đối. Dự án React, Vite và loại tương tự phải được dựng trước: hãy tải lên kết quả dist có thể triển khai, không bao giờ tải phần phụ thuộc nguồn hay node_modules. Trò chơi đã đăng hỗ trợ tập lệnh và bảng kiểu HTTPS ghi rõ; không hỗ trợ API từ xa, ngôn ngữ phía máy chủ, hay lệnh dựng đã tải lên."
+    },
+    "how.uploaded.title": {
+      "kind": "text",
+      "value": "Chuyện gì xảy ra với mã đã tải lên"
+    },
+    "how.uploaded.li1": {
+      "kind": "text",
+      "value": "Được lưu trên máy chủ Teachers.games, có phiên bản — cập nhật trò chơi sẽ tạo v2, v3… và các phiên bản cũ vẫn được giữ."
+    },
+    "how.uploaded.li2": {
+      "kind": "text",
+      "value": "Được chơi trong trình chơi tách biệt, có hộp cát, không chạm được vào tài khoản của bất kỳ ai."
+    },
+    "how.uploaded.li3": {
+      "kind": "text",
+      "value": "Tải xuống được dưới dạng HTML đầu vào để chơi hoặc ZIP đầy đủ: bạn thì luôn tải được — và mọi người cũng tải được khi giấy phép cho phép."
+    },
+    "how.uploaded.li4": {
+      "kind": "text",
+      "value": "Phối lại được và tự ghi tên tác giả khi bạn chọn giấy phép mở (chúng tôi khuyên CC BY 4.0)."
+    },
+    "how.external.title": {
+      "kind": "text",
+      "value": "Liên kết công khai cũng có chỗ"
+    },
+    "how.external.body": {
+      "kind": "text",
+      "value": "Hãy mang một liên kết công khai từ nền tảng sáng tạo hoặc trang web bạn thích. Teachers.games giữ mục liệt kê và lịch sử URL; trang gốc kiểm soát nội dung và việc còn truy cập được. Dạng nhúng luôn có nút Mở bản gốc. Một liên kết không đưa tệp nguồn để tải xuống, cũng không có bản phối lại ngay trong hệ thống."
+    },
+    "how.ready.title": {
+      "kind": "text",
+      "value": "Sẵn sàng chưa?"
+    },
+    "how.ready.body": {
+      "kind": "text",
+      "value": "Hai phút từ lúc dán tới lúc chơi được."
+    },
+    "publishGuide.title": {
+      "kind": "metadata",
+      "value": "Hướng dẫn đăng"
+    },
+    "publishGuide.kicker": {
+      "kind": "text",
+      "value": "Làm cho thật hợp lớp học"
+    },
+    "publishGuide.lede": {
+      "kind": "text",
+      "value": "Giữ trò chơi đơn giản, hợp với bảng, và không có dữ liệu riêng của học sinh. Bên dưới là danh sách kiểm tra sẵn để dán vào công cụ AI."
+    },
+    "publishGuide.tips.title": {
+      "kind": "text",
+      "value": "Mẹo sẵn sàng cho lớp"
+    },
+    "publishGuide.tips.li1": {
+      "kind": "text",
+      "value": "Nút và chữ lớn, đọc được từ cuối phòng"
+    },
+    "publishGuide.tips.li2": {
+      "kind": "text",
+      "value": "Thiết kế ngang trước, cho bảng tương tác và máy chiếu"
+    },
+    "publishGuide.tips.li3": {
+      "kind": "text",
+      "value": "Không đăng nhập và không thu thập dữ liệu cá nhân trong trò chơi"
+    },
+    "publishGuide.tips.li4": {
+      "kind": "text",
+      "value": "Với trò chơi một tệp, hãy nhúng kiểu, tập lệnh và dữ liệu để chắc nhất"
+    },
+    "publishGuide.tips.li5": {
+      "kind": "text",
+      "value": "Với trò chơi nhiều tệp, hãy tải lên thư mục đã dựng dưới dạng ZIP, với đúng một tài liệu HTML tên index.html"
+    },
+    "publishGuide.tips.li6": {
+      "kind": "text",
+      "value": "Trò chơi đã đăng hỗ trợ tập lệnh và kiểu HTTPS. API từ xa bị chặn; cấm theo dõi, đăng nhập và thu thập dữ liệu cá nhân. Việc kiểm tra không chứng minh được mã bên thứ ba là không theo dõi, và nhà cung cấp bên ngoài nhận yêu cầu tài nguyên của riêng họ."
+    },
+    "publishGuide.tips.li7": {
+      "kind": "text",
+      "value": "Vùng chạm dễ bấm — nhiều bảng là màn hình cảm ứng khổ lớn"
+    },
+    "publishGuide.tips.li8": {
+      "kind": "text",
+      "value": "Chọn giấy phép đúng với mức bạn muốn người khác phối lại"
+    },
+    "publishGuide.prompt.label": {
+      "kind": "text",
+      "value": "Dán đoạn này vào công cụ AI trước khi tạo"
+    },
+    "common.actions.copy": {
+      "kind": "text",
+      "value": "Sao chép"
+    },
+    "publishGuide.prompt.body": {
+      "kind": "text",
+      "value": "Hãy tạo một trò chơi lớp học dưới dạng MỘT tệp HTML hoàn chỉnh, tự chứa.\nYêu cầu:\n- Mọi thứ nằm trong tệp: CSS trong <style>, JavaScript trong <script>, dữ liệu được nhúng.\n- Ưu tiên tài sản nhúng. Nếu cần, chỉ dùng tập lệnh/kiểu HTTPS; không gọi API. Không cần máy chủ.\n- Bố cục ngang cho bảng tương tác; nút lớn, dễ chạm.\n- Chữ đọc được từ cuối lớp học.\n- Không thêm đăng nhập, theo dõi, hay thu thập dữ liệu cá nhân.\n- Bắt đầu từ <!DOCTYPE html> và kết thúc bằng </html>."
+    },
+    "publishGuide.accept.title": {
+      "kind": "text",
+      "value": "Những gì chúng tôi nhận"
+    },
+    "publishGuide.accept.html": {
+      "kind": "text",
+      "value": "Một tài liệu HTML — dán vào hoặc mở tệp .html trên máy, tối đa {max_size}."
+    },
+    "publishGuide.accept.folder": {
+      "kind": "text",
+      "value": "Thư mục trò chơi thường — chọn thẳng thư mục, gồm hình, âm thanh và các tệp khác. Bạn không cần tạo ZIP hay RAR. Hãy chọn thư mục trò chơi đã xong, có trang bắt đầu index.html; tối đa {max_size} kể cả tên tệp."
+    },
+    "publishGuide.accept.zip": {
+      "kind": "text",
+      "value": "ZIP chạy được trên trình duyệt — gồm đúng một tài liệu HTML tên index.html và các tài sản không phải HTML, đường dẫn tương đối, ở thư mục gốc hoặc trong một thư mục cấp một."
+    },
+    "publishGuide.accept.https": {
+      "kind": "text",
+      "value": "Phụ thuộc HTTPS — tập lệnh, kiểu, hình, phông và phương tiện từ xa có thể tải; API từ xa, khóa bí mật, phần nhúng ngoài và môi trường chạy máy chủ thì không."
+    },
+    "publishGuide.accept.safety": {
+      "kind": "text",
+      "value": "Nội dung an toàn cho lớp — cấm theo dõi, thu thập thông tin đăng nhập, dữ liệu cá nhân của học sinh, tải xuống ép buộc, và cố rời khỏi trình chơi. Kiểm tra tĩnh không chứng minh được rằng JavaScript bên thứ ba bất kỳ không theo dõi người dùng."
+    },
+    "publishGuide.startPublishing": {
+      "kind": "text",
+      "value": "Bắt đầu đăng"
+    },
+    "publishGuide.external.title": {
+      "kind": "text",
+      "value": "Nhập một liên kết công khai"
+    },
+    "publishGuide.external.body": {
+      "kind": "text",
+      "value": "Chọn Nhập liên kết công khai trong Thêm tác phẩm. Dán URL HTTPS công khai, chọn cách mở, rồi thêm tên, loại tác phẩm và mục tiêu học tập. Hãy kiểm tra liên kết khi đã đăng xuất, trước khi đăng. Không cần xuất mã nguồn."
+    },
+    "publishGuide.external.hint": {
+      "kind": "text",
+      "value": "Nhà cung cấp gốc kiểm soát việc còn truy cập được và có thể chặn nhúng. Mở bản gốc vẫn dùng được. Các phiên bản URL giữ địa chỉ, không phải bản sao của nội dung từ xa; tải xuống và phối lại ngay trong hệ thống cần tệp nguồn đã tải lên."
+    },
+    "publishGuide.preview.title": {
+      "kind": "text",
+      "value": "Xem trước trò chơi của bạn"
+    },
+    "publishGuide.preview.autoOn": {
+      "kind": "text",
+      "value": "Sau khi bạn lưu, Teachers.games mở trò chơi một cách an toàn trên máy chủ và tự tạo ảnh xem trước. Bạn có thể rời trang tải lên khi trò chơi đã được lưu. Một số tác phẩm hiện màn hình tên cho đến khi có người nhấn Chơi; màn hình mở đầu đó trở thành ảnh xem trước. Bạn cũng có thể tải lên ảnh chụp của mình nếu muốn."
+    },
+    "publishGuide.preview.autoOff": {
+      "kind": "text",
+      "value": "Bản cài đặt này chưa có xem trước trò chơi tự động. Bạn vẫn có thể tải lên ảnh chụp của mình nếu muốn."
+    },
+    "legal.policyEyebrow": {
+      "kind": "text",
+      "value": "Chính sách nền tảng"
+    },
+    "legal.terms.title": {
+      "kind": "metadata",
+      "value": "Điều khoản sử dụng"
+    },
+    "legal.terms.heading": {
+      "kind": "text",
+      "value": "Điều khoản sử dụng"
+    },
+    "legal.terms.lede": {
+      "kind": "text",
+      "value": "Có hiệu lực 9 tháng 8 năm 2026 · Phiên bản 2026-08-09"
+    },
+    "legal.terms.s1.heading": {
+      "kind": "text",
+      "value": "1. Dịch vụ"
+    },
+    "legal.terms.s1.body": {
+      "kind": "text",
+      "value": "Teachers.games cho phép nhà giáo đăng trò chơi lớp học dạng HTML và ZIP chạy được trên trình duyệt, chơi chúng trong một trình chơi trình duyệt tách biệt, rồi chia sẻ hoặc phối lại theo giấy phép đã chọn. Việc xem công khai và chơi không cần tài khoản người tạo."
+    },
+    "legal.terms.s2.heading": {
+      "kind": "text",
+      "value": "2. Tài khoản người tạo"
+    },
+    "legal.terms.s2.body": {
+      "kind": "text",
+      "value": "Tài khoản người tạo dành cho giáo viên và người làm trong giáo dục. Bạn chịu trách nhiệm về tài khoản, nội dung đã đăng, và việc giữ kín thông tin đăng nhập. Học sinh không nên tạo tài khoản người tạo hoặc gửi thông tin cá nhân qua trò chơi."
+    },
+    "legal.terms.s3.heading": {
+      "kind": "text",
+      "value": "3. Nội dung và giấy phép của bạn"
+    },
+    "legal.terms.s3.body": {
+      "kind": "text",
+      "value": "Bạn giữ quyền sở hữu nội dung mà bạn có quyền đăng. Khi đăng, bạn xác nhận rằng bạn đã tạo tác phẩm hoặc có phép dùng mọi thành phần bên trong. Giấy phép bạn chọn cho người khác biết họ có được xem, sao chép, tải xuống hoặc phối lại hay không. Bạn cũng cho Teachers.games quyền hạn chế cần thiết để lưu, sao lại, bảo vệ, hiển thị, sao lưu và phân phối trò chơi như một phần của dịch vụ."
+    },
+    "legal.terms.s4.heading": {
+      "kind": "text",
+      "value": "4. Đăng an toàn"
+    },
+    "legal.terms.s4.body": {
+      "kind": "text",
+      "value": "Không tải lên mã độc, theo dõi nhằm nhận diện học sinh, thu thập thông tin đăng nhập, nội dung trái pháp luật, quấy rối, thù ghét, nội dung khiêu dâm, hoặc nội dung xâm phạm quyền của người khác. Không tìm cách thoát hộp cát của trình chơi, dò tài khoản, làm quá tải dịch vụ, hoặc cản trở việc kiểm duyệt."
+    },
+    "legal.terms.s5.heading": {
+      "kind": "text",
+      "value": "5. Kiểm duyệt và khả năng hoạt động"
+    },
+    "legal.terms.s5.body": {
+      "kind": "text",
+      "value": "Chúng tôi có thể xem xét, cách ly, gỡ đăng hoặc gỡ bỏ nội dung, và tạm khóa tài khoản khi cần một cách hợp lý vì an toàn, quyền lợi, độ tin cậy hoặc tuân thủ pháp luật. Dịch vụ đang phát triển, nên không bảo đảm luôn sẵn sàng không gián đoạn. Người tạo nên giữ một bản đã tải xuống của từng trò chơi."
+    },
+    "legal.terms.s6.heading": {
+      "kind": "text",
+      "value": "6. Nhận định của giáo viên"
+    },
+    "legal.terms.s6.body": {
+      "kind": "text",
+      "value": "Trò chơi do những người tạo độc lập đóng góp. Giáo viên vẫn chịu trách nhiệm kiểm tra trò chơi cho chính xác, phù hợp độ tuổi, dễ tiếp cận và phù hợp với học sinh trước khi dùng trong lớp."
+    },
+    "legal.terms.s7.heading": {
+      "kind": "text",
+      "value": "7. Thay đổi"
+    },
+    "legal.terms.s7.body": {
+      "kind": "text",
+      "value": "Những thay đổi quan trọng sẽ được thể hiện bằng một phiên bản điều khoản mới. Tiếp tục đăng có thể yêu cầu chấp nhận phiên bản đã cập nhật."
+    },
+    "legal.privacy.title": {
+      "kind": "metadata",
+      "value": "Quyền riêng tư"
+    },
+    "legal.privacy.heading": {
+      "kind": "text",
+      "value": "Thông báo quyền riêng tư"
+    },
+    "legal.privacy.lede": {
+      "kind": "text",
+      "value": "Có hiệu lực 9 tháng 8 năm 2026"
+    },
+    "legal.privacy.stores.heading": {
+      "kind": "text",
+      "value": "Cổng lưu những gì"
+    },
+    "legal.privacy.stores.body": {
+      "kind": "text",
+      "value": "Với tài khoản người tạo, cổng lưu tên người dùng, địa chỉ email, mã băm mật khẩu, thông tin hồ sơ, trạng thái tài khoản, bản ghi chấp nhận, mốc thời gian đăng nhập và bảo mật, cùng các trò chơi và siêu dữ liệu bạn đăng. Cổng cũng giữ bản ghi kiểm duyệt và kiểm toán cần để vận hành dịch vụ an toàn."
+    },
+    "legal.privacy.technical.heading": {
+      "kind": "text",
+      "value": "Thông tin kỹ thuật"
+    },
+    "legal.privacy.technical.body": {
+      "kind": "text",
+      "value": "Dịch vụ xử lý địa chỉ IP, thời điểm yêu cầu, thông tin trình duyệt, sự kiện bảo mật và cookie phiên ngắn hạn để đăng nhập, ngăn lạm dụng, xử lý sự cố và giữ độ tin cậy. Mật khẩu chỉ được lưu dưới dạng mã băm một chiều. Mã xác minh và mã đặt lại được lưu ở dạng đã băm."
+    },
+    "legal.privacy.hosting.heading": {
+      "kind": "text",
+      "value": "Lưu trữ và nhà cung cấp dịch vụ"
+    },
+    "legal.privacy.hosting.body": {
+      "kind": "text",
+      "value": "Ứng dụng và cơ sở dữ liệu ban đầu được lưu trữ tại Singapore trên hạ tầng Spaceship. Cloudflare có thể xử lý lưu lượng web cho DNS, bảo mật, bộ nhớ đệm và phân phối. Nhà cung cấp email xử lý thư xác minh tài khoản và đặt lại mật khẩu. Các nhà cung cấp này chỉ xử lý dữ liệu trong mức cần để cung cấp dịch vụ của họ."
+    },
+    "legal.privacy.thirdParty.heading": {
+      "kind": "text",
+      "value": "Phụ thuộc trò chơi của bên thứ ba"
+    },
+    "legal.privacy.thirdParty.body": {
+      "kind": "text",
+      "value": "Trò chơi đã đăng có thể tải tập lệnh, bảng kiểu, hình ảnh, phông chữ hoặc phương tiện HTTPS đã khai báo rõ, từ nhà cung cấp bên thứ ba. Những nhà cung cấp đó nhận yêu cầu tài nguyên của riêng họ và có thể xử lý thông tin mạng như địa chỉ IP và chi tiết trình duyệt theo chính sách của họ. Cấm theo dõi và thu thập dữ liệu cá nhân bên trong trò chơi, nhưng kiểm tra tĩnh không chứng minh được rằng mã của bên thứ ba bất kỳ không theo dõi người dùng. Bản xem trước bản nháp chặn tài nguyên bên thứ ba. Trước khi mã đã tải lên được nạp, hệ thống trao đổi phần khởi động của chủ sở hữu đáng tin cậy, để lấy quyền dùng tệp đã ký và chỉ có hiệu lực trong thời gian ngắn, cùng một cookie xem trước HttpOnly riêng, chỉ gửi về đúng máy chủ."
+    },
+    "legal.privacy.children.heading": {
+      "kind": "text",
+      "value": "Học sinh và trẻ em"
+    },
+    "legal.privacy.children.body": {
+      "kind": "text",
+      "value": "Tài khoản người tạo dành cho nhà giáo, không dành cho học sinh. Trò chơi không được yêu cầu người học nhập tên, địa chỉ email, ảnh, bản ghi giọng nói, vị trí chính xác, thông tin đăng nhập tài khoản hoặc thông tin nhận dạng khác. Giáo viên nên báo cáo mọi trò chơi làm vậy."
+    },
+    "legal.privacy.retention.heading": {
+      "kind": "text",
+      "value": "Thời gian lưu và lựa chọn"
+    },
+    "legal.privacy.retention.body": {
+      "kind": "text",
+      "value": "Bản ghi tài khoản, trò chơi, kiểm toán và kiểm duyệt được giữ trong thời gian cần để vận hành, bảo vệ và ghi nhận nền tảng. Người tạo có thể gỡ đăng trò chơi và yêu cầu hỗ trợ tài khoản qua kênh liên hệ trên trang web chính của Teachers.games. Một số bản ghi về bảo mật, quyền hoặc bản sao lưu có thể được giữ lại khi có lý do hợp lý."
+    },
+    "legal.privacy.cookies.heading": {
+      "kind": "text",
+      "value": "Cookie"
+    },
+    "legal.privacy.cookies.body": {
+      "kind": "text",
+      "value": "Cổng sáng tạo dùng một cookie phiên bảo mật và mã chống giả mạo. Mã trò chơi trong hộp cát không đọc được cookie đó. Tên máy chủ trình chơi riêng được khuyên dùng cũng được cấu hình không kèm thông tin đăng nhập của cổng, tạo thêm một ranh giới nguồn gốc riêng. Cookie quảng cáo không cần cho bản phát hành ban đầu."
+    },
+    "legal.privacy.external.heading": {
+      "kind": "text",
+      "value": "Liên kết công khai"
+    },
+    "legal.privacy.external.body": {
+      "kind": "text",
+      "value": "Mở tác phẩm bên ngoài, kể cả chế độ xem nhúng, sẽ kết nối trình duyệt của bạn với nhà cung cấp gốc. Nhà cung cấp có thể nhận thông tin mạng và trình duyệt, đồng thời áp dụng cookie, yêu cầu đăng nhập và chính sách quyền riêng tư của họ. Teachers.games không truy xuất hay sao chép tác phẩm từ xa khi URL được gửi. Liên kết ngoài và màu trang do tác giả chọn được lưu trong thông tin tác phẩm và hồ sơ giảng dạy."
+    },
+    "legal.community.title": {
+      "kind": "metadata",
+      "value": "Nguyên tắc cộng đồng"
+    },
+    "legal.community.eyebrow": {
+      "kind": "text",
+      "value": "Đăng có trách nhiệm"
+    },
+    "legal.community.heading": {
+      "kind": "text",
+      "value": "Nguyên tắc cộng đồng"
+    },
+    "legal.community.lede": {
+      "kind": "text",
+      "value": "Teachers.games dành cho trải nghiệm học vui, thiết thực, do giáo viên làm."
+    },
+    "legal.community.share.heading": {
+      "kind": "text",
+      "value": "Chỉ đăng những gì bạn có quyền chia sẻ"
+    },
+    "legal.community.share.li1": {
+      "kind": "text",
+      "value": "Hãy tải lên trò chơi bạn đã tạo hoặc có phép đăng."
+    },
+    "legal.community.share.li2": {
+      "kind": "text",
+      "value": "Hãy ghi tên tài liệu nguồn và trò chơi trước đó khi giấy phép yêu cầu."
+    },
+    "legal.community.share.li3": {
+      "kind": "text",
+      "value": "Hãy chọn giấy phép phản ánh đúng những gì người khác được sao chép hoặc phối lại."
+    },
+    "legal.community.protect.heading": {
+      "kind": "text",
+      "value": "Bảo vệ người học"
+    },
+    "legal.community.protect.li1": {
+      "kind": "text",
+      "value": "Không thu thập tên học sinh, thông tin liên hệ, thông tin đăng nhập, hình ảnh, bản ghi, hoặc vị trí chính xác."
+    },
+    "legal.community.protect.li2": {
+      "kind": "text",
+      "value": "Không đưa theo dõi, quảng cáo theo hành vi, yêu cầu mạng ẩn, hoặc lấy dấu trình duyệt."
+    },
+    "legal.community.protect.li3": {
+      "kind": "text",
+      "value": "Hãy kiểm tra nội dung về độ tuổi phù hợp, khả năng tiếp cận, độ chính xác và an toàn trong lớp."
+    },
+    "legal.community.code.heading": {
+      "kind": "text",
+      "value": "Giữ mã an toàn"
+    },
+    "legal.community.code.li1": {
+      "kind": "text",
+      "value": "Trò chơi phải là HTML hoặc gói ZIP chạy được trên trình duyệt, chỉ nhằm chạy trong hộp cát của trình chơi."
+    },
+    "legal.community.code.li2": {
+      "kind": "text",
+      "value": "Không mã độc, lừa đảo chiếm thông tin, đào tiền mã hóa, tải xuống ép buộc, lạm dụng cửa sổ bật, cố thoát hộp cát, hoặc tấn công nền tảng."
+    },
+    "legal.community.code.li3": {
+      "kind": "text",
+      "value": "Không mạo danh người tạo khác hoặc che mục đích thật của trò chơi."
+    },
+    "legal.community.moderation.heading": {
+      "kind": "text",
+      "value": "Kiểm duyệt"
+    },
+    "legal.community.moderation.body": {
+      "kind": "text",
+      "value": "Hãy dùng nút báo cáo trên trang trò chơi khi có mối bận tâm về an toàn, quyền riêng tư, quyền lợi hoặc độ tin cậy. Người kiểm duyệt có thể cách ly nội dung trong lúc xem xét. Vi phạm nghiêm trọng hoặc lặp lại có thể khiến tài khoản bị tạm khóa."
+    },
+    "game.meta.description": {
+      "kind": "metadata",
+      "value": "{title_or_summary} — tác phẩm lớp học do giáo viên làm trên Teachers.games."
+    },
+    "game.badge.featured": {
+      "kind": "text",
+      "value": "★ Nổi bật"
+    },
+    "game.byline.playsRemixes": {
+      "kind": "text",
+      "value": "▶ {plays} lượt mở · ⑂ {remixes} bản phối lại"
+    },
+    "game.by": {
+      "kind": "text",
+      "value": "của"
+    },
+    "game.playNow": {
+      "kind": "text",
+      "value": "▶ Chơi ngay"
+    },
+    "game.shareLink": {
+      "kind": "text",
+      "value": "Chia sẻ trò chơi này"
+    },
+    "game.copyLink": {
+      "kind": "text",
+      "value": "Sao chép liên kết"
+    },
+    "game.shareHint": {
+      "kind": "text",
+      "value": "Ai có liên kết này cũng mở được trò chơi đã đăng này."
+    },
+    "game.viewPackageSource": {
+      "kind": "text",
+      "value": "Xem nguồn gói"
+    },
+    "game.viewCopyCode": {
+      "kind": "text",
+      "value": "Xem và sao chép mã"
+    },
+    "game.downloadEntryHtml": {
+      "kind": "text",
+      "value": "⬇ Tải xuống HTML đầu vào"
+    },
+    "game.downloadHtml": {
+      "kind": "text",
+      "value": "⬇ Tải xuống HTML"
+    },
+    "game.downloadCompletePackage": {
+      "kind": "text",
+      "value": "⬇ Tải xuống gói đầy đủ"
+    },
+    "game.downloadZip": {
+      "kind": "text",
+      "value": "⬇ Tải xuống ZIP"
+    },
+    "game.remixThis": {
+      "kind": "text",
+      "value": "⑂ Phối lại trò chơi này"
+    },
+    "game.signInToRemix": {
+      "kind": "text",
+      "value": "Đăng nhập để phối lại"
+    },
+    "game.editGame": {
+      "kind": "text",
+      "value": "Sửa trò chơi"
+    },
+    "game.remixedFrom": {
+      "kind": "text",
+      "value": "⑂ Phối lại từ {title} của @{username}"
+    },
+    "game.originalGame": {
+      "kind": "text",
+      "value": "Trò chơi gốc: {title} của @{username}"
+    },
+    "game.thumbnailAlt": {
+      "kind": "accessibility",
+      "value": "Ảnh thu nhỏ của {title}"
+    },
+    "game.classroomFit": {
+      "kind": "text",
+      "value": "Độ hợp với lớp"
+    },
+    "game.meta.ageLevel": {
+      "kind": "text",
+      "value": "Độ tuổi / trình độ"
+    },
+    "game.meta.subjectFocus": {
+      "kind": "text",
+      "value": "Trọng tâm môn học"
+    },
+    "game.meta.classroomMode": {
+      "kind": "text",
+      "value": "Cách chơi trong lớp"
+    },
+    "game.meta.licence": {
+      "kind": "text",
+      "value": "Giấy phép"
+    },
+    "game.meta.currentVersion": {
+      "kind": "text",
+      "value": "Phiên bản hiện tại"
+    },
+    "game.attributionRequired": {
+      "kind": "text",
+      "value": "Cần ghi tên tác giả khi dùng lại trò chơi này."
+    },
+    "game.createdWith": {
+      "kind": "text",
+      "value": "Tạo bằng {tool}"
+    },
+    "game.hostedExternally": {
+      "kind": "text",
+      "value": "Lưu trữ bên ngoài · {provider}. Việc còn truy cập được và nội dung phụ thuộc trang gốc. Tệp nguồn không được lưu tại đây."
+    },
+    "game.hostedExternallyNoProvider": {
+      "kind": "text",
+      "value": "Lưu trữ bên ngoài. Việc còn truy cập được và nội dung phụ thuộc trang gốc. Tệp nguồn không được lưu tại đây."
+    },
+    "game.hostedOnClassboard": {
+      "kind": "text",
+      "value": "Lưu trữ trên Teachers.games, có mã đã lưu và lịch sử phiên bản."
+    },
+    "game.createdUpdated": {
+      "kind": "text",
+      "value": "Tạo {created} · Cập nhật {updated}"
+    },
+    "game.learningObjective": {
+      "kind": "text",
+      "value": "Mục tiêu học tập"
+    },
+    "game.aboutThisCreation": {
+      "kind": "text",
+      "value": "Về tác phẩm này"
+    },
+    "game.remixesHeading": {
+      "kind": "text",
+      "value": "Các bản phối lại của trò chơi này"
+    },
+    "game.report.heading": {
+      "kind": "text",
+      "value": "Báo cáo mối bận tâm về trò chơi này"
+    },
+    "game.report.reason": {
+      "kind": "text",
+      "value": "Lý do"
+    },
+    "game.report.chooseReason": {
+      "kind": "text",
+      "value": "Chọn một lý do"
+    },
+    "game.report.unsafe": {
+      "kind": "text",
+      "value": "Nội dung không an toàn hoặc không phù hợp"
+    },
+    "game.report.copyright": {
+      "kind": "text",
+      "value": "Bận tâm về bản quyền hoặc giấy phép"
+    },
+    "game.report.privacy": {
+      "kind": "text",
+      "value": "Quyền riêng tư hoặc thông tin cá nhân"
+    },
+    "game.report.broken": {
+      "kind": "text",
+      "value": "Trò chơi hỏng hoặc gây hiểu nhầm"
+    },
+    "game.report.other": {
+      "kind": "text",
+      "value": "Bận tâm khác"
+    },
+    "game.report.details": {
+      "kind": "text",
+      "value": "Chi tiết"
+    },
+    "game.report.noStudentInfo": {
+      "kind": "text",
+      "value": "Không đưa thông tin cá nhân của học sinh."
+    },
+    "game.report.placeholder": {
+      "kind": "text",
+      "value": "Giúp đội kiểm duyệt hiểu điều cần xem xét."
+    },
+    "game.report.send": {
+      "kind": "text",
+      "value": "Gửi báo cáo"
+    },
+    "game.report.signIn": {
+      "kind": "text",
+      "value": "Hãy đăng nhập để gửi báo cáo kiểm duyệt."
+    },
+    "game.report.signInLink": {
+      "kind": "text",
+      "value": "đăng nhập"
+    },
+    "play.lede.hosted": {
+      "kind": "text",
+      "value": "của @{username} · đang chạy trong trình chơi tách biệt của Teachers.games"
+    },
+    "play.lede.external": {
+      "kind": "text",
+      "value": "của @{username} · một liên kết công khai trên Teachers.games"
+    },
+    "play.backToDetails": {
+      "kind": "text",
+      "value": "← Chi tiết trò chơi"
+    },
+    "play.embedFallbackTitle": {
+      "kind": "text",
+      "value": "Mở bản gốc nếu khung nhúng không chạy"
+    },
+    "play.readyTitle": {
+      "kind": "text",
+      "value": "Sẵn sàng chơi"
+    },
+    "play.opensOn": {
+      "kind": "text",
+      "value": "Tác phẩm này mở trên {host}. Trang Teachers.games của bạn vẫn mở tại đây."
+    },
+    "play.openOriginal": {
+      "kind": "text",
+      "value": "Mở bản gốc ↗"
+    },
+    "play.playOnOriginal": {
+      "kind": "text",
+      "value": "Chơi trên trang gốc ↗"
+    },
+    "play.linkUnavailable.title": {
+      "kind": "text",
+      "value": "Liên kết này không dùng được"
+    },
+    "play.linkUnavailable.body": {
+      "kind": "text",
+      "value": "Người tạo cần cập nhật URL bên ngoài. Bạn có thể báo cáo liên kết hỏng trên trang tác phẩm."
+    },
+    "play.iframeTitle": {
+      "kind": "accessibility",
+      "value": "Chơi {title}"
+    },
+    "play.bar.external": {
+      "kind": "text",
+      "value": "Teachers.games · Liên kết công khai"
+    },
+    "play.bar.player": {
+      "kind": "text",
+      "value": "Trình chơi Teachers.games"
+    },
+    "play.fullscreen": {
+      "kind": "text",
+      "value": "⛶ Toàn màn hình"
+    },
+    "play.details": {
+      "kind": "text",
+      "value": "Chi tiết"
+    },
+    "play.embedHint": {
+      "kind": "text",
+      "value": "Một số trang chặn nhúng. Nếu khung trống, bị chặn, hoặc yêu cầu đăng nhập, hãy dùng Mở bản gốc ở trên."
+    },
+    "play.soundHint": {
+      "kind": "text",
+      "value": "Nếu trò chơi có tiếng, hãy nhấp hoặc chạm vào trong trò chơi. Trình duyệt có thể chặn tiếng cho đến khi bạn làm vậy."
+    },
+    "play.sandboxHint": {
+      "kind": "text",
+      "value": "Trò chơi chạy trong khung hộp cát trên máy chủ của chúng tôi. Mã của chúng không đọc được tài khoản Teachers.games của bạn và không chiếm được trang cổng xung quanh."
+    },
+    "source.packageTitle": {
+      "kind": "text",
+      "value": "Nguồn gói · {title}"
+    },
+    "source.codeTitle": {
+      "kind": "text",
+      "value": "Mã · {title}"
+    },
+    "source.credit": {
+      "kind": "text",
+      "value": "vui lòng ghi tên @{username}"
+    },
+    "source.takeIt.title": {
+      "kind": "text",
+      "value": "Cứ lấy, phối lại, rồi dạy bằng nó"
+    },
+    "source.takeIt.package": {
+      "kind": "text",
+      "value": "Đoạn mã bên dưới chỉ là HTML đầu vào để chơi của gói. Hãy tải ZIP đầy đủ để sửa hoặc phối lại trò chơi cùng mọi tài sản tương đối."
+    },
+    "source.takeIt.html": {
+      "kind": "text",
+      "value": "Hãy sao chép mã bên dưới vào ChatGPT, Claude, Gemini, Grok — công cụ nào bạn thích — chỉnh cho lớp bạn, rồi đăng bản phối lại tại đây kèm tên tác giả."
+    },
+    "source.copyEntryHtml": {
+      "kind": "text",
+      "value": "Sao chép HTML đầu vào"
+    },
+    "source.copyFullCode": {
+      "kind": "text",
+      "value": "Sao chép toàn bộ mã"
+    },
+    "source.copyAiPrompt": {
+      "kind": "text",
+      "value": "Sao chép lời nhắc sửa bằng AI"
+    },
+    "source.aiPromptLabel": {
+      "kind": "text",
+      "value": "Lời nhắc bắt đầu để sửa bằng AI"
+    },
+    "source.aiPrompt.package": {
+      "kind": "text",
+      "value": "Hãy sửa trò chơi lớp học này cho bảng tương tác. Giữ vùng chạm lớn và cách chơi cả lớp. Cấm theo dõi, đăng nhập, thu thập dữ liệu cá nhân và gọi API từ xa. Hãy dùng ZIP đầy đủ đã tải xuống — không chỉ HTML đầu vào hiện bên dưới — và giữ cấu trúc thư mục chạy được trên trình duyệt. Giữ mục tiêu giáo dục. Người tạo gốc: @{username} trên Teachers.games ({licence})."
+    },
+    "source.aiPrompt.html": {
+      "kind": "text",
+      "value": "Hãy sửa trò chơi lớp học này cho bảng tương tác. Giữ vùng chạm lớn và cách chơi cả lớp. Cấm theo dõi, đăng nhập, thu thập dữ liệu cá nhân và gọi API từ xa. Giữ cấu trúc một tệp HTML. Giữ mục tiêu giáo dục. Người tạo gốc: @{username} trên Teachers.games ({licence})."
+    },
+    "source.entryHtmlOnly": {
+      "kind": "text",
+      "value": "Chỉ HTML đầu vào · {entry}"
+    },
+    "teacher.spaceTitle": {
+      "kind": "metadata",
+      "value": "{name} · Hồ sơ giảng dạy"
+    },
+    "teacher.coverAria": {
+      "kind": "accessibility",
+      "value": "Bìa lớp học"
+    },
+    "teacher.editCover": {
+      "kind": "text",
+      "value": "Sửa bìa"
+    },
+    "teacher.profilePictureAlt": {
+      "kind": "accessibility",
+      "value": "Ảnh hồ sơ của {name}"
+    },
+    "teacher.joined": {
+      "kind": "text",
+      "value": "Tham gia {date}"
+    },
+    "teacher.statsAria": {
+      "kind": "accessibility",
+      "value": "Số liệu người tạo"
+    },
+    "teacher.creationsCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} tác phẩm",
+        "other": "{count} tác phẩm"
+      }
+    },
+    "teacher.playsCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} lượt mở",
+        "other": "{count} lượt mở"
+      }
+    },
+    "teacher.personalise": {
+      "kind": "text",
+      "value": "Tùy chỉnh hồ sơ của tôi"
+    },
+    "teacher.about": {
+      "kind": "text",
+      "value": "Giới thiệu"
+    },
+    "teacher.emptyBio": {
+      "kind": "text",
+      "value": "Giáo viên này chưa thêm lời giới thiệu."
+    },
+    "teacher.sectionsAria": {
+      "kind": "accessibility",
+      "value": "Các mục tác phẩm"
+    },
+    "teacher.allCreations": {
+      "kind": "text",
+      "value": "Mọi tác phẩm"
+    },
+    "teacher.showingRange": {
+      "kind": "text",
+      "value": "Đang hiện {first}–{last} trong {total} tác phẩm khớp"
+    },
+    "teacher.searchThisCreator": {
+      "kind": "text",
+      "value": "Tìm trong tác phẩm của người tạo này"
+    },
+    "teacher.noMatch": {
+      "kind": "text",
+      "value": "Không có tác phẩm nào khớp các bộ lọc này."
+    },
+    "teacher.showAll": {
+      "kind": "text",
+      "value": "Hiện mọi tác phẩm"
+    },
+    "teacher.emptyTitle": {
+      "kind": "text",
+      "value": "Chưa có tác phẩm đã đăng"
+    },
+    "teacher.emptyBody": {
+      "kind": "text",
+      "value": "Tác phẩm lớp học của họ sẽ hiện tại đây."
+    },
+    "category.eyebrow": {
+      "kind": "text",
+      "value": "Danh mục"
+    },
+    "category.backAll": {
+      "kind": "text",
+      "value": "← Mọi trò chơi"
+    },
+    "category.showing": {
+      "kind": "text",
+      "value": "Đang hiện {first}–{last} trong {total} tác phẩm"
+    },
+    "category.searchFilter": {
+      "kind": "text",
+      "value": "Tìm và lọc danh mục này"
+    },
+    "category.emptyTitle": {
+      "kind": "text",
+      "value": "Danh mục này chưa có trò chơi"
+    },
+    "category.emptyBody": {
+      "kind": "text",
+      "value": "Tác phẩm của bạn có thể là tác phẩm đầu tiên trên kệ này."
+    },
+    "category.publishAGame": {
+      "kind": "text",
+      "value": "Đăng một trò chơi"
+    },
+    "cover.defaultHello": {
+      "kind": "text",
+      "value": "Xin chào, tôi là {name}.\nChào mừng đến lớp học của tôi."
+    },
+    "auth.login.title": {
+      "kind": "metadata",
+      "value": "Đăng nhập"
+    },
+    "auth.login.heading": {
+      "kind": "text",
+      "value": "Chào mừng bạn trở lại"
+    },
+    "auth.login.lede": {
+      "kind": "text",
+      "value": "Đăng nhập và đi thẳng tới trang tải lên của bạn."
+    },
+    "auth.login.usernameOrEmail": {
+      "kind": "text",
+      "value": "Tên người dùng hoặc email"
+    },
+    "auth.field.password": {
+      "kind": "text",
+      "value": "Mật khẩu"
+    },
+    "auth.toggle.show": {
+      "kind": "text",
+      "value": "Hiện"
+    },
+    "auth.toggle.hide": {
+      "kind": "text",
+      "value": "Ẩn"
+    },
+    "auth.login.submit": {
+      "kind": "text",
+      "value": "Đăng nhập"
+    },
+    "auth.login.forgot": {
+      "kind": "text",
+      "value": "Quên mật khẩu?"
+    },
+    "auth.login.resend": {
+      "kind": "text",
+      "value": "Gửi lại thư xác minh"
+    },
+    "auth.login.newHere": {
+      "kind": "text",
+      "value": "Mới đến? Tạo tài khoản miễn phí"
+    },
+    "auth.register.title": {
+      "kind": "metadata",
+      "value": "Tham gia miễn phí"
+    },
+    "auth.register.heading": {
+      "kind": "text",
+      "value": "Tạo tài khoản của bạn"
+    },
+    "auth.register.lede": {
+      "kind": "text",
+      "value": "Đăng trò chơi, chia sẻ mã, phối lại kèm tên tác giả."
+    },
+    "auth.field.username": {
+      "kind": "text",
+      "value": "Tên người dùng"
+    },
+    "auth.username.hint": {
+      "kind": "text",
+      "value": "3–30 ký tự. Chữ, số, gạch dưới. Bắt đầu bằng một chữ cái."
+    },
+    "auth.field.displayName": {
+      "kind": "text",
+      "value": "Tên hiển thị"
+    },
+    "auth.displayName.hint": {
+      "kind": "text",
+      "value": "hiện trên trò chơi của bạn"
+    },
+    "auth.field.email": {
+      "kind": "text",
+      "value": "Email"
+    },
+    "auth.email.hint": {
+      "kind": "text",
+      "value": "Chúng tôi gửi một liên kết xác minh. Không có bản tin, trừ khi bạn yêu cầu."
+    },
+    "auth.password.hint": {
+      "kind": "text",
+      "value": "Ít nhất 10 ký tự, có chữ hoa, chữ thường, một chữ số và một ký hiệu. Cứ dùng trình quản lý mật khẩu."
+    },
+    "auth.field.confirmPassword": {
+      "kind": "text",
+      "value": "Xác nhận mật khẩu"
+    },
+    "auth.register.accept": {
+      "kind": "text",
+      "value": "Tôi chấp nhận điều khoản và nguyên tắc cộng đồng của Teachers.games, và xác nhận tôi chỉ đăng nội dung gốc hoặc nội dung được phép. Thỏa thuận {terms_version}"
+    },
+    "auth.register.submit": {
+      "kind": "text",
+      "value": "Tạo tài khoản"
+    },
+    "auth.register.already": {
+      "kind": "text",
+      "value": "Đã có tài khoản? Đăng nhập"
+    },
+    "auth.forgot.title": {
+      "kind": "metadata",
+      "value": "Quên mật khẩu"
+    },
+    "auth.forgot.heading": {
+      "kind": "text",
+      "value": "Quên mật khẩu"
+    },
+    "auth.forgot.mailUnavailable": {
+      "kind": "text",
+      "value": "Email đặt lại mật khẩu tạm thời không gửi được. Hãy thử lại sau."
+    },
+    "auth.backToSignIn": {
+      "kind": "text",
+      "value": "Về trang đăng nhập"
+    },
+    "auth.forgot.genericSent": {
+      "kind": "text",
+      "value": "Nếu có tài khoản với email đó, một liên kết đặt lại mật khẩu đã được gửi."
+    },
+    "auth.forgot.linkHint": {
+      "kind": "text",
+      "value": "Liên kết có hiệu lực trong 1 giờ. Hãy xem hộp thư đến và thư rác. Chỉ liên kết mới nhất hoạt động."
+    },
+    "auth.forgot.submit": {
+      "kind": "text",
+      "value": "Gửi liên kết đặt lại"
+    },
+    "auth.reset.title": {
+      "kind": "metadata",
+      "value": "Đặt lại mật khẩu"
+    },
+    "auth.reset.invalid": {
+      "kind": "text",
+      "value": "Liên kết đặt lại này không hợp lệ, đã hết hạn hoặc đã được dùng."
+    },
+    "auth.reset.requestNew": {
+      "kind": "text",
+      "value": "Xin liên kết đặt lại mới"
+    },
+    "auth.reset.lede": {
+      "kind": "text",
+      "value": "Hãy chọn mật khẩu mới dài 10–256 ký tự. Các trình duyệt khác đang đăng nhập sẽ bị đăng xuất."
+    },
+    "auth.field.newPassword": {
+      "kind": "text",
+      "value": "Mật khẩu mới"
+    },
+    "auth.field.confirm": {
+      "kind": "text",
+      "value": "Xác nhận"
+    },
+    "auth.reset.submit": {
+      "kind": "text",
+      "value": "Cập nhật mật khẩu"
+    },
+    "auth.verify.title": {
+      "kind": "metadata",
+      "value": "Xác minh email"
+    },
+    "auth.verify.heading": {
+      "kind": "text",
+      "value": "Xác minh email"
+    },
+    "auth.verify.ok": {
+      "kind": "text",
+      "value": "Email của bạn đã được xác minh. Bạn có thể đăng nhập ngay."
+    },
+    "auth.home": {
+      "kind": "text",
+      "value": "Trang chủ"
+    },
+    "auth.resend.title": {
+      "kind": "metadata",
+      "value": "Gửi lại thư xác minh"
+    },
+    "auth.resend.heading": {
+      "kind": "text",
+      "value": "Gửi lại email xác minh"
+    },
+    "auth.resend.hint": {
+      "kind": "text",
+      "value": "Nhập email hoặc tên người dùng bạn đã dùng khi đăng ký. Nếu khớp một tài khoản chưa xác minh, chúng tôi sẽ gửi liên kết mới."
+    },
+    "auth.field.emailOrUsername": {
+      "kind": "text",
+      "value": "Email hoặc tên người dùng"
+    },
+    "auth.resend.submit": {
+      "kind": "text",
+      "value": "Gửi email xác minh"
+    },
+    "auth.resend.generic": {
+      "kind": "text",
+      "value": "Nếu thông tin đó khớp một tài khoản chưa xác minh, email xác minh mới đã được gửi."
+    },
+    "auth.flash.welcomeBack": {
+      "kind": "text",
+      "value": "Chào mừng bạn trở lại, {username}."
+    },
+    "auth.flash.signedOut": {
+      "kind": "text",
+      "value": "Bạn đã đăng xuất."
+    },
+    "auth.flash.pleaseSignInContinue": {
+      "kind": "text",
+      "value": "Hãy đăng nhập để tiếp tục."
+    },
+    "auth.flash.pleaseSignIn": {
+      "kind": "text",
+      "value": "Hãy đăng nhập."
+    },
+    "auth.flash.passwordUpdated": {
+      "kind": "text",
+      "value": "Đã cập nhật mật khẩu. Bạn có thể đăng nhập ngay."
+    },
+    "auth.flash.registerGeneric": {
+      "kind": "text",
+      "value": "Nếu đăng ký này tiếp tục được, một email xác minh đã được gửi. Hãy xem hộp thư đến và thư rác. Nếu bạn đã có tài khoản, hãy đăng nhập."
+    },
+    "auth.error.passwordsDoNotMatch": {
+      "kind": "text",
+      "value": "Mật khẩu không khớp."
+    },
+    "auth.error.acceptTerms": {
+      "kind": "text",
+      "value": "Hãy chấp nhận nguyên tắc cộng đồng và điều khoản để tiếp tục."
+    },
+    "auth.error.usernameFormat": {
+      "kind": "text",
+      "value": "Tên người dùng phải bắt đầu bằng một chữ cái và dùng 3–30 chữ, số hoặc gạch dưới."
+    },
+    "auth.error.validEmail": {
+      "kind": "text",
+      "value": "Hãy nhập địa chỉ email hợp lệ."
+    },
+    "auth.error.tooManyRegister": {
+      "kind": "text",
+      "value": "Quá nhiều lần đăng ký. Hãy thử lại sau."
+    },
+    "auth.error.mailNotConfigured": {
+      "kind": "text",
+      "value": "Đăng ký tạm thời không dùng được vì việc gửi email chưa được cấu hình. Hãy thử lại sau."
+    },
+    "auth.error.mailSendFailed": {
+      "kind": "text",
+      "value": "Đăng ký tạm thời không dùng được vì chúng tôi không gửi được email xác minh. Hãy thử lại sau."
+    },
+    "auth.error.verifyInvalid": {
+      "kind": "text",
+      "value": "Liên kết xác minh này không hợp lệ hoặc đã được dùng."
+    },
+    "auth.error.verifyExpired": {
+      "kind": "text",
+      "value": "Liên kết xác minh này đã hết hạn. Bạn có thể xin liên kết mới."
+    },
+    "auth.error.cannotActivate": {
+      "kind": "text",
+      "value": "Không kích hoạt được tài khoản này."
+    },
+    "auth.error.incorrectCredentials": {
+      "kind": "text",
+      "value": "Tên người dùng, email hoặc mật khẩu không đúng."
+    },
+    "auth.error.tooManySignIn": {
+      "kind": "text",
+      "value": "Quá nhiều lần đăng nhập. Hãy thử lại sau."
+    },
+    "auth.error.suspended": {
+      "kind": "text",
+      "value": "Tài khoản này đang bị tạm khóa."
+    },
+    "auth.error.verifyBeforeSignIn": {
+      "kind": "text",
+      "value": "Hãy xác minh email trước khi đăng nhập. Xem hộp thư đến và thư rác, hoặc xin email xác minh mới."
+    },
+    "auth.error.newPasswordsDoNotMatch": {
+      "kind": "text",
+      "value": "Mật khẩu mới không khớp."
+    },
+    "auth.error.currentPasswordIncorrect": {
+      "kind": "text",
+      "value": "Mật khẩu hiện tại không đúng."
+    },
+    "auth.error.resetInvalid": {
+      "kind": "text",
+      "value": "Liên kết đặt lại này không hợp lệ hoặc đã hết hạn."
+    },
+    "auth.error.resetFailed": {
+      "kind": "text",
+      "value": "Đặt lại không thành công."
+    },
+    "auth.password.max256": {
+      "kind": "text",
+      "value": "Không dùng quá 256 ký tự."
+    },
+    "auth.password.min10": {
+      "kind": "text",
+      "value": "Dùng ít nhất 10 ký tự."
+    },
+    "auth.password.uppercase": {
+      "kind": "text",
+      "value": "Thêm một chữ hoa."
+    },
+    "auth.password.lowercase": {
+      "kind": "text",
+      "value": "Thêm một chữ thường."
+    },
+    "auth.password.number": {
+      "kind": "text",
+      "value": "Thêm một chữ số."
+    },
+    "auth.password.symbol": {
+      "kind": "text",
+      "value": "Thêm một ký hiệu (ví dụ ! ? #)."
+    },
+    "auth.password.common": {
+      "kind": "text",
+      "value": "Hãy chọn mật khẩu ít phổ biến hơn."
+    },
+    "auth.strength.prefix": {
+      "kind": "text",
+      "value": "Độ mạnh: {label}"
+    },
+    "auth.strength.tooShort": {
+      "kind": "text",
+      "value": "quá ngắn"
+    },
+    "auth.strength.weak": {
+      "kind": "text",
+      "value": "yếu"
+    },
+    "auth.strength.fair": {
+      "kind": "text",
+      "value": "trung bình"
+    },
+    "auth.strength.good": {
+      "kind": "text",
+      "value": "khá"
+    },
+    "auth.strength.strong": {
+      "kind": "text",
+      "value": "mạnh"
+    },
+    "auth.strength.excellent": {
+      "kind": "text",
+      "value": "xuất sắc"
+    },
+    "auth.capsLock": {
+      "kind": "text",
+      "value": "Phím Caps Lock đang bật"
+    },
+    "email.verify.subject": {
+      "kind": "email",
+      "value": "Xác minh tài khoản giáo viên Teachers.games của bạn"
+    },
+    "email.verify.body": {
+      "kind": "email",
+      "value": "Xin chào {username},\n\nHãy xác minh email của bạn cho Cổng sáng tạo Teachers.games:\n\n{link}\n\nLiên kết này hết hạn sau 24 giờ và chỉ dùng được một lần.\n\nNếu bạn không tạo tài khoản, bạn có thể bỏ qua thư này.\n\n— Teachers.games\n"
+    },
+    "email.reset.subject": {
+      "kind": "email",
+      "value": "Đặt lại mật khẩu Teachers.games của bạn"
+    },
+    "email.reset.body": {
+      "kind": "email",
+      "value": "Xin chào {username},\n\nChúng tôi đã nhận yêu cầu đặt lại mật khẩu Teachers.games của bạn.\n\n{link}\n\nLiên kết này hết hạn sau 1 giờ và chỉ dùng được một lần.\nNếu bạn không yêu cầu đặt lại, bạn có thể bỏ qua thư này.\n\n— Teachers.games\n"
+    },
+    "dash.title": {
+      "kind": "metadata",
+      "value": "Bảng điều khiển"
+    },
+    "dash.hello": {
+      "kind": "text",
+      "value": "Xin chào, {name}"
+    },
+    "dash.lede": {
+      "kind": "text",
+      "value": "Đăng trò chơi mới, cập nhật mã, và xem lượt mở trong lớp tăng lên."
+    },
+    "dash.stat.yourGames": {
+      "kind": "text",
+      "value": "Trò chơi của bạn"
+    },
+    "dash.stat.published": {
+      "kind": "text",
+      "value": "Đã đăng"
+    },
+    "dash.stat.drafts": {
+      "kind": "text",
+      "value": "Bản nháp"
+    },
+    "dash.stat.totalPlays": {
+      "kind": "text",
+      "value": "Tổng lượt mở"
+    },
+    "dash.recentGames": {
+      "kind": "text",
+      "value": "Trò chơi gần đây"
+    },
+    "dash.col.title": {
+      "kind": "text",
+      "value": "Tên"
+    },
+    "dash.col.status": {
+      "kind": "text",
+      "value": "Trạng thái"
+    },
+    "dash.col.plays": {
+      "kind": "text",
+      "value": "Lượt mở"
+    },
+    "dash.col.updated": {
+      "kind": "text",
+      "value": "Đã cập nhật"
+    },
+    "dash.col.actions": {
+      "kind": "text",
+      "value": "Thao tác"
+    },
+    "dash.action.edit": {
+      "kind": "text",
+      "value": "Sửa"
+    },
+    "dash.action.play": {
+      "kind": "text",
+      "value": "Chơi"
+    },
+    "dash.emptyFixThat": {
+      "kind": "text",
+      "value": "Không gian sáng tạo của bạn bắt đầu từ đây"
+    },
+    "dash.emptyPaste": {
+      "kind": "text",
+      "value": "Tải lên thư mục hoặc ZIP đã hoàn chỉnh, dán một trang HTML đầy đủ, hoặc thêm một liên kết công khai. Bạn có thể lưu bản nháp trước khi đăng."
+    },
+    "dash.publishFirst": {
+      "kind": "text",
+      "value": "Thêm tác phẩm đầu tiên"
+    },
+    "dash.account": {
+      "kind": "text",
+      "value": "Tài khoản"
+    },
+    "dash.editProfile": {
+      "kind": "text",
+      "value": "Tùy chỉnh hồ sơ của tôi"
+    },
+    "dash.changePassword": {
+      "kind": "text",
+      "value": "Đổi mật khẩu"
+    },
+    "dash.viewPublicProfile": {
+      "kind": "text",
+      "value": "Xem hồ sơ của tôi"
+    },
+    "dash.games.title": {
+      "kind": "metadata",
+      "value": "Trò chơi của tôi"
+    },
+    "dash.games.heading": {
+      "kind": "text",
+      "value": "Trò chơi của tôi"
+    },
+    "dash.col.version": {
+      "kind": "text",
+      "value": "Phiên bản"
+    },
+    "dash.col.remixes": {
+      "kind": "text",
+      "value": "Bản phối lại"
+    },
+    "dash.action.download": {
+      "kind": "text",
+      "value": "Tải xuống"
+    },
+    "dash.games.empty": {
+      "kind": "text",
+      "value": "Chưa có trò chơi"
+    },
+    "creator.new.title": {
+      "kind": "metadata",
+      "value": "Thêm tác phẩm"
+    },
+    "creator.new.noscript": {
+      "kind": "text",
+      "value": "Hãy chọn một định dạng, rồi điền các ô của định dạng đó bên dưới. Để trống các ô của định dạng khác."
+    },
+    "creator.new.heading": {
+      "kind": "text",
+      "value": "Thêm một tác phẩm lớp học"
+    },
+    "creator.new.lede": {
+      "kind": "text",
+      "value": "Tải lên một dự án, dán mã của bạn, hoặc mang một liên kết công khai tới. Cho nó một chỗ trong thư viện Teachers.games và chia sẻ với giáo viên khác."
+    },
+    "creator.aboutGame": {
+      "kind": "text",
+      "value": "Kể về trò chơi của bạn"
+    },
+    "creator.addYourGame": {
+      "kind": "text",
+      "value": "Thêm trò chơi của bạn"
+    },
+    "creator.formatAria": {
+      "kind": "accessibility",
+      "value": "Chọn định dạng trò chơi"
+    },
+    "creator.ingest.folder.title": {
+      "kind": "text",
+      "value": "Tải thẳng thư mục thường"
+    },
+    "creator.ingest.folder.desc": {
+      "kind": "text",
+      "value": "Chọn thư mục trò chơi của bạn. Chúng tôi lo phần tệp."
+    },
+    "creator.ingest.zip.title": {
+      "kind": "text",
+      "value": "Tải lên ZIP chạy được trên trình duyệt"
+    },
+    "creator.ingest.zip.desc": {
+      "kind": "text",
+      "value": "Chọn một tệp ZIP bạn đã có, gồm trò chơi và các tệp đi kèm."
+    },
+    "creator.ingest.paste.title": {
+      "kind": "text",
+      "value": "Dán mã"
+    },
+    "creator.ingest.paste.desc": {
+      "kind": "text",
+      "value": "Dán một tài liệu hoàn chỉnh hoặc mở tệp .html. Mã nhúng và tập lệnh/kiểu HTTPS được hỗ trợ."
+    },
+    "creator.ingest.external.title": {
+      "kind": "text",
+      "value": "Nhập liên kết công khai"
+    },
+    "creator.ingest.external.platforms": {
+      "kind": "text",
+      "value": "Mang một liên kết công khai từ ChatGPT Sites, Claude Artifacts, Gemini Canvas, Canva Code, Lovable, Base44, Replit, v0 hoặc trang web của bạn."
+    },
+    "creator.field.gameHtml": {
+      "kind": "text",
+      "value": "HTML trò chơi"
+    },
+    "creator.field.gameHtmlHint": {
+      "kind": "text",
+      "value": "toàn bộ tài liệu, từ <!DOCTYPE html> đến </html>"
+    },
+    "creator.loadHtmlFile": {
+      "kind": "text",
+      "value": "Mở tệp .html"
+    },
+    "creator.htmlPlaceholder": {
+      "kind": "text",
+      "value": "<!DOCTYPE html>\n<html>\n  …dán cả trò chơi của bạn vào đây…\n</html>\n\nMẹo: bạn cũng có thể kéo một tệp .html thẳng vào ô này."
+    },
+    "creator.htmlHint": {
+      "kind": "text",
+      "value": "Trong trò chơi đã đăng, tập lệnh, bảng kiểu, hình ảnh, phông chữ và phương tiện HTTPS có thể tải từ xa. API từ xa bị chặn; cấm theo dõi, đăng nhập, thu thập dữ liệu cá nhân, mã máy chủ và khóa bí mật. Việc kiểm tra không chứng minh được mã bên thứ ba là không theo dõi, và nhà cung cấp bên ngoài nhận yêu cầu tài nguyên của riêng họ. Tối đa: {max_size}."
+    },
+    "creator.htmlNotKept": {
+      "kind": "text",
+      "value": "HTML của bạn không được giữ lại sau khi có lỗi. Hãy chọn lại tệp hoặc dán lại mã."
+    },
+    "creator.publishingOptions": {
+      "kind": "text",
+      "value": "Tùy chọn đăng"
+    },
+    "creator.categoriesOptional": {
+      "kind": "text",
+      "value": "Danh mục và chi tiết thêm (không bắt buộc)"
+    },
+    "creator.field.languageFocus": {
+      "kind": "text",
+      "value": "Ngôn ngữ / trọng tâm môn học"
+    },
+    "creator.languageFocus.placeholder": {
+      "kind": "text",
+      "value": "ví dụ: Đánh vần: nguyên âm dài"
+    },
+    "creator.field.categories": {
+      "kind": "text",
+      "value": "Danh mục"
+    },
+    "creator.licence.heart": {
+      "kind": "text",
+      "value": "Giấy phép mở là trái tim của Teachers.games — chúng để giáo viên khác sao chép mã của bạn và đăng bản phối lại có ghi tên tác giả. CC BY 4.0 là mặc định chúng tôi khuyên. Muốn giữ mã riêng? Hãy chọn Chỉ xem và chơi."
+    },
+    "creator.licence.openBadge": {
+      "kind": "text",
+      "value": "Mở"
+    },
+    "creator.licence.recommended": {
+      "kind": "text",
+      "value": "Nên dùng"
+    },
+    "creator.ownership": {
+      "kind": "text",
+      "value": "Tôi xác nhận tôi có quyền đăng trò chơi này và mọi tài sản đi kèm, và trò chơi không chứa dữ liệu riêng của học sinh hay khóa bí mật."
+    },
+    "creator.classroomNotes": {
+      "kind": "text",
+      "value": "Ghi chú lớp học"
+    },
+    "creator.saveDraft": {
+      "kind": "text",
+      "value": "Lưu bản nháp"
+    },
+    "creator.publishCreation": {
+      "kind": "text",
+      "value": "Đăng tác phẩm"
+    },
+    "creator.field.title": {
+      "kind": "text",
+      "value": "Tên trò chơi"
+    },
+    "creator.title.placeholder": {
+      "kind": "text",
+      "value": "ví dụ: Cuộc đua tên lửa đánh vần"
+    },
+    "creator.field.madeWith": {
+      "kind": "text",
+      "value": "Làm bằng"
+    },
+    "creator.optional": {
+      "kind": "text",
+      "value": "không bắt buộc"
+    },
+    "creator.madeWith.placeholder": {
+      "kind": "text",
+      "value": "ChatGPT Sites, Claude Artifacts, Canva…"
+    },
+    "creator.field.summary": {
+      "kind": "text",
+      "value": "Tóm tắt ngắn"
+    },
+    "creator.summary.placeholder": {
+      "kind": "text",
+      "value": "Một câu để giáo viên khác chọn trò chơi của bạn."
+    },
+    "creator.summary.hint": {
+      "kind": "text",
+      "value": "Câu này hiện trên thẻ trò chơi của bạn."
+    },
+    "creator.field.ageLevel": {
+      "kind": "text",
+      "value": "Độ tuổi"
+    },
+    "creator.field.minAge": {
+      "kind": "text",
+      "value": "Tuổi tối thiểu"
+    },
+    "creator.field.maxAge": {
+      "kind": "text",
+      "value": "Tuổi tối đa"
+    },
+    "creator.chooseAge": {
+      "kind": "text",
+      "value": "Chọn tuổi"
+    },
+    "creator.ageTo": {
+      "kind": "text",
+      "value": "đến"
+    },
+    "creator.ageHelp": {
+      "kind": "text",
+      "value": "Tuổi tính theo năm, từ 0 đến 150."
+    },
+    "creator.ageLegacy": {
+      "kind": "text",
+      "value": "Độ tuổi hiện tại: {band}. Phần này vẫn được lưu cho đến khi bạn chọn một khoảng."
+    },
+    "creator.field.classroomMode": {
+      "kind": "text",
+      "value": "Cách chơi trong lớp"
+    },
+    "creator.chooseClassroomMode": {
+      "kind": "text",
+      "value": "Chọn một cách chơi trong lớp"
+    },
+    "creator.existingMode": {
+      "kind": "text",
+      "value": "{mode} (đang có)"
+    },
+    "creator.field.creationType": {
+      "kind": "text",
+      "value": "Loại tác phẩm"
+    },
+    "creator.field.howToPlay": {
+      "kind": "text",
+      "value": "Cách chơi"
+    },
+    "creator.howToPlay.placeholder": {
+      "kind": "text",
+      "value": "Vài hướng dẫn đơn giản cho giáo viên và người học."
+    },
+    "creator.field.learningObjective": {
+      "kind": "text",
+      "value": "Mục tiêu học tập"
+    },
+    "creator.learningObjective.placeholder": {
+      "kind": "text",
+      "value": "Người học sẽ luyện gì, hoặc làm được gì?"
+    },
+    "creator.external.url": {
+      "kind": "text",
+      "value": "URL liên kết công khai"
+    },
+    "creator.external.urlHelp": {
+      "kind": "text",
+      "value": "Dùng tùy chọn Đăng hoặc Chia sẻ của nền tảng, rồi dán liên kết HTTPS công khai tới tác phẩm chơi được. Hãy thử mở khi đã đăng xuất. Teachers.games thêm nó vào thư viện của bạn; nền tảng gốc lưu trữ nó và có thể đổi hoặc gỡ."
+    },
+    "creator.external.howOpen": {
+      "kind": "text",
+      "value": "Nên mở thế nào?"
+    },
+    "creator.external.launch": {
+      "kind": "text",
+      "value": "Mở trên trang gốc (nên dùng)"
+    },
+    "creator.external.embed": {
+      "kind": "text",
+      "value": "Thử ngay trong trang Teachers.games"
+    },
+    "creator.external.openHint": {
+      "kind": "text",
+      "value": "Một số nền tảng chặn dạng nhúng hoặc cần tính năng mà khung không cung cấp được. Nút “Mở bản gốc” luôn có. Một URL không nhập tệp nguồn để tải xuống hoặc phối lại."
+    },
+    "creator.folder.choose": {
+      "kind": "text",
+      "value": "Chọn thư mục trò chơi của bạn"
+    },
+    "creator.folder.hint": {
+      "kind": "text",
+      "value": "Chọn thư mục thường chứa trò chơi. Hãy gồm hình, âm thanh và các tệp khác. Không cần ZIP hay RAR."
+    },
+    "creator.folder.none": {
+      "kind": "text",
+      "value": "Chưa chọn thư mục."
+    },
+    "creator.folder.limit": {
+      "kind": "text",
+      "value": "Hãy chọn thư mục mở trò chơi trên trình duyệt, có trang bắt đầu index.html. Tối đa {max_size} kể cả tên tệp."
+    },
+    "creator.zip.choose": {
+      "kind": "text",
+      "value": "Tải lên ZIP chạy được trên trình duyệt"
+    },
+    "creator.zip.hint": {
+      "kind": "text",
+      "value": "Trò chơi đã là ZIP? Hãy chọn tại đây, kèm mọi hình, âm thanh và tệp khác."
+    },
+    "creator.zip.limit": {
+      "kind": "text",
+      "value": "ZIP cần trang bắt đầu index.html và các tệp đi kèm. Tối đa: {max_size} khi đã nén."
+    },
+    "creator.screenshot.title": {
+      "kind": "text",
+      "value": "Xem trước trò chơi"
+    },
+    "creator.screenshot.autoOn": {
+      "kind": "text",
+      "value": "Sau khi bạn lưu, Teachers.games mở trò chơi một cách an toàn trên máy chủ và tự tạo ảnh xem trước. Bạn có thể đóng trang này khi trò chơi đã được lưu."
+    },
+    "creator.screenshot.checking": {
+      "kind": "text",
+      "value": "Đang kiểm tra ảnh xem trước tự động…"
+    },
+    "creator.screenshot.retry": {
+      "kind": "text",
+      "value": "Thử lại ảnh xem trước tự động"
+    },
+    "creator.screenshot.autoOff": {
+      "kind": "text",
+      "value": "Ảnh xem trước tự động hiện không dùng được. Trò chơi vẫn lưu được. Bạn có thể thêm ảnh bên dưới hoặc quay lại sau."
+    },
+    "creator.screenshot.alt": {
+      "kind": "accessibility",
+      "value": "Ảnh chụp thẻ trò chơi"
+    },
+    "creator.screenshot.uploadOptional": {
+      "kind": "text",
+      "value": "Tải lên ảnh chụp của bạn (không bắt buộc)"
+    },
+    "creator.screenshot.uploadLabel": {
+      "kind": "text",
+      "value": "Tải lên ảnh chụp — PNG, JPEG, WebP hoặc GIF · tối đa 2 MB"
+    },
+    "creator.screenshot.priorityHint": {
+      "kind": "text",
+      "value": "Ảnh bạn chọn được ưu tiên hơn ảnh xem trước tự động. Một số trang bên ngoài yêu cầu đăng nhập hoặc chặn xem trước; với những trang đó bạn có thể dùng ảnh của mình."
+    },
+    "edit.lede": {
+      "kind": "text",
+      "value": "Cập nhật chi tiết, thêm phiên bản mã hoặc URL mới, hoặc quản lý các phiên bản trước."
+    },
+    "edit.preview": {
+      "kind": "text",
+      "value": "▶ Xem trước"
+    },
+    "edit.publicPage": {
+      "kind": "text",
+      "value": "Trang công khai"
+    },
+    "edit.notice.published.title": {
+      "kind": "text",
+      "value": "Đã đăng · hiện trong Mọi trò chơi"
+    },
+    "edit.notice.published.body": {
+      "kind": "text",
+      "value": "Trò chơi của bạn đang được liệt kê. Ảnh chụp có thể hoàn tất riêng."
+    },
+    "edit.notice.findInAllGames": {
+      "kind": "text",
+      "value": "Tìm trò chơi này trong Mọi trò chơi →"
+    },
+    "edit.notice.pending.title": {
+      "kind": "text",
+      "value": "Đã tải lên · đang chờ duyệt"
+    },
+    "edit.notice.pending.body": {
+      "kind": "text",
+      "value": "Trò chơi của bạn đã được lưu. Sau khi người kiểm duyệt duyệt, nó sẽ xuất hiện trong Tất cả trò chơi, các danh mục và hồ sơ giảng dạy của bạn."
+    },
+    "edit.notice.draft.title": {
+      "kind": "text",
+      "value": "Đã lưu thành bản nháp riêng"
+    },
+    "edit.notice.draft.body": {
+      "kind": "text",
+      "value": "Chọn Đăng bên dưới khi bạn sẵn sàng. Bản nháp hiện trong bảng điều khiển của bạn, không hiện trong Mọi trò chơi."
+    },
+    "edit.notice.quarantined.title": {
+      "kind": "text",
+      "value": "Bị người kiểm duyệt hạn chế"
+    },
+    "edit.notice.quarantined.body": {
+      "kind": "text",
+      "value": "Trò chơi này bị ẩn khỏi danh mục công khai cho đến khi người kiểm duyệt mở lại."
+    },
+    "edit.notice.hidden.title": {
+      "kind": "text",
+      "value": "Ẩn khỏi Mọi trò chơi · {status}"
+    },
+    "edit.notice.hidden.body": {
+      "kind": "text",
+      "value": "Trò chơi đã lưu và các phiên bản trước vẫn nằm trong bảng điều khiển của bạn."
+    },
+    "edit.openStagingTerminal": {
+      "kind": "text",
+      "value": "Mở bàn làm việc thử"
+    },
+    "edit.quarantineNotice": {
+      "kind": "text",
+      "value": "Người kiểm duyệt đã hạn chế trò chơi này. Bạn có thể sửa và lưu mã đã chỉnh; người kiểm duyệt phải mở lại trước khi trò chơi được đăng lần nữa."
+    },
+    "edit.details": {
+      "kind": "text",
+      "value": "Chi tiết"
+    },
+    "edit.categoriesExtra": {
+      "kind": "text",
+      "value": "Danh mục và chi tiết thêm"
+    },
+    "edit.field.licence": {
+      "kind": "text",
+      "value": "Giấy phép"
+    },
+    "edit.publish": {
+      "kind": "text",
+      "value": "Đăng"
+    },
+    "edit.unpublish": {
+      "kind": "text",
+      "value": "Gỡ đăng"
+    },
+    "edit.archive": {
+      "kind": "text",
+      "value": "Lưu trữ"
+    },
+    "edit.archiveConfirm": {
+      "kind": "text",
+      "value": "Lưu trữ trò chơi này? Nó sẽ biến khỏi thư viện công khai, nhưng không có gì bị xóa."
+    },
+    "edit.deleteGame": {
+      "kind": "text",
+      "value": "Xóa trò chơi vĩnh viễn"
+    },
+    "edit.deleteZoneTitle": {
+      "kind": "text",
+      "value": "Gỡ vĩnh viễn"
+    },
+    "edit.deleteZoneHint": {
+      "kind": "text",
+      "value": "Lưu trữ giữ trò chơi và các phiên bản. Xóa sẽ gỡ chúng khỏi cổng đang chạy sau khi bạn xác nhận."
+    },
+    "delete.metaTitle": {
+      "kind": "text",
+      "value": "Xóa {title}"
+    },
+    "delete.eyebrow": {
+      "kind": "text",
+      "value": "Xóa vĩnh viễn"
+    },
+    "delete.title": {
+      "kind": "text",
+      "value": "Xóa trò chơi này?"
+    },
+    "delete.intro": {
+      "kind": "text",
+      "value": "Bạn sắp xóa “{title}” khỏi Teachers.games."
+    },
+    "delete.consequences": {
+      "kind": "text",
+      "value": "Việc xóa này gỡ trò chơi và mọi phiên bản khỏi cổng đang chạy, nên các liên kết công khai của nó ngừng hoạt động. Tệp đã tải lên được gỡ trong bước dọn tệp của hệ thống; nếu bước đó không xong, tệp vẫn ở chế độ riêng cho đến khi người vận hành hoàn tất. Bản sao lưu, bản ghi kiểm toán và báo cáo kiểm duyệt đã gửi có thể còn. Trang web bên ngoài chỉ được liên kết thì không bị xóa."
+    },
+    "delete.typeLabel": {
+      "kind": "text",
+      "value": "Để xác nhận, hãy gõ đúng tên trò chơi:"
+    },
+    "delete.submit": {
+      "kind": "text",
+      "value": "Xóa trò chơi vĩnh viễn"
+    },
+    "delete.cancel": {
+      "kind": "text",
+      "value": "Giữ trò chơi này"
+    },
+    "delete.blocked.remixes": {
+      "kind": "text",
+      "value": "Các tác phẩm khác đang dựa trên trò chơi này. Việc xóa bị chặn khi chúng còn, để tác phẩm và phần ghi tên tác giả của họ được giữ nguyên."
+    },
+    "delete.blocked.terminal": {
+      "kind": "text",
+      "value": "Trò chơi này đang gắn với công việc trong không gian thử. Việc xóa bị chặn cho đến khi công việc đó được xử lý."
+    },
+    "delete.blocked.storage": {
+      "kind": "text",
+      "value": "Không kiểm tra an toàn được các tệp trò chơi. Việc xóa bị chặn."
+    },
+    "delete.blocked.busy": {
+      "kind": "text",
+      "value": "Một ảnh chụp của trò chơi này đang được xử lý. Hãy thử xóa lại sau ít phút."
+    },
+    "edit.newVersion.title": {
+      "kind": "text",
+      "value": "Thêm phiên bản mới — tạo phiên bản {next}, các phiên bản mã và URL trước đó vẫn được lưu"
+    },
+    "edit.replaceFormatAria": {
+      "kind": "accessibility",
+      "value": "Chọn định dạng thay thế"
+    },
+    "edit.ingest.folder.desc": {
+      "kind": "text",
+      "value": "Chọn thư mục chứa trò chơi đã cập nhật."
+    },
+    "edit.ingest.zip.desc": {
+      "kind": "text",
+      "value": "Tải lên ZIP chạy được trên trình duyệt, có đúng một tài liệu HTML tên index.html."
+    },
+    "edit.ingest.paste.title": {
+      "kind": "text",
+      "value": "Một tệp HTML"
+    },
+    "edit.ingest.paste.desc": {
+      "kind": "text",
+      "value": "Dán tài liệu HTML hoàn chỉnh mới, hoặc mở tệp .html."
+    },
+    "edit.ingest.external.title": {
+      "kind": "text",
+      "value": "Liên kết công khai"
+    },
+    "edit.newHtml": {
+      "kind": "text",
+      "value": "HTML trò chơi mới"
+    },
+    "edit.newHtmlPlaceholder": {
+      "kind": "text",
+      "value": "Dán HTML đã cập nhật vào đây — hoặc kéo tệp vào."
+    },
+    "edit.changelog": {
+      "kind": "text",
+      "value": "Đã đổi gì?"
+    },
+    "edit.changelogHint": {
+      "kind": "text",
+      "value": "hiện trong lịch sử phiên bản"
+    },
+    "edit.changelogPlaceholder": {
+      "kind": "text",
+      "value": "ví dụ: Nút lớn hơn, sửa đồng hồ đếm, thêm màn 3"
+    },
+    "edit.ownershipVersion": {
+      "kind": "text",
+      "value": "Tôi xác nhận tôi có quyền đăng phiên bản trò chơi mới này và các tài sản đi kèm, và phiên bản không chứa dữ liệu riêng của học sinh hay khóa bí mật."
+    },
+    "edit.saveNewVersion": {
+      "kind": "text",
+      "value": "Lưu thành phiên bản mới"
+    },
+    "edit.versionHistory": {
+      "kind": "text",
+      "value": "Lịch sử phiên bản"
+    },
+    "edit.live": {
+      "kind": "text",
+      "value": "đang hiện"
+    },
+    "edit.noNotes": {
+      "kind": "text",
+      "value": "Không có ghi chú"
+    },
+    "edit.externalEmbedded": {
+      "kind": "text",
+      "value": "Liên kết công khai · dạng nhúng"
+    },
+    "edit.externalOpensOriginal": {
+      "kind": "text",
+      "value": "Liên kết công khai · mở bản gốc"
+    },
+    "edit.makeLive": {
+      "kind": "text",
+      "value": "Đặt làm bản đang hiện"
+    },
+    "edit.yourDownloads": {
+      "kind": "text",
+      "value": "Bản tải xuống của bạn"
+    },
+    "edit.downloadsHint": {
+      "kind": "text",
+      "value": "Là người tạo, bạn luôn tải xuống được trò chơi của mình, dù trạng thái hay giấy phép thế nào."
+    },
+    "edit.viewCode": {
+      "kind": "text",
+      "value": "Xem mã"
+    },
+    "edit.externalNoSource": {
+      "kind": "text",
+      "value": "Phiên bản này trỏ tới một liên kết công khai. Tệp nguồn do nền tảng gốc lưu trữ. Hãy chọn một phiên bản lưu trên Teachers.games trước đó để dùng bản tải xuống của phiên bản đó."
+    },
+    "profile.title": {
+      "kind": "metadata",
+      "value": "Tùy chỉnh hồ sơ của tôi"
+    },
+    "profile.eyebrow": {
+      "kind": "text",
+      "value": "Danh tính Teachers.games của bạn"
+    },
+    "profile.heading": {
+      "kind": "text",
+      "value": "Tùy chỉnh hồ sơ của tôi"
+    },
+    "profile.cover.kicker": {
+      "kind": "text",
+      "value": "Lớp của bạn, lời chào của bạn"
+    },
+    "profile.cover.title": {
+      "kind": "text",
+      "value": "Bảng bìa"
+    },
+    "profile.cover.lede": {
+      "kind": "text",
+      "value": "Viết vài dòng giới thiệu trên bảng trắng, bảng đen, bảng xanh hoặc bảng điện tử, rồi chụp ảnh. Một chút lớp học thật làm không gian này là của bạn."
+    },
+    "profile.cover.choose": {
+      "kind": "text",
+      "value": "Chọn bìa của bạn"
+    },
+    "profile.cover.keep": {
+      "kind": "text",
+      "value": "Giữ bìa hiện tại"
+    },
+    "profile.cover.uploadPhoto": {
+      "kind": "text",
+      "value": "Tải lên ảnh bảng của bạn"
+    },
+    "profile.cover.boardPhoto": {
+      "kind": "text",
+      "value": "Ảnh bảng"
+    },
+    "profile.cover.photoHint": {
+      "kind": "text",
+      "value": "JPEG, PNG hoặc WebP · tối đa 5 MB và 12 megapixel. Dùng ảnh ngang; chúng tôi cắt còn 1600 × 520. Hãy viết gần giữa ảnh."
+    },
+    "profile.cover.useSaved": {
+      "kind": "text",
+      "value": "Dùng ảnh bảng đã lưu"
+    },
+    "profile.cover.greenBoard": {
+      "kind": "text",
+      "value": "Tạo bảng xanh chữ trắng"
+    },
+    "profile.cover.introduction": {
+      "kind": "text",
+      "value": "Lời giới thiệu trên bảng"
+    },
+    "profile.cover.introHint": {
+      "kind": "text",
+      "value": "Một lời chào ngắn, bạn dạy gì, hoặc bạn thích học gì. Tối đa năm dòng. Nếu có ảnh, phần này cũng là mô tả chữ cho ảnh."
+    },
+    "profile.cover.charCount": {
+      "kind": "text",
+      "value": "{count} / 240 ký tự"
+    },
+    "profile.cover.createBoard": {
+      "kind": "text",
+      "value": "Tạo bìa bảng"
+    },
+    "profile.cover.previewHint": {
+      "kind": "text",
+      "value": "Xem trước ảnh bìa · Nhấn Lưu hồ sơ của tôi để công bố"
+    },
+    "profile.cover.previewAlt": {
+      "kind": "accessibility",
+      "value": "Xem trước bìa bảng của bạn"
+    },
+    "profile.cover.arialHint": {
+      "kind": "text",
+      "value": "Chữ trên bảng xanh dùng Arial. Ảnh hồ sơ nằm đè lên mép dưới của bìa."
+    },
+    "profile.aboutYou": {
+      "kind": "text",
+      "value": "Về bạn"
+    },
+    "profile.aboutLede": {
+      "kind": "text",
+      "value": "Tên, lời giới thiệu và ảnh của bạn là công khai. Hãy chia sẻ điều bạn thích dạy và những trò chơi bạn thích làm."
+    },
+    "profile.nameHint": {
+      "kind": "text",
+      "value": "Tối đa 80 ký tự. Để trống để dùng tên người dùng."
+    },
+    "profile.bio": {
+      "kind": "text",
+      "value": "Giới thiệu"
+    },
+    "profile.bioHint": {
+      "kind": "text",
+      "value": "Kể cho giáo viên khác một chút về bạn. Tránh thông tin liên hệ riêng tư."
+    },
+    "profile.bioCount": {
+      "kind": "text",
+      "value": "{count} / 800 ký tự"
+    },
+    "profile.pictureTitle": {
+      "kind": "text",
+      "value": "Ảnh hồ sơ"
+    },
+    "profile.pictureAlt": {
+      "kind": "accessibility",
+      "value": "Ảnh hồ sơ của bạn"
+    },
+    "profile.pictureLede": {
+      "kind": "text",
+      "value": "Chọn một ảnh hoặc một nhân vật Teachers.games của chúng tôi."
+    },
+    "profile.pictureOptions": {
+      "kind": "text",
+      "value": "Tùy chọn ảnh"
+    },
+    "profile.picture.keep": {
+      "kind": "text",
+      "value": "Giữ ảnh hiện tại"
+    },
+    "profile.picture.upload": {
+      "kind": "text",
+      "value": "Tải lên một ảnh"
+    },
+    "profile.picture.chooseImage": {
+      "kind": "text",
+      "value": "Chọn ảnh"
+    },
+    "profile.picture.uploadHint": {
+      "kind": "text",
+      "value": "JPEG, PNG hoặc WebP · tối đa 2 MB. Chúng tôi cắt giữa và tối ưu ảnh. Chỉ ảnh tĩnh, tối đa 12 megapixel."
+    },
+    "profile.picture.chooseAvatar": {
+      "kind": "text",
+      "value": "Chọn một nhân vật Teachers.games"
+    },
+    "profile.picture.surprise": {
+      "kind": "text",
+      "value": "Bất ngờ cho tôi một nhân vật Teachers.games khác"
+    },
+    "profile.picture.replaceHint": {
+      "kind": "text",
+      "value": "Khi bạn lưu, chọn một nhân vật sẽ thay ảnh đã tải lên."
+    },
+    "profile.theme.kicker": {
+      "kind": "text",
+      "value": "Làm không gian này thành của bạn"
+    },
+    "profile.theme.title": {
+      "kind": "text",
+      "value": "Màu trang"
+    },
+    "profile.theme.lede": {
+      "kind": "text",
+      "value": "Dùng một bộ có sẵn hoặc mở bộ chọn màu đầy đủ. Mọi màu đều do bạn chọn."
+    },
+    "profile.theme.background": {
+      "kind": "text",
+      "value": "Nền"
+    },
+    "profile.theme.accent": {
+      "kind": "text",
+      "value": "Điểm nhấn và nút"
+    },
+    "profile.theme.card": {
+      "kind": "text",
+      "value": "Thẻ"
+    },
+    "profile.theme.text": {
+      "kind": "text",
+      "value": "Chữ"
+    },
+    "profile.theme.customColour": {
+      "kind": "text",
+      "value": "Màu tùy chọn"
+    },
+    "profile.theme.hex": {
+      "kind": "text",
+      "value": "HEX"
+    },
+    "profile.theme.livePreview": {
+      "kind": "text",
+      "value": "Xem trước trực tiếp · Nhấn Lưu hồ sơ của tôi để công bố màu sắc"
+    },
+    "profile.theme.previewEyebrow": {
+      "kind": "text",
+      "value": "Hồ sơ giảng dạy"
+    },
+    "profile.theme.previewKind": {
+      "kind": "text",
+      "value": "Tác phẩm lớp học"
+    },
+    "profile.theme.previewCardTitle": {
+      "kind": "text",
+      "value": "Một điều tuyệt để học"
+    },
+    "profile.theme.previewCardBody": {
+      "kind": "text",
+      "value": "Trò chơi, câu chuyện và ý tưởng sáng, tất cả trong không gian của bạn."
+    },
+    "profile.theme.playCreation": {
+      "kind": "text",
+      "value": "Chơi tác phẩm"
+    },
+    "profile.theme.suggest": {
+      "kind": "text",
+      "value": "Gợi ý màu chữ dễ đọc"
+    },
+    "profile.theme.contrastHint": {
+      "kind": "text",
+      "value": "Chúng tôi cảnh báo khi chữ tương phản thấp và tự chọn chữ trên nút cho dễ đọc. Màu bạn chọn vẫn do bạn quyết định."
+    },
+    "profile.theme.noscript": {
+      "kind": "text",
+      "value": "Xem trước trực tiếp và gợi ý tương phản cần JavaScript. Bạn vẫn nhập màu HEX và lưu được."
+    },
+    "profile.save": {
+      "kind": "text",
+      "value": "Lưu hồ sơ của tôi"
+    },
+    "profile.saveHint": {
+      "kind": "text",
+      "value": "Thay đổi sẽ xuất hiện trong hồ sơ và trò chơi của bạn."
+    },
+    "security.title": {
+      "kind": "metadata",
+      "value": "Bảo mật"
+    },
+    "security.heading": {
+      "kind": "text",
+      "value": "Bảo mật"
+    },
+    "security.hint": {
+      "kind": "text",
+      "value": "Đổi mật khẩu sẽ giữ trình duyệt này ở trạng thái đăng nhập và đăng xuất mọi trình duyệt khác đang dùng tài khoản của bạn."
+    },
+    "security.currentPassword": {
+      "kind": "text",
+      "value": "Mật khẩu hiện tại"
+    },
+    "security.passwordHint": {
+      "kind": "text",
+      "value": "Ít nhất 10 ký tự, có chữ hoa, chữ thường, một chữ số và một ký hiệu. Một cụm mật khẩu dài cũng rất ổn."
+    },
+    "security.confirmNew": {
+      "kind": "text",
+      "value": "Xác nhận mật khẩu mới"
+    },
+    "flash.gameDraft": {
+      "kind": "text",
+      "value": "Đã lưu trò chơi thành bản nháp. Nó ở chế độ riêng cho đến khi bạn đăng."
+    },
+    "flash.gamePending": {
+      "kind": "text",
+      "value": "Đã tải trò chơi lên và gửi duyệt. Nó sẽ hiện trong Mọi trò chơi sau khi được chấp thuận."
+    },
+    "flash.gamePublished": {
+      "kind": "text",
+      "value": "Trò chơi đã được công bố! Hiện đã có trong Tất cả trò chơi và hồ sơ giảng dạy của bạn."
+    },
+    "flash.gameUpdated": {
+      "kind": "text",
+      "value": "Đã cập nhật trò chơi."
+    },
+    "flash.gameDeleted": {
+      "kind": "text",
+      "value": "Đã xóa vĩnh viễn trò chơi khỏi cổng đang chạy."
+    },
+    "flash.gameDeleteCleanupPending": {
+      "kind": "text",
+      "value": "Trò chơi đã được gỡ khỏi cổng, nhưng việc dọn tệp cần người vận hành xem xét."
+    },
+    "flash.deleteTitleMismatch": {
+      "kind": "text",
+      "value": "Tên không khớp. Hãy gõ đúng tên trò chơi để xác nhận xóa."
+    },
+    "flash.deleteBlocked": {
+      "kind": "text",
+      "value": "Chưa xóa được trò chơi này. Không có dữ liệu trò chơi nào bị gỡ."
+    },
+    "flash.gameSubmittedReview": {
+      "kind": "text",
+      "value": "Đã gửi trò chơi để duyệt. Nó sẽ hiện trong Mọi trò chơi sau khi được chấp thuận."
+    },
+    "flash.versionSelected": {
+      "kind": "text",
+      "value": "Đã chọn phiên bản {version}."
+    },
+    "flash.versionSelectedReview": {
+      "kind": "text",
+      "value": "Đã chọn phiên bản {version}. Đang chờ người kiểm duyệt xem xét."
+    },
+    "flash.versionMissing": {
+      "kind": "text",
+      "value": "Phiên bản đó không tồn tại."
+    },
+    "flash.versionSaved": {
+      "kind": "text",
+      "value": "Đã lưu phiên bản {version}."
+    },
+    "flash.versionSavedReview": {
+      "kind": "text",
+      "value": "Đã lưu phiên bản {version}. Đang chờ người kiểm duyệt xem xét."
+    },
+    "flash.remixDraft": {
+      "kind": "text",
+      "value": "Đã tạo bản nháp phối lại. Hãy sửa mã, làm thành của bạn, rồi đăng khi sẵn sàng."
+    },
+    "flash.profileUpdated": {
+      "kind": "text",
+      "value": "Hồ sơ của bạn đã được lưu."
+    },
+    "flash.passwordChanged": {
+      "kind": "text",
+      "value": "Đã đổi mật khẩu. Các trình duyệt khác đang đăng nhập đã bị đăng xuất."
+    },
+    "flash.reportDuplicate": {
+      "kind": "text",
+      "value": "Bạn đã có một báo cáo đang mở cho trò chơi này."
+    },
+    "flash.reportReceived": {
+      "kind": "text",
+      "value": "Đã nhận báo cáo. Người kiểm duyệt có thể xem xét ngay."
+    },
+    "admin.title": {
+      "kind": "metadata",
+      "value": "Quản trị"
+    },
+    "admin.heading": {
+      "kind": "text",
+      "value": "Quản trị"
+    },
+    "admin.stat.users": {
+      "kind": "text",
+      "value": "Người dùng"
+    },
+    "admin.stat.pending": {
+      "kind": "text",
+      "value": "Chờ duyệt"
+    },
+    "admin.stat.quarantined": {
+      "kind": "text",
+      "value": "Đã cách ly"
+    },
+    "admin.stat.openReports": {
+      "kind": "text",
+      "value": "Báo cáo đang mở"
+    },
+    "admin.nav.users": {
+      "kind": "text",
+      "value": "Người dùng"
+    },
+    "admin.nav.games": {
+      "kind": "text",
+      "value": "Trò chơi"
+    },
+    "admin.nav.categories": {
+      "kind": "text",
+      "value": "Danh mục"
+    },
+    "admin.nav.reports": {
+      "kind": "text",
+      "value": "Báo cáo"
+    },
+    "admin.nav.audit": {
+      "kind": "text",
+      "value": "Nhật ký kiểm toán"
+    },
+    "admin.recentActivity": {
+      "kind": "text",
+      "value": "Hoạt động quản trị gần đây"
+    },
+    "admin.col.when": {
+      "kind": "text",
+      "value": "Khi nào"
+    },
+    "admin.col.who": {
+      "kind": "text",
+      "value": "Ai"
+    },
+    "admin.col.action": {
+      "kind": "text",
+      "value": "Thao tác"
+    },
+    "admin.col.entity": {
+      "kind": "text",
+      "value": "Đối tượng"
+    },
+    "admin.noEvents": {
+      "kind": "text",
+      "value": "Chưa có sự kiện."
+    },
+    "admin.homeLink": {
+      "kind": "text",
+      "value": "Trang quản trị"
+    },
+    "admin.users.heading": {
+      "kind": "text",
+      "value": "Người dùng"
+    },
+    "admin.col.id": {
+      "kind": "text",
+      "value": "ID"
+    },
+    "admin.col.user": {
+      "kind": "text",
+      "value": "Người dùng"
+    },
+    "admin.col.email": {
+      "kind": "text",
+      "value": "Email"
+    },
+    "admin.col.role": {
+      "kind": "text",
+      "value": "Vai trò"
+    },
+    "admin.suspend": {
+      "kind": "text",
+      "value": "Tạm khóa"
+    },
+    "admin.reactivate": {
+      "kind": "text",
+      "value": "Mở lại"
+    },
+    "admin.games.heading": {
+      "kind": "text",
+      "value": "Trò chơi"
+    },
+    "admin.col.owner": {
+      "kind": "text",
+      "value": "Chủ sở hữu"
+    },
+    "admin.col.featured": {
+      "kind": "text",
+      "value": "Nổi bật"
+    },
+    "admin.yes": {
+      "kind": "text",
+      "value": "có"
+    },
+    "admin.no": {
+      "kind": "text",
+      "value": "không"
+    },
+    "admin.notFeatured": {
+      "kind": "text",
+      "value": "không nổi bật"
+    },
+    "admin.featured": {
+      "kind": "text",
+      "value": "nổi bật"
+    },
+    "admin.update": {
+      "kind": "text",
+      "value": "Cập nhật"
+    },
+    "admin.categories.heading": {
+      "kind": "text",
+      "value": "Danh mục"
+    },
+    "admin.col.name": {
+      "kind": "text",
+      "value": "Tên"
+    },
+    "admin.col.slug": {
+      "kind": "text",
+      "value": "Đường dẫn"
+    },
+    "admin.col.order": {
+      "kind": "text",
+      "value": "Thứ tự"
+    },
+    "admin.addCategory": {
+      "kind": "text",
+      "value": "Thêm danh mục"
+    },
+    "admin.field.description": {
+      "kind": "text",
+      "value": "Mô tả"
+    },
+    "admin.field.sortOrder": {
+      "kind": "text",
+      "value": "Thứ tự sắp xếp"
+    },
+    "admin.add": {
+      "kind": "text",
+      "value": "Thêm"
+    },
+    "admin.reports.heading": {
+      "kind": "text",
+      "value": "Báo cáo"
+    },
+    "admin.reports.lede": {
+      "kind": "text",
+      "value": "Xem các mối bận tâm của cộng đồng và ghi một kết quả rõ ràng."
+    },
+    "admin.col.game": {
+      "kind": "text",
+      "value": "Trò chơi"
+    },
+    "admin.col.report": {
+      "kind": "text",
+      "value": "Báo cáo"
+    },
+    "admin.col.reporter": {
+      "kind": "text",
+      "value": "Người báo cáo"
+    },
+    "admin.removedGame": {
+      "kind": "text",
+      "value": "Trò chơi đã gỡ #{id}"
+    },
+    "admin.removedGameUnknown": {
+      "kind": "text",
+      "value": "Trò chơi đã gỡ"
+    },
+    "admin.accountRemoved": {
+      "kind": "text",
+      "value": "Tài khoản đã gỡ"
+    },
+    "admin.reportStatusAria": {
+      "kind": "accessibility",
+      "value": "Trạng thái của báo cáo {id}"
+    },
+    "admin.reportStatus.open": {
+      "kind": "text",
+      "value": "Đang mở"
+    },
+    "admin.reportStatus.reviewing": {
+      "kind": "text",
+      "value": "Đang xem"
+    },
+    "admin.reportStatus.resolved": {
+      "kind": "text",
+      "value": "Đã xử lý"
+    },
+    "admin.reportStatus.dismissed": {
+      "kind": "text",
+      "value": "Đã bỏ qua"
+    },
+    "admin.noReports": {
+      "kind": "text",
+      "value": "Chưa có báo cáo."
+    },
+    "admin.audit.heading": {
+      "kind": "text",
+      "value": "Nhật ký kiểm toán"
+    },
+    "flash.userUpdated": {
+      "kind": "text",
+      "value": "Đã cập nhật người dùng."
+    },
+    "flash.adminGameUpdated": {
+      "kind": "text",
+      "value": "Đã cập nhật trò chơi."
+    },
+    "flash.categoryAdded": {
+      "kind": "text",
+      "value": "Đã thêm danh mục."
+    },
+    "flash.reportStatusUpdated": {
+      "kind": "text",
+      "value": "Đã cập nhật trạng thái báo cáo."
+    },
+    "errors.400.title": {
+      "kind": "metadata",
+      "value": "Yêu cầu không hợp lệ"
+    },
+    "errors.400.heading": {
+      "kind": "text",
+      "value": "Không xử lý được yêu cầu"
+    },
+    "errors.400.default": {
+      "kind": "text",
+      "value": "Mã bảo mật không hợp lệ hoặc bị thiếu. Hãy quay lại và thử lần nữa."
+    },
+    "errors.csrf": {
+      "kind": "text",
+      "value": "Mã CSRF không hợp lệ hoặc bị thiếu."
+    },
+    "errors.403.title": {
+      "kind": "metadata",
+      "value": "Bị từ chối"
+    },
+    "errors.403.heading": {
+      "kind": "text",
+      "value": "Không được truy cập"
+    },
+    "errors.403.body": {
+      "kind": "text",
+      "value": "Bạn không có quyền xem trang này."
+    },
+    "errors.404.title": {
+      "kind": "metadata",
+      "value": "Không tìm thấy"
+    },
+    "errors.404.heading": {
+      "kind": "text",
+      "value": "Không tìm thấy trang"
+    },
+    "errors.404.body": {
+      "kind": "text",
+      "value": "Trang cổng đó không tồn tại."
+    },
+    "errors.404.home": {
+      "kind": "text",
+      "value": "Trang chủ cổng sáng tạo"
+    },
+    "errors.429.title": {
+      "kind": "metadata",
+      "value": "Vui lòng chậm lại"
+    },
+    "errors.429.eyebrow": {
+      "kind": "text",
+      "value": "Đã đạt giới hạn yêu cầu"
+    },
+    "errors.429.body": {
+      "kind": "text",
+      "value": "Bạn đã gửi nhiều yêu cầu trong thời gian ngắn. Hãy đợi một lát rồi thử lại."
+    },
+    "errors.429.return": {
+      "kind": "text",
+      "value": "Về Teachers.games"
+    },
+    "errors.500.title": {
+      "kind": "metadata",
+      "value": "Lỗi máy chủ"
+    },
+    "errors.500.heading": {
+      "kind": "text",
+      "value": "Đã có lỗi"
+    },
+    "errors.500.body": {
+      "kind": "text",
+      "value": "Hãy thử lại. Cố ý không hiện bí mật tại đây."
+    },
+    "errors.methodNotAllowed": {
+      "kind": "text",
+      "value": "Phương thức yêu cầu đó không được phép."
+    },
+    "errors.uploadTooLargeProfile": {
+      "kind": "text",
+      "value": "Ảnh hồ sơ phải từ 2 MB trở xuống và ảnh bìa từ 5 MB trở xuống."
+    },
+    "errors.uploadTooLargeGame": {
+      "kind": "text",
+      "value": "Tệp tải lên quá lớn. Gói trò chơi tối đa 50 MB; ảnh thu nhỏ tùy chọn có thể tới 2 MB."
+    },
+    "errors.requestTooLarge": {
+      "kind": "text",
+      "value": "Yêu cầu đó quá lớn."
+    },
+    "errors.unsupportedMedia": {
+      "kind": "text",
+      "value": "Loại phương tiện đó không được hỗ trợ."
+    },
+    "errors.conflict": {
+      "kind": "text",
+      "value": "Không hoàn thành được yêu cầu đó."
+    },
+    "errors.reportReason": {
+      "kind": "text",
+      "value": "Hãy chọn một lý do báo cáo hợp lệ."
+    },
+    "errors.reportDetails": {
+      "kind": "text",
+      "value": "Hãy giải thích ngắn gọn mối bận tâm."
+    },
+    "errors.tooManyReports": {
+      "kind": "text",
+      "value": "Quá nhiều báo cáo. Hãy thử lại sau khoảng {minutes} phút."
+    },
+    "player.unavailable": {
+      "kind": "text",
+      "value": "Không có tài nguyên trình chơi."
+    },
+    "player.worker.method": {
+      "kind": "text",
+      "value": "Phương thức không được phép"
+    },
+    "player.worker.mount": {
+      "kind": "text",
+      "value": "Điểm gắn trình chơi bị cấu hình sai"
+    },
+    "player.worker.activeBlocked": {
+      "kind": "text",
+      "value": "Loại tài sản đang hoạt động bị chặn"
+    },
+    "router.notConfigured": {
+      "kind": "text",
+      "value": "Định tuyến trang chưa được cấu hình."
+    },
+    "router.unknownSite": {
+      "kind": "text",
+      "value": "Trang không xác định."
+    },
+    "router.invalidPath": {
+      "kind": "text",
+      "value": "Đường dẫn không hợp lệ."
+    },
+    "router.portalMoved": {
+      "kind": "text",
+      "value": "Cổng sáng tạo đã chuyển. Hãy mở https://portal.classboardgames.com và đăng nhập trước khi thử lại."
+    },
+    "router.notFound": {
+      "kind": "text",
+      "value": "Không tìm thấy."
+    },
+    "upload.placeholder.title": {
+      "kind": "metadata",
+      "value": "Teachers.games · Cổng sáng tạo"
+    },
+    "upload.placeholder.heading": {
+      "kind": "text",
+      "value": "Cổng sáng tạo"
+    },
+    "upload.placeholder.body1": {
+      "kind": "text",
+      "value": "Cổng sáng tạo được phục vụ bởi ứng dụng Python gắn tại /upload."
+    },
+    "upload.placeholder.body2": {
+      "kind": "text",
+      "value": "Nếu bạn đọc được trang này, trang giữ chỗ tĩnh đang hiện thay cho ứng dụng Flask. Hãy cấu hình cPanel Setup Python App cho thư mục cổng rồi khởi động lại."
+    },
+    "upload.placeholder.return": {
+      "kind": "text",
+      "value": "Về classboardgames.com"
+    },
+    "js.copy.copied": {
+      "kind": "text",
+      "value": "Đã sao chép!"
+    },
+    "js.copy.manual": {
+      "kind": "text",
+      "value": "Hãy chọn và sao chép thủ công"
+    },
+    "js.screenshot.queued": {
+      "kind": "text",
+      "value": "Ảnh chụp của bạn đang trong hàng đợi. Ảnh sẽ tự hiện — bạn có thể rời trang này."
+    },
+    "js.screenshot.processing": {
+      "kind": "text",
+      "value": "Teachers.games đang chụp màn hình. Ảnh sẽ hiện tại đây và trên thẻ trò chơi của bạn."
+    },
+    "js.screenshot.failed": {
+      "kind": "text",
+      "value": "Teachers.games không chụp được trò chơi này. Bạn có thể thử lại hoặc tải lên ảnh của mình."
+    },
+    "js.screenshot.unavailable": {
+      "kind": "text",
+      "value": "Ảnh chụp tự động tạm thời không dùng được. Trò chơi đã được lưu; bạn có thể tải lên một ảnh hoặc quay lại sau."
+    },
+    "js.screenshot.paused": {
+      "kind": "text",
+      "value": "Ảnh chụp tự động đang tạm dừng khi tác phẩm này bị hạn chế hoặc đã lưu trữ."
+    },
+    "js.screenshot.autoReady": {
+      "kind": "text",
+      "value": "Ảnh chụp tự động đã sẵn sàng. Bạn có thể thay bằng ảnh của mình bất cứ lúc nào."
+    },
+    "js.screenshot.chosenSaved": {
+      "kind": "text",
+      "value": "Ảnh chụp bạn chọn đã được lưu. Teachers.games sẽ giữ ảnh đó."
+    },
+    "js.screenshot.statusUnavailable": {
+      "kind": "text",
+      "value": "Trò chơi đã được lưu. Trạng thái ảnh chụp tạm thời không xem được."
+    },
+    "js.screenshot.tryAgain": {
+      "kind": "text",
+      "value": "Hãy thử lại sau ít phút. Ảnh chụp hiện tại không đổi."
+    },
+    "js.cover.fileType": {
+      "kind": "text",
+      "value": "Hãy chọn ảnh JPEG, PNG hoặc WebP tối đa 5 MB."
+    },
+    "js.cover.defaultText": {
+      "kind": "text",
+      "value": "Xin chào!\nChào mừng đến lớp học của tôi."
+    },
+    "js.cover.fiveLines": {
+      "kind": "text",
+      "value": "Lời giới thiệu tối đa năm dòng."
+    },
+    "js.cover.boardReady": {
+      "kind": "text",
+      "value": "Bảng của bạn đã sẵn sàng. Hãy lưu hồ sơ để dùng trên trang."
+    },
+    "js.thumb.fileType": {
+      "kind": "text",
+      "value": "Hãy chọn PNG, JPEG, WebP hoặc GIF tối đa 2 MB."
+    },
+    "js.thumb.selected": {
+      "kind": "text",
+      "value": "Đã chọn ảnh chụp. Hãy lưu tác phẩm để dùng trên thẻ."
+    },
+    "js.folder.noSupport": {
+      "kind": "text",
+      "value": "Trình duyệt này không chọn được thư mục. Hãy dùng trình duyệt mới, hoặc chọn tải ZIP hay Dán mã."
+    },
+    "js.folder.noStructure": {
+      "kind": "text",
+      "value": "Trình duyệt này không kèm cấu trúc thư mục. Hãy chọn lại thư mục hoặc dùng tải ZIP."
+    },
+    "js.folder.fileTooBig": {
+      "kind": "text",
+      "value": "Một trong các tệp này vượt giới hạn 25 MB mỗi tệp."
+    },
+    "js.folder.folderTooBig": {
+      "kind": "text",
+      "value": "Thư mục này vượt 50 MB kể cả tên tệp. Hãy chọn thư mục nhỏ hơn hoặc dùng ZIP chạy được trên trình duyệt."
+    },
+    "js.folder.ready": {
+      "kind": "text",
+      "value": "{name} · {files} tệp · {size_mb} MB. Sẵn sàng tải lên."
+    },
+    "js.folder.uploading": {
+      "kind": "text",
+      "value": "Đang tải thư mục của bạn lên. Hãy giữ trang này mở cho đến khi trò chơi được lưu."
+    },
+    "js.age.both": {
+      "kind": "text",
+      "value": "Hãy chọn cả tuổi tối thiểu và tuổi tối đa."
+    },
+    "js.age.order": {
+      "kind": "text",
+      "value": "Tuổi tối đa phải bằng hoặc lớn hơn tuổi tối thiểu."
+    },
+    "js.theme.hex": {
+      "kind": "text",
+      "value": "Hãy nhập màu HEX sáu chữ số, ví dụ #18324A."
+    },
+    "js.theme.contrastLow": {
+      "kind": "text",
+      "value": "⚠ Độ tương phản chữ thấp. Nền {bg}:1 · Thẻ {card}:1. Nên đạt ít nhất 4.5:1."
+    },
+    "js.theme.contrastGood": {
+      "kind": "text",
+      "value": "Độ tương phản chữ ổn. Nền {bg}:1 · Thẻ {card}:1. Nên đạt ít nhất 4.5:1."
+    },
+    "js.theme.previewName": {
+      "kind": "text",
+      "value": "Không gian sáng tạo của bạn"
+    },
+    "js.avatar.fileType": {
+      "kind": "text",
+      "value": "Hãy chọn ảnh JPEG, PNG hoặc WebP không lớn hơn 2 MB."
+    },
+    "terminal.title": {
+      "kind": "metadata",
+      "value": "Đang mở bàn làm việc · Teachers.games"
+    },
+    "terminal.eyebrow": {
+      "kind": "text",
+      "value": "Không gian làm việc tạm"
+    },
+    "terminal.heading": {
+      "kind": "text",
+      "value": "Đang mở {project}…"
+    },
+    "terminal.expiry": {
+      "kind": "text",
+      "value": "Quyền mở đã ký của bạn hết hạn sau vài phút và chỉ được chấp nhận một lần."
+    },
+    "terminal.continue": {
+      "kind": "text",
+      "value": "Vào bàn làm việc"
+    },
+    "terminal.hint": {
+      "kind": "text",
+      "value": "Nếu không gian làm việc không tự mở, hãy dùng nút phía trên."
+    },
+    "terminal.activeExists": {
+      "kind": "text",
+      "value": "Tài khoản này đã có một không gian làm việc đang hoạt động."
+    },
+    "val.chooseFolderOption": {
+      "kind": "text",
+      "value": "Hãy chọn Tải thẳng thư mục thường để gửi một thư mục."
+    },
+    "val.chooseOnePayload": {
+      "kind": "text",
+      "value": "Hãy chọn một URL, mã đã dán, hoặc gói ZIP cho phiên bản này."
+    },
+    "val.chooseHowOpen": {
+      "kind": "text",
+      "value": "Hãy chọn cách mở liên kết công khai."
+    },
+    "val.chooseExternalOption": {
+      "kind": "text",
+      "value": "Hãy chọn tùy chọn liên kết công khai để gửi một URL."
+    },
+    "val.notBothHtmlZip": {
+      "kind": "text",
+      "value": "Hãy chọn Một tệp HTML hoặc gói ZIP, không chọn cả hai."
+    },
+    "val.htmlFileOrPaste": {
+      "kind": "text",
+      "value": "Hãy chọn tệp .html hoặc mã đã dán, không dùng cả hai."
+    },
+    "val.oneUploadOption": {
+      "kind": "text",
+      "value": "Hãy chọn một cách tải lên: thư mục, ZIP, hoặc mã đã dán."
+    },
+    "val.chooseZip": {
+      "kind": "text",
+      "value": "Hãy chọn tệp .zip chạy được trên trình duyệt, có index.html."
+    },
+    "val.mustBeZip": {
+      "kind": "text",
+      "value": "Trò chơi nhiều tệp phải được tải lên dưới dạng tệp .zip."
+    },
+    "val.chooseAnyIngest": {
+      "kind": "text",
+      "value": "Hãy chọn một thư mục, một ZIP, mã đã dán, hoặc URL liên kết công khai."
+    },
+    "val.validLicence": {
+      "kind": "text",
+      "value": "Hãy chọn một giấy phép đang dùng hợp lệ."
+    },
+    "val.categoriesFromList": {
+      "kind": "text",
+      "value": "Hãy chọn danh mục từ danh sách có sẵn."
+    },
+    "val.titleMax120": {
+      "kind": "text",
+      "value": "Tên không được quá 120 ký tự."
+    },
+    "val.titleMin3": {
+      "kind": "text",
+      "value": "Hãy đặt cho trò chơi một tên rõ ràng (ít nhất 3 ký tự)."
+    },
+    "val.confirmRights": {
+      "kind": "text",
+      "value": "Hãy xác nhận bạn có quyền đăng trò chơi này."
+    },
+    "val.creationType": {
+      "kind": "text",
+      "value": "Hãy chọn một loại tác phẩm được hỗ trợ."
+    },
+    "val.learningObjectiveLen": {
+      "kind": "text",
+      "value": "Giữ mục tiêu học tập trong 600 ký tự."
+    },
+    "val.ageRange": {
+      "kind": "text",
+      "value": "Hãy chọn cả hai độ tuổi từ 0 đến 150. Tuổi tối đa phải bằng hoặc lớn hơn tuổi tối thiểu."
+    },
+    "val.publicHttpsUrl": {
+      "kind": "text",
+      "value": "Hãy nhập URL HTTPS công khai của tác phẩm (tối đa 2.048 ký tự)."
+    },
+    "val.externalPublicHttps": {
+      "kind": "text",
+      "value": "Hãy dùng liên kết HTTPS công khai bên ngoài, không có đăng nhập, địa chỉ nội bộ hay cổng tùy chỉnh."
+    },
+    "val.packageMax50": {
+      "kind": "text",
+      "value": "Gói trò chơi tối đa là 50 MB."
+    },
+    "val.pasteHtml": {
+      "kind": "text",
+      "value": "Hãy dán một tài liệu HTML hoàn chỉnh."
+    },
+    "val.htmlUnicode": {
+      "kind": "text",
+      "value": "HTML chứa Unicode không hợp lệ và không thể đăng."
+    },
+    "val.htmlNull": {
+      "kind": "text",
+      "value": "HTML chứa byte rỗng và không thể đăng."
+    },
+    "val.htmlComplete": {
+      "kind": "text",
+      "value": "Hãy tải lên một tài liệu HTML hoàn chỉnh có <!DOCTYPE html> hoặc một phần tử <html>."
+    },
+    "val.htmlSecret": {
+      "kind": "text",
+      "value": "HTML có vẻ chứa khóa riêng hoặc thông tin đăng nhập API. Hãy xóa bí mật trước khi đăng."
+    },
+    "val.warn.noScripts": {
+      "kind": "text",
+      "value": "Không thấy tập lệnh — vẫn ổn nếu trò chơi chỉ là HTML/CSS."
+    },
+    "val.warn.popups": {
+      "kind": "text",
+      "value": "Trình chơi lớp học chặn cửa sổ bật lên."
+    },
+    "val.warn.navigation": {
+      "kind": "text",
+      "value": "Trình chơi lớp học chặn điều hướng ra ngoài khung trò chơi."
+    },
+    "val.warn.network": {
+      "kind": "text",
+      "value": "Trình chơi lớp học chặn yêu cầu mạng, trừ khi đó là lần tải tập lệnh, bảng kiểu, hình ảnh, phông chữ hoặc phương tiện thông thường."
+    },
+    "val.warn.httpsDeps": {
+      "kind": "text",
+      "value": "Đã phát hiện phụ thuộc HTTPS từ xa. Bản đã đăng có thể chạy chúng, nhưng nhà cung cấp bên ngoài vẫn kiểm soát việc còn truy cập được và cách họ xử lý quyền riêng tư; bản xem trước của bản nháp chặn chúng để bảo vệ khả năng xem trước."
+    },
+    "val.httpsOnly": {
+      "kind": "text",
+      "value": "Phụ thuộc từ xa phải dùng URL HTTPS rõ ràng; URL HTTP và URL tương đối giao thức không được phép."
+    },
+    "val.relativePaths": {
+      "kind": "text",
+      "value": "Tài sản trong gói trò chơi phải dùng đường dẫn tương đối; hãy dựng lại trò chơi với đường dẫn gốc tương đối."
+    },
+    "val.noRemoteApi": {
+      "kind": "text",
+      "value": "Trình chơi lớp học không hỗ trợ API từ xa và yêu cầu dữ liệu trực tiếp. Hãy đưa dữ liệu cần thiết vào gói trò chơi."
+    },
+    "val.noRefresh": {
+      "kind": "text",
+      "value": "Không được phép tự chuyển trang."
+    },
+    "val.noJavascriptUrl": {
+      "kind": "text",
+      "value": "URL javascript: không được phép."
+    },
+    "val.noDataHtml": {
+      "kind": "text",
+      "value": "URL data:text/html không được phép."
+    },
+    "val.noDataExec": {
+      "kind": "text",
+      "value": "URL data: có thể thực thi không được phép."
+    },
+    "val.formScheme": {
+      "kind": "text",
+      "value": "URL trong thuộc tính action của biểu mẫu phải là tương đối hoặc HTTPS; các lược đồ khác không được phép."
+    },
+    "val.noIframe": {
+      "kind": "text",
+      "value": "Không được phép dùng phần tử <iframe> nhúng."
+    },
+    "val.noObject": {
+      "kind": "text",
+      "value": "Không được phép dùng phần tử <object> nhúng."
+    },
+    "val.noEmbed": {
+      "kind": "text",
+      "value": "Không được phép dùng phần tử <embed> nhúng."
+    },
+    "val.noBase": {
+      "kind": "text",
+      "value": "Không được phép dùng thẻ <base>."
+    },
+    "val.htmlParse": {
+      "kind": "text",
+      "value": "Không phân tích HTML một cách an toàn được."
+    },
+    "val.zip.unsafePath": {
+      "kind": "text",
+      "value": "Đường dẫn không an toàn hoặc bị cấm: {filename}"
+    },
+    "val.zip.duplicate": {
+      "kind": "text",
+      "value": "Không được phép trùng đường dẫn trong gói nén: {path}"
+    },
+    "val.zip.collision": {
+      "kind": "text",
+      "value": "Không được phép xung đột đường dẫn tệp/thư mục trong gói nén: {path}"
+    },
+    "val.zip.encrypted": {
+      "kind": "text",
+      "value": "Không hỗ trợ mục nén đã mã hóa: {filename}"
+    },
+    "val.zip.compression": {
+      "kind": "text",
+      "value": "Phương thức nén ZIP không được hỗ trợ: {filename}"
+    },
+    "val.zip.zip64": {
+      "kind": "text",
+      "value": "Không hỗ trợ gói ZIP64 cho trò chơi chạy được trên trình duyệt."
+    },
+    "val.zip.needIndex": {
+      "kind": "text",
+      "value": "Thêm trang bắt đầu index.html ở thư mục gốc của ZIP hoặc trong một thư mục cấp một."
+    },
+    "val.zip.integrity": {
+      "kind": "text",
+      "value": "Kiểm tra toàn vẹn ZIP thất bại; hãy tải lên một gói nén mới tạo."
+    },
+    "val.zip.tooLargeUncompressed": {
+      "kind": "text",
+      "value": "Gói nén khi giải nén quá lớn (có thể là bom ZIP)."
+    },
+    "val.zip.suspiciousRatio": {
+      "kind": "text",
+      "value": "Tỷ lệ nén đáng ngờ (có thể là bom ZIP)."
+    },
+    "val.zip.fileType": {
+      "kind": "text",
+      "value": "Loại tệp không được phép trong ZIP chạy được trên trình duyệt: {path}"
+    },
+    "val.zip.nested": {
+      "kind": "text",
+      "value": "{path}: không được phép có gói nén lồng nhau."
+    },
+    "val.zip.executable": {
+      "kind": "text",
+      "value": "{path}: không được phép có tệp thực thi gốc."
+    },
+    "val.zip.secretInFile": {
+      "kind": "text",
+      "value": "{path}: tệp có vẻ chứa khóa riêng hoặc thông tin đăng nhập API."
+    },
+    "val.thumb.empty": {
+      "kind": "text",
+      "value": "Tệp ảnh trống."
+    },
+    "val.thumb.tooLarge": {
+      "kind": "text",
+      "value": "Ảnh quá lớn (tối đa {max_mb} MB)."
+    },
+    "val.thumb.type": {
+      "kind": "text",
+      "value": "Ảnh thu nhỏ phải là ảnh PNG, JPEG, WebP hoặc GIF."
+    },
+    "val.folder.empty": {
+      "kind": "text",
+      "value": "Hãy chọn thư mục chứa trò chơi và các tệp của nó."
+    },
+    "val.folder.tooManyFiles": {
+      "kind": "text",
+      "value": "Hãy chọn thư mục không quá {max_files} tệp."
+    },
+    "val.folder.listTooLarge": {
+      "kind": "text",
+      "value": "Danh sách tệp của thư mục quá lớn."
+    },
+    "val.folder.listUnreadable": {
+      "kind": "text",
+      "value": "Hãy chọn lại thư mục; không đọc được danh sách tệp."
+    },
+    "val.folder.listIncomplete": {
+      "kind": "text",
+      "value": "Hãy chọn lại thư mục; danh sách tệp chưa đủ."
+    },
+    "val.folder.unsafePath": {
+      "kind": "text",
+      "value": "Thư mục chứa đường dẫn tệp không an toàn hoặc không khớp. Hãy chọn thư mục trò chơi bạn đã xuất."
+    },
+    "val.folder.file25": {
+      "kind": "text",
+      "value": "Một tệp trong thư mục này vượt giới hạn 25 MB mỗi tệp."
+    },
+    "val.folder.smaller50": {
+      "kind": "text",
+      "value": "Hãy chọn thư mục trò chơi nhỏ hơn 50 MB, hoặc dùng ZIP chạy được trên trình duyệt."
+    },
+    "val.folder.names50": {
+      "kind": "text",
+      "value": "Thư mục này vượt 50 MB kể cả tên tệp. Hãy dùng thư mục nhỏ hơn hoặc ZIP chạy được trên trình duyệt."
+    },
+    "val.avatar.cover5": {
+      "kind": "text",
+      "value": "Ảnh bìa phải từ 5 MB trở xuống."
+    },
+    "val.avatar.pic2": {
+      "kind": "text",
+      "value": "Ảnh hồ sơ phải từ 2 MB trở xuống."
+    },
+    "val.avatar.chooseImage": {
+      "kind": "text",
+      "value": "Hãy chọn ảnh JPEG, PNG hoặc WebP."
+    },
+    "val.avatar.typeMismatch": {
+      "kind": "text",
+      "value": "Loại tệp không khớp với nội dung. Hãy dùng ảnh JPEG, PNG hoặc WebP."
+    },
+    "val.avatar.pixels": {
+      "kind": "text",
+      "value": "Hãy chọn ảnh tối đa 12 megapixel và 8.192 pixel mỗi cạnh."
+    },
+    "val.avatar.still": {
+      "kind": "text",
+      "value": "Hãy chọn ảnh tĩnh. Không hỗ trợ ảnh hồ sơ động."
+    },
+    "val.avatar.unreadable": {
+      "kind": "text",
+      "value": "Không đọc được ảnh này. Hãy xuất lại dạng JPEG, PNG hoặc WebP rồi thử lại."
+    },
+    "val.avatar.nameBioLen": {
+      "kind": "text",
+      "value": "Tên tối đa 80 ký tự và giới thiệu tối đa 800 ký tự."
+    },
+    "val.avatar.pictureOption": {
+      "kind": "text",
+      "value": "Hãy chọn một tùy chọn ảnh hồ sơ."
+    },
+    "val.avatar.chooseCharacter": {
+      "kind": "text",
+      "value": "Hãy chọn một nhân vật Teachers.games."
+    },
+    "val.avatar.coverOption": {
+      "kind": "text",
+      "value": "Hãy chọn một tùy chọn bìa."
+    },
+    "val.avatar.boardLen": {
+      "kind": "text",
+      "value": "Lời giới thiệu trên bảng tối đa 240 ký tự và năm dòng."
+    },
+    "val.avatar.plainText": {
+      "kind": "text",
+      "value": "Hãy dùng văn bản thuần cho lời giới thiệu trên bảng."
+    },
+    "val.avatar.chooseCoverPhoto": {
+      "kind": "text",
+      "value": "Hãy chọn một ảnh bìa để tải lên."
+    },
+    "val.avatar.chooseUpload": {
+      "kind": "text",
+      "value": "Hãy chọn một ảnh để tải lên."
+    },
+    "val.avatar.signInAgain": {
+      "kind": "text",
+      "value": "Hãy đăng nhập lại để cập nhật hồ sơ."
+    },
+    "val.avatar.needPhotoOrBoard": {
+      "kind": "text",
+      "value": "Hãy tải lên ảnh bảng lớp trước, hoặc dùng bảng xanh."
+    },
+    "val.profile.tooMany": {
+      "kind": "text",
+      "value": "Bạn cập nhật hồ sơ quá nhiều lần. Hãy thử lại sau vài phút."
+    },
+    "val.profile.pictureSave": {
+      "kind": "text",
+      "value": "Không lưu được ảnh của bạn. Hãy thử lại."
+    },
+    "val.theme.hexField": {
+      "kind": "text",
+      "value": "Hãy dùng màu HEX sáu chữ số cho {field}, ví dụ #18324A."
+    },
+    "common.language.apply": {
+      "kind": "text",
+      "value": "Đổi ngôn ngữ"
+    },
+    "common.language.unsavedChanges": {
+      "kind": "text",
+      "value": "Đổi ngôn ngữ sẽ rời trang này. Hãy lưu thay đổi hoặc tệp đã chọn trước. Tiếp tục?"
+    },
+    "common.language.ready": {
+      "kind": "text",
+      "value": "Đã cập nhật ngôn ngữ."
+    },
+    "js.code.size": {
+      "kind": "text",
+      "value": "{size} KB"
+    },
+    "js.code.overLimit": {
+      "kind": "text",
+      "value": "{size} KB — vượt giới hạn gói trò chơi 50 MB"
+    },
+    "source.metaTitle": {
+      "kind": "text",
+      "value": "Nguồn · {title}"
+    },
+    "play.metaTitle": {
+      "kind": "text",
+      "value": "Chơi · {title}"
+    },
+    "edit.metaTitle": {
+      "kind": "text",
+      "value": "Sửa · {title}"
+    },
+    "admin.reports.resolvedBy": {
+      "kind": "text",
+      "value": "của @{username}"
+    },
+    "creator.htmlDocumentHint": {
+      "kind": "text",
+      "value": "— toàn bộ tài liệu, từ <!DOCTYPE html> đến </html>"
+    },
+    "edit.ownership": {
+      "kind": "text",
+      "value": "Tôi xác nhận tôi có quyền đăng trò chơi này và các tài sản đi kèm, và trò chơi không chứa dữ liệu riêng của học sinh hay khóa bí mật."
+    },
+    "edit.htmlHint": {
+      "kind": "text",
+      "value": "Trò chơi đã đăng hỗ trợ tập lệnh và kiểu HTTPS. API từ xa bị chặn; cấm theo dõi, đăng nhập, thu thập dữ liệu cá nhân và khóa bí mật. Việc kiểm tra không chứng minh được mã bên thứ ba là không theo dõi, và nhà cung cấp bên ngoài nhận yêu cầu tài nguyên của riêng họ. Tối đa: {max_size}."
+    },
+    "profile.theme.popularAria": {
+      "kind": "text",
+      "value": "Màu phổ biến cho {label}"
+    },
+    "profile.theme.setAria": {
+      "kind": "text",
+      "value": "Đặt {label} thành {colour}"
+    },
+    "profile.theme.pickerAria": {
+      "kind": "text",
+      "value": "Bộ chọn màu {label}"
+    },
+    "profile.theme.hexAria": {
+      "kind": "text",
+      "value": "Giá trị HEX của {label}"
+    },
+    "status.active": {
+      "kind": "text",
+      "value": "Đang hoạt động"
+    },
+    "status.pending": {
+      "kind": "text",
+      "value": "Đang chờ"
+    },
+    "status.suspended": {
+      "kind": "text",
+      "value": "Đã tạm khóa"
+    },
+    "role.teacher": {
+      "kind": "text",
+      "value": "Giáo viên"
+    },
+    "role.admin": {
+      "kind": "text",
+      "value": "Quản trị"
+    },
+    "role.moderator": {
+      "kind": "text",
+      "value": "Người kiểm duyệt"
+    },
+    "creationType.creation": {
+      "kind": "text",
+      "value": "Tác phẩm"
+    },
+    "game.remixCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "one": "{count} bản phối lại",
+        "other": "{count} bản phối lại"
+      }
+    },
+    "play.exitFullscreen": {
+      "kind": "text",
+      "value": "⛶ Thoát toàn màn hình"
+    },
+    "val.folder.needIndex": {
+      "kind": "text",
+      "value": "Thêm trang bắt đầu index.html ở thư mục gốc của trò chơi hoặc trong một thư mục cấp một."
+    },
+    "admin.nav.ratings": {
+      "kind": "text",
+      "value": "Đánh giá"
+    },
+    "admin.ratings.heading": {
+      "kind": "text",
+      "value": "Đánh giá của giáo viên"
+    },
+    "admin.ratings.lede": {
+      "kind": "text",
+      "value": "Kiểm tra lời nhận xét trước khi giáo viên khác nhìn thấy."
+    },
+    "admin.ratings.pending": {
+      "kind": "text",
+      "value": "Lời nhận xét đang chờ kiểm tra"
+    },
+    "admin.ratings.visible": {
+      "kind": "text",
+      "value": "Lời nhận xét gần đây"
+    },
+    "admin.ratings.hidden": {
+      "kind": "text",
+      "value": "Đánh giá đã ẩn"
+    },
+    "admin.ratings.approve": {
+      "kind": "text",
+      "value": "Duyệt"
+    },
+    "admin.ratings.hideComment": {
+      "kind": "text",
+      "value": "Ẩn lời nhận xét"
+    },
+    "admin.ratings.hideRating": {
+      "kind": "text",
+      "value": "Ẩn đánh giá"
+    },
+    "admin.ratings.restore": {
+      "kind": "text",
+      "value": "Khôi phục"
+    },
+    "admin.ratings.empty": {
+      "kind": "text",
+      "value": "Không có gì đang chờ."
+    },
+    "admin.ratings.updated": {
+      "kind": "text",
+      "value": "Đã cập nhật đánh giá."
+    },
+    "admin.ratings.teacher": {
+      "kind": "text",
+      "value": "Giáo viên"
+    },
+    "admin.nav.feedback": {
+      "kind": "text",
+      "value": "Bình luận và điểm cộng"
+    },
+    "admin.feedback.heading": {
+      "kind": "text",
+      "value": "Bình luận và điểm cộng"
+    },
+    "admin.feedback.lede": {
+      "kind": "text",
+      "value": "Kiểm tra bình luận mới trước khi hiển thị. Bình luận bị báo cáo sẽ quay lại đây. Ẩn điểm cộng của khách nếu một trò chơi bị nhắm vào."
+    },
+    "admin.feedback.pending": {
+      "kind": "text",
+      "value": "Đang chờ kiểm tra"
+    },
+    "admin.feedback.visible": {
+      "kind": "text",
+      "value": "Đang hiển thị trên trò chơi"
+    },
+    "admin.feedback.hidden": {
+      "kind": "text",
+      "value": "Đã ẩn"
+    },
+    "admin.feedback.empty": {
+      "kind": "text",
+      "value": "Không có gì ở đây."
+    },
+    "admin.feedback.comment": {
+      "kind": "text",
+      "value": "Bình luận"
+    },
+    "admin.feedback.teacher": {
+      "kind": "text",
+      "value": "Giáo viên"
+    },
+    "admin.feedback.reports": {
+      "kind": "text",
+      "value": "Báo cáo: {count}"
+    },
+    "admin.feedback.reasonNew": {
+      "kind": "text",
+      "value": "Bình luận mới"
+    },
+    "admin.feedback.reasonReported": {
+      "kind": "text",
+      "value": "Bị báo cáo"
+    },
+    "admin.feedback.approve": {
+      "kind": "text",
+      "value": "Duyệt"
+    },
+    "admin.feedback.hide": {
+      "kind": "text",
+      "value": "Ẩn"
+    },
+    "admin.feedback.delete": {
+      "kind": "text",
+      "value": "Xóa"
+    },
+    "admin.feedback.updated": {
+      "kind": "text",
+      "value": "Đã cập nhật."
+    },
+    "admin.feedback.starsHeading": {
+      "kind": "text",
+      "value": "Điểm cộng"
+    },
+    "admin.feedback.starsLede": {
+      "kind": "text",
+      "value": "Số điểm cộng theo trò chơi. Điểm cộng của khách đến từ trình duyệt không có tài khoản; điểm cộng bị ẩn không được tính."
+    },
+    "admin.feedback.votes": {
+      "kind": "text",
+      "value": "Số điểm cộng"
+    },
+    "admin.feedback.visitorVotes": {
+      "kind": "text",
+      "value": "Điểm cộng của khách"
+    },
+    "admin.feedback.hiddenVotes": {
+      "kind": "text",
+      "value": "Điểm cộng đã ẩn"
+    },
+    "admin.feedback.since": {
+      "kind": "text",
+      "value": "Từ ngày (không bắt buộc)"
+    },
+    "admin.feedback.hideVisitors": {
+      "kind": "text",
+      "value": "Ẩn điểm cộng của khách"
+    },
+    "admin.feedback.restoreVotes": {
+      "kind": "text",
+      "value": "Khôi phục điểm cộng đã ẩn"
+    },
+    "admin.feedback.noVotes": {
+      "kind": "text",
+      "value": "Chưa có điểm cộng."
+    },
+    "admin.col.carousel": {
+      "kind": "text",
+      "value": "Vòng quay trò chơi"
+    },
+    "admin.inCarousel": {
+      "kind": "text",
+      "value": "Có trong vòng quay"
+    },
+    "admin.notInCarousel": {
+      "kind": "text",
+      "value": "Không có trong vòng quay"
+    },
+    "admin.carouselOnlyGames": {
+      "kind": "text",
+      "value": "Chỉ những trò chơi mở ngay trên Teachers.games mới có thể đưa vào vòng quay."
+    },
+    "game.signInToDownload": {
+      "kind": "text",
+      "value": "Đăng nhập để tải xuống"
+    },
+    "play.signInTitle": {
+      "kind": "text",
+      "value": "Đăng nhập để chơi"
+    },
+    "play.signInBody": {
+      "kind": "text",
+      "value": "Trò chơi này miễn phí cho giáo viên có tài khoản Teachers.games."
+    },
+    "edit.carouselHostedOnly": {
+      "kind": "text",
+      "value": "Trò chơi này đang ở trong vòng quay trò chơi, nơi chỉ chứa những trò chơi mở ngay trên Teachers.games. Hãy nhờ quản trị viên đưa nó ra khỏi vòng quay trước."
+    },
+    "creator.field.moments": {
+      "kind": "text",
+      "value": "Thời điểm trong bài học"
+    },
+    "creator.moments.hint": {
+      "kind": "text",
+      "value": "Đánh dấu những thời điểm trong bài học hợp với trò chơi của bạn. Giáo viên sẽ thấy nó ở mục “Bắt đầu nhanh” trên trang chủ."
+    },
+    "creator.moment.warmup": {
+      "kind": "text",
+      "value": "Khởi động"
+    },
+    "creator.moment.team": {
+      "kind": "text",
+      "value": "Trò chơi đồng đội"
+    },
+    "creator.moment.moving": {
+      "kind": "text",
+      "value": "Vận động"
+    },
+    "creator.moment.review": {
+      "kind": "text",
+      "value": "Ôn tập"
+    }
+  }
+}

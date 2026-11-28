@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Admin · Audit{% endblock %}
+{% block content %}
+<div class="section-head"><h1>{{ t('admin.audit.heading') }}</h1><a href="{{ url_for('admin.home') }}">{{ t('admin.homeLink') }}</a></div>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>{{ t('admin.col.id') }}</th><th>{{ t('admin.col.when') }}</th><th>{{ t('admin.col.who') }}</th><th>{{ t('admin.col.action') }}</th><th>{{ t('admin.col.entity') }}</th></tr></thead>
+    <tbody>
+      {% for e in events %}
+      <tr>
+        <td>{{ e.id }}</td>
+        <td>{{ e.created_at }}</td>
+        <td>{{ e.username or '—' }}</td>
+        <td>{{ e.action }}</td>
+        <td>{{ e.entity_type }} {{ e.entity_id }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

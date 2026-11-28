@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}{{ t('profile.title') }}{% endblock %}
+{% block content %}
+<div class="section-head">
+  <div><div class="eyebrow">{{ t('profile.eyebrow') }}</div><h1>{{ t('profile.heading') }}</h1></div>
+  <a class="btn btn-secondary" href="{{ public_profile_url(username=current_user.username) }}">{{ t('dash.viewPublicProfile') }}</a>
+</div>
+{% if errors %}<div class="flash error" role="alert"><ul>{% for error in errors %}<li>{{ error|platform_message }}</li>{% endfor %}</ul></div>{% endif %}
+<form method="post" enctype="multipart/form-data" class="profile-editor" id="profile-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <section class="panel profile-cover-editor" id="cover-editor" aria-labelledby="cover-title" data-cover-editor data-current-mode="{{ cover.mode }}">
+    <div class="eyebrow">{{ t('profile.cover.kicker') }}</div>
+    <h2 id="cover-title">{{ t('profile.cover.title') }}</h2>
+    <p class="muted">{{ t('profile.cover.lede') }}</p>
+    <div class="cover-workspace">
+      <div>
+        <fieldset class="picture-actions"><legend>{{ t('profile.cover.choose') }}</legend>
+          <label class="picture-option"><input type="radio" name="cover_action" value="keep" {% if cover_action == 'keep' %}checked{% endif %}> {{ t('profile.cover.keep') }}</label>
+          <label class="picture-option"><input type="radio" name="cover_action" value="upload" {% if cover_action == 'upload' %}checked{% endif %}> {{ t('profile.cover.uploadPhoto') }}</label>
+          <div class="form-row"><label for="cover-photo">{{ t('profile.cover.boardPhoto') }}</label><input type="file" name="cover" id="cover-photo" accept="image/jpeg,image/png,image/webp" aria-describedby="cover-photo-hint cover-error"><span class="hint" id="cover-photo-hint">{{ t('profile.cover.photoHint') }}</span></div>
+          {% if cover.url %}<label class="picture-option"><input type="radio" name="cover_action" value="photo" {% if cover_action == 'photo' %}checked{% endif %}> {{ t('profile.cover.useSaved') }}</label>{% endif %}
+          <label class="picture-option"><input type="radio" name="cover_action" value="board" {% if cover_action == 'board' %}checked{% endif %}> {{ t('profile.cover.greenBoard') }}</label>
+        </fieldset>
+        <div class="form-row cover-introduction"><label for="cover-text">{{ t('profile.cover.introduction') }}</label><textarea id="cover-text" name="cover_text" rows="4" maxlength="240" aria-describedby="cover-text-hint cover-count">{{ cover.text }}</textarea><span class="hint" id="cover-text-hint">{{ t('profile.cover.introHint') }}</span><output class="hint" id="cover-count" for="cover-text">{{ t('profile.cover.charCount', count=(cover.text|length)) }}</output></div>
+        <button class="btn btn-secondary" type="button" data-create-board hidden>{{ t('profile.cover.createBoard') }}</button>
+        <p id="cover-error" class="field-error" role="alert"></p>
+        <p class="hint" data-cover-status role="status"></p>
+      </div>
+      <div class="cover-preview-column">
+        <p class="hint">{{ t('profile.cover.previewHint') }}</p>
+        <div class="creator-cover {% if cover.mode == 'photo' %}creator-cover-photo{% else %}creator-cover-board{% endif %}" data-cover-preview>
+          <p class="board-message" data-cover-message {% if cover.mode == 'photo' %}hidden{% endif %}>{{ cover.text }}</p>
+          <img data-cover-photo {% if cover.url %}src="{{ cover.url }}"{% endif %} alt="{{ t('profile.cover.previewAlt') }}" width="1600" height="520" {% if cover.mode != 'photo' %}hidden{% endif %}>
+          <span class="board-chalk" aria-hidden="true" {% if cover.mode == 'photo' %}hidden{% endif %}></span>
+        </div>
+        <p class="hint">{{ t('profile.cover.arialHint') }}</p>
+      </div>
+    </div>
+  </section>
+  <section class="panel profile-details" aria-labelledby="profile-details-title">
+    <h2 id="profile-details-title">{{ t('profile.aboutYou') }}</h2>
+    <p class="muted">{{ t('profile.aboutLede') }}</p>
+    <div class="form-grid">
+      <div class="form-row"><label for="username">{{ t('auth.field.username') }}</label><input id="username" value="@{{ current_user.username }}" disabled></div>
+      <div class="form-row"><label for="display_name">{{ t('auth.field.displayName') }}</label><input id="display_name" name="display_name" value="{{ form.display_name }}" maxlength="80" autocomplete="nickname" aria-describedby="name-hint"><span class="hint" id="name-hint">{{ t('profile.nameHint') }}</span></div>
+      <div class="form-row"><label for="bio">{{ t('profile.bio') }}</label><textarea id="bio" name="bio" maxlength="800" rows="7" aria-describedby="bio-hint bio-count">{{ form.bio }}</textarea><span class="hint" id="bio-hint">{{ t('profile.bioHint') }}</span><output id="bio-count" class="hint" for="bio">{{ t('profile.bioCount', count=(form.bio|length)) }}</output></div>
+    </div>
+  </section>
+  <section class="panel profile-picture-panel" aria-labelledby="profile-picture-title">
+    <h2 id="profile-picture-title">{{ t('profile.pictureTitle') }}</h2>
+    <div class="profile-picture-current"><img id="avatar-preview" class="avatar avatar-large" src="{{ avatar_url(current_user) }}" width="128" height="128" alt="{{ t('profile.pictureAlt') }}"><p class="muted">{{ t('profile.pictureLede') }}</p></div>
+    <fieldset class="picture-actions"><legend>{{ t('profile.pictureOptions') }}</legend>
+      <label class="picture-option"><input type="radio" name="avatar_action" value="keep" checked> {{ t('profile.picture.keep') }}</label>
+      <label class="picture-option"><input type="radio" name="avatar_action" value="upload" id="photo-mode"> {{ t('profile.picture.upload') }}</label>
+      <div class="form-row"><label for="avatar">{{ t('profile.picture.chooseImage') }}</label><input type="file" id="avatar" name="avatar" accept="image/jpeg,image/png,image/webp" aria-describedby="avatar-help avatar-error"><span class="hint" id="avatar-help">{{ t('profile.picture.uploadHint') }}</span><span id="avatar-error" class="field-error" role="alert"></span></div>
+      <label class="picture-option"><input type="radio" name="avatar_action" value="choose" id="choice-mode"> {{ t('profile.picture.chooseAvatar') }}</label>
+      <div class="avatar-choices">
+        {% for key, name in avatar_choices %}<label class="avatar-choice" title="{{ rt('Avatar: ' + name) }}"><input type="radio" name="avatar_choice" value="{{ key }}" aria-label="{{ rt('Avatar: ' + name) }}" {% if selected_avatar == key %}checked{% endif %}><img src="{{ url_for('static', filename='img/avatars/' + key + '.webp') }}" width="64" height="64" alt="" loading="lazy" decoding="async"></label>{% endfor %}
+      </div>
+      <label class="picture-option"><input type="radio" name="avatar_action" value="generate"> {{ t('profile.picture.surprise') }}</label>
+      <span class="hint">{{ t('profile.picture.replaceHint') }}</span>
+    </fieldset>
+  </section>
+  <section class="panel profile-theme-editor" aria-labelledby="theme-title" data-theme-editor>
+    <div class="section-head"><div><div class="eyebrow">{{ t('profile.theme.kicker') }}</div><h2 id="theme-title">{{ t('profile.theme.title') }}</h2><p class="muted">{{ t('profile.theme.lede') }}</p></div></div>
+    <div class="theme-workspace">
+      <div class="theme-controls">
+      {% for key, label in theme_labels.items() %}
+        <fieldset class="theme-control" data-theme-field="{{ key }}"><legend>{{ system_text(label) }}</legend>
+          <div class="theme-presets" aria-label="{{ t('profile.theme.popularAria', label=system_text(label)) }}">
+            {% for colour in theme_presets %}<button type="button" class="theme-swatch" style="--swatch:{{ colour }}" data-colour="{{ colour }}" aria-label="{{ t('profile.theme.setAria', label=system_text(label), colour=colour) }}" title="{{ colour }}"></button>{% endfor %}
+          </div>
+          <div class="theme-inputs">
+            <label class="theme-picker-label">{{ t('profile.theme.customColour') }}<input type="color" value="{{ theme[key] }}" data-theme-picker aria-label="{{ t('profile.theme.pickerAria', label=system_text(label)) }}"></label>
+            <label>{{ t('profile.theme.hex') }}<input name="theme_{{ key }}" value="{{ theme[key] }}" pattern="#[0-9A-Fa-f]{6}" maxlength="7" required data-theme-hex spellcheck="false" aria-label="{{ t('profile.theme.hexAria', label=system_text(label)) }}"></label>
+          </div>
+          <output class="hint" data-theme-rgb></output>
+        </fieldset>
+      {% endfor %}
+      </div>
+      <div class="theme-preview-column">
+        <p class="hint">{{ t('profile.theme.livePreview') }}</p>
+        <div class="creator-space theme-preview" data-theme-preview style="{{ profile_style }}">
+          <img class="avatar avatar-large" src="{{ avatar_url(current_user) }}" width="96" height="96" alt="">
+          <p class="eyebrow">{{ t('profile.theme.previewEyebrow') }}</p><h3 data-theme-name>{{ form.display_name or current_user.username }}</h3>
+          <p>@{{ current_user.username }}</p>
+          <div class="panel"><span class="creation-kind">{{ t('profile.theme.previewKind') }}</span><h4>{{ t('profile.theme.previewCardTitle') }}</h4><p>{{ t('profile.theme.previewCardBody') }}</p><span class="btn btn-primary">{{ t('profile.theme.playCreation') }}</span></div>
+        </div>
+        <div class="theme-contrast" role="status" aria-live="polite" data-theme-contrast></div>
+        <button class="btn btn-secondary btn-sm" type="button" data-theme-suggest>{{ t('profile.theme.suggest') }}</button>
+        <p class="hint">{{ t('profile.theme.contrastHint') }}</p>
+        <noscript><p class="hint">{{ t('profile.theme.noscript') }}</p></noscript>
+      </div>
+    </div>
+  </section>
+  <div class="profile-save"><button class="btn btn-primary btn-lg" type="submit">{{ t('profile.save') }}</button><span class="muted" id="profile-save-hint">{{ t('profile.saveHint') }}</span></div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/profile-theme.js') }}" defer></script><script src="{{ url_for('static', filename='js/profile.js') }}" defer></script><script src="{{ url_for('static', filename='js/profile-cover.js') }}" defer></script>{% endblock %}

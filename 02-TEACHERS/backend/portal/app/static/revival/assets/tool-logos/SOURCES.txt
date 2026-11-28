@@ -1,0 +1,56 @@
+ClassBoard service guide logo sources — checked 8 October 2026
+
+Logos identify their respective services and remain the property of their owners.
+ClassBoard is not affiliated with these services. Images are stored locally,
+displayed in their original colours and proportions, and never fetched remotely
+by the guide.
+
+ChatGPT
+Page: https://learn.chatgpt.com/
+Image: https://learn.chatgpt.com/favicon.png
+SHA-256: 8d5575ee667ff715cd3e3074d5296edc68d5aadd89720d203e13131b68b22a04
+
+Claude
+Page: https://support.claude.com/
+Image: https://support.claude.com/assets/favicon
+SHA-256: b9e79c800ae6f95f035774d83d30e7b8cb0570c7add2fd5361eff1297ec7e6c1
+
+Gemini Canvas
+Page: https://gemini.google.com/
+Image: https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png
+SHA-256: 5e7cfecaa53f4f65a313fe89b0f389548126544a78fad8489510c70ae641a4a1
+
+Rosebud AI
+Page: https://rosebud.ai/
+Image: https://rosebud.ai/_next/static/media/rosebud-icon.249_x625c4ep3.png
+SHA-256: fe8cd12b3ee6c25e3ef3c6752b13e98c9a6003e6f99c0be1b04aca94f4b8c509
+
+Canva Code
+Page: https://www.canva.com/
+Image: https://static.canva.com/static/images/canva_logo_100x100@2x.png
+SHA-256: 277c44f864378f0e49d026def461f485cd48de8b8d4104d48119f9550a5b3faa
+
+Replit Agent
+Page: https://replit.com/
+Image: https://replit.com/public/icons/favicon-prompt-192-rebrand.png
+SHA-256: cbd9fa5be81f1b59919c3ac2a43a6c0b98dc7c873b325a526df214e9ef7afea4
+
+Bolt.new
+Page: https://bolt.new/
+Image: https://bolt.new/static/favicon-192x192.png
+SHA-256: 37370b90aa0fff27b6ed17e2aa3149aadc54138bef841ee294eca5bdb1f06bb3
+
+Lovable
+Page: https://lovable.dev/brand
+Image: https://lovable.dev/favicon-192x192.png
+SHA-256: 049d44bfe29c31ffa96fece452878b401e3e2281cf52c070fc909b85297fe985
+
+Base44
+Page: https://base44.com/ai-game-maker
+Image: https://media.base44.com/images/public/marketing-site-assets/branded/favicon-branded-v2.png
+SHA-256: c8c6c241060912a73a953e69c8154ae3f94df68b27bd6304643a9630c3342002
+
+v0
+Page: https://v0.app/
+Image: https://v0.app/assets/apple-icon.png
+SHA-256: da678942d4656a903f61000551cc51c09464d7a223faaae304e8210e1ca19257

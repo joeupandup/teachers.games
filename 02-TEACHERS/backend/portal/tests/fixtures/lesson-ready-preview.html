@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="classboard-cartridge" content="version=3; lesson=1; views=2; turn=1; teams=1,2,3,4; plays=">
+  <title>Lesson preview fixture</title>
+  <style>body{font:24px system-ui;padding:24px;background:#13254a;color:#fff}button{font:inherit}</style>
+</head>
+<body>
+  <h1 id="lesson-title"></h1>
+  <p id="question"></p>
+  <p id="reading">Teacher reads</p>
+  <button type="button" id="next">Next question</button>
+<script>
+'use strict';
+const standard = {"cards":[],"format":"cbg-lesson/1","format_revision":0,"groups":[],"meanings_in":"","prompts":[{"items":[{"starter":"My favorite color is…","text":"What is your favorite color?"},{"starter":"My favorite food is…","text":"What is your favorite food?"},{"starter":"My teacher is…","text":"Who is your teacher?"},{"starter":"I go to school by…","text":"How do you go to school?"},{"starter":"I am … years old.","text":"How old are you?"},{"starter":"I have…","text":"Do you have any brothers or sisters?"},{"starter":"I live with…","text":"Who do you live with?"},{"starter":"One plus one is…","text":"How much is one plus one?"},{"starter":"I like to…","text":"What do you like to do at home?"},{"starter":"My name is…","text":"What is your name?"},{"starter":"The weather is…","text":"How is the weather today?"},{"starter":"I have…","text":"Do you have any pets?"},{"starter":"I can…","text":"What can you do?"},{"starter":"Today is…","text":"What day is it today?"},{"starter":"I am wearing…","text":"What are you wearing?"},{"starter":"I want to be…","text":"What do you want to be?"},{"starter":"This month is…","text":"What month is it now?"}],"title":"Everyday questions"}],"questions":[],"ready":"starter.standard.questions","sentences":[],"taught_in":"en","title":"Everyday questions"};
+const nonce = /^#classboard=([a-f0-9]{32})(?![\s\S])/.exec(location.hash)?.[1];
+let accepted = false, questions = [], step = 0;
+const paint = () => {document.getElementById('question').textContent = questions[step];};
+function show(lesson) {
+  questions = [...lesson.questions.map(item => item.q), ...(lesson.prompts || []).flatMap(set => set.items.map(item => item.text))];
+  if (!questions.length) questions = lesson.sentences.length ? lesson.sentences.map(line => line.text.replace('___', line.fills[0] || '')) : lesson.cards.map(card => card.word);
+  if (!questions.length) questions = ['Read the lesson with the class.'];
+  document.getElementById('lesson-title').textContent = lesson.title;
+  step = 0;
+  paint();
+}
+function canonical(value) {
+  if (Array.isArray(value)) return '[' + value.map(canonical).join(',') + ']';
+  if (value && typeof value === 'object') return '{' + Object.keys(value).sort().map(key => JSON.stringify(key) + ':' + canonical(value[key])).join(',') + '}';
+  return JSON.stringify(value);
+}
+show(standard);
+document.getElementById('next').addEventListener('click', () => {step = (step + 1) % questions.length; paint();});
+if (nonce && window.parent !== window) {
+  let tries = 0;
+  const hello = () => {
+    if (accepted || ++tries > 20) {clearInterval(timer); return;}
+    window.parent.postMessage({classboard:1,type:'hello',accepts:[3],board:nonce}, '*');
+  };
+  const timer = setInterval(hello, 250);
+  addEventListener('message', async event => {
+    if (event.source !== window.parent || accepted || event.data?.classboard !== 3 || event.data.type !== 'lesson') return;
+    accepted = true;
+    clearInterval(timer);
+    show(event.data.lesson);
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical(event.data.lesson)));
+    const key = 'l' + Array.from(new Uint8Array(digest).slice(0, 10), byte => byte.toString(16).padStart(2,'0')).join('');
+    window.parent.postMessage({classboard:3,type:'ready',lesson:key,fits:true,play:'turn',set:null,
+      deal:{before:0,take:Math.min(23,questions.length),after:0}}, event.origin);
+  });
+  hello();
+}
+</script>
+</body>
+</html>

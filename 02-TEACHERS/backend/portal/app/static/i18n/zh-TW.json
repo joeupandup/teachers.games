@@ -1,0 +1,4463 @@
+{
+  "schema_version": 1,
+  "locale": "zh-TW",
+  "html_lang": "zh-Hant-TW",
+  "messages": {
+    "common.language.label": {
+      "kind": "accessibility",
+      "value": "語言"
+    },
+    "common.language.option.en": {
+      "kind": "text",
+      "value": "English"
+    },
+    "common.language.option.zhTW": {
+      "kind": "text",
+      "value": "繁體中文（台灣）"
+    },
+    "common.language.option.es": {
+      "kind": "text",
+      "value": "Español"
+    },
+    "common.language.option.ru": {
+      "kind": "text",
+      "value": "Русский"
+    },
+    "brand.name.classboardGames": {
+      "kind": "text",
+      "value": "Teachers.games"
+    },
+    "brand.name.classroomBoardGames": {
+      "kind": "text",
+      "value": "Teachers.games"
+    },
+    "brand.tag.creatorPortal": {
+      "kind": "text",
+      "value": "創作者平台"
+    },
+    "brand.slogan": {
+      "kind": "slogan",
+      "value": "用 AI 讓教室遊戲化",
+      "emphasis": "用 AI"
+    },
+    "common.skipToContent": {
+      "kind": "accessibility",
+      "value": "跳到主要內容"
+    },
+    "common.nav.primary": {
+      "kind": "accessibility",
+      "value": "主要導覽"
+    },
+    "common.nav.mobilePrimary": {
+      "kind": "accessibility",
+      "value": "行動版主要導覽"
+    },
+    "common.nav.openMenu": {
+      "kind": "accessibility",
+      "value": "開啟選單"
+    },
+    "common.nav.menu": {
+      "kind": "text",
+      "value": "選單"
+    },
+    "common.nav.allGames": {
+      "kind": "text",
+      "value": "全部遊戲"
+    },
+    "common.nav.howItWorks": {
+      "kind": "text",
+      "value": "使用方式"
+    },
+    "common.nav.publishGuide": {
+      "kind": "text",
+      "value": "發布指南"
+    },
+    "common.nav.dashboard": {
+      "kind": "text",
+      "value": "管理面板"
+    },
+    "common.nav.admin": {
+      "kind": "text",
+      "value": "管理"
+    },
+    "common.nav.whyItWorks": {
+      "kind": "text",
+      "value": "為什麼有效"
+    },
+    "common.nav.creatorStudio": {
+      "kind": "text",
+      "value": "創作者工作室"
+    },
+    "common.actions.addCreation": {
+      "kind": "text",
+      "value": "新增作品"
+    },
+    "common.actions.signIn": {
+      "kind": "text",
+      "value": "登入"
+    },
+    "common.actions.signOut": {
+      "kind": "text",
+      "value": "登出"
+    },
+    "common.actions.joinFree": {
+      "kind": "text",
+      "value": "免費加入"
+    },
+    "common.actions.save": {
+      "kind": "text",
+      "value": "儲存變更"
+    },
+    "common.actions.search": {
+      "kind": "text",
+      "value": "搜尋"
+    },
+    "common.pagination.aria": {
+      "kind": "accessibility",
+      "value": "分頁"
+    },
+    "common.aria.creatorPortalBrand": {
+      "kind": "accessibility",
+      "value": "Teachers.games 創作者平台"
+    },
+    "common.header.yourCreatorSpace": {
+      "kind": "text",
+      "value": "你的教學作品集：@{username}"
+    },
+    "common.footer.portal": {
+      "kind": "text",
+      "value": "平台"
+    },
+    "common.footer.aboutPortal": {
+      "kind": "text",
+      "value": "關於創作者平台"
+    },
+    "common.footer.communityGuidelines": {
+      "kind": "text",
+      "value": "社群規範"
+    },
+    "common.footer.terms": {
+      "kind": "text",
+      "value": "使用條款"
+    },
+    "common.footer.privacy": {
+      "kind": "text",
+      "value": "隱私權"
+    },
+    "common.footer.copyright": {
+      "kind": "text",
+      "value": "© {year} Teachers.games · 創作者平台 v{version}"
+    },
+    "common.meta.defaultDescription": {
+      "kind": "metadata",
+      "value": "用 AI 讓教室遊戲化。在任何地方創作，透過 Teachers.games 發布，並探索其他教育工作者的作品。"
+    },
+    "common.title.creatorPortalSuffix": {
+      "kind": "metadata",
+      "value": "{page} · Teachers.games"
+    },
+    "common.title.default": {
+      "kind": "metadata",
+      "value": "創作者平台"
+    },
+    "site.meta.title": {
+      "kind": "metadata",
+      "value": "Teachers.games｜用 AI 讓教室遊戲化"
+    },
+    "site.meta.description": {
+      "kind": "metadata",
+      "value": "用 AI 讓教室遊戲化。創作、發布、遊玩、分享並改作教師自製的教室遊戲。"
+    },
+    "site.meta.layoutTitleDefault": {
+      "kind": "metadata",
+      "value": "Teachers.games"
+    },
+    "site.meta.layoutTitleTemplate": {
+      "kind": "metadata",
+      "value": "{title} — Teachers.games"
+    },
+    "site.meta.layoutDescription": {
+      "kind": "metadata",
+      "value": "用 AI 讓教室遊戲化。教師自製教室遊戲，可立即遊玩、分享與改作。"
+    },
+    "site.meta.ogDescription": {
+      "kind": "metadata",
+      "value": "用 AI 讓教室遊戲化"
+    },
+    "site.wellesley.entryAria": {
+      "kind": "accessibility",
+      "value": "開啟 Wellesley Portal"
+    },
+    "site.wellesley.entryAlt": {
+      "kind": "accessibility",
+      "value": "Wellesley Portal"
+    },
+    "site.wellesley.entryCta": {
+      "kind": "text",
+      "value": "點這裡找靈感"
+    },
+    "site.hero.kicker": {
+      "kind": "text",
+      "value": "一座活的教室遊戲工作室"
+    },
+    "site.hero.lede": {
+      "kind": "text",
+      "value": "教師自製的遊戲，讓整間教室充滿活力——不是螢幕上又一張學習單。自己創作、發布給其他人，把下一堂課變成大家都能玩的活動。"
+    },
+    "site.hero.browseAllGames": {
+      "kind": "text",
+      "value": "瀏覽全部遊戲"
+    },
+    "site.hero.openCreatorStudio": {
+      "kind": "text",
+      "value": "開啟創作者工作室"
+    },
+    "site.hero.proofAria": {
+      "kind": "accessibility",
+      "value": "平台能力"
+    },
+    "site.hero.proof.teacherBuilt": {
+      "kind": "text",
+      "value": "教師打造"
+    },
+    "site.hero.proof.classroomTested": {
+      "kind": "text",
+      "value": "教室實測"
+    },
+    "site.hero.proof.openToRemix": {
+      "kind": "text",
+      "value": "開放改作"
+    },
+    "site.hero.artworkAria": {
+      "kind": "accessibility",
+      "value": "Teachers.games 圖像"
+    },
+    "site.hero.windowTagline": {
+      "kind": "text",
+      "value": "創作。分享。遊玩。"
+    },
+    "site.hero.chip.create": {
+      "kind": "text",
+      "value": "創作"
+    },
+    "site.hero.chip.remix": {
+      "kind": "text",
+      "value": "改作"
+    },
+    "site.marquee.aria": {
+      "kind": "accessibility",
+      "value": "平台承諾"
+    },
+    "site.marquee.createAnywhere": {
+      "kind": "text",
+      "value": "隨處創作"
+    },
+    "site.marquee.publishHere": {
+      "kind": "text",
+      "value": "在這裡發布"
+    },
+    "site.marquee.playInstantly": {
+      "kind": "text",
+      "value": "立刻遊玩"
+    },
+    "site.marquee.remixTogether": {
+      "kind": "text",
+      "value": "一起改作"
+    },
+    "site.manifesto.kicker": {
+      "kind": "text",
+      "value": "為整間教室而設計"
+    },
+    "site.manifesto.headline": {
+      "kind": "text",
+      "value": "螢幕不是終點。它是發射台。"
+    },
+    "site.manifesto.emphasis": {
+      "kind": "text",
+      "value": "它是發射台。"
+    },
+    "site.manifesto.body": {
+      "kind": "text",
+      "value": "最好的教室科技會融入課堂。一塊共用螢幕，成為開口、搜尋、競賽、建造、歡笑與一起合作的理由。"
+    },
+    "site.manifesto.seePublishing": {
+      "kind": "text",
+      "value": "了解如何發布"
+    },
+    "site.principle.01.title": {
+      "kind": "text",
+      "value": "教師製作"
+    },
+    "site.principle.01.body": {
+      "kind": "text",
+      "value": "依真實課堂的節奏、現實與樂趣所打造的實用體驗。"
+    },
+    "site.principle.02.title": {
+      "kind": "text",
+      "value": "立刻就能用"
+    },
+    "site.principle.02.body": {
+      "kind": "text",
+      "value": "打開一款遊戲、放到黑板上，讓整間教室變成控制器。"
+    },
+    "site.principle.03.title": {
+      "kind": "text",
+      "value": "方便流傳"
+    },
+    "site.principle.03.body": {
+      "kind": "text",
+      "value": "分享有效的做法，為你的學生調整，讓好點子走出單一教室。"
+    },
+    "site.callout.kicker": {
+      "kind": "text",
+      "value": "你的遊戲也屬於這裡"
+    },
+    "site.callout.headline": {
+      "kind": "text",
+      "value": "從一個想法開始。帶走能玩的成品。"
+    },
+    "site.callout.codeLives": {
+      "kind": "text",
+      "value": "你的遊戲程式碼住在這裡——並在各處遊玩。"
+    },
+    "site.callout.buildAndPublish": {
+      "kind": "text",
+      "value": "製作並發布"
+    },
+    "site.notFound.title": {
+      "kind": "text",
+      "value": "找不到頁面"
+    },
+    "site.notFound.body": {
+      "kind": "text",
+      "value": "那扇門通往別的地方。"
+    },
+    "site.notFound.return": {
+      "kind": "text",
+      "value": "返回 Teachers.games"
+    },
+    "asset.og.badge": {
+      "kind": "asset",
+      "value": "教師製作"
+    },
+    "asset.og.headline": {
+      "kind": "asset",
+      "value": "做出來。分享它。改作它。"
+    },
+    "asset.og.subhead": {
+      "kind": "asset",
+      "value": "精美的教室遊戲，隨時能玩。"
+    },
+    "portal.home.title": {
+      "kind": "metadata",
+      "value": "首頁"
+    },
+    "portal.home.kicker": {
+      "kind": "text",
+      "value": "探索並分享教室作品"
+    },
+    "portal.home.lede": {
+      "kind": "text",
+      "value": "探索教室遊戲與活動，也分享自己的作品。準備好後，上傳完成的檔案或新增公開連結。"
+    },
+    "portal.home.joinPublish": {
+      "kind": "text",
+      "value": "分享作品"
+    },
+    "portal.home.exploreLibrary": {
+      "kind": "text",
+      "value": "探索作品"
+    },
+    "portal.home.spotlight": {
+      "kind": "text",
+      "value": "探索已發布的作品"
+    },
+    "portal.home.stat.creations": {
+      "kind": "text",
+      "value": "件已發布作品"
+    },
+    "portal.home.stat.creators": {
+      "kind": "text",
+      "value": "位創作者"
+    },
+    "portal.home.stat.plays": {
+      "kind": "text",
+      "value": "遊玩頁面開啟次數"
+    },
+    "portal.home.step1.title": {
+      "kind": "text",
+      "value": "為你的課堂創作"
+    },
+    "portal.home.step1.body": {
+      "kind": "text",
+      "value": "用你喜歡的 AI 工具或編輯器製作遊戲、故事、測驗或教室工具。"
+    },
+    "portal.home.step2.title": {
+      "kind": "text",
+      "value": "加入 Teachers.games"
+    },
+    "portal.home.step2.body": {
+      "kind": "text",
+      "value": "上傳完成的資料夾或 ZIP、貼上完整的 HTML 頁面，或新增公開連結。再加入簡短摘要與學習目標。"
+    },
+    "portal.home.step3.title": {
+      "kind": "text",
+      "value": "與其他教師分享"
+    },
+    "portal.home.step3.body": {
+      "kind": "text",
+      "value": "公開發布的作品會出現在遊戲庫與你的教學作品集中。上傳的作品可依其授權下載或改作；連結的作品會在原本的網站開啟。"
+    },
+    "portal.home.featuredTitle": {
+      "kind": "text",
+      "value": "來自教室的作品"
+    },
+    "portal.home.featuredLede": {
+      "kind": "text",
+      "value": "探索 Teachers.games 作品庫中已發布的作品。"
+    },
+    "portal.home.viewAll": {
+      "kind": "text",
+      "value": "查看全部 →"
+    },
+    "portal.home.emptyTitle": {
+      "kind": "text",
+      "value": "書架已經準備好了"
+    },
+    "portal.home.emptyBody": {
+      "kind": "text",
+      "value": "分享第一件作品。上傳完成的資料夾或 ZIP、貼上 HTML 頁面，或新增公開連結。"
+    },
+    "portal.home.publishFirst": {
+      "kind": "text",
+      "value": "分享第一件作品"
+    },
+    "portal.home.mostPlayed": {
+      "kind": "text",
+      "value": "開啟次數最多"
+    },
+    "portal.home.mostPlayedLede": {
+      "kind": "text",
+      "value": "依各作品遊玩頁面的開啟次數排序。"
+    },
+    "portal.home.browseNeed": {
+      "kind": "text",
+      "value": "依教室需求瀏覽"
+    },
+    "portal.home.openDefault.title": {
+      "kind": "text",
+      "value": "預設開放"
+    },
+    "portal.home.openDefault.body": {
+      "kind": "text",
+      "value": "你發布的每一款遊戲都帶有你選擇的授權——我們建議使用如 CC BY 4.0 的開放授權，讓其他老師可以複製你的程式碼、為他們的學習者調整，並發布標明出處的改作。一個好點子，能變成一百堂更好的課。你的名字永遠留在作品上；若你希望，也可以選擇僅供遊玩的授權。"
+    },
+    "portal.home.howSharingWorks": {
+      "kind": "text",
+      "value": "分享如何運作"
+    },
+    "catalog.title": {
+      "kind": "metadata",
+      "value": "全部遊戲"
+    },
+    "catalog.shelfCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "other": "架上有 {count} 件作品"
+      }
+    },
+    "catalog.lede": {
+      "kind": "text",
+      "value": "來自教育工作者的遊戲、故事、測驗與教室工具。隨處創作，在這裡一起發現。"
+    },
+    "catalog.search.label": {
+      "kind": "text",
+      "value": "找下一款教室遊戲"
+    },
+    "catalog.search.placeholder": {
+      "kind": "text",
+      "value": "搜尋遊戲、技能、學習目標或老師…"
+    },
+    "catalog.filter.creationType": {
+      "kind": "text",
+      "value": "作品類型"
+    },
+    "catalog.filter.allCreationTypes": {
+      "kind": "text",
+      "value": "全部作品類型"
+    },
+    "catalog.filter.category": {
+      "kind": "text",
+      "value": "分類"
+    },
+    "catalog.filter.allCategories": {
+      "kind": "text",
+      "value": "全部分類"
+    },
+    "catalog.filter.ageLevel": {
+      "kind": "text",
+      "value": "年齡層"
+    },
+    "catalog.filter.allAgeLevels": {
+      "kind": "text",
+      "value": "全部年齡層"
+    },
+    "catalog.filter.sortBy": {
+      "kind": "text",
+      "value": "排序"
+    },
+    "catalog.sort.discover": {
+      "kind": "text",
+      "value": "探索隨機排列"
+    },
+    "catalog.discover.note": {
+      "kind": "text",
+      "value": "這是此連結共用的隨機排列。按「重新排列」查看另一種順序，並非個人推薦。"
+    },
+    "catalog.discover.shuffle": {
+      "kind": "text",
+      "value": "重新排列"
+    },
+    "catalog.discover.shuffleAria": {
+      "kind": "text",
+      "value": "重新排列，並保留目前的搜尋和篩選條件"
+    },
+    "catalog.creatorAria": {
+      "kind": "text",
+      "value": "{name} 的作品"
+    },
+    "catalog.filter.short": {
+      "kind": "text",
+      "value": "篩選"
+    },
+    "catalog.filter.activeAria": {
+      "kind": "text",
+      "value": "篩選，已啟用 {count} 項"
+    },
+    "catalog.filter.clearShort": {
+      "kind": "text",
+      "value": "清除"
+    },
+    "catalog.categoriesAria": {
+      "kind": "text",
+      "value": "類別"
+    },
+    "catalog.sort.newest": {
+      "kind": "text",
+      "value": "最新上傳"
+    },
+    "catalog.sort.updated": {
+      "kind": "text",
+      "value": "最近更新"
+    },
+    "catalog.sort.popular": {
+      "kind": "text",
+      "value": "最多開啟"
+    },
+    "catalog.sort.remixed": {
+      "kind": "text",
+      "value": "最多改作"
+    },
+    "catalog.sort.title": {
+      "kind": "text",
+      "value": "標題 A–Z"
+    },
+    "catalog.filter.more": {
+      "kind": "text",
+      "value": "教室模式、科目與創作者"
+    },
+    "catalog.filter.classroomMode": {
+      "kind": "text",
+      "value": "教室模式"
+    },
+    "catalog.filter.allClassroomModes": {
+      "kind": "text",
+      "value": "全部教室模式"
+    },
+    "catalog.filter.subject": {
+      "kind": "text",
+      "value": "科目或語言"
+    },
+    "catalog.filter.subjectPlaceholder": {
+      "kind": "text",
+      "value": "例如 fractions、phonics、English"
+    },
+    "catalog.filter.creator": {
+      "kind": "text",
+      "value": "創作者使用者名稱"
+    },
+    "catalog.filter.creatorPlaceholder": {
+      "kind": "text",
+      "value": "例如 mrsmith"
+    },
+    "catalog.filter.apply": {
+      "kind": "text",
+      "value": "套用篩選"
+    },
+    "catalog.filter.clear": {
+      "kind": "text",
+      "value": "清除全部篩選"
+    },
+    "catalog.results.showing": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "other": "顯示第 {first}–{last} 件，共 {count} 件作品"
+      }
+    },
+    "catalog.results.none": {
+      "kind": "text",
+      "value": "沒有符合的作品"
+    },
+    "catalog.results.seeNewest": {
+      "kind": "text",
+      "value": "查看最新上傳"
+    },
+    "catalog.empty.title": {
+      "kind": "text",
+      "value": "沒有作品符合這些篩選條件"
+    },
+    "catalog.empty.body": {
+      "kind": "text",
+      "value": "試試更寬的搜尋或清除篩選。草稿與待審核遊戲在發布前只會出現在創作者的管理面板。"
+    },
+    "catalog.empty.showAll": {
+      "kind": "text",
+      "value": "顯示全部遊戲"
+    },
+    "catalog.filterChip.search": {
+      "kind": "text",
+      "value": "搜尋"
+    },
+    "catalog.filterChip.type": {
+      "kind": "text",
+      "value": "類型"
+    },
+    "catalog.filterChip.age": {
+      "kind": "text",
+      "value": "年齡"
+    },
+    "catalog.filterChip.mode": {
+      "kind": "text",
+      "value": "模式"
+    },
+    "catalog.filterChip.subject": {
+      "kind": "text",
+      "value": "科目"
+    },
+    "catalog.filterChip.creator": {
+      "kind": "text",
+      "value": "創作者"
+    },
+    "catalog.currentFiltersAria": {
+      "kind": "accessibility",
+      "value": "目前篩選條件"
+    },
+    "creationType.game": {
+      "kind": "text",
+      "value": "遊戲"
+    },
+    "creationType.storybook": {
+      "kind": "text",
+      "value": "故事書"
+    },
+    "creationType.questionSet": {
+      "kind": "text",
+      "value": "題組"
+    },
+    "creationType.flashcards": {
+      "kind": "text",
+      "value": "閃卡"
+    },
+    "creationType.classroomTool": {
+      "kind": "text",
+      "value": "教室工具"
+    },
+    "creationType.activity": {
+      "kind": "text",
+      "value": "互動活動"
+    },
+    "creationType.presentation": {
+      "kind": "text",
+      "value": "簡報"
+    },
+    "creationType.simulation": {
+      "kind": "text",
+      "value": "模擬"
+    },
+    "creationType.quiz": {
+      "kind": "text",
+      "value": "測驗"
+    },
+    "creationType.reading": {
+      "kind": "text",
+      "value": "閱讀活動"
+    },
+    "creationType.teacherUtility": {
+      "kind": "text",
+      "value": "教師工具"
+    },
+    "creationSection.games": {
+      "kind": "text",
+      "value": "遊戲"
+    },
+    "creationSection.storybooks": {
+      "kind": "text",
+      "value": "故事書"
+    },
+    "creationSection.questionSets": {
+      "kind": "text",
+      "value": "題組"
+    },
+    "creationSection.classroomTools": {
+      "kind": "text",
+      "value": "教室工具"
+    },
+    "creationSection.activities": {
+      "kind": "text",
+      "value": "互動活動"
+    },
+    "creationSection.presentations": {
+      "kind": "text",
+      "value": "簡報"
+    },
+    "creationSection.simulations": {
+      "kind": "text",
+      "value": "模擬"
+    },
+    "creationSection.quizzes": {
+      "kind": "text",
+      "value": "測驗"
+    },
+    "creationSection.reading": {
+      "kind": "text",
+      "value": "閱讀活動"
+    },
+    "creationSection.teacherUtilities": {
+      "kind": "text",
+      "value": "教師工具"
+    },
+    "classroomMode.wholeClass": {
+      "kind": "text",
+      "value": "全班（一位玩家）"
+    },
+    "classroomMode.teams": {
+      "kind": "text",
+      "value": "分組"
+    },
+    "classroomMode.hybridMovement": {
+      "kind": "text",
+      "value": "混合／肢體活動"
+    },
+    "status.published": {
+      "kind": "text",
+      "value": "已發布"
+    },
+    "status.pendingReview": {
+      "kind": "text",
+      "value": "待審核"
+    },
+    "status.draft": {
+      "kind": "text",
+      "value": "草稿"
+    },
+    "status.quarantined": {
+      "kind": "text",
+      "value": "已隔離"
+    },
+    "status.unpublished": {
+      "kind": "text",
+      "value": "已取消發布"
+    },
+    "status.archived": {
+      "kind": "text",
+      "value": "已封存"
+    },
+    "licence.ccBy.name": {
+      "kind": "text",
+      "value": "CC BY 4.0"
+    },
+    "licence.ccBy.summary": {
+      "kind": "text",
+      "value": "可複製、改作與分享，須標明出處。"
+    },
+    "licence.ccBySa.name": {
+      "kind": "text",
+      "value": "CC BY-SA 4.0"
+    },
+    "licence.ccBySa.summary": {
+      "kind": "text",
+      "value": "相同方式分享的改作，須標明出處。"
+    },
+    "licence.cc0.name": {
+      "kind": "text",
+      "value": "CC0 1.0"
+    },
+    "licence.cc0.summary": {
+      "kind": "text",
+      "value": "公共領域貢獻——可自由再利用。"
+    },
+    "licence.mit.name": {
+      "kind": "text",
+      "value": "MIT 授權"
+    },
+    "licence.mit.summary": {
+      "kind": "text",
+      "value": "寬鬆的開放授權，須保留出處聲明。"
+    },
+    "licence.viewOnly.name": {
+      "kind": "text",
+      "value": "僅供檢視與遊玩"
+    },
+    "licence.viewOnly.summary": {
+      "kind": "text",
+      "value": "允許遊玩；停用複製原始碼。"
+    },
+    "category.esl.name": {
+      "kind": "text",
+      "value": "ESL / EFL"
+    },
+    "category.esl.description": {
+      "kind": "text",
+      "value": "英語學習遊戲"
+    },
+    "category.kindergarten.name": {
+      "kind": "text",
+      "value": "幼兒園"
+    },
+    "category.kindergarten.description": {
+      "kind": "text",
+      "value": "幼兒教室遊戲"
+    },
+    "category.primary.name": {
+      "kind": "text",
+      "value": "國小"
+    },
+    "category.primary.description": {
+      "kind": "text",
+      "value": "國小／小學活動"
+    },
+    "category.vocabulary.name": {
+      "kind": "text",
+      "value": "詞彙"
+    },
+    "category.vocabulary.description": {
+      "kind": "text",
+      "value": "單字、閃卡、拼字"
+    },
+    "category.grammar.name": {
+      "kind": "text",
+      "value": "文法"
+    },
+    "category.grammar.description": {
+      "kind": "text",
+      "value": "句構與句型"
+    },
+    "category.phonics.name": {
+      "kind": "text",
+      "value": "自然發音"
+    },
+    "category.phonics.description": {
+      "kind": "text",
+      "value": "語音與解碼"
+    },
+    "category.maths.name": {
+      "kind": "text",
+      "value": "數學"
+    },
+    "category.maths.description": {
+      "kind": "text",
+      "value": "數字與解題"
+    },
+    "category.science.name": {
+      "kind": "text",
+      "value": "自然"
+    },
+    "category.science.description": {
+      "kind": "text",
+      "value": "科學探索"
+    },
+    "category.teamGames.name": {
+      "kind": "text",
+      "value": "團隊遊戲"
+    },
+    "category.teamGames.description": {
+      "kind": "text",
+      "value": "全班競賽"
+    },
+    "category.hybrid.name": {
+      "kind": "text",
+      "value": "混合／肢體活動"
+    },
+    "category.hybrid.description": {
+      "kind": "text",
+      "value": "螢幕＋教室參與"
+    },
+    "category.warmup.name": {
+      "kind": "text",
+      "value": "暖身"
+    },
+    "category.warmup.description": {
+      "kind": "text",
+      "value": "課堂開場"
+    },
+    "category.review.name": {
+      "kind": "text",
+      "value": "複習"
+    },
+    "category.review.description": {
+      "kind": "text",
+      "value": "複習與練習"
+    },
+    "category.iwb.name": {
+      "kind": "text",
+      "value": "電子白板"
+    },
+    "category.iwb.description": {
+      "kind": "text",
+      "value": "以白板為主的體驗"
+    },
+    "about.title": {
+      "kind": "metadata",
+      "value": "關於"
+    },
+    "about.kicker": {
+      "kind": "text",
+      "value": "教師為教師而做"
+    },
+    "about.heading": {
+      "kind": "text",
+      "value": "關於創作者平台"
+    },
+    "about.lede": {
+      "kind": "text",
+      "value": "Teachers.games 是教師主導教室遊戲的家——特別適合電子白板、投影機與全班參與。"
+    },
+    "about.body": {
+      "kind": "text",
+      "value": "老師可以用自己習慣的工具創作，把程式碼、檔案或公開連結放進同一個作品庫，並圍繞作品打造個人空間。現有的託管、受限播放器、下載與標明出處的改作，對已上傳專案仍然可用。"
+    },
+    "about.exploreGames": {
+      "kind": "text",
+      "value": "探索遊戲"
+    },
+    "about.visitMain": {
+      "kind": "text",
+      "value": "前往 classboardgames.com"
+    },
+    "about.point1.title": {
+      "kind": "text",
+      "value": "程式碼住在這裡"
+    },
+    "about.point1.body": {
+      "kind": "text",
+      "value": "上傳的專案把程式碼、素材與保存的版本留在 Teachers.games。外部作品仍由原始主機託管。"
+    },
+    "about.point2.title": {
+      "kind": "text",
+      "value": "天生安全"
+    },
+    "about.point2.body": {
+      "kind": "text",
+      "value": "上傳的遊戲與內嵌檢視使用受限框架。外部啟動連結會清楚標示目的地。上傳的程式碼絕不會在我們的伺服器上執行。"
+    },
+    "about.point3.title": {
+      "kind": "text",
+      "value": "預設開放"
+    },
+    "about.point3.body": {
+      "kind": "text",
+      "value": "我們建議使用開放授權，讓一位老師的點子長成一百堂更好的課。"
+    },
+    "about.ethos.kicker": {
+      "kind": "text",
+      "value": "我們的理念"
+    },
+    "about.ethos.heading": {
+      "kind": "text",
+      "value": "老師的創意，每間教室都能免費使用。"
+    },
+    "about.ethos.body": {
+      "kind": "text",
+      "value": "老師們在許多平台上做出很棒的作品，有些平台還要付費，但太多創意只留在一間教室裡。今天的工具讓老師能為點子加上更多形式、個性與心意。Teachers.games 讓這些作品走得更遠：快速找到、直接在白板上使用，還能免費組合進自己的播放清單。"
+    },
+    "about.ethos.free": {
+      "kind": "text",
+      "value": "免費找、免費玩"
+    },
+    "about.ethos.credit": {
+      "kind": "text",
+      "value": "署名永遠屬於創作者"
+    },
+    "about.ethos.fast": {
+      "kind": "text",
+      "value": "搜尋快速，不必翻遍大卡片"
+    },
+    "about.ethos.lessons": {
+      "kind": "text",
+      "value": "組成播放清單，不再散落各處"
+    },
+    "about.ethos.agents": {
+      "kind": "text",
+      "value": "即將推出：AI 代理人免費把你要的資源送到你需要的地方"
+    },
+    "about.ethos.link": {
+      "kind": "text",
+      "value": "用幾款遊戲建立播放清單"
+    },
+    "how.title": {
+      "kind": "metadata",
+      "value": "使用方式"
+    },
+    "how.kicker": {
+      "kind": "text",
+      "value": "從 AI 對話到教室螢幕"
+    },
+    "how.heading": {
+      "kind": "text",
+      "value": "Teachers.games 如何運作"
+    },
+    "how.lede": {
+      "kind": "text",
+      "value": "帶上程式碼、專案檔或公開作品網址。每條路徑都會來到 Teachers.games 頁面，帶著你的身分與教室脈絡。"
+    },
+    "how.step1.title": {
+      "kind": "text",
+      "value": "隨處創作"
+    },
+    "how.step1.body": {
+      "kind": "text",
+      "value": "用 ChatGPT、Claude、Gemini、Grok、Codex vibe-code 一款遊戲——或自己動手寫。任何能產出 HTML 的工具都可以。"
+    },
+    "how.step2.title": {
+      "kind": "text",
+      "value": "加入並驗證"
+    },
+    "how.step2.body": {
+      "kind": "text",
+      "value": "建立免費帳號並確認電子郵件。登入後會直接進入上傳管理面板。"
+    },
+    "how.step3.title": {
+      "kind": "text",
+      "value": "上傳並發布"
+    },
+    "how.step3.body": {
+      "kind": "text",
+      "value": "直接選擇遊戲資料夾、上傳 ZIP、貼上完整 HTML 文件，或加入公開 HTTPS 作品網址。加上簡短摘要、年齡範圍與學習目標。"
+    },
+    "how.step4.title": {
+      "kind": "text",
+      "value": "世界一起玩"
+    },
+    "how.step4.body": {
+      "kind": "text",
+      "value": "老師會在作品庫或你的個人空間找到作品。上傳的程式碼在受限播放器中執行。外部連結在原始網站開啟，或在支援時於框架內開啟。"
+    },
+    "how.formats.title": {
+      "kind": "text",
+      "value": "兩種可靠的瀏覽器格式"
+    },
+    "how.formats.body": {
+      "kind": "text",
+      "value": "使用一份完整 HTML 文件，或把可直接執行的資料夾打成 ZIP，其中恰好一份名為 index.html 的 HTML 文件及其相對路徑的非 HTML 素材。React、Vite 等專案必須先建置：上傳可部署的 dist 輸出，絕不要上傳原始相依套件或 node_modules。已發布遊戲支援明確的 HTTPS 指令碼與樣式表；不支援遠端 API、伺服器端語言與上傳的建置指令。"
+    },
+    "how.uploaded.title": {
+      "kind": "text",
+      "value": "上傳的程式碼會怎樣"
+    },
+    "how.uploaded.li1": {
+      "kind": "text",
+      "value": "存放在 Teachers.games 伺服器並做版本管理——更新遊戲會產生 v2、v3……舊版本仍會保存。"
+    },
+    "how.uploaded.li2": {
+      "kind": "text",
+      "value": "在隔離的沙盒播放器中執行，無法碰觸任何人的帳號。"
+    },
+    "how.uploaded.li3": {
+      "kind": "text",
+      "value": "可下載可遊玩的 HTML 入口或完整 ZIP；你隨時都能下載——授權允許時所有人也能下載。"
+    },
+    "how.uploaded.li4": {
+      "kind": "text",
+      "value": "選擇開放授權時可改作並自動標明出處（我們建議 CC BY 4.0）。"
+    },
+    "how.external.title": {
+      "kind": "text",
+      "value": "外部作品也有位置"
+    },
+    "how.external.body": {
+      "kind": "text",
+      "value": "從你偏好的創作平台或網站帶入公開連結。Teachers.games 保存列表與網址歷史；原始網站控制內容與可用性。內嵌檢視一律包含「開啟原始頁」按鈕。連結不會提供可下載的原始檔，也沒有原生改作。"
+    },
+    "how.ready.title": {
+      "kind": "text",
+      "value": "準備好了嗎？"
+    },
+    "how.ready.body": {
+      "kind": "text",
+      "value": "從貼上到能玩，只要兩分鐘。"
+    },
+    "publishGuide.title": {
+      "kind": "metadata",
+      "value": "發布指南"
+    },
+    "publishGuide.kicker": {
+      "kind": "text",
+      "value": "做成教室裡真正好用的"
+    },
+    "publishGuide.lede": {
+      "kind": "text",
+      "value": "讓遊戲保持簡單、適合白板，且不含學生私人資料。下方有一份可直接貼進 AI 工具的檢查清單。"
+    },
+    "publishGuide.tips.title": {
+      "kind": "text",
+      "value": "教室就緒小提示"
+    },
+    "publishGuide.tips.li1": {
+      "kind": "text",
+      "value": "大按鈕與從教室後方也看得清楚的文字"
+    },
+    "publishGuide.tips.li2": {
+      "kind": "text",
+      "value": "以橫向為主，配合電子白板與投影機"
+    },
+    "publishGuide.tips.li3": {
+      "kind": "text",
+      "value": "遊戲內不要登入或蒐集個人資料"
+    },
+    "publishGuide.tips.li4": {
+      "kind": "text",
+      "value": "單檔遊戲請內嵌樣式、指令碼與資料，以提高可靠度"
+    },
+    "publishGuide.tips.li5": {
+      "kind": "text",
+      "value": "多檔遊戲請把建置完成的資料夾上傳為 ZIP，其中恰好一份名為 index.html 的 HTML 文件"
+    },
+    "publishGuide.tips.li6": {
+      "kind": "text",
+      "value": "已發布遊戲支援 HTTPS 指令碼與樣式。遠端 API 會被封鎖；禁止追蹤、登入與蒐集個人資料。驗證無法證明第三方程式碼沒有追蹤，外部供應商會收到他們自己的資源請求。"
+    },
+    "publishGuide.tips.li7": {
+      "kind": "text",
+      "value": "觸控友善的目標——許多白板就是巨大觸控螢幕"
+    },
+    "publishGuide.tips.li8": {
+      "kind": "text",
+      "value": "選擇符合你希望改作開放程度的授權"
+    },
+    "publishGuide.prompt.label": {
+      "kind": "text",
+      "value": "產生前把這段貼進你的 AI 工具"
+    },
+    "common.actions.copy": {
+      "kind": "text",
+      "value": "複製"
+    },
+    "publishGuide.prompt.body": {
+      "kind": "text",
+      "value": "Create a classroom game as ONE complete self-contained HTML file.\nRequirements:\n- Everything inline: CSS in <style>, JavaScript in <script>, data embedded.\n- Prefer embedded assets. If needed, use HTTPS scripts/styles only; no API calls. No server needed.\n- Landscape layout for an interactive whiteboard; big touch-friendly buttons.\n- Text readable from the back of a classroom.\n- Do not add logins, tracking, or personal-data collection.\n- Start from <!DOCTYPE html> and end with </html>."
+    },
+    "publishGuide.accept.title": {
+      "kind": "text",
+      "value": "我們接受什麼"
+    },
+    "publishGuide.accept.html": {
+      "kind": "text",
+      "value": "一份 HTML 文件——貼上或載入本機 .html 檔，上限 {max_size}。"
+    },
+    "publishGuide.accept.folder": {
+      "kind": "text",
+      "value": "一般遊戲資料夾——直接選擇資料夾，包含圖片、聲音與其他檔案。不必做成 ZIP 或 RAR。選擇含 index.html 起始頁的完成遊戲資料夾；含檔名上限 {max_size}。"
+    },
+    "publishGuide.accept.zip": {
+      "kind": "text",
+      "value": "瀏覽器就緒 ZIP——恰好一份名為 index.html 的 HTML 文件，以及根目錄或單一頂層資料夾中的相對路徑非 HTML 素材。"
+    },
+    "publishGuide.accept.https": {
+      "kind": "text",
+      "value": "HTTPS 相依——遠端指令碼、樣式、圖片、字型與媒體可以載入；遠端 API、密鑰、外部內嵌與伺服器執行環境不行。"
+    },
+    "publishGuide.accept.safety": {
+      "kind": "text",
+      "value": "教室安全內容——禁止追蹤、蒐集憑證、學生個人資料、強制下載，以及試圖離開播放器。靜態檢查無法證明任意第三方 JavaScript 沒有追蹤。"
+    },
+    "publishGuide.startPublishing": {
+      "kind": "text",
+      "value": "開始發布"
+    },
+    "publishGuide.external.title": {
+      "kind": "text",
+      "value": "匯入外部作品"
+    },
+    "publishGuide.external.body": {
+      "kind": "text",
+      "value": "在「新增作品」選擇「匯入外部作品」。貼上公開 HTTPS 網址、選擇開啟方式，並填寫標題、作品類型與學習目標。發布前請在登出狀態下檢查連結。不需要匯出原始碼。"
+    },
+    "publishGuide.external.hint": {
+      "kind": "text",
+      "value": "原始供應商控制可用性，也可能阻擋內嵌。仍可使用「開啟原始頁」。網址版本保存的是位址，不是遠端內容的副本；下載與原生改作需要已上傳的原始檔。"
+    },
+    "publishGuide.preview.title": {
+      "kind": "text",
+      "value": "你的遊戲預覽"
+    },
+    "publishGuide.preview.autoOn": {
+      "kind": "text",
+      "value": "儲存後，Teachers.games 會在伺服器上安全開啟你的遊戲並自動產生預覽圖。遊戲儲存後即可離開上傳頁。有些作品在按下 Play 前會顯示標題畫面；該開場畫面會成為預覽。若你想，也可以自行上傳螢幕截圖。"
+    },
+    "publishGuide.preview.autoOff": {
+      "kind": "text",
+      "value": "此部署尚不提供自動遊戲預覽。若你想，也可以自行上傳螢幕截圖。"
+    },
+    "legal.policyEyebrow": {
+      "kind": "text",
+      "value": "平台政策"
+    },
+    "legal.terms.title": {
+      "kind": "metadata",
+      "value": "使用條款"
+    },
+    "legal.terms.heading": {
+      "kind": "text",
+      "value": "使用條款"
+    },
+    "legal.terms.lede": {
+      "kind": "text",
+      "value": "生效日期 2026 年 8 月 9 日 · 版本 2026-08-09"
+    },
+    "legal.terms.s1.heading": {
+      "kind": "text",
+      "value": "1. 服務內容"
+    },
+    "legal.terms.s1.body": {
+      "kind": "text",
+      "value": "Teachers.games 讓教育工作者發布 HTML 與瀏覽器就緒 ZIP 教室遊戲，在隔離的瀏覽器播放器中遊玩，並依所選授權分享或改作。公開瀏覽與遊玩不需要創作者帳號。"
+    },
+    "legal.terms.s2.heading": {
+      "kind": "text",
+      "value": "2. 創作者帳號"
+    },
+    "legal.terms.s2.body": {
+      "kind": "text",
+      "value": "創作者帳號供教師與教育專業人員使用。你須為自己的帳號、已發布內容負責，並妥善保管登入資料。學生不應建立創作者帳號，也不應透過遊戲提交個人資料。"
+    },
+    "legal.terms.s3.heading": {
+      "kind": "text",
+      "value": "3. 你的內容與授權"
+    },
+    "legal.terms.s3.body": {
+      "kind": "text",
+      "value": "你對有權發布的內容保有所有權。發布時，你確認該作品由你創作，或你已獲得使用其中每一元素的許可。你選擇的授權告訴其他使用者可否檢視、複製、下載或改作。你也授予 Teachers.games 為提供服務所需的有限許可，以儲存、重製、保全、顯示、備份與傳遞該遊戲。"
+    },
+    "legal.terms.s4.heading": {
+      "kind": "text",
+      "value": "4. 安全發布"
+    },
+    "legal.terms.s4.body": {
+      "kind": "text",
+      "value": "請勿上傳惡意程式碼、用以識別學生的追蹤、蒐集憑證、非法內容、騷擾、仇恨、露骨內容，或侵害他人權利的內容。請勿試圖逃出播放器沙盒、探測帳號、使服務過載，或干擾審核。"
+    },
+    "legal.terms.s5.heading": {
+      "kind": "text",
+      "value": "5. 審核與可用性"
+    },
+    "legal.terms.s5.body": {
+      "kind": "text",
+      "value": "為安全、權利、可靠性或法令遵循之合理必要時，我們得審查、隔離、取消發布或移除內容，並暫停帳號。服務持續演進，不保證不中斷的可用性。創作者應自行保留每款遊戲的下載副本。"
+    },
+    "legal.terms.s6.heading": {
+      "kind": "text",
+      "value": "6. 教學判斷"
+    },
+    "legal.terms.s6.body": {
+      "kind": "text",
+      "value": "遊戲由獨立創作者提供。教師在教室使用前，仍須自行確認遊戲正確、適合年齡、可近用，且適合其學習者。"
+    },
+    "legal.terms.s7.heading": {
+      "kind": "text",
+      "value": "7. 變更"
+    },
+    "legal.terms.s7.body": {
+      "kind": "text",
+      "value": "重大變更會以新版條款呈現。繼續發布可能需要接受更新後的版本。"
+    },
+    "legal.privacy.title": {
+      "kind": "metadata",
+      "value": "隱私權"
+    },
+    "legal.privacy.heading": {
+      "kind": "text",
+      "value": "隱私權聲明"
+    },
+    "legal.privacy.lede": {
+      "kind": "text",
+      "value": "生效日期 2026 年 8 月 9 日"
+    },
+    "legal.privacy.stores.heading": {
+      "kind": "text",
+      "value": "平台儲存哪些資料"
+    },
+    "legal.privacy.stores.body": {
+      "kind": "text",
+      "value": "就創作者帳號而言，平台儲存使用者名稱、電子郵件地址、密碼雜湊、個人檔案資訊、帳號狀態、同意紀錄、登入與安全時間戳記，以及你發布的遊戲與中繼資料。也會保留為安全營運服務所需的審核與稽核紀錄。"
+    },
+    "legal.privacy.technical.heading": {
+      "kind": "text",
+      "value": "技術資訊"
+    },
+    "legal.privacy.technical.body": {
+      "kind": "text",
+      "value": "服務會處理 IP 位址、請求時間、瀏覽器資訊、安全事件，以及用於登入、防濫用、疑難排解與可靠性的短暫工作階段 cookie。密碼僅以單向雜湊儲存。驗證與重設權杖以雜湊形式儲存。"
+    },
+    "legal.privacy.hosting.heading": {
+      "kind": "text",
+      "value": "託管與服務供應商"
+    },
+    "legal.privacy.hosting.body": {
+      "kind": "text",
+      "value": "初始應用程式與資料庫託管於新加坡，使用 Spaceship 基礎設施。Cloudflare 可能為 DNS、安全、快取與傳遞處理網路流量。電子郵件供應商處理帳號驗證與密碼重設郵件。這些供應商僅在提供其服務所需範圍內處理資料。"
+    },
+    "legal.privacy.thirdParty.heading": {
+      "kind": "text",
+      "value": "第三方遊戲相依"
+    },
+    "legal.privacy.thirdParty.body": {
+      "kind": "text",
+      "value": "已發布遊戲可能從第三方供應商載入明確宣告的 HTTPS 指令碼、樣式表、圖片、字型或媒體。那些供應商會收到自己的資源請求，並可能依其政策處理如 IP 位址與瀏覽器細節等網路資訊。遊戲內禁止追蹤與蒐集個人資料，但靜態驗證無法證明任意第三方程式碼沒有追蹤。草稿預覽會封鎖第三方資源；在上傳程式碼載入前，會交換受信任擁有者的啟動資料，以取得短暫的簽署素材權能，以及僅限主機的 HttpOnly 預覽 cookie。"
+    },
+    "legal.privacy.children.heading": {
+      "kind": "text",
+      "value": "學生與兒童"
+    },
+    "legal.privacy.children.body": {
+      "kind": "text",
+      "value": "創作者帳號供教育工作者使用，而非學生。遊戲不得要求學習者輸入姓名、電子郵件地址、照片、語音錄音、精確位置、帳號憑證或其他可識別資訊。教師應回報任何這樣做的遊戲。"
+    },
+    "legal.privacy.retention.heading": {
+      "kind": "text",
+      "value": "保存與選擇"
+    },
+    "legal.privacy.retention.body": {
+      "kind": "text",
+      "value": "帳號、遊戲、稽核與審核紀錄會在營運、保全與記錄平台所需期間內保存。創作者可取消發布遊戲，並透過 Teachers.games 主網站的聯絡管道請求帳號協助。部分安全、權利或備份紀錄可能在合理必要時繼續保存。"
+    },
+    "legal.privacy.cookies.heading": {
+      "kind": "text",
+      "value": "Cookie"
+    },
+    "legal.privacy.cookies.body": {
+      "kind": "text",
+      "value": "創作者平台使用安全的工作階段 cookie 與防偽權杖。沙盒中的遊戲程式碼無法讀取該 cookie。建議的專用播放器主機名稱也設定為不含平台憑證，以增加獨立來源邊界。初始版本不需要廣告 cookie。"
+    },
+    "legal.privacy.external.heading": {
+      "kind": "text",
+      "value": "外部作品連結"
+    },
+    "legal.privacy.external.body": {
+      "kind": "text",
+      "value": "開啟外部作品（包括嵌入式畫面）會讓你的瀏覽器連線到原始服務提供者。該服務可能接收網路與瀏覽器資訊，並套用自己的 Cookie、登入規定與隱私政策。提交網址時，Teachers.games 不會擷取或複製該外部作品。外部連結與創作者選擇的頁面配色會儲存在作品資訊及教學作品集中。"
+    },
+    "legal.community.title": {
+      "kind": "metadata",
+      "value": "社群規範"
+    },
+    "legal.community.eyebrow": {
+      "kind": "text",
+      "value": "負責任地發布"
+    },
+    "legal.community.heading": {
+      "kind": "text",
+      "value": "社群規範"
+    },
+    "legal.community.lede": {
+      "kind": "text",
+      "value": "Teachers.games 為好玩、實用、由教師製作的學習體驗而設。"
+    },
+    "legal.community.share.heading": {
+      "kind": "text",
+      "value": "只發布你有權分享的內容"
+    },
+    "legal.community.share.li1": {
+      "kind": "text",
+      "value": "上傳你創作或有權發布的遊戲。"
+    },
+    "legal.community.share.li2": {
+      "kind": "text",
+      "value": "授權要求時，標明來源素材與先前遊戲。"
+    },
+    "legal.community.share.li3": {
+      "kind": "text",
+      "value": "選擇能正確反映他人可否複製或改作的授權。"
+    },
+    "legal.community.protect.heading": {
+      "kind": "text",
+      "value": "保護學習者"
+    },
+    "legal.community.protect.li1": {
+      "kind": "text",
+      "value": "請勿蒐集學生姓名、聯絡方式、憑證、影像、錄音或精確位置。"
+    },
+    "legal.community.protect.li2": {
+      "kind": "text",
+      "value": "請勿包含追蹤、行為廣告、隱藏網路請求或裝置指紋。"
+    },
+    "legal.community.protect.li3": {
+      "kind": "text",
+      "value": "檢查內容是否適合年齡、可近用、正確，以及教室安全。"
+    },
+    "legal.community.code.heading": {
+      "kind": "text",
+      "value": "讓程式碼保持安全"
+    },
+    "legal.community.code.li1": {
+      "kind": "text",
+      "value": "遊戲必須是瀏覽器就緒的 HTML 或 ZIP 套件，僅預定在播放器沙盒內執行。"
+    },
+    "legal.community.code.li2": {
+      "kind": "text",
+      "value": "禁止惡意軟體、釣魚、加密貨幣挖礦、強制下載、濫用彈出視窗、試圖逃出沙盒，或攻擊平台。"
+    },
+    "legal.community.code.li3": {
+      "kind": "text",
+      "value": "請勿冒充其他創作者，或掩飾遊戲的真實目的。"
+    },
+    "legal.community.moderation.heading": {
+      "kind": "text",
+      "value": "審核"
+    },
+    "legal.community.moderation.body": {
+      "kind": "text",
+      "value": "若有安全、隱私、權利或可靠性疑慮，請使用遊戲頁面上的回報控制。審核人員得在審查期間隔離內容。嚴重或重複違規可能導致帳號暫停。"
+    },
+    "game.meta.description": {
+      "kind": "metadata",
+      "value": "{title_or_summary}——Teachers.games 上的教師教室作品。"
+    },
+    "game.badge.featured": {
+      "kind": "text",
+      "value": "★ 精選"
+    },
+    "game.byline.playsRemixes": {
+      "kind": "text",
+      "value": "▶ {plays} 次開啟 · ⑂ {remixes} 次改作"
+    },
+    "game.by": {
+      "kind": "text",
+      "value": "作者"
+    },
+    "game.playNow": {
+      "kind": "text",
+      "value": "▶ 立即遊玩"
+    },
+    "game.shareLink": {
+      "kind": "text",
+      "value": "分享這個遊戲"
+    },
+    "game.copyLink": {
+      "kind": "text",
+      "value": "複製連結"
+    },
+    "game.shareHint": {
+      "kind": "text",
+      "value": "任何取得此連結的人都可以開啟這個已發布的遊戲。"
+    },
+    "game.viewPackageSource": {
+      "kind": "text",
+      "value": "檢視套件原始碼"
+    },
+    "game.viewCopyCode": {
+      "kind": "text",
+      "value": "檢視並複製程式碼"
+    },
+    "game.downloadEntryHtml": {
+      "kind": "text",
+      "value": "⬇ 下載入口 HTML"
+    },
+    "game.downloadHtml": {
+      "kind": "text",
+      "value": "⬇ 下載 HTML"
+    },
+    "game.downloadCompletePackage": {
+      "kind": "text",
+      "value": "⬇ 下載完整套件"
+    },
+    "game.downloadZip": {
+      "kind": "text",
+      "value": "⬇ 下載 ZIP"
+    },
+    "game.remixThis": {
+      "kind": "text",
+      "value": "⑂ 改作此遊戲"
+    },
+    "game.signInToRemix": {
+      "kind": "text",
+      "value": "登入以改作"
+    },
+    "game.editGame": {
+      "kind": "text",
+      "value": "編輯遊戲"
+    },
+    "game.remixedFrom": {
+      "kind": "text",
+      "value": "⑂ 改作自 {title}，作者 @{username}"
+    },
+    "game.originalGame": {
+      "kind": "text",
+      "value": "原始遊戲：{title}，作者 @{username}"
+    },
+    "game.thumbnailAlt": {
+      "kind": "accessibility",
+      "value": "{title} 縮圖"
+    },
+    "game.classroomFit": {
+      "kind": "text",
+      "value": "教室適配"
+    },
+    "game.meta.ageLevel": {
+      "kind": "text",
+      "value": "年齡／程度"
+    },
+    "game.meta.subjectFocus": {
+      "kind": "text",
+      "value": "科目重點"
+    },
+    "game.meta.classroomMode": {
+      "kind": "text",
+      "value": "教室模式"
+    },
+    "game.meta.licence": {
+      "kind": "text",
+      "value": "授權"
+    },
+    "game.meta.currentVersion": {
+      "kind": "text",
+      "value": "目前版本"
+    },
+    "game.attributionRequired": {
+      "kind": "text",
+      "value": "再利用此遊戲時須標明出處。"
+    },
+    "game.createdWith": {
+      "kind": "text",
+      "value": "使用 {tool} 製作"
+    },
+    "game.hostedExternally": {
+      "kind": "text",
+      "value": "外部託管 · {provider}。可用性與內容取決於原始網站。此處不存放原始檔。"
+    },
+    "game.hostedExternallyNoProvider": {
+      "kind": "text",
+      "value": "外部託管。可用性與內容取決於原始網站。此處不存放原始檔。"
+    },
+    "game.hostedOnClassboard": {
+      "kind": "text",
+      "value": "託管於 Teachers.games，含保存的程式碼與版本歷史。"
+    },
+    "game.createdUpdated": {
+      "kind": "text",
+      "value": "建立於 {created} · 更新於 {updated}"
+    },
+    "game.learningObjective": {
+      "kind": "text",
+      "value": "學習目標"
+    },
+    "game.aboutThisCreation": {
+      "kind": "text",
+      "value": "關於此作品"
+    },
+    "game.remixesHeading": {
+      "kind": "text",
+      "value": "此遊戲的改作"
+    },
+    "game.report.heading": {
+      "kind": "text",
+      "value": "回報此遊戲的疑慮"
+    },
+    "game.report.reason": {
+      "kind": "text",
+      "value": "原因"
+    },
+    "game.report.chooseReason": {
+      "kind": "text",
+      "value": "選擇原因"
+    },
+    "game.report.unsafe": {
+      "kind": "text",
+      "value": "不安全或不適當的內容"
+    },
+    "game.report.copyright": {
+      "kind": "text",
+      "value": "著作權或授權疑慮"
+    },
+    "game.report.privacy": {
+      "kind": "text",
+      "value": "隱私或個人資料"
+    },
+    "game.report.broken": {
+      "kind": "text",
+      "value": "損壞或具誤導的遊戲"
+    },
+    "game.report.other": {
+      "kind": "text",
+      "value": "其他疑慮"
+    },
+    "game.report.details": {
+      "kind": "text",
+      "value": "詳情"
+    },
+    "game.report.noStudentInfo": {
+      "kind": "text",
+      "value": "請勿包含學生個人資料。"
+    },
+    "game.report.placeholder": {
+      "kind": "text",
+      "value": "幫助審核團隊了解需要檢查什麼。"
+    },
+    "game.report.send": {
+      "kind": "text",
+      "value": "送出回報"
+    },
+    "game.report.signIn": {
+      "kind": "text",
+      "value": "請登入以提交審核回報。"
+    },
+    "game.report.signInLink": {
+      "kind": "text",
+      "value": "登入"
+    },
+    "play.lede.hosted": {
+      "kind": "text",
+      "value": "作者 @{username} · 於隔離的 Teachers.games 播放器中執行"
+    },
+    "play.lede.external": {
+      "kind": "text",
+      "value": "作者 @{username} · 外部 Teachers.games 作品"
+    },
+    "play.backToDetails": {
+      "kind": "text",
+      "value": "← 遊戲詳情"
+    },
+    "play.embedFallbackTitle": {
+      "kind": "text",
+      "value": "若內嵌檢視無法使用，請開啟原始頁"
+    },
+    "play.readyTitle": {
+      "kind": "text",
+      "value": "可以開始玩了"
+    },
+    "play.opensOn": {
+      "kind": "text",
+      "value": "此作品會在 {host} 開啟。你的 Teachers.games 頁面會留在這裡。"
+    },
+    "play.openOriginal": {
+      "kind": "text",
+      "value": "開啟原始頁 ↗"
+    },
+    "play.playOnOriginal": {
+      "kind": "text",
+      "value": "在原始網站遊玩 ↗"
+    },
+    "play.linkUnavailable.title": {
+      "kind": "text",
+      "value": "此連結無法使用"
+    },
+    "play.linkUnavailable.body": {
+      "kind": "text",
+      "value": "創作者需要更新外部網址。你可以在作品頁回報損壞的連結。"
+    },
+    "play.iframeTitle": {
+      "kind": "accessibility",
+      "value": "遊玩 {title}"
+    },
+    "play.bar.external": {
+      "kind": "text",
+      "value": "Teachers.games · 外部作品"
+    },
+    "play.bar.player": {
+      "kind": "text",
+      "value": "Teachers.games 播放器"
+    },
+    "play.fullscreen": {
+      "kind": "text",
+      "value": "⛶ 全螢幕"
+    },
+    "play.details": {
+      "kind": "text",
+      "value": "詳情"
+    },
+    "play.embedHint": {
+      "kind": "text",
+      "value": "有些網站會阻擋內嵌。若畫面空白、被阻擋或要求登入，請使用上方的「開啟原始頁」。"
+    },
+    "play.soundHint": {
+      "kind": "text",
+      "value": "如果這個遊戲有聲音，請在遊戲內點一下或輕觸。瀏覽器可能會在你操作前封鎖聲音。"
+    },
+    "play.sandboxHint": {
+      "kind": "text",
+      "value": "遊戲在我們伺服器上的沙盒框架中執行。其程式碼無法讀取你的 Teachers.games 帳號，也無法接管周圍的平台頁面。"
+    },
+    "source.packageTitle": {
+      "kind": "text",
+      "value": "套件原始碼 · {title}"
+    },
+    "source.codeTitle": {
+      "kind": "text",
+      "value": "程式碼 · {title}"
+    },
+    "source.credit": {
+      "kind": "text",
+      "value": "請標明 @{username}"
+    },
+    "source.takeIt.title": {
+      "kind": "text",
+      "value": "拿走、改作、拿來教"
+    },
+    "source.takeIt.package": {
+      "kind": "text",
+      "value": "下方程式碼只是套件可遊玩的入口 HTML。請下載完整 ZIP，才能連同所有相對素材一起編輯或改作。"
+    },
+    "source.takeIt.html": {
+      "kind": "text",
+      "value": "把下方程式碼複製到 ChatGPT、Claude、Gemini、Grok——任何你喜歡的工具——為你的班級調整，再把改作標明出處發布回來。"
+    },
+    "source.copyEntryHtml": {
+      "kind": "text",
+      "value": "複製入口 HTML"
+    },
+    "source.copyFullCode": {
+      "kind": "text",
+      "value": "複製完整程式碼"
+    },
+    "source.copyAiPrompt": {
+      "kind": "text",
+      "value": "複製 AI 編輯提示"
+    },
+    "source.aiPromptLabel": {
+      "kind": "text",
+      "value": "AI 編輯提示起頭"
+    },
+    "source.aiPrompt.package": {
+      "kind": "text",
+      "value": "Edit this classroom game for interactive whiteboards. Keep large touch targets and whole-class play. Tracking, logins, personal-data collection, and remote API calls are prohibited. Use the downloaded complete ZIP—not only the entry HTML shown below—and preserve its browser-ready folder structure. Preserve the educational goal. Original creator: @{username} on Teachers.games ({licence})."
+    },
+    "source.aiPrompt.html": {
+      "kind": "text",
+      "value": "Edit this classroom game for interactive whiteboards. Keep large touch targets and whole-class play. Tracking, logins, personal-data collection, and remote API calls are prohibited. Preserve its single-HTML structure. Preserve the educational goal. Original creator: @{username} on Teachers.games ({licence})."
+    },
+    "source.entryHtmlOnly": {
+      "kind": "text",
+      "value": "僅入口 HTML · {entry}"
+    },
+    "teacher.spaceTitle": {
+      "kind": "metadata",
+      "value": "{name} · 教學作品集"
+    },
+    "teacher.coverAria": {
+      "kind": "accessibility",
+      "value": "教室封面"
+    },
+    "teacher.editCover": {
+      "kind": "text",
+      "value": "編輯封面"
+    },
+    "teacher.profilePictureAlt": {
+      "kind": "accessibility",
+      "value": "{name} 的個人圖片"
+    },
+    "teacher.joined": {
+      "kind": "text",
+      "value": "{date} 加入"
+    },
+    "teacher.statsAria": {
+      "kind": "accessibility",
+      "value": "創作者統計"
+    },
+    "teacher.creationsCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "other": "{count} 件作品"
+      }
+    },
+    "teacher.playsCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "other": "{count} 次開啟"
+      }
+    },
+    "teacher.personalise": {
+      "kind": "text",
+      "value": "自訂我的作品集"
+    },
+    "teacher.about": {
+      "kind": "text",
+      "value": "關於"
+    },
+    "teacher.emptyBio": {
+      "kind": "text",
+      "value": "這位老師尚未新增簡介。"
+    },
+    "teacher.sectionsAria": {
+      "kind": "accessibility",
+      "value": "作品分類"
+    },
+    "teacher.allCreations": {
+      "kind": "text",
+      "value": "全部作品"
+    },
+    "teacher.showingRange": {
+      "kind": "text",
+      "value": "顯示第 {first}–{last} 件，共 {total} 件符合的作品"
+    },
+    "teacher.searchThisCreator": {
+      "kind": "text",
+      "value": "搜尋此創作者的作品"
+    },
+    "teacher.noMatch": {
+      "kind": "text",
+      "value": "沒有作品符合這些篩選條件。"
+    },
+    "teacher.showAll": {
+      "kind": "text",
+      "value": "顯示全部作品"
+    },
+    "teacher.emptyTitle": {
+      "kind": "text",
+      "value": "尚無已發布作品"
+    },
+    "teacher.emptyBody": {
+      "kind": "text",
+      "value": "他們的教室作品會出現在這裡。"
+    },
+    "category.eyebrow": {
+      "kind": "text",
+      "value": "分類"
+    },
+    "category.backAll": {
+      "kind": "text",
+      "value": "← 全部遊戲"
+    },
+    "category.showing": {
+      "kind": "text",
+      "value": "顯示第 {first}–{last} 件，共 {total} 件作品"
+    },
+    "category.searchFilter": {
+      "kind": "text",
+      "value": "搜尋並篩選此分類"
+    },
+    "category.emptyTitle": {
+      "kind": "text",
+      "value": "此分類尚無遊戲"
+    },
+    "category.emptyBody": {
+      "kind": "text",
+      "value": "你的遊戲可以成為這個書架上的第一個。"
+    },
+    "category.publishAGame": {
+      "kind": "text",
+      "value": "發布一款遊戲"
+    },
+    "cover.defaultHello": {
+      "kind": "text",
+      "value": "你好，我是 {name}。\n歡迎來到我的教室。"
+    },
+    "auth.login.title": {
+      "kind": "metadata",
+      "value": "登入"
+    },
+    "auth.login.heading": {
+      "kind": "text",
+      "value": "歡迎回來"
+    },
+    "auth.login.lede": {
+      "kind": "text",
+      "value": "登入後直接前往上傳頁。"
+    },
+    "auth.login.usernameOrEmail": {
+      "kind": "text",
+      "value": "使用者名稱或電子郵件"
+    },
+    "auth.field.password": {
+      "kind": "text",
+      "value": "密碼"
+    },
+    "auth.toggle.show": {
+      "kind": "text",
+      "value": "顯示"
+    },
+    "auth.toggle.hide": {
+      "kind": "text",
+      "value": "隱藏"
+    },
+    "auth.login.submit": {
+      "kind": "text",
+      "value": "登入"
+    },
+    "auth.login.forgot": {
+      "kind": "text",
+      "value": "忘記密碼？"
+    },
+    "auth.login.resend": {
+      "kind": "text",
+      "value": "重寄驗證信"
+    },
+    "auth.login.newHere": {
+      "kind": "text",
+      "value": "第一次來？建立免費帳號"
+    },
+    "auth.register.title": {
+      "kind": "metadata",
+      "value": "免費加入"
+    },
+    "auth.register.heading": {
+      "kind": "text",
+      "value": "建立你的帳號"
+    },
+    "auth.register.lede": {
+      "kind": "text",
+      "value": "發布遊戲、分享程式碼、標明出處地改作。"
+    },
+    "auth.field.username": {
+      "kind": "text",
+      "value": "使用者名稱"
+    },
+    "auth.username.hint": {
+      "kind": "text",
+      "value": "3–30 個字元。字母、數字、底線。須以字母開頭。"
+    },
+    "auth.field.displayName": {
+      "kind": "text",
+      "value": "顯示名稱"
+    },
+    "auth.displayName.hint": {
+      "kind": "text",
+      "value": "顯示在你的遊戲上"
+    },
+    "auth.field.email": {
+      "kind": "text",
+      "value": "電子郵件"
+    },
+    "auth.email.hint": {
+      "kind": "text",
+      "value": "我們會寄一封驗證連結。除非你要求，否則不會寄電子報。"
+    },
+    "auth.password.hint": {
+      "kind": "text",
+      "value": "至少 10 個字元，含大寫、小寫、數字與符號。歡迎使用密碼管理器。"
+    },
+    "auth.field.confirmPassword": {
+      "kind": "text",
+      "value": "確認密碼"
+    },
+    "auth.register.accept": {
+      "kind": "text",
+      "value": "我接受 Teachers.games 的使用條款與社群規範，並確認只會發布原創或已獲許可的內容。同意版本 {terms_version}"
+    },
+    "auth.register.submit": {
+      "kind": "text",
+      "value": "建立帳號"
+    },
+    "auth.register.already": {
+      "kind": "text",
+      "value": "已經註冊？登入"
+    },
+    "auth.forgot.title": {
+      "kind": "metadata",
+      "value": "忘記密碼"
+    },
+    "auth.forgot.heading": {
+      "kind": "text",
+      "value": "忘記密碼"
+    },
+    "auth.forgot.mailUnavailable": {
+      "kind": "text",
+      "value": "密碼重設郵件暫時無法使用。請稍後再試。"
+    },
+    "auth.backToSignIn": {
+      "kind": "text",
+      "value": "返回登入"
+    },
+    "auth.forgot.genericSent": {
+      "kind": "text",
+      "value": "若該電子郵件有對應帳號，我們已寄出密碼重設連結。"
+    },
+    "auth.forgot.linkHint": {
+      "kind": "text",
+      "value": "連結 1 小時內有效。請檢查收件匣與垃圾郵件。只有最新的連結有效。"
+    },
+    "auth.forgot.submit": {
+      "kind": "text",
+      "value": "寄送重設連結"
+    },
+    "auth.reset.title": {
+      "kind": "metadata",
+      "value": "重設密碼"
+    },
+    "auth.reset.invalid": {
+      "kind": "text",
+      "value": "此重設連結無效、已過期或已使用。"
+    },
+    "auth.reset.requestNew": {
+      "kind": "text",
+      "value": "申請新的重設連結"
+    },
+    "auth.reset.lede": {
+      "kind": "text",
+      "value": "選擇 10–256 個字元的新密碼。其他已登入的瀏覽器將會被登出。"
+    },
+    "auth.field.newPassword": {
+      "kind": "text",
+      "value": "新密碼"
+    },
+    "auth.field.confirm": {
+      "kind": "text",
+      "value": "確認"
+    },
+    "auth.reset.submit": {
+      "kind": "text",
+      "value": "更新密碼"
+    },
+    "auth.verify.title": {
+      "kind": "metadata",
+      "value": "驗證電子郵件"
+    },
+    "auth.verify.heading": {
+      "kind": "text",
+      "value": "電子郵件驗證"
+    },
+    "auth.verify.ok": {
+      "kind": "text",
+      "value": "你的電子郵件已驗證。現在可以登入。"
+    },
+    "auth.home": {
+      "kind": "text",
+      "value": "首頁"
+    },
+    "auth.resend.title": {
+      "kind": "metadata",
+      "value": "重寄驗證信"
+    },
+    "auth.resend.heading": {
+      "kind": "text",
+      "value": "重寄驗證電子郵件"
+    },
+    "auth.resend.hint": {
+      "kind": "text",
+      "value": "輸入註冊時使用的電子郵件或使用者名稱。若有尚未驗證的帳號符合，我們會寄出新連結。"
+    },
+    "auth.field.emailOrUsername": {
+      "kind": "text",
+      "value": "電子郵件或使用者名稱"
+    },
+    "auth.resend.submit": {
+      "kind": "text",
+      "value": "寄送驗證電子郵件"
+    },
+    "auth.resend.generic": {
+      "kind": "text",
+      "value": "若有尚未驗證的帳號符合該資訊，我們已寄出新的驗證電子郵件。"
+    },
+    "auth.flash.welcomeBack": {
+      "kind": "text",
+      "value": "歡迎回來，{username}。"
+    },
+    "auth.flash.signedOut": {
+      "kind": "text",
+      "value": "你已登出。"
+    },
+    "auth.flash.pleaseSignInContinue": {
+      "kind": "text",
+      "value": "請登入以繼續。"
+    },
+    "auth.flash.pleaseSignIn": {
+      "kind": "text",
+      "value": "請登入。"
+    },
+    "auth.flash.passwordUpdated": {
+      "kind": "text",
+      "value": "密碼已更新。現在可以登入。"
+    },
+    "auth.flash.registerGeneric": {
+      "kind": "text",
+      "value": "若此註冊可以繼續，我們已寄出驗證電子郵件。請檢查收件匣與垃圾郵件。若你已有帳號，請改為登入。"
+    },
+    "auth.error.passwordsDoNotMatch": {
+      "kind": "text",
+      "value": "密碼不相符。"
+    },
+    "auth.error.acceptTerms": {
+      "kind": "text",
+      "value": "請接受社群規範與使用條款以繼續。"
+    },
+    "auth.error.usernameFormat": {
+      "kind": "text",
+      "value": "使用者名稱須以字母開頭，並使用 3–30 個字母、數字或底線。"
+    },
+    "auth.error.validEmail": {
+      "kind": "text",
+      "value": "請輸入有效的電子郵件地址。"
+    },
+    "auth.error.tooManyRegister": {
+      "kind": "text",
+      "value": "註冊嘗試次數過多。請稍後再試。"
+    },
+    "auth.error.mailNotConfigured": {
+      "kind": "text",
+      "value": "因電子郵件尚未設定完成，註冊暫時無法使用。請稍後再試。"
+    },
+    "auth.error.mailSendFailed": {
+      "kind": "text",
+      "value": "因無法寄出驗證電子郵件，註冊暫時無法使用。請稍後再試。"
+    },
+    "auth.error.verifyInvalid": {
+      "kind": "text",
+      "value": "此驗證連結無效或已使用。"
+    },
+    "auth.error.verifyExpired": {
+      "kind": "text",
+      "value": "此驗證連結已過期。你可以申請新的。"
+    },
+    "auth.error.cannotActivate": {
+      "kind": "text",
+      "value": "此帳號無法啟用。"
+    },
+    "auth.error.incorrectCredentials": {
+      "kind": "text",
+      "value": "使用者名稱／電子郵件或密碼不正確。"
+    },
+    "auth.error.tooManySignIn": {
+      "kind": "text",
+      "value": "登入嘗試次數過多。請稍後再試。"
+    },
+    "auth.error.suspended": {
+      "kind": "text",
+      "value": "此帳號已暫停。"
+    },
+    "auth.error.verifyBeforeSignIn": {
+      "kind": "text",
+      "value": "請先驗證電子郵件再登入。請檢查收件匣與垃圾郵件，或申請新的驗證信。"
+    },
+    "auth.error.newPasswordsDoNotMatch": {
+      "kind": "text",
+      "value": "新密碼不相符。"
+    },
+    "auth.error.currentPasswordIncorrect": {
+      "kind": "text",
+      "value": "目前密碼不正確。"
+    },
+    "auth.error.resetInvalid": {
+      "kind": "text",
+      "value": "此重設連結無效或已過期。"
+    },
+    "auth.error.resetFailed": {
+      "kind": "text",
+      "value": "重設失敗。"
+    },
+    "auth.password.max256": {
+      "kind": "text",
+      "value": "請勿超過 256 個字元。"
+    },
+    "auth.password.min10": {
+      "kind": "text",
+      "value": "請至少使用 10 個字元。"
+    },
+    "auth.password.uppercase": {
+      "kind": "text",
+      "value": "請加入一個大寫字母。"
+    },
+    "auth.password.lowercase": {
+      "kind": "text",
+      "value": "請加入一個小寫字母。"
+    },
+    "auth.password.number": {
+      "kind": "text",
+      "value": "請加入一個數字。"
+    },
+    "auth.password.symbol": {
+      "kind": "text",
+      "value": "請加入一個符號（例如 ! ? #）。"
+    },
+    "auth.password.common": {
+      "kind": "text",
+      "value": "請選擇較不常見的密碼。"
+    },
+    "auth.strength.prefix": {
+      "kind": "text",
+      "value": "強度：{label}"
+    },
+    "auth.strength.tooShort": {
+      "kind": "text",
+      "value": "太短"
+    },
+    "auth.strength.weak": {
+      "kind": "text",
+      "value": "弱"
+    },
+    "auth.strength.fair": {
+      "kind": "text",
+      "value": "尚可"
+    },
+    "auth.strength.good": {
+      "kind": "text",
+      "value": "良好"
+    },
+    "auth.strength.strong": {
+      "kind": "text",
+      "value": "強"
+    },
+    "auth.strength.excellent": {
+      "kind": "text",
+      "value": "極佳"
+    },
+    "auth.capsLock": {
+      "kind": "text",
+      "value": "已開啟 Caps Lock"
+    },
+    "email.verify.subject": {
+      "kind": "email",
+      "value": "驗證你的 Teachers.games 教師帳號"
+    },
+    "email.verify.body": {
+      "kind": "email",
+      "value": "你好 {username}，\n\n請驗證你在 Teachers.games 創作者平台的電子郵件：\n\n{link}\n\n此連結 24 小時後失效，且只能使用一次。\n\n若你沒有建立帳號，可以忽略此訊息。\n\n— Teachers.games\n"
+    },
+    "email.reset.subject": {
+      "kind": "email",
+      "value": "重設你的 Teachers.games 密碼"
+    },
+    "email.reset.body": {
+      "kind": "email",
+      "value": "你好 {username}，\n\n我們收到重設你 Teachers.games 密碼的請求。\n\n{link}\n\n此連結 1 小時後失效，且只能使用一次。\n若你沒有申請重設，可以忽略此訊息。\n\n— Teachers.games\n"
+    },
+    "dash.title": {
+      "kind": "metadata",
+      "value": "管理面板"
+    },
+    "dash.hello": {
+      "kind": "text",
+      "value": "你好，{name}"
+    },
+    "dash.lede": {
+      "kind": "text",
+      "value": "發布新遊戲、更新程式碼，查看教室開啟次數的變化。"
+    },
+    "dash.stat.yourGames": {
+      "kind": "text",
+      "value": "你的遊戲"
+    },
+    "dash.stat.published": {
+      "kind": "text",
+      "value": "已發布"
+    },
+    "dash.stat.drafts": {
+      "kind": "text",
+      "value": "草稿"
+    },
+    "dash.stat.totalPlays": {
+      "kind": "text",
+      "value": "總開啟次數"
+    },
+    "dash.recentGames": {
+      "kind": "text",
+      "value": "最近的遊戲"
+    },
+    "dash.col.title": {
+      "kind": "text",
+      "value": "標題"
+    },
+    "dash.col.status": {
+      "kind": "text",
+      "value": "狀態"
+    },
+    "dash.col.plays": {
+      "kind": "text",
+      "value": "開啟次數"
+    },
+    "dash.col.updated": {
+      "kind": "text",
+      "value": "更新"
+    },
+    "dash.col.actions": {
+      "kind": "text",
+      "value": "操作"
+    },
+    "dash.action.edit": {
+      "kind": "text",
+      "value": "編輯"
+    },
+    "dash.action.play": {
+      "kind": "text",
+      "value": "遊玩"
+    },
+    "dash.emptyFixThat": {
+      "kind": "text",
+      "value": "從這裡開始你的創作者空間"
+    },
+    "dash.emptyPaste": {
+      "kind": "text",
+      "value": "上傳完成的資料夾或 ZIP、貼上完整的 HTML 頁面，或新增公開連結。發布前也可以先儲存草稿。"
+    },
+    "dash.publishFirst": {
+      "kind": "text",
+      "value": "新增第一件作品"
+    },
+    "dash.account": {
+      "kind": "text",
+      "value": "帳號"
+    },
+    "dash.editProfile": {
+      "kind": "text",
+      "value": "自訂我的作品集"
+    },
+    "dash.changePassword": {
+      "kind": "text",
+      "value": "變更密碼"
+    },
+    "dash.viewPublicProfile": {
+      "kind": "text",
+      "value": "查看我的作品集"
+    },
+    "dash.games.title": {
+      "kind": "metadata",
+      "value": "我的遊戲"
+    },
+    "dash.games.heading": {
+      "kind": "text",
+      "value": "我的遊戲"
+    },
+    "dash.col.version": {
+      "kind": "text",
+      "value": "版本"
+    },
+    "dash.col.remixes": {
+      "kind": "text",
+      "value": "改作"
+    },
+    "dash.action.download": {
+      "kind": "text",
+      "value": "下載"
+    },
+    "dash.games.empty": {
+      "kind": "text",
+      "value": "還沒有遊戲"
+    },
+    "creator.new.title": {
+      "kind": "metadata",
+      "value": "新增作品"
+    },
+    "creator.new.noscript": {
+      "kind": "text",
+      "value": "選擇一種格式，然後填寫下方對應欄位。其他格式欄位請留空。"
+    },
+    "creator.new.heading": {
+      "kind": "text",
+      "value": "新增教室作品"
+    },
+    "creator.new.lede": {
+      "kind": "text",
+      "value": "上傳專案、貼上程式碼，或帶入公開作品連結。在你的 Teachers.games 作品庫安個家，並與其他教育工作者分享。"
+    },
+    "creator.aboutGame": {
+      "kind": "text",
+      "value": "介紹你的遊戲"
+    },
+    "creator.addYourGame": {
+      "kind": "text",
+      "value": "加入你的遊戲"
+    },
+    "creator.formatAria": {
+      "kind": "accessibility",
+      "value": "選擇遊戲格式"
+    },
+    "creator.ingest.folder.title": {
+      "kind": "text",
+      "value": "直接上傳一般資料夾"
+    },
+    "creator.ingest.folder.desc": {
+      "kind": "text",
+      "value": "選擇你的遊戲資料夾。我們會處理檔案。"
+    },
+    "creator.ingest.zip.title": {
+      "kind": "text",
+      "value": "上傳瀏覽器就緒 ZIP"
+    },
+    "creator.ingest.zip.desc": {
+      "kind": "text",
+      "value": "選擇你已有的 ZIP，內含遊戲與支援檔案。"
+    },
+    "creator.ingest.paste.title": {
+      "kind": "text",
+      "value": "貼上程式碼"
+    },
+    "creator.ingest.paste.desc": {
+      "kind": "text",
+      "value": "貼上一份完整文件或載入 .html 檔。支援內嵌程式碼與 HTTPS 指令碼／樣式。"
+    },
+    "creator.ingest.external.title": {
+      "kind": "text",
+      "value": "匯入外部作品"
+    },
+    "creator.ingest.external.platforms": {
+      "kind": "text",
+      "value": "從 ChatGPT Sites、Claude Artifacts、Gemini Canvas、Canva Code、Lovable、Base44、Replit、v0 或你自己的網站帶入公開連結。"
+    },
+    "creator.field.gameHtml": {
+      "kind": "text",
+      "value": "遊戲 HTML"
+    },
+    "creator.field.gameHtmlHint": {
+      "kind": "text",
+      "value": "完整文件，從 <!DOCTYPE html> 到 </html>"
+    },
+    "creator.loadHtmlFile": {
+      "kind": "text",
+      "value": "載入 .html 檔"
+    },
+    "creator.htmlPlaceholder": {
+      "kind": "text",
+      "value": "<!DOCTYPE html>\n<html>\n  …把整份遊戲貼在這裡…\n</html>\n\n提示：也可以把 .html 檔直接拖進這個框。"
+    },
+    "creator.htmlHint": {
+      "kind": "text",
+      "value": "已發布遊戲可遠端載入 HTTPS 指令碼、樣式表、圖片、字型與媒體。遠端 API 會被封鎖；禁止追蹤、登入、蒐集個人資料、伺服器程式碼與密鑰。驗證無法證明第三方程式碼沒有追蹤，外部供應商會收到他們自己的資源請求。上限：{max_size}。"
+    },
+    "creator.htmlNotKept": {
+      "kind": "text",
+      "value": "發生錯誤後不會保留你的 HTML。請重新選擇檔案，或再貼上一次程式碼。"
+    },
+    "creator.publishingOptions": {
+      "kind": "text",
+      "value": "發布選項"
+    },
+    "creator.categoriesOptional": {
+      "kind": "text",
+      "value": "分類與額外詳情（選填）"
+    },
+    "creator.field.languageFocus": {
+      "kind": "text",
+      "value": "語言／科目重點"
+    },
+    "creator.languageFocus.placeholder": {
+      "kind": "text",
+      "value": "例如 Phonics: long vowels"
+    },
+    "creator.field.categories": {
+      "kind": "text",
+      "value": "分類"
+    },
+    "creator.licence.heart": {
+      "kind": "text",
+      "value": "開放授權是 Teachers.games 的核心——讓其他老師複製你的程式碼並發布標明出處的改作。CC BY 4.0 是我們建議的預設。想把程式碼保持私密？請選擇「僅供檢視與遊玩」。"
+    },
+    "creator.licence.openBadge": {
+      "kind": "text",
+      "value": "開放"
+    },
+    "creator.licence.recommended": {
+      "kind": "text",
+      "value": "建議"
+    },
+    "creator.ownership": {
+      "kind": "text",
+      "value": "我確認有權發布此遊戲及任何包含的素材，且不含學生私人資料或密鑰。"
+    },
+    "creator.classroomNotes": {
+      "kind": "text",
+      "value": "教室備註"
+    },
+    "creator.saveDraft": {
+      "kind": "text",
+      "value": "儲存草稿"
+    },
+    "creator.publishCreation": {
+      "kind": "text",
+      "value": "發布作品"
+    },
+    "creator.field.title": {
+      "kind": "text",
+      "value": "遊戲標題"
+    },
+    "creator.title.placeholder": {
+      "kind": "text",
+      "value": "例如 Phonics Rocket Race"
+    },
+    "creator.field.madeWith": {
+      "kind": "text",
+      "value": "製作工具"
+    },
+    "creator.optional": {
+      "kind": "text",
+      "value": "選填"
+    },
+    "creator.madeWith.placeholder": {
+      "kind": "text",
+      "value": "ChatGPT Sites、Claude Artifacts、Canva…"
+    },
+    "creator.field.summary": {
+      "kind": "text",
+      "value": "簡短摘要"
+    },
+    "creator.summary.placeholder": {
+      "kind": "text",
+      "value": "一句話幫助其他老師選擇你的遊戲。"
+    },
+    "creator.summary.hint": {
+      "kind": "text",
+      "value": "這會顯示在你的遊戲卡片上。"
+    },
+    "creator.field.ageLevel": {
+      "kind": "text",
+      "value": "年齡層"
+    },
+    "creator.field.minAge": {
+      "kind": "text",
+      "value": "最小年齡"
+    },
+    "creator.field.maxAge": {
+      "kind": "text",
+      "value": "最大年齡"
+    },
+    "creator.chooseAge": {
+      "kind": "text",
+      "value": "選擇年齡"
+    },
+    "creator.ageTo": {
+      "kind": "text",
+      "value": "到"
+    },
+    "creator.ageHelp": {
+      "kind": "text",
+      "value": "年齡以歲計，從 0 到 150。"
+    },
+    "creator.ageLegacy": {
+      "kind": "text",
+      "value": "目前年齡層：{band}。在你選擇範圍前會繼續保存。"
+    },
+    "creator.field.classroomMode": {
+      "kind": "text",
+      "value": "教室模式"
+    },
+    "creator.chooseClassroomMode": {
+      "kind": "text",
+      "value": "選擇教室模式"
+    },
+    "creator.existingMode": {
+      "kind": "text",
+      "value": "{mode}（既有）"
+    },
+    "creator.field.creationType": {
+      "kind": "text",
+      "value": "作品類型"
+    },
+    "creator.field.howToPlay": {
+      "kind": "text",
+      "value": "怎麼玩"
+    },
+    "creator.howToPlay.placeholder": {
+      "kind": "text",
+      "value": "給老師與學習者的幾句簡單說明。"
+    },
+    "creator.field.learningObjective": {
+      "kind": "text",
+      "value": "學習目標"
+    },
+    "creator.learningObjective.placeholder": {
+      "kind": "text",
+      "value": "學習者會練習什麼、或能夠做到什麼？"
+    },
+    "creator.external.url": {
+      "kind": "text",
+      "value": "公開作品網址"
+    },
+    "creator.external.urlHelp": {
+      "kind": "text",
+      "value": "使用平台的發布或分享選項，然後貼上可遊玩作品的公開 HTTPS 連結。請在登出狀態下測試能否開啟。Teachers.games 會加入你的作品庫；原始平台負責託管，也可能變更或移除。"
+    },
+    "creator.external.howOpen": {
+      "kind": "text",
+      "value": "要如何開啟？"
+    },
+    "creator.external.launch": {
+      "kind": "text",
+      "value": "在原始網站開啟（建議）"
+    },
+    "creator.external.embed": {
+      "kind": "text",
+      "value": "嘗試在 Teachers.games 頁面內開啟"
+    },
+    "creator.external.openHint": {
+      "kind": "text",
+      "value": "有些平台會阻擋內嵌檢視，或需要框架無法提供的功能。「開啟原始頁」按鈕一律可用。網址不會匯入可供下載或改作的原始檔。"
+    },
+    "creator.folder.choose": {
+      "kind": "text",
+      "value": "選擇你的遊戲資料夾"
+    },
+    "creator.folder.hint": {
+      "kind": "text",
+      "value": "選擇含遊戲的一般資料夾。包含圖片、聲音與其他檔案。不需要 ZIP 或 RAR。"
+    },
+    "creator.folder.none": {
+      "kind": "text",
+      "value": "尚未選擇資料夾。"
+    },
+    "creator.folder.limit": {
+      "kind": "text",
+      "value": "選擇能在瀏覽器開啟遊戲、含 index.html 起始頁的資料夾。含檔名上限 {max_size}。"
+    },
+    "creator.zip.choose": {
+      "kind": "text",
+      "value": "上傳瀏覽器就緒 ZIP"
+    },
+    "creator.zip.hint": {
+      "kind": "text",
+      "value": "遊戲已經是 ZIP？在這裡選擇，並包含所有圖片、聲音與其他檔案。"
+    },
+    "creator.zip.limit": {
+      "kind": "text",
+      "value": "ZIP 需要 index.html 起始頁及其支援檔案。壓縮後上限：{max_size}。"
+    },
+    "creator.screenshot.title": {
+      "kind": "text",
+      "value": "遊戲預覽"
+    },
+    "creator.screenshot.autoOn": {
+      "kind": "text",
+      "value": "儲存後，Teachers.games 會在伺服器上安全開啟你的遊戲並自動產生預覽圖。遊戲儲存後即可關閉此頁。"
+    },
+    "creator.screenshot.checking": {
+      "kind": "text",
+      "value": "正在檢查自動預覽…"
+    },
+    "creator.screenshot.retry": {
+      "kind": "text",
+      "value": "重試自動預覽"
+    },
+    "creator.screenshot.autoOff": {
+      "kind": "text",
+      "value": "自動預覽目前無法使用。遊戲仍可儲存。你可以在下方加入圖片，或稍後再回來。"
+    },
+    "creator.screenshot.alt": {
+      "kind": "accessibility",
+      "value": "遊戲卡片螢幕截圖"
+    },
+    "creator.screenshot.uploadOptional": {
+      "kind": "text",
+      "value": "上傳自己的螢幕截圖（選填）"
+    },
+    "creator.screenshot.uploadLabel": {
+      "kind": "text",
+      "value": "上傳螢幕截圖 — PNG、JPEG、WebP 或 GIF · 上限 2 MB"
+    },
+    "creator.screenshot.priorityHint": {
+      "kind": "text",
+      "value": "你選擇的圖片優先於自動預覽。有些外部網站需要登入或會阻擋預覽；那些情況可用自己的圖片。"
+    },
+    "edit.lede": {
+      "kind": "text",
+      "value": "更新詳情、新增程式碼或網址版本，或管理先前版本。"
+    },
+    "edit.preview": {
+      "kind": "text",
+      "value": "▶ 預覽"
+    },
+    "edit.publicPage": {
+      "kind": "text",
+      "value": "公開頁"
+    },
+    "edit.notice.published.title": {
+      "kind": "text",
+      "value": "已發布 · 顯示於全部遊戲"
+    },
+    "edit.notice.published.body": {
+      "kind": "text",
+      "value": "你的遊戲現已上架。螢幕截圖可以另外完成。"
+    },
+    "edit.notice.findInAllGames": {
+      "kind": "text",
+      "value": "在全部遊戲中找到此遊戲 →"
+    },
+    "edit.notice.pending.title": {
+      "kind": "text",
+      "value": "已上傳 · 等待審核"
+    },
+    "edit.notice.pending.body": {
+      "kind": "text",
+      "value": "你的遊戲已儲存。管理員核准後，它會出現在「所有遊戲」、分類與你的教學作品集中。"
+    },
+    "edit.notice.draft.title": {
+      "kind": "text",
+      "value": "已存為私人草稿"
+    },
+    "edit.notice.draft.body": {
+      "kind": "text",
+      "value": "準備好時在下方選擇發布。草稿只在管理面板可見，不會出現在全部遊戲。"
+    },
+    "edit.notice.quarantined.title": {
+      "kind": "text",
+      "value": "已被審核人員限制"
+    },
+    "edit.notice.quarantined.body": {
+      "kind": "text",
+      "value": "在審核人員解除前，此遊戲不會出現在公開目錄。"
+    },
+    "edit.notice.hidden.title": {
+      "kind": "text",
+      "value": "未顯示於全部遊戲 · {status}"
+    },
+    "edit.notice.hidden.body": {
+      "kind": "text",
+      "value": "已儲存的遊戲與先前版本仍在管理面板。"
+    },
+    "edit.openStagingTerminal": {
+      "kind": "text",
+      "value": "開啟測試終端"
+    },
+    "edit.quarantineNotice": {
+      "kind": "text",
+      "value": "審核人員已限制此遊戲。你可以編輯並儲存修正後的程式碼；再次發布前須由審核人員解除。"
+    },
+    "edit.details": {
+      "kind": "text",
+      "value": "詳情"
+    },
+    "edit.categoriesExtra": {
+      "kind": "text",
+      "value": "分類與額外詳情"
+    },
+    "edit.field.licence": {
+      "kind": "text",
+      "value": "授權"
+    },
+    "edit.publish": {
+      "kind": "text",
+      "value": "發布"
+    },
+    "edit.unpublish": {
+      "kind": "text",
+      "value": "取消發布"
+    },
+    "edit.archive": {
+      "kind": "text",
+      "value": "封存"
+    },
+    "edit.archiveConfirm": {
+      "kind": "text",
+      "value": "要封存此遊戲嗎？會從公開作品庫消失，但不會刪除任何內容。"
+    },
+    "edit.deleteGame": {
+      "kind": "text",
+      "value": "永久刪除遊戲"
+    },
+    "edit.deleteZoneTitle": {
+      "kind": "text",
+      "value": "永久移除"
+    },
+    "edit.deleteZoneHint": {
+      "kind": "text",
+      "value": "封存會保留遊戲及版本；確認後刪除則會將其從現行創作者平台移除。"
+    },
+    "delete.metaTitle": {
+      "kind": "text",
+      "value": "刪除 {title}"
+    },
+    "delete.eyebrow": {
+      "kind": "text",
+      "value": "永久刪除"
+    },
+    "delete.title": {
+      "kind": "text",
+      "value": "要刪除這款遊戲嗎？"
+    },
+    "delete.intro": {
+      "kind": "text",
+      "value": "你即將從 Teachers.games 刪除「{title}」。"
+    },
+    "delete.consequences": {
+      "kind": "text",
+      "value": "這會從現行創作者平台刪除遊戲及所有版本，公開連結將失效。上傳檔案會在清理時刪除；若清理失敗，檔案會保持非公開，直到管理人員完成清理。備份、稽核紀錄及已提交的檢舉內容可能保留。連結的外部網站不會被刪除。"
+    },
+    "delete.typeLabel": {
+      "kind": "text",
+      "value": "請輸入完整遊戲名稱以確認："
+    },
+    "delete.submit": {
+      "kind": "text",
+      "value": "永久刪除遊戲"
+    },
+    "delete.cancel": {
+      "kind": "text",
+      "value": "保留這款遊戲"
+    },
+    "delete.blocked.remixes": {
+      "kind": "text",
+      "value": "其他作品依賴這款遊戲。為保護其內容與原作者標示，這些作品存在時無法刪除。"
+    },
+    "delete.blocked.terminal": {
+      "kind": "text",
+      "value": "這款遊戲仍有相關的沙盒工作。處理完成前無法刪除。"
+    },
+    "delete.blocked.storage": {
+      "kind": "text",
+      "value": "無法安全地驗證遊戲檔案，因此已阻止刪除。"
+    },
+    "delete.blocked.busy": {
+      "kind": "text",
+      "value": "這款遊戲的截圖正在處理中。請稍後再試刪除。"
+    },
+    "edit.newVersion.title": {
+      "kind": "text",
+      "value": "新增版本 — 會建立版本 {next}，先前的程式碼與網址版本仍會保存"
+    },
+    "edit.replaceFormatAria": {
+      "kind": "accessibility",
+      "value": "選擇取代格式"
+    },
+    "edit.ingest.folder.desc": {
+      "kind": "text",
+      "value": "選擇含更新後遊戲的資料夾。"
+    },
+    "edit.ingest.zip.desc": {
+      "kind": "text",
+      "value": "上傳瀏覽器就緒 ZIP，其中恰好一份名為 index.html 的 HTML 文件。"
+    },
+    "edit.ingest.paste.title": {
+      "kind": "text",
+      "value": "單一 HTML"
+    },
+    "edit.ingest.paste.desc": {
+      "kind": "text",
+      "value": "貼上新的完整 HTML 文件或載入 .html 檔。"
+    },
+    "edit.ingest.external.title": {
+      "kind": "text",
+      "value": "外部作品"
+    },
+    "edit.newHtml": {
+      "kind": "text",
+      "value": "新遊戲 HTML"
+    },
+    "edit.newHtmlPlaceholder": {
+      "kind": "text",
+      "value": "把更新後的 HTML 貼在這裡——或把檔案拖進來。"
+    },
+    "edit.changelog": {
+      "kind": "text",
+      "value": "改了什麼？"
+    },
+    "edit.changelogHint": {
+      "kind": "text",
+      "value": "顯示在版本歷史"
+    },
+    "edit.changelogPlaceholder": {
+      "kind": "text",
+      "value": "例如 更大的按鈕、修好計時器、新增第 3 關"
+    },
+    "edit.ownershipVersion": {
+      "kind": "text",
+      "value": "我確認有權發布此新遊戲版本及其包含的素材，且不含學生私人資料或密鑰。"
+    },
+    "edit.saveNewVersion": {
+      "kind": "text",
+      "value": "存為新版本"
+    },
+    "edit.versionHistory": {
+      "kind": "text",
+      "value": "版本歷史"
+    },
+    "edit.live": {
+      "kind": "text",
+      "value": "目前使用"
+    },
+    "edit.noNotes": {
+      "kind": "text",
+      "value": "沒有備註"
+    },
+    "edit.externalEmbedded": {
+      "kind": "text",
+      "value": "外部連結 · 內嵌檢視"
+    },
+    "edit.externalOpensOriginal": {
+      "kind": "text",
+      "value": "外部連結 · 開啟原始頁"
+    },
+    "edit.makeLive": {
+      "kind": "text",
+      "value": "設為目前使用"
+    },
+    "edit.yourDownloads": {
+      "kind": "text",
+      "value": "你的下載"
+    },
+    "edit.downloadsHint": {
+      "kind": "text",
+      "value": "身為創作者，無論狀態或授權，你隨時都能下載自己的遊戲。"
+    },
+    "edit.viewCode": {
+      "kind": "text",
+      "value": "檢視程式碼"
+    },
+    "edit.externalNoSource": {
+      "kind": "text",
+      "value": "此版本連結到外部作品。原始檔由原始平台託管。請選擇較早的託管版本以取得下載。"
+    },
+    "profile.title": {
+      "kind": "metadata",
+      "value": "自訂我的作品集"
+    },
+    "profile.eyebrow": {
+      "kind": "text",
+      "value": "你的 Teachers.games 身分"
+    },
+    "profile.heading": {
+      "kind": "text",
+      "value": "自訂我的作品集"
+    },
+    "profile.cover.kicker": {
+      "kind": "text",
+      "value": "你的教室，你的歡迎"
+    },
+    "profile.cover.title": {
+      "kind": "text",
+      "value": "封面白板"
+    },
+    "profile.cover.lede": {
+      "kind": "text",
+      "value": "在白板、黑板、綠板或電子白板上寫一段短介紹，然後拍照。一點真實教室，就能讓這空間屬於你。"
+    },
+    "profile.cover.choose": {
+      "kind": "text",
+      "value": "選擇封面"
+    },
+    "profile.cover.keep": {
+      "kind": "text",
+      "value": "保留目前封面"
+    },
+    "profile.cover.uploadPhoto": {
+      "kind": "text",
+      "value": "上傳白板照片"
+    },
+    "profile.cover.boardPhoto": {
+      "kind": "text",
+      "value": "白板照片"
+    },
+    "profile.cover.photoHint": {
+      "kind": "text",
+      "value": "JPEG、PNG 或 WebP · 上限 5 MB 與 1200 萬像素。請用寬照片；我們會裁成 1600 × 520。文字請靠近中央。"
+    },
+    "profile.cover.useSaved": {
+      "kind": "text",
+      "value": "使用已儲存的白板照片"
+    },
+    "profile.cover.greenBoard": {
+      "kind": "text",
+      "value": "做成白字綠板"
+    },
+    "profile.cover.introduction": {
+      "kind": "text",
+      "value": "你的白板介紹"
+    },
+    "profile.cover.introHint": {
+      "kind": "text",
+      "value": "一句問候、你教什麼，或你喜歡學什麼。最多五行。若有照片，這也會作為文字說明。"
+    },
+    "profile.cover.charCount": {
+      "kind": "text",
+      "value": "{count} / 240 字"
+    },
+    "profile.cover.createBoard": {
+      "kind": "text",
+      "value": "建立白板封面"
+    },
+    "profile.cover.previewHint": {
+      "kind": "text",
+      "value": "封面預覽 · 按「儲存我的作品集」公開變更"
+    },
+    "profile.cover.previewAlt": {
+      "kind": "accessibility",
+      "value": "你的白板封面預覽"
+    },
+    "profile.cover.arialHint": {
+      "kind": "text",
+      "value": "綠板文字使用 Arial。個人圖片會疊在封面下緣。"
+    },
+    "profile.aboutYou": {
+      "kind": "text",
+      "value": "關於你"
+    },
+    "profile.aboutLede": {
+      "kind": "text",
+      "value": "你的姓名、簡介與圖片是公開的。分享你的教學興趣與喜歡製作的遊戲。"
+    },
+    "profile.nameHint": {
+      "kind": "text",
+      "value": "最多 80 個字元。留空則使用使用者名稱。"
+    },
+    "profile.bio": {
+      "kind": "text",
+      "value": "簡介"
+    },
+    "profile.bioHint": {
+      "kind": "text",
+      "value": "跟其他老師簡單介紹自己。請避免私人聯絡方式。"
+    },
+    "profile.bioCount": {
+      "kind": "text",
+      "value": "{count} / 800 字"
+    },
+    "profile.pictureTitle": {
+      "kind": "text",
+      "value": "個人圖片"
+    },
+    "profile.pictureAlt": {
+      "kind": "accessibility",
+      "value": "你的個人圖片"
+    },
+    "profile.pictureLede": {
+      "kind": "text",
+      "value": "選擇一張照片或我們的 Teachers.games 角色。"
+    },
+    "profile.pictureOptions": {
+      "kind": "text",
+      "value": "圖片選項"
+    },
+    "profile.picture.keep": {
+      "kind": "text",
+      "value": "保留目前圖片"
+    },
+    "profile.picture.upload": {
+      "kind": "text",
+      "value": "上傳照片"
+    },
+    "profile.picture.chooseImage": {
+      "kind": "text",
+      "value": "選擇圖片"
+    },
+    "profile.picture.uploadHint": {
+      "kind": "text",
+      "value": "JPEG、PNG 或 WebP · 上限 2 MB。我們會置中裁切並最佳化。僅限靜態圖片，最多 1200 萬像素。"
+    },
+    "profile.picture.chooseAvatar": {
+      "kind": "text",
+      "value": "選擇 Teachers.games 頭像"
+    },
+    "profile.picture.surprise": {
+      "kind": "text",
+      "value": "隨機給我另一個 Teachers.games 頭像"
+    },
+    "profile.picture.replaceHint": {
+      "kind": "text",
+      "value": "選擇角色後，儲存時會取代你上傳的照片。"
+    },
+    "profile.theme.kicker": {
+      "kind": "text",
+      "value": "讓這空間屬於你"
+    },
+    "profile.theme.title": {
+      "kind": "text",
+      "value": "頁面顏色"
+    },
+    "profile.theme.lede": {
+      "kind": "text",
+      "value": "使用預設或開啟完整色盤。每種顏色都由你選。"
+    },
+    "profile.theme.background": {
+      "kind": "text",
+      "value": "背景"
+    },
+    "profile.theme.accent": {
+      "kind": "text",
+      "value": "強調色與按鈕"
+    },
+    "profile.theme.card": {
+      "kind": "text",
+      "value": "卡片"
+    },
+    "profile.theme.text": {
+      "kind": "text",
+      "value": "文字"
+    },
+    "profile.theme.customColour": {
+      "kind": "text",
+      "value": "自訂顏色"
+    },
+    "profile.theme.hex": {
+      "kind": "text",
+      "value": "HEX"
+    },
+    "profile.theme.livePreview": {
+      "kind": "text",
+      "value": "即時預覽 · 按「儲存我的作品集」公開配色"
+    },
+    "profile.theme.previewEyebrow": {
+      "kind": "text",
+      "value": "教學作品集"
+    },
+    "profile.theme.previewKind": {
+      "kind": "text",
+      "value": "教室作品"
+    },
+    "profile.theme.previewCardTitle": {
+      "kind": "text",
+      "value": "值得學習的美好事物"
+    },
+    "profile.theme.previewCardBody": {
+      "kind": "text",
+      "value": "遊戲、故事與閃亮點子，都在你自己的空間。"
+    },
+    "profile.theme.playCreation": {
+      "kind": "text",
+      "value": "遊玩作品"
+    },
+    "profile.theme.suggest": {
+      "kind": "text",
+      "value": "建議可讀的文字顏色"
+    },
+    "profile.theme.contrastHint": {
+      "kind": "text",
+      "value": "我們會提醒文字對比不足，並自動選擇可讀的按鈕文字。你選擇的顏色仍由你掌控。"
+    },
+    "profile.theme.noscript": {
+      "kind": "text",
+      "value": "即時預覽與對比建議需要 JavaScript。你仍可輸入 HEX 顏色並儲存。"
+    },
+    "profile.save": {
+      "kind": "text",
+      "value": "儲存我的作品集"
+    },
+    "profile.saveHint": {
+      "kind": "text",
+      "value": "變更會顯示在你的作品集與遊戲中。"
+    },
+    "security.title": {
+      "kind": "metadata",
+      "value": "安全性"
+    },
+    "security.heading": {
+      "kind": "text",
+      "value": "安全性"
+    },
+    "security.hint": {
+      "kind": "text",
+      "value": "變更密碼後，此瀏覽器保持登入，其他使用此帳號的瀏覽器會被登出。"
+    },
+    "security.currentPassword": {
+      "kind": "text",
+      "value": "目前密碼"
+    },
+    "security.passwordHint": {
+      "kind": "text",
+      "value": "至少 10 個字元，含大寫、小寫、數字與符號。長密碼短語也很好用。"
+    },
+    "security.confirmNew": {
+      "kind": "text",
+      "value": "確認新密碼"
+    },
+    "flash.gameDraft": {
+      "kind": "text",
+      "value": "遊戲已存為草稿。發布前為私人。"
+    },
+    "flash.gamePending": {
+      "kind": "text",
+      "value": "遊戲已上傳並送出審核。核准後會出現在全部遊戲。"
+    },
+    "flash.gamePublished": {
+      "kind": "text",
+      "value": "遊戲已發布！現在可在「所有遊戲」及你的教學作品集中看到。"
+    },
+    "flash.gameUpdated": {
+      "kind": "text",
+      "value": "遊戲已更新。"
+    },
+    "flash.gameDeleted": {
+      "kind": "text",
+      "value": "遊戲已從現行創作者平台永久刪除。"
+    },
+    "flash.gameDeleteCleanupPending": {
+      "kind": "text",
+      "value": "遊戲已從創作者平台移除，但檔案清理仍需管理人員處理。"
+    },
+    "flash.deleteTitleMismatch": {
+      "kind": "text",
+      "value": "名稱不符。請輸入完整遊戲名稱以確認刪除。"
+    },
+    "flash.deleteBlocked": {
+      "kind": "text",
+      "value": "目前無法刪除這款遊戲。遊戲資料並未移除。"
+    },
+    "flash.gameSubmittedReview": {
+      "kind": "text",
+      "value": "遊戲已送出審核。核准後會出現在全部遊戲。"
+    },
+    "flash.versionSelected": {
+      "kind": "text",
+      "value": "已選擇版本 {version}。"
+    },
+    "flash.versionSelectedReview": {
+      "kind": "text",
+      "value": "已選擇版本 {version}。等待審核人員審查。"
+    },
+    "flash.versionMissing": {
+      "kind": "text",
+      "value": "該版本不存在。"
+    },
+    "flash.versionSaved": {
+      "kind": "text",
+      "value": "已儲存版本 {version}。"
+    },
+    "flash.versionSavedReview": {
+      "kind": "text",
+      "value": "已儲存版本 {version}。等待審核人員審查。"
+    },
+    "flash.remixDraft": {
+      "kind": "text",
+      "value": "已建立改作草稿。編輯程式碼、變成你的，準備好再發布。"
+    },
+    "flash.profileUpdated": {
+      "kind": "text",
+      "value": "你的作品集已儲存。"
+    },
+    "flash.passwordChanged": {
+      "kind": "text",
+      "value": "密碼已變更。其他已登入的瀏覽器已被登出。"
+    },
+    "flash.reportDuplicate": {
+      "kind": "text",
+      "value": "你已有此遊戲的未結案回報。"
+    },
+    "flash.reportReceived": {
+      "kind": "text",
+      "value": "已收到回報。審核人員現在可以審查。"
+    },
+    "admin.title": {
+      "kind": "metadata",
+      "value": "管理"
+    },
+    "admin.heading": {
+      "kind": "text",
+      "value": "管理後台"
+    },
+    "admin.stat.users": {
+      "kind": "text",
+      "value": "使用者"
+    },
+    "admin.stat.pending": {
+      "kind": "text",
+      "value": "待審核"
+    },
+    "admin.stat.quarantined": {
+      "kind": "text",
+      "value": "已隔離"
+    },
+    "admin.stat.openReports": {
+      "kind": "text",
+      "value": "未結案回報"
+    },
+    "admin.nav.users": {
+      "kind": "text",
+      "value": "使用者"
+    },
+    "admin.nav.games": {
+      "kind": "text",
+      "value": "遊戲"
+    },
+    "admin.nav.categories": {
+      "kind": "text",
+      "value": "分類"
+    },
+    "admin.nav.reports": {
+      "kind": "text",
+      "value": "回報"
+    },
+    "admin.nav.audit": {
+      "kind": "text",
+      "value": "稽核紀錄"
+    },
+    "admin.recentActivity": {
+      "kind": "text",
+      "value": "最近的管理活動"
+    },
+    "admin.col.when": {
+      "kind": "text",
+      "value": "時間"
+    },
+    "admin.col.who": {
+      "kind": "text",
+      "value": "誰"
+    },
+    "admin.col.action": {
+      "kind": "text",
+      "value": "動作"
+    },
+    "admin.col.entity": {
+      "kind": "text",
+      "value": "實體"
+    },
+    "admin.noEvents": {
+      "kind": "text",
+      "value": "尚無事件。"
+    },
+    "admin.homeLink": {
+      "kind": "text",
+      "value": "管理首頁"
+    },
+    "admin.users.heading": {
+      "kind": "text",
+      "value": "使用者"
+    },
+    "admin.col.id": {
+      "kind": "text",
+      "value": "ID"
+    },
+    "admin.col.user": {
+      "kind": "text",
+      "value": "使用者"
+    },
+    "admin.col.email": {
+      "kind": "text",
+      "value": "電子郵件"
+    },
+    "admin.col.role": {
+      "kind": "text",
+      "value": "角色"
+    },
+    "admin.suspend": {
+      "kind": "text",
+      "value": "暫停"
+    },
+    "admin.reactivate": {
+      "kind": "text",
+      "value": "重新啟用"
+    },
+    "admin.games.heading": {
+      "kind": "text",
+      "value": "遊戲"
+    },
+    "admin.col.owner": {
+      "kind": "text",
+      "value": "擁有者"
+    },
+    "admin.col.featured": {
+      "kind": "text",
+      "value": "精選"
+    },
+    "admin.yes": {
+      "kind": "text",
+      "value": "是"
+    },
+    "admin.no": {
+      "kind": "text",
+      "value": "否"
+    },
+    "admin.notFeatured": {
+      "kind": "text",
+      "value": "非精選"
+    },
+    "admin.featured": {
+      "kind": "text",
+      "value": "精選"
+    },
+    "admin.update": {
+      "kind": "text",
+      "value": "更新"
+    },
+    "admin.categories.heading": {
+      "kind": "text",
+      "value": "分類"
+    },
+    "admin.col.name": {
+      "kind": "text",
+      "value": "名稱"
+    },
+    "admin.col.slug": {
+      "kind": "text",
+      "value": "代稱"
+    },
+    "admin.col.order": {
+      "kind": "text",
+      "value": "順序"
+    },
+    "admin.addCategory": {
+      "kind": "text",
+      "value": "新增分類"
+    },
+    "admin.field.description": {
+      "kind": "text",
+      "value": "說明"
+    },
+    "admin.field.sortOrder": {
+      "kind": "text",
+      "value": "排序"
+    },
+    "admin.add": {
+      "kind": "text",
+      "value": "新增"
+    },
+    "admin.reports.heading": {
+      "kind": "text",
+      "value": "回報"
+    },
+    "admin.reports.lede": {
+      "kind": "text",
+      "value": "審查社群疑慮並記錄明確結果。"
+    },
+    "admin.col.game": {
+      "kind": "text",
+      "value": "遊戲"
+    },
+    "admin.col.report": {
+      "kind": "text",
+      "value": "回報"
+    },
+    "admin.col.reporter": {
+      "kind": "text",
+      "value": "回報者"
+    },
+    "admin.removedGame": {
+      "kind": "text",
+      "value": "已移除的遊戲 #{id}"
+    },
+    "admin.removedGameUnknown": {
+      "kind": "text",
+      "value": "已移除的遊戲"
+    },
+    "admin.accountRemoved": {
+      "kind": "text",
+      "value": "帳號已移除"
+    },
+    "admin.reportStatusAria": {
+      "kind": "accessibility",
+      "value": "回報 {id} 的狀態"
+    },
+    "admin.reportStatus.open": {
+      "kind": "text",
+      "value": "未結案"
+    },
+    "admin.reportStatus.reviewing": {
+      "kind": "text",
+      "value": "審查中"
+    },
+    "admin.reportStatus.resolved": {
+      "kind": "text",
+      "value": "已處理"
+    },
+    "admin.reportStatus.dismissed": {
+      "kind": "text",
+      "value": "已駁回"
+    },
+    "admin.noReports": {
+      "kind": "text",
+      "value": "尚無回報。"
+    },
+    "admin.audit.heading": {
+      "kind": "text",
+      "value": "稽核紀錄"
+    },
+    "flash.userUpdated": {
+      "kind": "text",
+      "value": "使用者已更新。"
+    },
+    "flash.adminGameUpdated": {
+      "kind": "text",
+      "value": "遊戲已更新。"
+    },
+    "flash.categoryAdded": {
+      "kind": "text",
+      "value": "已新增分類。"
+    },
+    "flash.reportStatusUpdated": {
+      "kind": "text",
+      "value": "回報狀態已更新。"
+    },
+    "errors.400.title": {
+      "kind": "metadata",
+      "value": "錯誤的請求"
+    },
+    "errors.400.heading": {
+      "kind": "text",
+      "value": "無法處理此請求"
+    },
+    "errors.400.default": {
+      "kind": "text",
+      "value": "安全權杖無效或缺失。請返回再試。"
+    },
+    "errors.csrf": {
+      "kind": "text",
+      "value": "CSRF 權杖無效或缺失。"
+    },
+    "errors.403.title": {
+      "kind": "metadata",
+      "value": "禁止存取"
+    },
+    "errors.403.heading": {
+      "kind": "text",
+      "value": "拒絕存取"
+    },
+    "errors.403.body": {
+      "kind": "text",
+      "value": "你沒有權限檢視此頁。"
+    },
+    "errors.404.title": {
+      "kind": "metadata",
+      "value": "找不到"
+    },
+    "errors.404.heading": {
+      "kind": "text",
+      "value": "找不到頁面"
+    },
+    "errors.404.body": {
+      "kind": "text",
+      "value": "該平台頁面不存在。"
+    },
+    "errors.404.home": {
+      "kind": "text",
+      "value": "創作者平台首頁"
+    },
+    "errors.429.title": {
+      "kind": "metadata",
+      "value": "請稍慢一點"
+    },
+    "errors.429.eyebrow": {
+      "kind": "text",
+      "value": "已達請求上限"
+    },
+    "errors.429.body": {
+      "kind": "text",
+      "value": "你在短時間內送出多次請求。請稍候再試。"
+    },
+    "errors.429.return": {
+      "kind": "text",
+      "value": "返回 Teachers.games"
+    },
+    "errors.500.title": {
+      "kind": "metadata",
+      "value": "伺服器錯誤"
+    },
+    "errors.500.heading": {
+      "kind": "text",
+      "value": "出了一點問題"
+    },
+    "errors.500.body": {
+      "kind": "text",
+      "value": "請再試一次。這裡刻意不顯示任何機密。"
+    },
+    "errors.methodNotAllowed": {
+      "kind": "text",
+      "value": "不允許該請求方法。"
+    },
+    "errors.uploadTooLargeProfile": {
+      "kind": "text",
+      "value": "個人圖片須為 2 MB 或更小，封面照片須為 5 MB 或更小。"
+    },
+    "errors.uploadTooLargeGame": {
+      "kind": "text",
+      "value": "該上傳太大。遊戲套件上限 50 MB；選用縮圖最多 2 MB。"
+    },
+    "errors.requestTooLarge": {
+      "kind": "text",
+      "value": "該請求太大。"
+    },
+    "errors.unsupportedMedia": {
+      "kind": "text",
+      "value": "不支援該媒體類型。"
+    },
+    "errors.conflict": {
+      "kind": "text",
+      "value": "無法完成該請求。"
+    },
+    "errors.reportReason": {
+      "kind": "text",
+      "value": "請選擇有效的回報原因。"
+    },
+    "errors.reportDetails": {
+      "kind": "text",
+      "value": "請簡短說明疑慮。"
+    },
+    "errors.tooManyReports": {
+      "kind": "text",
+      "value": "回報次數過多。請約 {minutes} 分鐘後再試。"
+    },
+    "player.unavailable": {
+      "kind": "text",
+      "value": "播放器資源無法使用。"
+    },
+    "player.worker.method": {
+      "kind": "text",
+      "value": "不允許的方法"
+    },
+    "player.worker.mount": {
+      "kind": "text",
+      "value": "播放器掛載設定不正確"
+    },
+    "player.worker.activeBlocked": {
+      "kind": "text",
+      "value": "已封鎖作用中素材類型"
+    },
+    "router.notConfigured": {
+      "kind": "text",
+      "value": "網站路由尚未設定。"
+    },
+    "router.unknownSite": {
+      "kind": "text",
+      "value": "未知網站。"
+    },
+    "router.invalidPath": {
+      "kind": "text",
+      "value": "無效路徑。"
+    },
+    "router.portalMoved": {
+      "kind": "text",
+      "value": "創作者平台已搬遷。請開啟 https://portal.classboardgames.com 並登入後再試。"
+    },
+    "router.notFound": {
+      "kind": "text",
+      "value": "找不到。"
+    },
+    "upload.placeholder.title": {
+      "kind": "metadata",
+      "value": "Teachers.games · 創作者平台"
+    },
+    "upload.placeholder.heading": {
+      "kind": "text",
+      "value": "創作者平台"
+    },
+    "upload.placeholder.body1": {
+      "kind": "text",
+      "value": "創作者平台由掛載於 /upload 的 Python 應用程式提供。"
+    },
+    "upload.placeholder.body2": {
+      "kind": "text",
+      "value": "若你看得到此頁，代表顯示的是靜態占位頁而非 Flask 應用。請為 portal 資料夾設定 cPanel Setup Python App 並重新啟動。"
+    },
+    "upload.placeholder.return": {
+      "kind": "text",
+      "value": "返回 classboardgames.com"
+    },
+    "js.copy.copied": {
+      "kind": "text",
+      "value": "已複製！"
+    },
+    "js.copy.manual": {
+      "kind": "text",
+      "value": "請手動選取並複製"
+    },
+    "js.screenshot.queued": {
+      "kind": "text",
+      "value": "螢幕截圖已排程。會自動出現——你可以離開此頁。"
+    },
+    "js.screenshot.processing": {
+      "kind": "text",
+      "value": "Classboard 正在擷取螢幕截圖。會出現在這裡與遊戲卡片上。"
+    },
+    "js.screenshot.failed": {
+      "kind": "text",
+      "value": "Classboard 無法擷取此遊戲。你可以重試或自行上傳螢幕截圖。"
+    },
+    "js.screenshot.unavailable": {
+      "kind": "text",
+      "value": "自動螢幕截圖暫時無法使用。遊戲已儲存；你可以上傳圖片或稍後再回來。"
+    },
+    "js.screenshot.paused": {
+      "kind": "text",
+      "value": "此作品被限制或封存時，自動螢幕截圖會暫停。"
+    },
+    "js.screenshot.autoReady": {
+      "kind": "text",
+      "value": "自動螢幕截圖已就緒。你可以隨時換成自己的圖片。"
+    },
+    "js.screenshot.chosenSaved": {
+      "kind": "text",
+      "value": "你選擇的螢幕截圖已儲存。Classboard 會保留它。"
+    },
+    "js.screenshot.statusUnavailable": {
+      "kind": "text",
+      "value": "遊戲已儲存。螢幕截圖狀態暫時無法使用。"
+    },
+    "js.screenshot.tryAgain": {
+      "kind": "text",
+      "value": "請稍後再試。目前的螢幕截圖未變更。"
+    },
+    "js.cover.fileType": {
+      "kind": "text",
+      "value": "請選擇上限 5 MB 的 JPEG、PNG 或 WebP 照片。"
+    },
+    "js.cover.defaultText": {
+      "kind": "text",
+      "value": "你好！\n歡迎來到我的教室。"
+    },
+    "js.cover.fiveLines": {
+      "kind": "text",
+      "value": "介紹最多五行。"
+    },
+    "js.cover.boardReady": {
+      "kind": "text",
+      "value": "白板已就緒。儲存個人檔案後才會用在你的頁面上。"
+    },
+    "js.thumb.fileType": {
+      "kind": "text",
+      "value": "請選擇上限 2 MB 的 PNG、JPEG、WebP 或 GIF。"
+    },
+    "js.thumb.selected": {
+      "kind": "text",
+      "value": "已選擇螢幕截圖。儲存作品後才會用在卡片上。"
+    },
+    "js.folder.noSupport": {
+      "kind": "text",
+      "value": "此瀏覽器無法選擇資料夾。請使用較新的瀏覽器，或改選 ZIP 上傳或貼上程式碼。"
+    },
+    "js.folder.noStructure": {
+      "kind": "text",
+      "value": "此瀏覽器未包含資料夾結構。請再選一次資料夾或改用 ZIP 上傳。"
+    },
+    "js.folder.fileTooBig": {
+      "kind": "text",
+      "value": "其中一個檔案超過每檔 25 MB 上限。"
+    },
+    "js.folder.folderTooBig": {
+      "kind": "text",
+      "value": "此資料夾含檔名超過 50 MB。請選擇較小的資料夾或使用瀏覽器就緒 ZIP。"
+    },
+    "js.folder.ready": {
+      "kind": "text",
+      "value": "{name} · {files} 個檔案 · {size_mb} MB。可以上傳。"
+    },
+    "js.folder.uploading": {
+      "kind": "text",
+      "value": "正在上傳資料夾。請保持此頁開啟直到遊戲儲存完成。"
+    },
+    "js.age.both": {
+      "kind": "text",
+      "value": "請同時選擇最小與最大年齡。"
+    },
+    "js.age.order": {
+      "kind": "text",
+      "value": "最大年齡必須大於或等於最小年齡。"
+    },
+    "js.theme.hex": {
+      "kind": "text",
+      "value": "請輸入六位數 HEX 顏色，例如 #18324A。"
+    },
+    "js.theme.contrastLow": {
+      "kind": "text",
+      "value": "⚠ 文字對比偏低。背景 {bg}:1 · 卡片 {card}:1。目標至少 4.5:1。"
+    },
+    "js.theme.contrastGood": {
+      "kind": "text",
+      "value": "文字對比看起來不錯。背景 {bg}:1 · 卡片 {card}:1。目標至少 4.5:1。"
+    },
+    "js.theme.previewName": {
+      "kind": "text",
+      "value": "你的創作者空間"
+    },
+    "js.avatar.fileType": {
+      "kind": "text",
+      "value": "請選擇不超過 2 MB 的 JPEG、PNG 或 WebP 圖片。"
+    },
+    "terminal.title": {
+      "kind": "metadata",
+      "value": "正在開啟終端 · Teachers.games"
+    },
+    "terminal.eyebrow": {
+      "kind": "text",
+      "value": "暫時工作區"
+    },
+    "terminal.heading": {
+      "kind": "text",
+      "value": "正在開啟 {project}…"
+    },
+    "terminal.expiry": {
+      "kind": "text",
+      "value": "你簽署的啟動許可幾分鐘後失效，且只能使用一次。"
+    },
+    "terminal.continue": {
+      "kind": "text",
+      "value": "繼續前往終端"
+    },
+    "terminal.hint": {
+      "kind": "text",
+      "value": "若工作區沒有自動開啟，請使用上方按鈕。"
+    },
+    "terminal.activeExists": {
+      "kind": "text",
+      "value": "此帳號已有作用中的工作區。"
+    },
+    "val.chooseFolderOption": {
+      "kind": "text",
+      "value": "請選擇「直接上傳一般資料夾」以提交資料夾。"
+    },
+    "val.chooseOnePayload": {
+      "kind": "text",
+      "value": "此版本請選擇網址、貼上的程式碼或 ZIP 套件。"
+    },
+    "val.chooseHowOpen": {
+      "kind": "text",
+      "value": "請選擇如何開啟外部作品。"
+    },
+    "val.chooseExternalOption": {
+      "kind": "text",
+      "value": "提交網址請選擇外部作品選項。"
+    },
+    "val.notBothHtmlZip": {
+      "kind": "text",
+      "value": "請選擇單一 HTML 或 ZIP 套件，不要兩個都選。"
+    },
+    "val.htmlFileOrPaste": {
+      "kind": "text",
+      "value": "請選擇 .html 檔或貼上的程式碼，不要兩個都用。"
+    },
+    "val.oneUploadOption": {
+      "kind": "text",
+      "value": "請只選一種上傳方式：資料夾、ZIP 或貼上程式碼。"
+    },
+    "val.chooseZip": {
+      "kind": "text",
+      "value": "請選擇含 index.html 的瀏覽器就緒 .zip 檔。"
+    },
+    "val.mustBeZip": {
+      "kind": "text",
+      "value": "多檔遊戲必須以 .zip 檔上傳。"
+    },
+    "val.chooseAnyIngest": {
+      "kind": "text",
+      "value": "請選擇資料夾、ZIP、貼上程式碼或外部作品網址。"
+    },
+    "val.validLicence": {
+      "kind": "text",
+      "value": "請選擇有效的啟用授權。"
+    },
+    "val.categoriesFromList": {
+      "kind": "text",
+      "value": "請從可用清單選擇分類。"
+    },
+    "val.titleMax120": {
+      "kind": "text",
+      "value": "標題最多只能有 120 個字元。"
+    },
+    "val.titleMin3": {
+      "kind": "text",
+      "value": "請為遊戲取一個清楚的標題（至少 3 個字元）。"
+    },
+    "val.confirmRights": {
+      "kind": "text",
+      "value": "請確認你有權發布此遊戲。"
+    },
+    "val.creationType": {
+      "kind": "text",
+      "value": "請選擇支援的作品類型。"
+    },
+    "val.learningObjectiveLen": {
+      "kind": "text",
+      "value": "學習目標請在 600 字元以內。"
+    },
+    "val.ageRange": {
+      "kind": "text",
+      "value": "請選擇 0 到 150 的兩個年齡。最大年齡必須大於或等於最小年齡。"
+    },
+    "val.publicHttpsUrl": {
+      "kind": "text",
+      "value": "請輸入公開 HTTPS 作品網址（最多 2,048 字元）。"
+    },
+    "val.externalPublicHttps": {
+      "kind": "text",
+      "value": "請使用不含登入、本機位址或自訂連接埠的外部公開 HTTPS 連結。"
+    },
+    "val.packageMax50": {
+      "kind": "text",
+      "value": "遊戲套件上限為 50 MB。"
+    },
+    "val.pasteHtml": {
+      "kind": "text",
+      "value": "請貼上完整 HTML 文件。"
+    },
+    "val.htmlUnicode": {
+      "kind": "text",
+      "value": "HTML 含無效 Unicode，無法發布。"
+    },
+    "val.htmlNull": {
+      "kind": "text",
+      "value": "HTML 含空位元組，無法發布。"
+    },
+    "val.htmlComplete": {
+      "kind": "text",
+      "value": "請上傳含 <!DOCTYPE html> 或 <html> 元素的完整 HTML 文件。"
+    },
+    "val.htmlSecret": {
+      "kind": "text",
+      "value": "HTML 似乎含有私鑰或 API 憑證。發布前請移除機密。"
+    },
+    "val.warn.noScripts": {
+      "kind": "text",
+      "value": "未偵測到指令碼——若遊戲是純 HTML/CSS 沒問題。"
+    },
+    "val.warn.popups": {
+      "kind": "text",
+      "value": "教室播放器會封鎖彈出視窗。"
+    },
+    "val.warn.navigation": {
+      "kind": "text",
+      "value": "教室播放器會封鎖離開遊戲框架的導覽。"
+    },
+    "val.warn.network": {
+      "kind": "text",
+      "value": "除非是一般的指令碼、樣式表、圖片、字型或媒體載入，教室播放器會封鎖網路請求。"
+    },
+    "val.warn.httpsDeps": {
+      "kind": "text",
+      "value": "偵測到遠端 HTTPS 相依。已發布播放支援它們，但其可用性與隱私做法仍由外部供應商控制；草稿預覽會封鎖它們以保護預覽權能。"
+    },
+    "val.httpsOnly": {
+      "kind": "text",
+      "value": "遠端相依必須使用明確 HTTPS 網址；不允許 HTTP 與協定相對網址。"
+    },
+    "val.relativePaths": {
+      "kind": "text",
+      "value": "遊戲套件素材必須使用相對路徑；請以相對基底路徑重新建置遊戲。"
+    },
+    "val.noRemoteApi": {
+      "kind": "text",
+      "value": "教室播放器不支援遠端 API 與即時資料請求。請把所需資料放進遊戲套件。"
+    },
+    "val.noRefresh": {
+      "kind": "text",
+      "value": "不允許自動頁面重新導向。"
+    },
+    "val.noJavascriptUrl": {
+      "kind": "text",
+      "value": "不允許 javascript: 網址。"
+    },
+    "val.noDataHtml": {
+      "kind": "text",
+      "value": "不允許 data:text/html 網址。"
+    },
+    "val.noDataExec": {
+      "kind": "text",
+      "value": "不允許可執行的 data: 網址。"
+    },
+    "val.formScheme": {
+      "kind": "text",
+      "value": "表單 action 網址必須是相對路徑或 HTTPS；不允許其他協定。"
+    },
+    "val.noIframe": {
+      "kind": "text",
+      "value": "不允許內嵌 <iframe> 元素。"
+    },
+    "val.noObject": {
+      "kind": "text",
+      "value": "不允許內嵌 <object> 元素。"
+    },
+    "val.noEmbed": {
+      "kind": "text",
+      "value": "不允許內嵌 <embed> 元素。"
+    },
+    "val.noBase": {
+      "kind": "text",
+      "value": "不允許 <base> 標籤。"
+    },
+    "val.htmlParse": {
+      "kind": "text",
+      "value": "無法安全剖析 HTML。"
+    },
+    "val.zip.unsafePath": {
+      "kind": "text",
+      "value": "不安全或禁止的路徑：{filename}"
+    },
+    "val.zip.duplicate": {
+      "kind": "text",
+      "value": "不允許重複的封存路徑：{path}"
+    },
+    "val.zip.collision": {
+      "kind": "text",
+      "value": "不允許封存檔案／目錄路徑衝突：{path}"
+    },
+    "val.zip.encrypted": {
+      "kind": "text",
+      "value": "不支援加密的封存項目：{filename}"
+    },
+    "val.zip.compression": {
+      "kind": "text",
+      "value": "不支援的 ZIP 壓縮方法：{filename}"
+    },
+    "val.zip.zip64": {
+      "kind": "text",
+      "value": "瀏覽器就緒遊戲不支援 ZIP64 封存。"
+    },
+    "val.zip.needIndex": {
+      "kind": "text",
+      "value": "請在 ZIP 根目錄或單一頂層資料夾中放入 index.html 起始頁。"
+    },
+    "val.zip.integrity": {
+      "kind": "text",
+      "value": "ZIP 完整性檢查失敗；請上傳新建立的封存。"
+    },
+    "val.zip.tooLargeUncompressed": {
+      "kind": "text",
+      "value": "未壓縮封存太大（可能是 zip bomb）。"
+    },
+    "val.zip.suspiciousRatio": {
+      "kind": "text",
+      "value": "封存壓縮比可疑（可能是 zip bomb）。"
+    },
+    "val.zip.fileType": {
+      "kind": "text",
+      "value": "瀏覽器就緒 ZIP 不允許此檔案類型：{path}"
+    },
+    "val.zip.nested": {
+      "kind": "text",
+      "value": "{path}：不允許巢狀封存。"
+    },
+    "val.zip.executable": {
+      "kind": "text",
+      "value": "{path}：不允許原生執行檔。"
+    },
+    "val.zip.secretInFile": {
+      "kind": "text",
+      "value": "{path}：檔案似乎含有私鑰或 API 憑證。"
+    },
+    "val.thumb.empty": {
+      "kind": "text",
+      "value": "圖片檔是空的。"
+    },
+    "val.thumb.tooLarge": {
+      "kind": "text",
+      "value": "圖片太大（上限 {max_mb} MB）。"
+    },
+    "val.thumb.type": {
+      "kind": "text",
+      "value": "縮圖必須是 PNG、JPEG、WebP 或 GIF 圖片。"
+    },
+    "val.folder.empty": {
+      "kind": "text",
+      "value": "請選擇含遊戲及其檔案的資料夾。"
+    },
+    "val.folder.tooManyFiles": {
+      "kind": "text",
+      "value": "請選擇不超過 {max_files} 個檔案的資料夾。"
+    },
+    "val.folder.listTooLarge": {
+      "kind": "text",
+      "value": "資料夾的檔案清單太大。"
+    },
+    "val.folder.listUnreadable": {
+      "kind": "text",
+      "value": "請再選一次資料夾；無法讀取檔案清單。"
+    },
+    "val.folder.listIncomplete": {
+      "kind": "text",
+      "value": "請再選一次資料夾；檔案清單不完整。"
+    },
+    "val.folder.unsafePath": {
+      "kind": "text",
+      "value": "資料夾含不安全或不符的檔案路徑。請選擇匯出的遊戲資料夾。"
+    },
+    "val.folder.file25": {
+      "kind": "text",
+      "value": "此資料夾中有檔案超過每檔 25 MB 上限。"
+    },
+    "val.folder.smaller50": {
+      "kind": "text",
+      "value": "請選擇小於 50 MB 的遊戲資料夾，或使用瀏覽器就緒 ZIP。"
+    },
+    "val.folder.names50": {
+      "kind": "text",
+      "value": "此資料夾含檔名超過 50 MB。請使用較小的資料夾或瀏覽器就緒 ZIP。"
+    },
+    "val.avatar.cover5": {
+      "kind": "text",
+      "value": "封面照片須為 5 MB 或更小。"
+    },
+    "val.avatar.pic2": {
+      "kind": "text",
+      "value": "個人圖片須為 2 MB 或更小。"
+    },
+    "val.avatar.chooseImage": {
+      "kind": "text",
+      "value": "請選擇 JPEG、PNG 或 WebP 圖片。"
+    },
+    "val.avatar.typeMismatch": {
+      "kind": "text",
+      "value": "檔案類型與內容不符。請使用 JPEG、PNG 或 WebP 圖片。"
+    },
+    "val.avatar.pixels": {
+      "kind": "text",
+      "value": "請選擇最多 1200 萬像素、每邊不超過 8,192 像素的圖片。"
+    },
+    "val.avatar.still": {
+      "kind": "text",
+      "value": "請選擇靜態圖片。不支援動畫個人圖片。"
+    },
+    "val.avatar.unreadable": {
+      "kind": "text",
+      "value": "無法讀取此圖片。請匯出為 JPEG、PNG 或 WebP 再試。"
+    },
+    "val.avatar.nameBioLen": {
+      "kind": "text",
+      "value": "姓名最多 80 字元，簡介最多 800 字元。"
+    },
+    "val.avatar.pictureOption": {
+      "kind": "text",
+      "value": "請選擇個人圖片選項。"
+    },
+    "val.avatar.chooseCharacter": {
+      "kind": "text",
+      "value": "請選擇一個 Teachers.games 頭像。"
+    },
+    "val.avatar.coverOption": {
+      "kind": "text",
+      "value": "請選擇封面選項。"
+    },
+    "val.avatar.boardLen": {
+      "kind": "text",
+      "value": "白板介紹請在 240 字元、五行以內。"
+    },
+    "val.avatar.plainText": {
+      "kind": "text",
+      "value": "白板介紹請使用純文字。"
+    },
+    "val.avatar.chooseCoverPhoto": {
+      "kind": "text",
+      "value": "請選擇要上傳的封面照片。"
+    },
+    "val.avatar.chooseUpload": {
+      "kind": "text",
+      "value": "請選擇要上傳的圖片。"
+    },
+    "val.avatar.signInAgain": {
+      "kind": "text",
+      "value": "請重新登入以更新個人檔案。"
+    },
+    "val.avatar.needPhotoOrBoard": {
+      "kind": "text",
+      "value": "請先上傳教室白板照片，或使用綠板。"
+    },
+    "val.profile.tooMany": {
+      "kind": "text",
+      "value": "個人檔案更新次數過多。請幾分鐘後再試。"
+    },
+    "val.profile.pictureSave": {
+      "kind": "text",
+      "value": "無法儲存你的圖片。請再試一次。"
+    },
+    "val.theme.hexField": {
+      "kind": "text",
+      "value": "{field} 請使用六位數 HEX 顏色，例如 #18324A。"
+    },
+    "common.language.apply": {
+      "kind": "text",
+      "value": "切換語言"
+    },
+    "common.language.unsavedChanges": {
+      "kind": "text",
+      "value": "切換語言會離開此頁面。請先儲存變更或所選檔案。要繼續嗎？"
+    },
+    "common.language.ready": {
+      "kind": "text",
+      "value": "已切換語言。"
+    },
+    "js.code.size": {
+      "kind": "text",
+      "value": "{size} KB"
+    },
+    "js.code.overLimit": {
+      "kind": "text",
+      "value": "{size} KB — 超過遊戲套件 50 MB 的上限"
+    },
+    "source.metaTitle": {
+      "kind": "text",
+      "value": "原始碼 · {title}"
+    },
+    "play.metaTitle": {
+      "kind": "text",
+      "value": "遊玩 · {title}"
+    },
+    "edit.metaTitle": {
+      "kind": "text",
+      "value": "編輯 · {title}"
+    },
+    "admin.reports.resolvedBy": {
+      "kind": "text",
+      "value": "處理者：@{username}"
+    },
+    "creator.htmlDocumentHint": {
+      "kind": "text",
+      "value": "— 完整文件，從 <!DOCTYPE html> 到 </html>"
+    },
+    "edit.ownership": {
+      "kind": "text",
+      "value": "我確認有權發佈此遊戲及其附帶素材，且其中不含學生的私人資料或私密金鑰。"
+    },
+    "edit.htmlHint": {
+      "kind": "text",
+      "value": "已發佈的遊戲支援 HTTPS 指令碼與樣式。遠端 API 會被封鎖；禁止追蹤、登入、蒐集個人資料及使用私密金鑰。驗證無法保證第三方程式碼沒有追蹤行為，外部服務商仍會收到其資源的請求。上限：{max_size}。"
+    },
+    "profile.theme.popularAria": {
+      "kind": "text",
+      "value": "{label}的常用顏色"
+    },
+    "profile.theme.setAria": {
+      "kind": "text",
+      "value": "將{label}設為 {colour}"
+    },
+    "profile.theme.pickerAria": {
+      "kind": "text",
+      "value": "{label}選色器"
+    },
+    "profile.theme.hexAria": {
+      "kind": "text",
+      "value": "{label}的 HEX 色碼"
+    },
+    "status.active": {
+      "kind": "text",
+      "value": "啟用中"
+    },
+    "status.pending": {
+      "kind": "text",
+      "value": "待確認"
+    },
+    "status.suspended": {
+      "kind": "text",
+      "value": "已停權"
+    },
+    "role.teacher": {
+      "kind": "text",
+      "value": "教師"
+    },
+    "role.admin": {
+      "kind": "text",
+      "value": "管理員"
+    },
+    "role.moderator": {
+      "kind": "text",
+      "value": "審核員"
+    },
+    "creationType.creation": {
+      "kind": "text",
+      "value": "作品"
+    },
+    "game.remixCount": {
+      "kind": "plural",
+      "selector": "count",
+      "forms": {
+        "other": "{count} 件改作"
+      }
+    },
+    "play.exitFullscreen": {
+      "kind": "text",
+      "value": "⛶ 結束全螢幕"
+    },
+    "val.folder.needIndex": {
+      "kind": "text",
+      "value": "請在遊戲資料夾根目錄或單一頂層資料夾中放入 index.html 起始頁。"
+    },
+    "admin.nav.ratings": {
+      "kind": "text",
+      "value": "評分"
+    },
+    "admin.ratings.heading": {
+      "kind": "text",
+      "value": "教師評分"
+    },
+    "admin.ratings.lede": {
+      "kind": "text",
+      "value": "先檢查留言，再讓其他教師看到。"
+    },
+    "admin.ratings.pending": {
+      "kind": "text",
+      "value": "等待檢查的留言"
+    },
+    "admin.ratings.visible": {
+      "kind": "text",
+      "value": "最近的留言"
+    },
+    "admin.ratings.hidden": {
+      "kind": "text",
+      "value": "已隱藏的評分"
+    },
+    "admin.ratings.approve": {
+      "kind": "text",
+      "value": "核准"
+    },
+    "admin.ratings.hideComment": {
+      "kind": "text",
+      "value": "隱藏留言"
+    },
+    "admin.ratings.hideRating": {
+      "kind": "text",
+      "value": "隱藏評分"
+    },
+    "admin.ratings.restore": {
+      "kind": "text",
+      "value": "還原"
+    },
+    "admin.ratings.empty": {
+      "kind": "text",
+      "value": "目前沒有待處理項目。"
+    },
+    "admin.ratings.updated": {
+      "kind": "text",
+      "value": "評分已更新。"
+    },
+    "admin.ratings.teacher": {
+      "kind": "text",
+      "value": "教師"
+    },
+    "admin.nav.feedback": {
+      "kind": "text",
+      "value": "留言與嘉獎"
+    },
+    "admin.feedback.heading": {
+      "kind": "text",
+      "value": "留言與嘉獎"
+    },
+    "admin.feedback.lede": {
+      "kind": "text",
+      "value": "新留言要先在這裡檢查才會顯示。被回報的留言也會回到這裡。若有遊戲被惡意灌嘉獎，可以隱藏訪客的嘉獎。"
+    },
+    "admin.feedback.pending": {
+      "kind": "text",
+      "value": "等待檢查"
+    },
+    "admin.feedback.visible": {
+      "kind": "text",
+      "value": "已顯示在遊戲頁面"
+    },
+    "admin.feedback.hidden": {
+      "kind": "text",
+      "value": "已隱藏"
+    },
+    "admin.feedback.empty": {
+      "kind": "text",
+      "value": "目前沒有項目。"
+    },
+    "admin.feedback.comment": {
+      "kind": "text",
+      "value": "留言"
+    },
+    "admin.feedback.teacher": {
+      "kind": "text",
+      "value": "教師"
+    },
+    "admin.feedback.reports": {
+      "kind": "text",
+      "value": "回報：{count}"
+    },
+    "admin.feedback.reasonNew": {
+      "kind": "text",
+      "value": "新留言"
+    },
+    "admin.feedback.reasonReported": {
+      "kind": "text",
+      "value": "被回報"
+    },
+    "admin.feedback.approve": {
+      "kind": "text",
+      "value": "核准"
+    },
+    "admin.feedback.hide": {
+      "kind": "text",
+      "value": "隱藏"
+    },
+    "admin.feedback.delete": {
+      "kind": "text",
+      "value": "刪除"
+    },
+    "admin.feedback.updated": {
+      "kind": "text",
+      "value": "已更新。"
+    },
+    "admin.feedback.starsHeading": {
+      "kind": "text",
+      "value": "嘉獎"
+    },
+    "admin.feedback.starsLede": {
+      "kind": "text",
+      "value": "每個遊戲的嘉獎數。訪客的嘉獎來自未登入的瀏覽器；已隱藏的嘉獎不會計入。"
+    },
+    "admin.feedback.votes": {
+      "kind": "text",
+      "value": "嘉獎數"
+    },
+    "admin.feedback.visitorVotes": {
+      "kind": "text",
+      "value": "訪客的嘉獎"
+    },
+    "admin.feedback.hiddenVotes": {
+      "kind": "text",
+      "value": "已隱藏的嘉獎"
+    },
+    "admin.feedback.since": {
+      "kind": "text",
+      "value": "起始日期（選填）"
+    },
+    "admin.feedback.hideVisitors": {
+      "kind": "text",
+      "value": "隱藏訪客的嘉獎"
+    },
+    "admin.feedback.restoreVotes": {
+      "kind": "text",
+      "value": "還原已隱藏的嘉獎"
+    },
+    "admin.feedback.noVotes": {
+      "kind": "text",
+      "value": "還沒有嘉獎。"
+    },
+    "admin.col.carousel": {
+      "kind": "text",
+      "value": "遊戲旋轉木馬"
+    },
+    "admin.inCarousel": {
+      "kind": "text",
+      "value": "在旋轉木馬中"
+    },
+    "admin.notInCarousel": {
+      "kind": "text",
+      "value": "不在旋轉木馬中"
+    },
+    "admin.carouselOnlyGames": {
+      "kind": "text",
+      "value": "只有直接在 Teachers.games 上遊玩的遊戲才能放進旋轉木馬。"
+    },
+    "game.signInToDownload": {
+      "kind": "text",
+      "value": "登入後下載"
+    },
+    "play.signInTitle": {
+      "kind": "text",
+      "value": "登入後遊玩"
+    },
+    "play.signInBody": {
+      "kind": "text",
+      "value": "擁有 Teachers.games 帳號的老師可以免費玩這個遊戲。"
+    },
+    "edit.carouselHostedOnly": {
+      "kind": "text",
+      "value": "這個遊戲在遊戲旋轉木馬中，旋轉木馬只放直接在 Teachers.games 上遊玩的遊戲。請管理員先把它移出旋轉木馬。"
+    },
+    "creator.field.moments": {
+      "kind": "text",
+      "value": "課堂時機"
+    },
+    "creator.moments.hint": {
+      "kind": "text",
+      "value": "勾選適合使用這個遊戲的課堂時機，老師可以在首頁的「快速開始」找到它。"
+    },
+    "creator.moment.warmup": {
+      "kind": "text",
+      "value": "暖身"
+    },
+    "creator.moment.team": {
+      "kind": "text",
+      "value": "分組競賽"
+    },
+    "creator.moment.moving": {
+      "kind": "text",
+      "value": "動起來"
+    },
+    "creator.moment.review": {
+      "kind": "text",
+      "value": "複習"
+    }
+  }
+}

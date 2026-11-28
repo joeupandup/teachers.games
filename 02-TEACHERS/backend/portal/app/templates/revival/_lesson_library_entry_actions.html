@@ -1,0 +1,81 @@
+{% if entry.public_id %}
+<div class="row library-entry-actions" role="group" aria-label="{{ rt('Save and organize lessons') }}">
+  {% if current_user %}
+  <div data-library-public-preview>
+    <button class="btn btn-outline btn-small" type="button"
+            data-public-preview
+            data-lesson="{{ entry.public_id }}"
+            data-language="{{ locale }}"
+            data-csrf="{{ csrf_token }}"
+            data-api="{{ BASE_PATH }}/api/community/lesson-records"
+            data-close="{{ rt('Close') }}"
+            data-change-game="{{ rt('Change game') }}"
+            data-fullscreen="{{ rt('Fullscreen') }}"
+            data-unavailable="{{ rt('This lesson couldn’t be played in this game.') }}"
+            data-no-games="{{ rt('Games that play lessons are on their way.') }}">{{ rt('Try it in a game') }}</button>
+    <p class="lesson-library-action-status" role="status" data-public-preview-status></p>
+  </div>
+  {% set save_action = ('unsave', 'Remove from Saved', 'Removed from Saved.') if entry.saved else ('save', 'Save', 'Lesson saved.') %}
+  {% set merit_action = ('merit', 'It worked in class', 'Thank you for sharing how it worked.') %}
+  {% for verb, button, message in ([save_action] if entry.author else [save_action, merit_action]) %}
+  <form method="post" action="{{ BASE_PATH }}/api/community/lesson-library/{{ verb }}"
+        data-library-action="fields" data-success="{{ rt(message) }}"{% if verb != 'merit' %} data-reload{% endif %}>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="public_id" value="{{ entry.public_id }}">
+    <button class="btn btn-outline btn-small" type="submit">{{ rt(button) }}</button>
+    <p class="lesson-library-action-status" role="status" data-action-status></p>
+    <p class="error" role="alert" data-action-error hidden></p>
+  </form>
+  {% endfor %}
+  <form method="post" action="{{ BASE_PATH }}/api/community/lesson-records/copy-listed"
+        data-library-action="copy" data-success="{{ rt('Copied to My lessons.') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="public_id" value="{{ entry.public_id }}">
+    <input type="hidden" name="version" value="{{ entry.version }}">
+    <button class="btn btn-outline btn-small" type="submit">{{ rt('Copy to My lessons') }}</button>
+    <p class="lesson-library-action-status" role="status" data-action-status></p>
+    <a href="{{ url_for('revival.my_lessons', lang=locale) }}" data-copy-link hidden>{{ rt('My lessons') }}</a>
+    <p class="error" role="alert" data-action-error hidden></p>
+  </form>
+  <button class="btn btn-outline btn-small" type="button" aria-expanded="false"
+          aria-controls="take-lesson-lines" data-take-lines>{{ rt('Take lines') }}</button>
+  {% if entry.collections %}
+  <form method="post" action="{{ BASE_PATH }}/api/community/lesson-library/collect"
+        data-library-action="fields" data-success="{{ rt('Lesson added to your collection.') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="public_id" value="{{ entry.public_id }}">
+    <div class="row">
+      <label class="field">
+        <span class="sr-only">{{ rt('Choose a collection') }}</span>
+        <select name="collection_id" required>
+          <option value="">{{ rt('Choose a collection') }}</option>
+          {% for item in entry.collections %}<option value="{{ item.id }}">{{ item.title }}</option>{% endfor %}
+        </select>
+      </label>
+      <button class="btn btn-outline btn-small" type="submit">{{ rt('Add to a collection') }}</button>
+    </div>
+    <p class="lesson-library-action-status" role="status" data-action-status></p>
+    <p class="error" role="alert" data-action-error hidden></p>
+  </form>
+  {% else %}
+  <a class="btn btn-outline btn-small" href="{{ url_for('lesson_library_moderation.organize', lang=locale) }}#lesson-organize-collections">{{ rt('Create collection') }}</a>
+  {% endif %}
+  {% else %}
+  <a class="btn btn-outline btn-small" href="{{ url_for('auth.login', next=request.path) }}">{{ rt('Sign in to save this lesson') }}</a>
+  {% endif %}
+</div>
+{% if current_user %}
+<form class="panel lesson-take-lines" id="take-lesson-lines" method="post"
+      action="{{ BASE_PATH }}/api/community/lesson-records/copy-listed"
+      data-library-action="copy" data-copy-selection data-success="{{ rt('Copied to My lessons.') }}" hidden>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <input type="hidden" name="public_id" value="{{ entry.public_id }}">
+  <input type="hidden" name="version" value="{{ entry.version }}">
+  <p>{{ rt('Select the lines to copy.') }}</p>
+  <button class="btn btn-primary btn-small" type="submit" disabled>{{ rt('Copy selected lines') }}</button>
+  <p class="lesson-library-action-status" role="status" data-action-status></p>
+  <a href="{{ url_for('revival.my_lessons', lang=locale) }}" data-copy-link hidden>{{ rt('My lessons') }}</a>
+  <p class="error" role="alert" data-action-error hidden></p>
+</form>
+{% endif %}
+{% endif %}

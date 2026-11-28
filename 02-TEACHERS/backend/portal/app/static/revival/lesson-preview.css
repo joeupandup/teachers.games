@@ -1,0 +1,6 @@
+.lesson-preview{width:min(1050px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:12px;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:16px}
+.lesson-preview .lesson-preview-actions{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-block:6px}
+.lesson-preview .lesson-preview-screen{height:min(64dvh,640px);background:#101829}
+.lesson-preview .lesson-preview-screen iframe{width:100%;height:100%;border:0}
+.lesson-preview .lesson-preview-status:empty{display:none}
+.lesson-preview:fullscreen .lesson-preview-screen{height:calc(100dvh - 110px)}

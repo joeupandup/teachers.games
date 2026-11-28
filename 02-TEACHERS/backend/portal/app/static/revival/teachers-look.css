@@ -1,0 +1,561 @@
+/* Teachers.games on the ClassBoard Games v2.2.2.0 look (owner, 22 Nov 2026).
+   The cream page, the light top bar, the round controls, the board frame, the orange call to action, the merit
+   caps and the laurels all come from styles.css, unchanged. This sheet adds only what Teachers.games has of its
+   own: its logo with the games menu under it, the account and ClassBoard Games buttons, the bigger Popular now
+   pictures, laurels on the game cards, the game page's layout and the phone search. It sets no page colours of
+   its own, so the light and dark themes of styles.css apply. */
+
+/* The logo: the owner's final file (the book, "teachers" over ".games" at its side), straight on the bar.
+   Its lettering is dark, so on the dark theme the page shows the same logo with light lettering in its place
+   (owner, 23 Nov 2026: no white plate). Both pictures are in the page; the theme alone decides which shows. */
+.brand.teachers-brand { gap: 0; }
+.brand.teachers-brand img.teachers-logo { width: auto; height: 46px; aspect-ratio: 3032 / 994; flex: none; }
+#header .brand.teachers-brand img.teachers-logo { height: var(--header-brand-icon-size, 46px); }
+#footer .brand.teachers-brand { width: max-content; }
+#footer .brand.teachers-brand img.teachers-logo { width: auto; height: 44px; }
+.auth-panel .brand-mini .brand.teachers-brand img.teachers-logo { width: auto; height: 66px; }
+img.teachers-logo.teachers-logo-dark, img.hero-logo.hero-logo-dark,
+:root[data-theme=dark] img.teachers-logo:not(.teachers-logo-dark),
+:root[data-theme=dark] img.hero-logo:not(.hero-logo-dark) { display: none; }
+:root[data-theme=dark] img.teachers-logo.teachers-logo-dark,
+:root[data-theme=dark] img.hero-logo.hero-logo-dark { display: block; }
+
+/* The menus. The first is the games menu: a small round arrow beside the logo, and its panel opens straight
+   under the logo (the bar's left edge). The others open under their own names; long ones scroll. */
+#header .top-doors .door { position: relative; }
+#header .top-doors .door.door-browse { position: static; margin: 0 6px 0 -6px; }
+#header .top-doors .door.door-browse > summary {
+  width: 34px;
+  min-height: 34px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--softblue);
+  color: var(--link);
+}
+#header .top-doors .door.door-browse > summary .ico { width: 17px; height: 17px; stroke-width: 2.6; }
+#header .top-doors .door.door-browse[open] > summary, #header .top-doors .door.door-browse > summary:hover {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 40%, transparent);
+}
+#header .door-panel { min-width: 215px; width: max-content; max-width: min(320px, 90vw); }
+#header :is(.door-panel, .mobile-menu .dropdown, .account-panel) { max-height: min(72vh, 620px); overflow: auto; }
+#header .door-sub > summary, #header .mm-group > details > summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 8px 12px;
+  min-height: 40px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+#header :is(.door-sub, .mm-group > details) > summary::-webkit-details-marker { display: none; }
+#header :is(.door-sub, .mm-group > details) > summary:hover,
+#header :is(.door-sub, .mm-group > details)[open] > summary { background: var(--softblue); color: var(--link); }
+#header :is(.door-sub, .mm-group > details) > summary .ico { width: 14px; height: 14px; }
+#header :is(.door-sub, .mm-group > details)[open] > summary .ico { transform: rotate(180deg); }
+#header .door-sub .dp-chips { max-width: 275px; margin: 5px 0; padding-inline: 6px; }
+#header .dp-chart :is(b, small) { overflow: visible; white-space: normal; overflow-wrap: anywhere; }
+#header .mobile-menu > .dropdown {
+  width: min(315px, calc(100vw - 32px));
+  max-height: min(620px, calc(100dvh - 84px));
+  overscroll-behavior: contain;
+}
+#header .mobile-menu :is(.mm-group summary, .mm-group a) { width: 100%; min-height: 44px; }
+#header .mobile-menu .mm-group > details > summary { font-size: 16px; font-weight: 900; }
+#header .mobile-menu .mm-group + .mm-group { margin-top: 3px; padding-top: 3px; }
+#header .mobile-menu .door-sub .dp-chips { display: grid; max-width: none; padding: 0; gap: 0; }
+#header .mobile-menu .door-sub .dp-chips .chip { min-height: 44px; justify-content: flex-start; }
+#header .mobile-menu .dp-chart a { display: grid; }
+
+/* Search: the box gives way before the bar overflows; its extra controls belong to the phone layout. */
+#header .top-search { min-width: 150px; }
+.top-search input::placeholder { color: var(--muted); opacity: 1; }
+/* Search words too long for the box (a narrow window, a longer language) end with an ellipsis, never mid-letter. */
+#header .top-search input[name=q] { text-overflow: ellipsis; }
+/* An empty box has nothing to clear: its clear button gives its room to the words. */
+#header .top-search input[name=q]:placeholder-shown::-webkit-search-cancel-button { display: none; }
+.top-search > button[type="submit"] > .ico, .top-search-close { display: none; }
+
+/* The account. Signed out it says "Sign in"; signed in it is the teacher's own picture with a green tick. */
+#header .account-menu > summary { position: relative; }
+#header .account-menu:not(.is-signed-in) > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: auto;
+  min-width: 44px;
+  padding: 0 15px 0 12px;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+#header .account-menu:not(.is-signed-in) > summary > .ico { width: 21px; height: 21px; flex: none; }
+#header .account-menu.is-signed-in > summary { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px #17966a; }
+#header .account-tick {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: #17966a;
+}
+#header .account-tick::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1.5px;
+  width: 4px;
+  height: 7.5px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* ClassBoard Games, on the very right: the other site's own mark with its name under it. Its menu holds the
+   site and the schools that take part. */
+#header .door-classboard { position: relative; flex: none; }
+#header .door-classboard > summary {
+  list-style: none;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 3px 9px 4px;
+  border: 1.5px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+#header .door-classboard > summary::-webkit-details-marker { display: none; }
+#header .door-classboard > summary img { width: 28px; height: 28px; }
+#header .door-classboard > summary:hover, #header .door-classboard[open] > summary {
+  border-color: var(--blue);
+  background: var(--softblue);
+  color: var(--link);
+}
+#header .door-classboard > .door-panel { left: auto; right: 0; }
+#header :is(.door-classboard, .mm-classboard) a { justify-content: space-between; }
+#header :is(.door-classboard, .mm-classboard) a .ico { width: 13px; height: 13px; flex: none; transform: rotate(-45deg); color: var(--muted); }
+#header .dp-schools { display: grid; padding-left: 10px; }
+/* In the phone's menu every row runs edge to edge; the school's name is set in, the row is not. */
+#header .mobile-menu .dp-schools { padding-left: 0; }
+#header .mobile-menu .dp-schools a { padding-left: 22px; }
+[data-board-view] #header .door-classboard { display: none; }
+
+/* The bar gives up width in steps, so nothing is pushed off a classroom board (1366 px wide). These steps are
+   for the desk layout only: below 1,024 px the phone layout takes over, with the spacing styles.css gives it. */
+@media (min-width: 1024px) and (max-width: 1500px) {
+  #header { --header-brand-icon-size: 44px; }
+  #header .header-inner { gap: 10px; }
+  #header .utilities { gap: 7px; }
+  #header .top-doors .door > summary { padding-inline: 10px; }
+}
+@media (max-width: 1280px) {
+  #header .top-search { padding-left: 12px; }
+  #header .top-search input[name=q] { font-size: 14px; }
+  #header .top-search > .ico, #header .top-search > button[type="submit"] > span { display: none; }
+  #header .top-search > button[type="submit"] { padding-inline: 11px; }
+  #header .top-search > button[type="submit"] > .ico { display: block; width: 17px; height: 17px; }
+  #header .account-menu:not(.is-signed-in) > summary { padding: 0; width: 44px; justify-content: center; border-radius: 50%; }
+  #header .account-menu .account-word { display: none; }
+}
+@media (min-width: 1024px) and (max-width: 1180px) {
+  #header { --header-brand-icon-size: 40px; }
+  #header .header-inner { gap: 7px; }
+  #header .utilities { gap: 5px; }
+}
+@media (max-width: 1180px) {
+  #header .top-doors .door > summary { padding-inline: 7px; gap: 4px; }
+  /* At 1,024 px the box is at its narrowest: a little less padding lets "Find a game about…" show whole. */
+  #header .top-search { min-width: 142px; padding-left: 10px; gap: 4px; }
+  #header .top-search input[name=q] { padding-inline: 2px; }
+  #header .door-classboard > summary { padding-inline: 6px; font-size: 9.5px; }
+}
+@media (max-width: 1023px) {
+  #header .top-doors, #header .top-search, #header .door-classboard { display: none; }
+  #header .mobile-menu { display: block; }
+  #header .top-search-open { display: grid; }
+  #header .utilities { margin-left: auto; }
+  #header.search-open .top-search {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    align-items: flex-start;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--surface);
+  }
+  #header.search-open .top-search input[name=q] { height: 46px; border: 1.5px solid var(--border); border-radius: 12px; padding-inline: 10px; }
+  #header.search-open .top-search input[name=q]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  #header.search-open .top-search > button { height: 46px; }
+  #header.search-open .top-search-close {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1.5px solid var(--line);
+    border-radius: 50%;
+  }
+  #header.search-open .top-suggest { inset: 64px 12px 12px; max-height: none; box-shadow: none; }
+}
+/* Phones. The logo is wider than the square mark styles.css was written for, so it keeps one height whether or
+   not the page is scrolled, and under 375 px the logo and the controls give up a few pixels each: the menu
+   button is never pushed off the screen (seen at 345 px on 23 Nov 2026). */
+@media (max-width: 460px) {
+  #header, #header.is-scrolled { --header-brand-icon-size: 32px; }
+  #header .account-menu:not(.is-signed-in) > summary { width: 40px; min-width: 40px; height: 40px; }
+}
+@media (max-width: 374px) {
+  #header, #header.is-scrolled { --header-brand-icon-size: 30px; }
+  #header .header-inner { gap: 5px; }
+  #header .top-search-open, #header .bag-menu > summary, #header .native-bag,
+  #header .account-menu > summary, #header .account-menu:not(.is-signed-in) > summary { width: 38px; min-width: 38px; height: 38px; }
+  #header .account-menu > summary .avatar { width: 38px; height: 38px; }
+  #header .lang-menu > summary, #header .header-languages summary { padding-inline: 3px; }
+  #header .lang-menu summary .lang-mark, #header .header-languages summary .lang-mark { height: 15px; }
+  #header .mobile-menu > summary { width: 38px; }
+}
+@media (max-width: 340px) {
+  #header, #header.is-scrolled { --header-brand-icon-size: 26px; }
+  #header .wrap.header-inner { padding-inline: 10px; gap: 4px; }
+  #header .utilities { gap: 1px; }
+}
+
+/* The home page: the door to full curricula, below the wall of games. */
+.home-resources { padding-block: 6px 28px; }
+.home-resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+.home-resource { min-width: 0; padding: 20px 22px; }
+.home-resource h2 { display: flex; align-items: center; gap: 9px; font-size: 22px; margin: 0 0 6px; }
+.home-resource h2 .ico { width: 22px; height: 22px; color: var(--link); }
+.home-resource p { font-size: 15px; color: var(--secondary); margin-bottom: 12px; }
+.home-resource .row { gap: 8px; }
+
+/* Popular now beside today's game (owner, 22 Nov 2026): a few games you can see, not a long list of small ones.
+   Each shows its place in the chart, its picture, its title, what it is about and its play starts. In a narrow
+   panel (a laptop, a phone) each game is a row with the picture on the left; in a wide one (a big board, a
+   tablet held upright) the pictures stand side by side with the words under them. Only whole rows are shown:
+   fitRows in app.js leaves out a row the panel would cut. Before the first game is posted the panel takes only
+   the room its one line needs. On the Games page the whole top ten stays a list, where a long name wraps. */
+.chart-band .chart-info b { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+.today-row.chart-only .popular-chart.chart-band { height: auto; }
+.popular-chart.chart-tiles { container: popular / inline-size; }
+.chart-band.chart-tiles .chart-heading { align-items: center; gap: 10px; padding: 0 2px 8px; }
+.chart-tiles .chart-heading h2 { margin: 0; font-size: 20px; }
+.chart-tiles .chart-heading .kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 0 auto;
+  font-size: 11px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.chart-tiles .chart-heading .kicker:hover { text-decoration: underline; }
+.chart-tiles .chart-heading .kicker .ico { width: 13px; height: 13px; }
+.pop-grid {
+  list-style: none;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  /* A little room above and below: Mandarin, Japanese and Korean letters stand taller than their line. */
+  padding: 3px 2px 2px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  align-content: start;
+  overflow: hidden;
+}
+.pop-tile {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: min(42%, 160px) minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+}
+.pop-tile[hidden] { display: none; }
+.pop-shot { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--well); }
+.pop-shot > a { display: block; height: 100%; }
+.pop-shot img, .pop-shot .pop-cover { display: grid; place-items: center; width: 100%; height: 100%; object-fit: cover; color: var(--muted); }
+.pop-shot .pop-cover .ico { width: 30px; height: 30px; }
+.pop-rank {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  display: grid;
+  place-items: center;
+  min-width: 25px;
+  height: 25px;
+  padding: 0 7px;
+  border-radius: 99px;
+  background: #0e1b34db;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  pointer-events: none;
+}
+.pop-tile:first-child .pop-rank { background: var(--gold); color: #2a1900; }
+.pop-play {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #0e1b34;
+  box-shadow: 0 3px 10px #0e1b3440;
+  cursor: pointer;
+}
+.pop-play .ico { width: 16px; height: 16px; margin-left: 2px; fill: currentColor; stroke-width: 1.4; }
+.pop-play:hover, .pop-play:focus-visible { background: var(--blue); color: #fff; }
+.pop-play.is-static { pointer-events: none; }
+.pop-text { min-width: 0; display: grid; align-content: start; row-gap: 2px; }
+/* The title is never cut: a long name wraps. The description takes two lines at most. */
+.pop-title { color: var(--ink); font-size: 15px; font-weight: 800; line-height: 1.25; text-decoration: none; overflow-wrap: anywhere; }
+.pop-title:hover { text-decoration: underline; }
+.pop-about {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.pop-starts { color: var(--link); font-size: 11.5px; font-weight: 700; line-height: 1.3; }
+/* A short window beside the board: slightly smaller pictures and one line about each game keep three in view. */
+@media (min-width: 861px) and (max-height: 760px) {
+  .pop-tile { grid-template-columns: min(38%, 132px) minmax(0, 1fr); }
+  .pop-about { -webkit-line-clamp: 1; }
+  .pop-play { width: 32px; height: 32px; }
+}
+/* A wide panel: pictures side by side, the words under each. Beside the board one line about each game keeps two
+   rows in view; where the panel stands on its own (a tablet held upright) there is room for two. */
+@container popular (min-width: 520px) {
+  .pop-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 12px; }
+  .pop-tile { grid-template-columns: minmax(0, 1fr); row-gap: 5px; }
+  .pop-about { -webkit-line-clamp: 1; }
+  .pop-play { width: 36px; height: 36px; }
+}
+@media (max-width: 860px) {
+  @container popular (min-width: 520px) {
+    .pop-about { -webkit-line-clamp: 2; }
+  }
+}
+/* The narrowest panel (beside the board at 1,024 px): the cup symbol gives its room to the heading, which then
+   stays on one line. */
+@container popular (max-width: 330px) {
+  .chart-tiles .chart-heading .chart-symbol { display: none; }
+}
+
+/* Laurels (owner, 24 Nov 2026: not happy with how they stood round the portraits). The branch is drawn round a
+   circle (laurelBranch in app.js), so it is placed from the portrait's own size and follows it wherever a
+   portrait stands: on a portfolio and in the picture cropper, on Today's game, on a game card and in the "How
+   laurels grow" chart. The drawing's box runs from 26% outside the portrait's edge to its centre line, and from
+   16% above it to 16% below. The lines keep their weight at every size. */
+.laurel-branch { pointer-events: none; }
+.laurel-stem { stroke-width: 1.3px; vector-effect: non-scaling-stroke; }
+.laurel-leaf { stroke-width: .6px; vector-effect: non-scaling-stroke; }
+/* A portfolio and the cropper: the portrait is centred at the top of its slot. One number sizes the portrait and
+   places its laurels, so the two cannot drift apart: 120 px, and 98 px on phones (the sizes styles.css gives). */
+.laurel-portrait { --portrait: 120px; }
+@media (max-width: 720px) { .laurel-portrait { --portrait: 98px; } }
+.laurel-portrait .corner-avatar { width: var(--portrait); height: var(--portrait); }
+.laurel-portrait .laurel-branch { top: calc(var(--portrait) * -.16); width: calc(var(--portrait) * .76); height: calc(var(--portrait) * 1.32); }
+.laurel-portrait .laurel-left { left: calc(50% - var(--portrait) * .76); }
+.laurel-portrait .laurel-right { right: calc(50% - var(--portrait) * .76); }
+/* Cards, Today's game and the chart: the wrapper is the portrait (or the number) itself. */
+.card-laurels { position: relative; display: inline-grid; flex: none; margin-inline: 7px 8px; }
+.laurel-level-art { width: 50px; height: 50px; margin: 9px 0 16px; }
+.laurel-level-art > b { margin-top: 0; font-size: 24px; }
+:is(.card-laurels, .laurel-level-art) .laurel-branch { top: -16%; width: 76%; height: 132%; filter: none; }
+:is(.card-laurels, .laurel-level-art) .laurel-left { left: -26%; }
+:is(.card-laurels, .laurel-level-art) .laurel-right { right: -26%; }
+/* On the page's own light background the leaves take a deeper gold, to show on white; Today's game always
+   stands on its dark caption and keeps the pale gold. */
+:is(.card-laurels, .laurel-level-art) .laurel-stem { stroke: #d9a441; }
+:is(.card-laurels, .laurel-level-art) .laurel-leaf { fill: #e9b949; stroke: #c58f1f; }
+:root[data-theme=dark] :is(.card-laurels, .laurel-level-art) .laurel-stem, .today-caption .card-laurels .laurel-stem { stroke: #e7b75b; }
+:root[data-theme=dark] :is(.card-laurels, .laurel-level-art) .laurel-leaf, .today-caption .card-laurels .laurel-leaf { fill: #efc66a; stroke: #fbe1a2; }
+
+/* Game cards: the maker and the merit cap share one line, and a description takes two lines at most. */
+.gcard .card-body h3 { overflow-wrap: anywhere; }
+.gcard .card-desc, .game-card-summary, .catalog-card-learning {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.gcard .card-foot { flex-wrap: nowrap; }
+.gcard .card-foot .creator-line { flex: 1 1 auto; min-width: 0; }
+.gcard .card-maker-name { min-width: 0; }
+.gcard .card-laurels .avatar { width: 24px; height: 24px; }
+.gcard.compact .card-body { padding: 6px 7px; }
+.gcard.compact .card-subject { display: none; }
+.gcard.compact .card-body h3 a { min-height: 0; }
+.gcard.compact .card-foot { gap: 3px; margin-top: 5px; padding-top: 4px; }
+.gcard.compact .card-laurels { margin-inline: 5px 6px; }
+.gcard.compact .card-laurels .avatar { width: 19px; height: 19px; }
+.gcard.compact .card-stars { font-size: 11px; }
+body .hero-logo, body .empty-state > img { object-fit: contain; }
+body .creator-cover-board .board-message { color: #fff; }
+
+/* The staff screens: every action keeps an edge that can be seen against the page. */
+body .mod-btn { border-color: var(--border); }
+body .mod-approve, :root[data-theme=dark] body .mod-approve { border-color: var(--green); }
+body .mod-primary, :root[data-theme=dark] body .mod-primary { border-color: var(--link); }
+body .mod-delete { border-color: #a3161a; }
+:root[data-theme=dark] body .mod-delete { border-color: #ffa3a3; }
+
+/* The game page: sharing beside the game, shelves beside the comments (owner, 6 Nov 2026). */
+body[data-view="game"] .page-top { padding: 16px 0 4px; }
+body[data-view="game"] .page-top .breadcrumbs { margin-bottom: 8px; }
+body[data-view="game"] .game-section { padding: 4px 0 32px; }
+.chosen-game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0,1fr);
+  grid-template-rows: auto;
+  grid-template-areas: "player info" "player share" "about about" "shelves comments";
+  gap: 14px 18px;
+  align-items: start;
+}
+@media (min-width: 701px) {
+  .chosen-game-layout:has(.comments-panel):not(:has(.community-side)) {
+    grid-template-areas: "player info" "player share" "about about" "comments comments";
+  }
+  .chosen-game-layout:not(:has(.comments-panel)) {
+    grid-template-areas: "player info" "player share" "about about" "shelves shelves";
+  }
+}
+.chosen-game-layout > .game-info { grid-area: info; min-width: 0; }
+.chosen-game-layout > .game-main { grid-area: player; min-width: 0; }
+.chosen-game-layout > .game-share { grid-area: share; }
+.chosen-game-layout > .game-detail-lower { grid-area: about; margin: 0; }
+.chosen-game-layout .game-community { display: contents; }
+.chosen-game-layout .comments-panel { grid-area: comments; align-self: stretch; margin-top: 0; }
+.chosen-game-layout .community-side { grid-area: shelves; gap: 16px; }
+.chosen-game-layout .compact-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+.chosen-game-layout :is(.game-share, .comments-panel, .game-detail-lower .panel) { padding: 18px; min-width: 0; }
+.chosen-game-layout .game-info h1 { overflow-wrap: anywhere; }
+.chosen-game-layout .player-screen > img { object-fit: contain; }
+.chosen-game-layout .game-share .stack { gap: 5px; }
+@media (min-width: 701px) and (max-width: 1000px) {
+  .chosen-game-layout { grid-template-columns: minmax(0,2.25fr) minmax(0,1fr); }
+}
+@media (max-width: 700px) {
+  .game-layout.chosen-game-layout {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "info" "player" "comments" "share" "about" "shelves";
+  }
+  .chosen-game-layout .compact-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .chosen-game-layout .game-info .game-facts { display: none; }
+}
+@media (min-width: 1024px) {
+  [data-board-view] .chosen-game-layout { display: flex; }
+  [data-board-view] .chosen-game-layout .game-community { display: none; }
+}
+
+/* Make a game, and a creator's lessons. */
+.make-game-page { padding-top: 20px; }
+.make-game-page .make-game-heading { margin: 12px 0 20px; }
+.make-game-page .make-game-heading .lede { margin-bottom: 12px; font-size: 17px; }
+.make-game-actions { gap: 8px; }
+.make-game-page .make-tool { min-height: 0; padding: 14px; }
+.make-game-page .make-tool-heading { gap: 8px; }
+.make-game-page .make-tool-heading h2 { font-size: 19px; }
+.make-game-page .make-tool-create { align-self: flex-start; min-width: 0; }
+.make-game-page .make-game-steps { margin-top: 24px; }
+.make-game-page .make-game-grid { gap: 12px; }
+.portfolio-lesson-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.portfolio-lesson-grid li { padding: 0; min-width: 0; }
+.portfolio-lesson-grid a { display: flex; align-items: center; gap: 8px; padding: 12px; overflow-wrap: anywhere; }
+:where(.lesson-library, .cart-page, .curriculum-page) :is(.lede, .description) { color: var(--secondary); }
+.curriculum-page .curriculum-hero { min-width: 0; }
+@media (max-width: 600px) {
+  .make-game-page .make-game-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .make-game-page .make-tool { padding: 9px; }
+  .make-game-page .make-tool-heading h2 { font-size: 17px; overflow-wrap: anywhere; }
+  .make-game-page .make-tool-heading img { width: 24px; height: 24px; }
+}
+
+/* Copyright rule and copyright notices (D94, 26 Nov 2026) */
+.copyright-rule { display: flex; gap: 12px; align-items: flex-start; background: var(--softgold); border: 1px solid var(--gold); border-radius: 14px; padding: 13px 17px; margin-bottom: 20px; }
+.copyright-rule .ico { flex: none; width: 24px; height: 24px; margin: 0; color: #8a5300; }
+.copyright-rule p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; }
+.copyright-rule a { font-weight: 800; white-space: nowrap; }
+.make-game-page .copyright-rule { margin: 4px 0 26px; }
+:root[data-theme=dark] .copyright-rule .ico { color: var(--gold); }
+.copyright-notice { display: flex; gap: 14px; align-items: flex-start; border-radius: 16px; padding: 18px 20px; margin: 0 0 22px; border: 2px solid #b53042; background: #fff0f1; color: var(--ink); }
+.copyright-notice > .ico { flex: none; width: 30px; height: 30px; margin: 2px 0 0; color: #b53042; }
+.copyright-notice > div { min-width: 0; }
+.copyright-notice h2 { font-size: 20px; margin: 0 0 6px; color: #9c1f31; overflow-wrap: anywhere; }
+.copyright-notice h3 { font-size: 15px; margin: 14px 0 4px; }
+.copyright-notice p, .copyright-notice li { font-size: 14px; line-height: 1.55; margin: 0 0 6px; color: var(--ink); overflow-wrap: anywhere; }
+.copyright-notice ul { margin: 0 0 4px; padding-left: 20px; }
+.copyright-notice-quiet { border-color: var(--gold); background: var(--softgold); }
+.copyright-notice-quiet > .ico, .copyright-notice-quiet h2 { color: #8a5300; }
+.page-top .copyright-notice { margin-top: 14px; }
+.copyright-answer { display: grid; gap: 8px; margin-top: 10px; }
+.copyright-answer label { font-size: 14px; font-weight: 800; }
+.copyright-answer textarea { width: 100%; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--ink); padding: 10px 12px; font: inherit; font-size: 14px; }
+.copyright-answer .btn { justify-self: start; }
+.tag.copyright-tag { background: #fff0f1; color: #9c1f31; font-weight: 800; }
+.tag.copyright-tag-quiet { background: var(--softgold); color: #8a5300; }
+:root[data-theme=dark] .copyright-notice { background: #3a1218; border-color: #ff8a98; }
+:root[data-theme=dark] .copyright-notice > .ico, :root[data-theme=dark] .copyright-notice h2 { color: #ffabb4; }
+:root[data-theme=dark] .copyright-notice-quiet { background: var(--softgold); border-color: var(--gold); }
+:root[data-theme=dark] .copyright-notice-quiet > .ico, :root[data-theme=dark] .copyright-notice-quiet h2 { color: var(--gold); }
+:root[data-theme=dark] .tag.copyright-tag { background: #3a1218; color: #ffabb4; }
+:root[data-theme=dark] .tag.copyright-tag-quiet { background: var(--softgold); color: var(--gold); }
+.copyright-check { margin-bottom: 16px; }
+.copyright-check-held { border-left: 5px solid #b53042; }
+.copyright-check-quiet { border-left: 5px solid var(--gold); }
+.copyright-check-head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; }
+.copyright-check-head h2 { margin: 0; font-size: 19px; overflow-wrap: anywhere; }
+.copyright-findings { margin: 12px 0; padding-left: 20px; }
+.copyright-findings code { font-size: 12px; overflow-wrap: anywhere; }
+/* The staff list wraps on a phone: its decisions are forms with labels, not a single table row. */
+.copyright-check .mod-actions { flex-wrap: wrap; white-space: normal; gap: 10px; align-items: flex-end; }
+.copyright-check .mod-actions .inline-admin-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; max-width: 100%; }
+.copyright-check .mod-actions label { display: grid; gap: 4px; white-space: normal; max-width: 100%; }
+.copyright-check .mod-actions select, .copyright-check .mod-actions input { max-width: 100%; min-width: 0; }
+.ban-game .inline-admin-form { flex-wrap: wrap; white-space: normal; }
+@media (max-width: 520px) { .copyright-notice { padding: 14px; gap: 10px; } .copyright-notice > .ico { width: 24px; height: 24px; } .copyright-notice h2 { font-size: 18px; } }
+/* Built-in avatars: the owner's 40 pocket consoles (D95, 26 Nov 2026), one compact grid */
+.corner-avatar-choices { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; }
+.corner-avatar-choices label { padding: 5px; gap: 0; justify-content: center; }
+.corner-avatar-choices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.corner-avatar-choices label:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+.corner-avatar-choices img { width: 52px; height: 52px; }
+.avatar-choices { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+.avatar-choice { position: relative; padding: 6px; }
+.avatar-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.avatar-choice:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+.avatar-choice img { width: 64px; max-width: 64px; }

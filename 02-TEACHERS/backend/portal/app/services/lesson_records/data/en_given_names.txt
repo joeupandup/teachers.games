@@ -1,0 +1,19 @@
+# English given names common in Taiwan's English classes (pupils' English names and textbook characters). Used by the
+# name check (amber: "Check these aren't pupils' names") and protected from spelling repair. Written from general
+# knowledge, 14 Nov 2026.
+aaron abby abigail ada adam aiden alan albert alex alexander alice alicia allen alvin amanda amber amelia amy andy
+andrew angel angela angie anna annie anthony apple april arthur ashley aubrey austin ava bella ben benjamin benny
+betty bill billy bob bobby bonnie brandon brian brenda brittany bruce caleb calvin candy carl carol caroline carrie
+catherine cathy charles charlie charlotte chelsea cherry chloe chris christina christine christopher cindy claire
+clara coco colin connie cora daisy daniel danny david dennis derek diana diane dora doris dorothy dylan eason eddie
+edward eileen elaine eleanor eli elizabeth ella ellen emily emma eric erica ethan eva evan evelyn fanny fiona frank
+frankie fred freddie gary george gina gloria grace greg hannah harry hazel helen henry iris isaac isabella ivan ivy
+jack jackie jackson jacob jake james jamie jane janet jason jasmine jay jeff jennifer jenny jerry jessica jessie jill
+jimmy joanna joe joey john johnny jonathan jordan joseph josh joshua joy joyce judy julia julie justin karen kate katie
+kathy kelly ken kenny kevin kim kitty kyle larry laura lauren leo leon lily linda lisa logan louis lucas lucy luke
+lulu lydia mandy maria mark martin mary mason matt matthew max maya megan melody mia michael michelle mike miki milo
+mina molly monica nancy natalie nathan nick nicole nina noah nora olivia oscar owen pam patrick paul peggy penny peter
+phoebe polly queenie rachel ray rebecca rex richard rita rob robert robin rose ruby ryan sally sam samantha samuel
+sandy sara sarah scott sean selina sharon sheila shirley simon sky sophia sophie stanley stella stephanie steve steven
+sue susan sylvia ted teddy terry tiffany tim timmy tina toby tom tommy tony tracy una vicky victor victoria vincent
+vivian wendy william willy winnie yoyo zoe

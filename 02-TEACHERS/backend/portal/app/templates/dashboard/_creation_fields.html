@@ -1,0 +1,13 @@
+<div class="form-row">
+  <label for="creation-type">{{ t('creator.field.creationType') }}</label>
+  <select id="creation-type" name="creation_type">
+    {% for key, label in creation_types.items() %}<option value="{{ key }}" {% if metadata.creation_type == key %}selected{% endif %}>{{ system_text(label) }}</option>{% endfor %}
+  </select>
+</div>
+<fieldset class="category-options moment-options"><legend>{{ t('creator.field.moments') }}</legend>
+  <input type="hidden" name="moments_present" value="1">
+  <p class="hint">{{ t('creator.moments.hint') }}</p>
+  <div class="cat-grid">
+    {% for key in lesson_moments %}<label><input type="checkbox" name="moments" value="{{ key }}" {% if key in (metadata.moments or []) %}checked{% endif %}> {{ t('creator.moment.' ~ key) }}</label>{% endfor %}
+  </div>
+</fieldset>

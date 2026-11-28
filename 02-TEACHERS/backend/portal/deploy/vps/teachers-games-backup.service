@@ -1,0 +1,17 @@
+# The nightly backup of Teachers.games (D96); started by teachers-games-backup.timer.
+[Unit]
+Description=Teachers.games backup (database and private data)
+After=mariadb.service
+Requires=mariadb.service
+
+[Service]
+Type=oneshot
+User=teachers
+Group=teachers
+ExecStart=/bin/bash /srv/teachers-games/release/02-TEACHERS/backend/portal/deploy/vps/backup.sh
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/teachers-games/backups

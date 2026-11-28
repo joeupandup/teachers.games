@@ -1,0 +1,12 @@
+# Teachers.games automatic pictures: a worker round a minute after the last one ended, so two never overlap.
+# Installed and started by "setup-server.sh pictures"; "setup-server.sh pictures off" stops it.
+[Unit]
+Description=Teachers.games automatic pictures, every minute
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=60s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

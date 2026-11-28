@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}{{ game.title }} · ClassBoardGames.com{% endblock %}
+{% block content %}
+<a class="mod-btn" href="{{ url_for('admin.listing_queue') }}">{{ rt('ClassBoardGames.com listing review') }}</a>
+<h1>{{ game.title }}</h1>
+{% if unavailable %}
+  <p role="status">{{ rt('This version could not be inspected.') }}</p>
+  {% if offline %}
+  <form method="post" class="panel">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="review" value="{{ review }}">
+    {% if g.user.role == 'admin' %}{% include "admin/listing_retention.html" %}{% endif %}
+    {% if can_block %}
+      <label>{{ rt('Reason') }} <select name="reason">
+        {% for key, label in [('unsafe','Unsafe for children'),('privacy','Privacy concern'),('rights','Rights concern'),('other','Other concern')] %}
+          <option value="{{ key }}">{{ rt(label) }}</option>
+        {% endfor %}
+      </select></label>
+      <label><input type="checkbox" name="quarantine" value="1" checked> {{ rt('Also quarantine on Teachers.games for an unsafe block') }}</label>
+      <button class="mod-btn mod-delete" name="action" value="block">{{ rt('Block') }}</button>
+    {% endif %}
+  </form>
+  {% endif %}
+{% else %}
+  {% macro preview(asset, read=false) -%}
+    {{ url_for('admin.listing_preview', game_id=game.id, capability=preview_cap, asset=asset, read=1 if read else none) }}
+  {%- endmacro %}
+  <p>{{ rt('Version') }} {{ manifest.version_number }} · {{ listing.state }}</p>
+  {% if listing.approved_at %}<p>{{ rt('Approved before on') }} <time>{{ listing.approved_at }}</time></p>{% endif %}
+  {% if listing.render_status == 'failed' %}<p role="status">{{ rt('The approval render failed.') }}</p>{% endif %}
+  {% for flag in evidence.flags %}<p role="status">{{ rt(flag) }}</p>{% endfor %}
+  {% if validation_issue %}<p role="status">{{ rt(validation_issue) }}</p>{% endif %}
+  {% if not trusted %}<p>{{ rt('The uploader is waiting for listing trust.') }}</p>{% endif %}
+  <section class="panel">
+    <h2>{{ rt('Staff preview') }}</h2>
+    <iframe title="{{ game.title }}" sandbox="allow-scripts" referrerpolicy="no-referrer" loading="lazy"
+            width="640" height="360" style="max-width:100%" src="{{ preview(manifest.entry) }}"></iframe>
+    {% if inner_pages %}
+      <h3>{{ rt('Open each inner page') }}</h3>
+      <ul>{% for page in inner_pages %}
+        <li><a href="{{ preview(page) }}" target="_blank" rel="noopener noreferrer">{{ page }}</a></li>
+      {% endfor %}</ul>
+    {% endif %}
+    {% if revision.card_image_sha256 %}
+      <p><img width="240" alt="{{ rt('Cover image') }}" src="{{ preview('@picture.webp') }}"></p>
+    {% else %}
+      <p>{{ rt('Waiting for a cover image') }}</p>
+    {% endif %}
+    <p>{{ rt('Creator card') }} · {{ card.display_name }} · @{{ card.handle }}</p>
+    {% if card.avatar_sha256 %}<img width="64" height="64" alt="" src="{{ preview('@avatar.webp') }}">{% endif %}
+    <p>{{ rt('Static remote origins') }} · {{ evidence.static_origins|join(', ') or rt('None') }}</p>
+    <p>{{ rt('Observed origins are checked by the approval render.') }}</p>
+    {% if lesson_text %}<details><summary>{{ rt('Lesson readiness') }}</summary><pre>{{ lesson_text }}</pre></details>{% endif %}
+    <details><summary>{{ rt('Listing metadata') }}</summary>
+      <dl>{% for key, value in metadata.items() %}
+        <dt>{{ key }}</dt>
+        <dd>{% if key in previous and previous[key] != value %}<del>{{ previous[key] }}</del> → {% endif %}{{ value }}</dd>
+      {% endfor %}</dl>
+    </details>
+  </section>
+  <section class="panel">
+    <h2>{{ rt('File inventory') }}</h2>
+    <ul>{% for item in evidence.files %}
+      <li>
+        <b>{{ item.path }}</b> · {{ rt('Included' if item.included else 'Excluded') }}
+        {% if item.bytes is defined %}
+          · {{ item.bytes }} B · <a href="{{ preview(item.path, true) }}" target="_blank" rel="noopener noreferrer">{{ rt('Inspect file') }}</a>
+          {% if item.included and item.path.rsplit('.',1)[-1]|lower in ['png','jpg','jpeg','webp','gif','svg','ico'] %}
+            <img loading="lazy" alt="{{ item.path }}" width="64" src="{{ preview(item.path) }}">
+          {% endif %}
+        {% endif %}
+        {% for flag in item.flags %} · {{ rt(flag) }}{% endfor %}
+        {% if item.contacts %}
+          <details><summary>{{ rt('Possible contact details') }}</summary>
+            {% for kind, detail in item.contacts.items() %}
+              <p>{{ rt('Possible email address' if kind == 'email' else 'Possible phone number') }}
+                · {{ detail.count }} · {{ rt('Shapes in packed data') }} {{ detail.packed }}</p>
+              {% if detail.first %}<ul>
+                {% for finding in detail.first %}
+                  <li>{{ rt('Line') }} {{ finding.line }}, {{ rt('column') }} {{ finding.column }}
+                    · <code>{{ finding.value }}</code> · <code>{{ finding.surroundings }}</code></li>
+                {% endfor %}
+              </ul>{% endif %}
+            {% endfor %}
+          </details>
+        {% endif %}
+        {% if item.named_addresses %}
+          <details><summary>{{ rt('Addresses named in the code') }}</summary><ul>
+            {% for finding in item.named_addresses %}
+              <li>{{ finding.line }} · <code>{{ finding.address }}</code></li>
+            {% endfor %}
+          </ul></details>
+        {% endif %}
+      </li>
+    {% endfor %}</ul>
+  </section>
+  {% if reports %}
+    <section class="panel"><h2>{{ rt('Open reports') }}</h2>
+      {% for report in reports %}
+        <p>#{{ report.id }} · {{ rt(report.reason) }} · {{ rt('Version') }} {{ report.version_number or '—' }} · {{ report.details }}
+        {% if report.preview_revision %}
+          {% set item = report.preview_revision %}
+          <a href="{{ url_for('admin.listing_preview', game_id=game.id, capability=report.preview_cap, asset=report.preview_entry) }}"
+             target="_blank" rel="noopener noreferrer">{{ rt('Staff preview') }}</a>
+        {% endif %}</p>
+      {% endfor %}
+    </section>
+  {% endif %}
+  <form method="post" class="panel">
+    <h2>{{ rt('Review action') }}</h2>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="review" value="{{ review }}">
+    {% for key, value in fields.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+    {% if listing.state in ['blocked', 'rejected'] %}
+      <button class="mod-btn mod-approve" name="action" value="reopen">{{ rt('Reopen review') }}</button>
+    {% else %}
+      {% if listing.pending_sha256 %}
+        <fieldset><legend>{{ rt('Approval render actions') }}</legend>
+          <label>{{ rt('Start') }} <input name="start" maxlength="250"></label>
+          <label>{{ rt('First move') }} <input name="move" maxlength="250"></label>
+          <label>{{ rt('First playable step') }} <input name="play_step" maxlength="250"></label>
+        </fieldset>
+        {% if contact_files %}
+        <fieldset><legend>{{ rt('Contact details in included files') }}</legend>
+          {% for filename in contact_files %}
+            <label><input type="checkbox" name="contact_file" value="{{ filename }}"> {{ rt('I reviewed this file') }} <code>{{ filename }}</code></label>
+          {% endfor %}
+        </fieldset>
+        {% endif %}
+        {% if not revision.card_image_sha256 %}<label><input type="checkbox" name="no_picture" value="1"> {{ rt('Approve without an image') }}</label>{% endif %}
+        {% if listing.listed_sha256 %}<label><input type="checkbox" name="remove_previous" value="1"> {{ rt('Remove the previous version now') }}</label>{% endif %}
+        <p><button class="mod-btn mod-approve" name="action" value="approve"{% if evidence.flags or validation_issue or not trusted %} disabled{% endif %}>{{ rt('Approve for render') }}</button>
+        <button class="mod-btn" name="action" value="reject">{{ rt('Reject revision') }}</button></p>
+      {% endif %}
+    {% endif %}
+    {% if listing.state != 'blocked' %}
+      <fieldset><legend>{{ rt('Block from ClassBoardGames.com') }}</legend>
+        <label>{{ rt('Reason') }} <select id="listing-block-reason" name="reason">
+          {% for key, label in [('unsafe','Unsafe for children'),('privacy','Privacy concern'),('rights','Rights concern'),('other','Other concern')] %}
+            <option value="{{ key }}">{{ rt(label) }}</option>
+          {% endfor %}
+        </select></label>
+        <label><input type="checkbox" id="listing-also-quarantine" name="quarantine" value="1" checked> {{ rt('Also quarantine on Teachers.games for an unsafe block') }}</label>
+        <button class="mod-btn mod-delete" name="action" value="block">{{ rt('Block') }}</button>
+      </fieldset>
+    {% endif %}
+    {% if g.user.role == 'admin' %}
+      <fieldset><legend>{{ rt('Creator controls') }}</legend>
+        {% if not owner_account %}
+          <button class="mod-btn {{ 'mod-delete' if trusted else 'mod-approve' }}" name="action" value="{{ 'revoke_trust' if trusted else 'grant_trust' }}">{{ rt('Remove uploader trust' if trusted else 'Trust this uploader') }}</button>
+        {% endif %}
+        <button class="mod-btn mod-delete" name="action" value="revoke_card">{{ rt('Revoke creator card') }}</button>
+      </fieldset>
+      {% include "admin/listing_retention.html" %}
+    {% endif %}
+  </form>
+  <script src="{{ url_for('static', filename='publication-review.js') }}" defer></script>
+{% endif %}
+{% endblock %}

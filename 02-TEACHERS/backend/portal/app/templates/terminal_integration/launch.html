@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="{{ html_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ t('terminal.title') }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/portal.css') }}">
+  <script defer src="{{ url_for('static', filename='js/terminal-launch.js') }}"></script>
+</head>
+<body>
+  <main class="container section">
+    <section class="panel" aria-labelledby="terminal-launch-title">
+      <p class="eyebrow">{{ t('terminal.eyebrow') }}</p>
+      <h1 id="terminal-launch-title">{{ t('terminal.heading', project=(project_name)) }}</h1>
+      <p>{{ t('terminal.expiry') }}</p>
+      <form id="terminal-launch-form" method="post" action="{{ launch_url }}">
+        <input type="hidden" name="capability" value="{{ capability }}">
+        <button class="btn btn-primary" type="submit">{{ t('terminal.continue') }}</button>
+      </form>
+      <p class="hint" role="status">{{ t('terminal.hint') }}</p>
+    </section>
+  </main>
+</body>
+</html>
