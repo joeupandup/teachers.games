@@ -3,6 +3,7 @@
 Run with the portal's Python and -B. The browser double records taps and simulated
 time. All database rows, assets and worker files exist only in the clean test root.
 """
+from html import unescape
 from io import BytesIO
 import subprocess
 import sys
@@ -135,7 +136,18 @@ class CaptureTest(unittest.TestCase):
         with patch.object(config, "AUTO_SCREENSHOTS_ENABLED", True):
             with self.fx.get(self.fx.owner, "/dashboard/games/new") as response:
                 self.assertEqual(response.status_code, 200)
-                self.assertIn(notice, response.get_data(as_text=True))
+                # The non-JavaScript fallback is embedded inside the interactive
+                # editor. Its text alone cannot verify what a teacher sees.
+                body = unescape(response.get_data(as_text=True))
+                for code in langs:
+                    label = mt(notice, lang=code)
+                    self.assertTrue(f'data-capture-{code.lower()}="{label}"' in body, code)
+            with self.fx.get(self.fx.owner, "/dashboard/games/new?classic=1") as page:
+                self.assertIn(notice, unescape(page.get_data(as_text=True)))
+            for code in langs:
+                with self.fx.get(self.fx.owner, "/publish-guide?lang="+code) as page:
+                    self.assertEqual(page.status_code, 200, code)
+                    self.assertTrue(mt(notice, lang=code) in unescape(page.get_data(as_text=True)), code)
         with patch.object(config, "AUTO_SCREENSHOTS_ENABLED", False):
             with self.fx.get(self.fx.owner, "/dashboard/games/new") as response:
                 self.assertNotIn(notice, response.get_data(as_text=True))

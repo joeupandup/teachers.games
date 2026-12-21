@@ -48,5 +48,5 @@
   </div>{% endif %}
 </div>
 <section class="panel mt-2"><h2>{{ t('publishGuide.external.title') }}</h2><p>{{ t('publishGuide.external.body') }}</p><p class="hint">{{ t('publishGuide.external.hint') }}</p></section>
-<section class="panel mt-2"><h2>{{ t('publishGuide.preview.title') }}</h2><p>{{ mt('If you don’t add a screenshot, Teachers.games tries to start your hosted game in an isolated browser and take a picture during play. If that fails, you can upload your own screenshot.') if clean_instance and automatic_screenshots_enabled else t('publishGuide.preview.autoOn' if automatic_screenshots_enabled else 'publishGuide.preview.autoOff') }}</p></section>
+<section class="panel mt-2"><h2>{{ t('publishGuide.preview.title') }}</h2><p>{{ mt('Every save requests a fresh gameplay screenshot. We keep your own cover. If a linked game needs sign-in or cannot start, upload a screenshot of the game in progress for staff to verify.') if clean_instance and automatic_screenshots_enabled else t('publishGuide.preview.autoOn' if automatic_screenshots_enabled else 'publishGuide.preview.autoOff') }}</p></section>
 {% endblock %}
