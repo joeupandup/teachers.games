@@ -440,7 +440,7 @@ def create_app():
         # caches; drafts, errors and account HTML must still never be stored.
         # The Game Well shell and art are stateless, fingerprinted resources.
         # The blueprint also rechecks visibility on every cover revalidation.
-        well_resource = (request.endpoint in {"game_well.resource", "game_well.home", "game_well.picture"}
+        well_resource = (request.endpoint in {"game_well.resource", "game_well.home", "game_well.picture", "game_well.library"}
                          and resp.status_code in (200, 206, 304))
         identity_resource = (request.blueprint == "discovery.identity"
                              and resp.status_code in (200, 206, 304))
@@ -480,7 +480,12 @@ def create_app():
             )
         if 300 <= resp.status_code < 400:
             location = resp.headers.get("Location")
-            if location:
+            # Only the exact, reviewed destination attached by the Well can
+            # leave this origin. Keep the origin guard on all framework redirects.
+            approved_launch = (config.CLEAN_INSTANCE and request.endpoint == "game_well.external_launch"
+                               and resp.status_code == 302 and location and location.startswith("https://")
+                               and location == getattr(resp, "well_destination", None))
+            if location and not approved_launch:
                 relative = _relative_on_origin_location(location)
                 if relative is None:
                     if "Location" in resp.headers:

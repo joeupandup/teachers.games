@@ -22,6 +22,7 @@ SHARED_PAGES = {
     "claude.ai": r"/public/artifacts/[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}",
     "claude.site": r"/artifacts/[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}",
     "gemini.google.com": r"/share/[a-zA-Z0-9_-]{8,64}",
+    "share.gemini.google": r"/[A-Za-z0-9_-]{12}",
     "g.co": r"/gemini/share/[a-zA-Z0-9_-]{8,64}",
     "www.canva.com": r"/design/[a-zA-Z0-9_-]{6,64}/[a-zA-Z0-9_-]{6,128}/view",
 }
@@ -76,6 +77,27 @@ def needs_review(db, game_id, version_number=None):
         return False
     decision = fetchone(db, "SELECT value_bytes FROM publication_state WHERE state_key=?", (_key(row),))
     return not decision or decision["value_bytes"] != _identity(row)
+
+
+def pending_game_ids(db, versions):
+    """Validate current-version links in bulk without one query per private domain."""
+    if not config.CLEAN_INSTANCE:
+        return set()
+    pending = {}
+    for game in versions:
+        if game["runtime_type"] in EXTERNAL_RUNTIMES and not published_project(game["external_url"]):
+            row = dict(game, game_id=game["id"], id=game["version_id"], version_number=game["current_version"])
+            pending[_key(row)] = row
+    keys = list(pending)
+    for start in range(0, len(keys), 400):
+        batch = keys[start:start+400]
+        placeholders = ",".join("?" for _ in batch)
+        for decision in fetchall(db, "SELECT state_key,value_bytes FROM publication_state "
+                                 f"WHERE state_key IN ({placeholders})", batch):
+            key = decision["state_key"]
+            if key in pending and decision["value_bytes"] == _identity(pending[key]):
+                del pending[key]
+    return {item["game_id"] for item in pending.values()}
 
 
 def approve(db, game_id):

@@ -12,7 +12,7 @@ from PIL import Image, ImageOps
 
 from ..i18n import LOCALES
 from ..db import fetchall, fetchone, get_db
-from ..services import automatic_screenshots, catalogue, stars
+from ..services import automatic_screenshots, catalogue, creations, game_revisions, link_review, stars
 from ..services.csrf import ensure_csrf_token
 from ..services.rate_limit import check_rate_limit
 from ..storage_paths import resolve_under_game, StoragePathError
@@ -43,6 +43,23 @@ BOARD_POLICY = ("sandbox allow-scripts allow-forms; default-src 'none'; script-s
 # must qualify again. For two menu screens, the second digest pins a capture of
 # the actual round 2.7 s after Start. Original uploads and public covers stay intact.
 REVIEWED = {
+    # Existing teacher screenshots, pinned to one version. This grants no
+    # copyright or publication clearance. Those checks run on every request.
+    (3, "game", 1): {"sha256": "c70e276e1e570f67ffb03c7ee0b169f56caa2865ceff2939649542602c18a3dc"},
+    (11, "game-2", 1): {"sha256": "d7f71c6ab0a053bfb6f2249a631c5534d27be613b9f30699deaa8a91c57cefb8"},
+    (13, "game-4", 1): {"sha256": "17574e4a7cdb1c329fa221fb8c0b0447c5db92c8f366b080ddba97f9ea7cafc5"},
+    (23, "spelling-safari", 1): {"sha256": "804c4a5997219be192680146b160dba86f53ef2176b2b85cd80bc0eb3ba57575",
+        "link_sha256": "7da72dbce490b56d81dc12f1ef73f8de935fdadc9ebe92c4641ac41c0b1acb64"},
+    (24, "balloon-pop-party", 1): {"sha256": "0e06e8a96cc5fbfa3866ef0ccb6b6181db593bc0b2579ae89d4f5033780d303a",
+        "link_sha256": "738242ec14ad170fc5c5574545caa7710f09c5b25e1e251b45676597229977c2"},
+    (25, "smart-pet-care-pip", 1): {"sha256": "fecc6c4085a05c1647508f09965e6b7151753e681d1ad85bab92a16490362257",
+        "link_sha256": "657fa5adeb1361da036da81af4f2b427b6ee2124f28e1baf94a5a5c5d0556bc2"},
+    (26, "math-biker", 1): {"sha256": "fe58684fa5a4dadef6bbfe4e1b03bc5abe14279e2f1af88954621e1d8d943c8d",
+        "link_sha256": "dda5cb6baee5eefad759ed63ce895015d95cad9f681810747a03aa8fbcb53bf9"},
+    (27, "galactic-word-explorer", 1): {"sha256": "ecfbae99dc47eee4184ee4b4e2eaeadff93f08dc57905f4ca3d50b56223db9b8",
+        "link_sha256": "de463abbd7f68b384652f597eb9c44a0614dcfef1ab981ffacf6356bd5783160"},
+    (28, "big-and-small-animal-picnic", 1): {"sha256": "4d011bef32781392b99d8591bd31cfdec5cad6dca484b686c060fdd0b9d3d683",
+        "link_sha256": "45f0d1163cc969665623afcad8c2b4b206c2a4cacaf7b4f891a004e2a36f22d9"},
     (2, "taipei-dash", 1): {"sha256": "855bf95e762086c7f239924576462a6c0caca2ea9e9874f0e15f519cac934411"},
     (4, "on-the-move", 1): {"sha256": "47b8a2ac84b089784092de8a0f3ef01691fdb55b677728add86f9205e1211fb0"},
     (9, "drop-an-e", 1): {"sha256": "64b9dda1abd2437f3a2883c60639e4803274d94e7051511c3d59ed4d75eece17"},
@@ -77,48 +94,110 @@ def _sha(key):
 
 def _proof(game):
     try:
+        proof = automatic_screenshots.gameplay_receipt(game)
+        if proof:
+            path, expected = proof
+            if _sha(_fingerprint(path)) == expected:
+                return path
         image = resolve_under_game(game["thumbnail_path"], game["public_id"])
         stamp = _fingerprint(image)
         item = reviewed(game)
+        linked = game.get("external_url")
         if item and _sha(stamp) == item["sha256"]:
+            if linked and item.get("link_sha256") != hashlib.sha256(linked.encode()).hexdigest():
+                return None
+            if not linked and "link_sha256" in item:
+                return None
             if "capture" in item:
                 image = EXTRA / "verified" / item["capture"]
                 if _sha(_fingerprint(image)) != item["capture_sha256"]:
                     return None
             return image
-        # Some releases support signed automated gameplay proofs. On earlier
-        # releases only individually reviewed, pinned images are eligible.
-        verify = getattr(automatic_screenshots, "verified_gameplay", None)
-        if verify and verify(game):
+        if game.get("approved_cover") and cover_identity(game) == game["approved_cover"]:
             return image
     except (StoragePathError, OSError, TypeError, ValueError, Image.DecompressionBombError):
         pass
     return None
 
 
+def cover_identity(game):
+    """Staff may verify a real screenshot when a provider blocks anonymous play."""
+    if not game["thumbnail_path"] or automatic_screenshots.auto_version(game["thumbnail_path"]):
+        return None
+    path = resolve_under_game(game["thumbnail_path"], game["public_id"])
+    values = (game["public_id"], str(game["owner_id"]), str(game["current_version"]),
+              game["runtime_type"], game["external_url"] or "", _sha(_fingerprint(path)))
+    return hashlib.sha256("\0".join(values).encode()).digest()
+
+
+def cover_review(db, game):
+    """Admin fallback for an uploaded picture when a game cannot be auto-played."""
+    if (game["status"] != "published" or game["creation_type"] not in ("game", "quiz")
+            or not game["thumbnail_path"] or game.get("in_carousel") or game.get("banned")):
+        return None
+    try:
+        identity = cover_identity(game)
+        if not identity:
+            return None
+        previous = fetchone(db, "SELECT value_bytes FROM publication_state WHERE state_key=?",
+                            ("well-cover:" + str(game["id"]),))
+        approved = bool(previous and previous["value_bytes"] == identity)
+        if not approved:
+            row = game_revisions.attach(db, [game])[0]
+            if _proof(row):
+                return None
+            path = resolve_under_game(game["thumbnail_path"], game["public_id"])
+            with Image.open(BytesIO(_render(_fingerprint(path), 768))) as pic:
+                if min(pic.size) < 100:
+                    return None
+                automatic_screenshots.check_usable(pic.convert("RGB"))
+        return {"stamp": identity.hex(), "approved": approved}
+    except (StoragePathError, OSError, ValueError, TypeError, Image.DecompressionBombError):
+        return None
+
+
 def eligible(slug=None):
-    # Use exactly the public library's publication and copyright restrictions.
-    # A direct play address alone never makes a title discoverable.
-    where, args = catalogue.conditions({"type": "game"})
-    where += """ AND u.status='active' AND u.email_verified_at IS NOT NULL
+    # Publication, kill switches, copyright and access apply to the manifest,
+    # individual pictures, play and ranking. A reviewed image cannot override them.
+    where, args = catalogue.conditions({})
+    tables, conditions = where.split(" WHERE ", 1)
+    where = tables + """ JOIN game_versions v ON v.game_id=g.id AND v.version_number=g.current_version
+        WHERE """ + conditions + """ AND u.status='active' AND u.email_verified_at IS NOT NULL
+        AND g.creation_type IN ('game','quiz')
         AND g.thumbnail_path IS NOT NULL AND g.thumbnail_path <> ''
         AND NOT EXISTS (SELECT 1 FROM game_carousel c WHERE c.game_id=g.id)
         AND NOT EXISTS (SELECT 1 FROM game_bans b WHERE b.game_id=g.id AND b.lifted_at IS NULL)
-        AND EXISTS (SELECT 1 FROM game_versions v WHERE v.game_id=g.id
-            AND v.version_number=g.current_version AND v.runtime_type='hosted'
-            AND (v.external_url IS NULL OR v.external_url='') AND v.html_path IS NOT NULL AND v.html_path<>'')"""
+        AND ((v.runtime_type='hosted' AND COALESCE(v.external_url,'')=''
+              AND v.html_path IS NOT NULL AND v.html_path<>'')
+             OR (v.runtime_type IN ('external_launch','external_embed') AND v.external_url<>''))"""
     if slug is not None:
         where += " AND g.slug=?"
         args.append(slug)
     with get_db() as db:
         rows = fetchall(db, """SELECT g.id, g.slug, g.public_id, g.status, g.title, g.summary, g.age_band,
-            g.current_version, g.play_count, g.language_focus, g.learning_objective, u.display_name, g.thumbnail_path """
-            + where + " ORDER BY g.play_count DESC, g.published_at DESC, g.id DESC", args)
-    for game in rows:
-        if SLUG.fullmatch(game["slug"]) and (slug is None or slug == game["slug"]):
-            picture = _proof(game)
-            if picture:
-                yield dict(game, picture=picture)
+            g.current_version, g.play_count, g.language_focus, g.learning_objective, u.display_name,
+            u.username, g.owner_id, g.creation_type, g.thumbnail_path, v.runtime_type, v.external_url,
+            v.id AS version_id """ + where + " ORDER BY g.play_count DESC, g.published_at DESC, g.id DESC", args)
+        games = game_revisions.attach(db, rows)
+        pending = link_review.pending_game_ids(db, games)
+        approvals = {}
+        for start in range(0, len(games), 300):
+            keys = ["well-cover:" + str(g["id"]) for g in games[start:start+300]]
+            params = ",".join("?" for _ in keys)
+            approvals.update({r["state_key"]: r["value_bytes"] for r in fetchall(db,
+                f"SELECT state_key,value_bytes FROM publication_state WHERE state_key IN ({params})", keys)})
+        for game in games:
+            game["approved_cover"] = approvals.get("well-cover:" + str(game["id"]))
+            external = creations.external_runtime(game)
+            if external and (not external["url"] or game["id"] in pending):
+                game["unapproved"] = True
+            game["external"] = external
+    for game in games:
+        if game.get("unapproved") or not SLUG.fullmatch(game["slug"]) or (slug and slug != game["slug"]):
+            continue
+        picture = _proof(game)
+        if picture:
+            yield dict(game, picture=picture)
 
 
 def _item(slug):
@@ -131,26 +210,43 @@ def _item(slug):
 
 
 def _public_card(row):
-    fields = ("slug", "title", "summary", "display_name", "age_band", "language_focus", "learning_objective")
+    fields = ("slug", "title", "summary", "display_name", "username", "age_band", "language_focus", "learning_objective")
     card = {k: row.get(k) or "" for k in fields}
     root = "/game-well/picture/{}/{}".format(row["slug"], row["current_version"])
     card.update(play_count=max(0, int(row.get("play_count") or 0)), current_version=row["current_version"],
                 url="/games/" + row["slug"], thumbnail=root, thumbnail_small=root+"?size=small",
-                external=False, members_only=False, creation_type="game")
+                external=bool(row.get("external")), members_only=False, creation_type=row.get("creation_type", "game"))
+    image = row["picture"]
+    card["image_key"] = (hashlib.sha256(image).hexdigest() if isinstance(image, bytes)
+                         else _sha(_fingerprint(image)))[:16]
+    if row.get("external"):
+        card["provider"] = row["external"]["provider"]
+        card["well_launch"] = "/game-well/launch/{}/{}".format(row["slug"], row["current_version"])
     return card
 
 
 @bp.get("/catalogue")
 def library():
     query = request.args.get("q", "")[:180].casefold().split()
-    page = min(max(1, request.args.get("page", 1, type=int)), 200)
+    page = max(1, request.args.get("page", 1, type=int))
     cards = []
     for row in eligible():
         card = _public_card(row)
-        words = " ".join(str(card[k]) for k in ("title", "display_name", "summary",
-                                              "language_focus", "learning_objective")).casefold()
+        words = ("@" + card["username"] + " " + " ".join(str(card[k]) for k in
+                 ("title", "display_name", "summary", "language_focus", "learning_objective"))).casefold()
         if all(q in words for q in query):
             cards.append(card)
+    if request.args.get("view") == "well":
+        # One coherent snapshot even if several games are published while loading.
+        # Only metadata travels here. The 3D scene requests pictures for its own room.
+        res = jsonify(page=1, pages=1, total=len(cards), games=cards)
+        res.vary.add("Accept-Encoding")
+        if len(res.get_data()) > 1024 and request.accept_encodings["gzip"] > 0:
+            res.set_data(gzip.compress(res.get_data(), compresslevel=4, mtime=0))
+            res.headers["Content-Encoding"] = "gzip"
+        res.headers["Cache-Control"] = "private, no-cache, must-revalidate"
+        res.add_etag()
+        return res.make_conditional(request)
     size, start = 24, (page-1)*24
     res = jsonify(page=page, pages=max(1, (len(cards)+size-1)//size), total=len(cards),
                   games=cards[start:start+size])
@@ -193,12 +289,29 @@ def picture(slug, version):
 def launch(slug):
     # Recheck on click, including quarantine or an edit since the room loaded.
     row = _item(slug)
+    if row.get("external"):
+        abort(404)
     response = redirect("/play-frame/" + row["slug"], 302)
     response.headers["Cache-Control"] = "no-store"
     return response
 
 
-# Only the trusted parent calls this pair, after an actual teacher frame loads.
+@bp.get("/launch/<slug>/<int:version>")
+def external_launch(slug, version):
+    # The destination is always the current reviewed version, never a parameter.
+    row = _item(slug)
+    external = row.get("external")
+    if version != row["current_version"] or not external or not external["url"]:
+        abort(404)
+    response = redirect(external["url"], 302)
+    # Response-only marker, never derived from a query parameter or Host header.
+    response.well_destination = external["url"]
+    response.headers.update({"Cache-Control": "no-store", "Referrer-Policy": "no-referrer",
+                             "X-Robots-Tag": "noindex, nofollow"})
+    return response
+
+
+# Only the trusted parent calls this pair after frame load or an explicit linked play.
 # Keep these under /api. The shell, screenshots and game frames stay stateless.
 @opens.get("/token")
 def open_token():

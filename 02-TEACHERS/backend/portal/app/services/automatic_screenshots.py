@@ -23,6 +23,7 @@ from PIL import Image, ImageChops, ImageStat
 from .. import config
 from ..db import get_db, execute, fetchall, fetchone
 from ..storage_paths import game_dir, kind_dir, path_for_database, safe_public_id, set_storage_mode
+from . import game_revisions
 from .auth_service import audit
 from .cloudflare_screenshots import ScreenshotServiceUnavailable
 
@@ -55,13 +56,31 @@ QUEUE_SQL = """SELECT g.*, v.runtime_type AS capture_runtime FROM games g JOIN u
 def _queue_games(db):
     """Exclude unreviewed links before preflight, image reuse or browser work."""
     from . import link_review
-    games = fetchall(db, QUEUE_SQL, ("%/thumb-auto-v%",))
     if not config.CLEAN_INSTANCE:
-        return games
-    # Paper cards use a format illustration. Never render an activity or its answer key for a thumbnail.
-    return [game for game in games if game["creation_type"] != "paper"
-            and (game["capture_runtime"] == "hosted"
-                 or not link_review.needs_review(db, game["id"], game["current_version"]))]
+        return fetchall(db, QUEUE_SQL, ("%/thumb-auto-v%",))
+    from .copyright_check import not_quiet_sql
+    from .creations import EXTERNAL_RUNTIMES
+    # A new save can require a separate Well picture even with a teacher cover.
+    # Public links are never visited while private, on hold, banned or unapproved.
+    rows = fetchall(db, """SELECT g.*,v.runtime_type,v.id AS version_id,v.external_url
+        FROM games g JOIN users u ON u.id=g.owner_id
+        JOIN game_versions v ON v.game_id=g.id AND v.version_number=g.current_version
+        WHERE g.status IN ('draft','pending_review','published') AND g.creation_type <> 'paper'
+          AND u.status='active' AND u.email_verified_at IS NOT NULL
+          AND NOT EXISTS(SELECT 1 FROM game_bans b WHERE b.game_id=g.id AND b.lifted_at IS NULL)
+          AND """ + not_quiet_sql("g") + " ORDER BY g.id")
+    games = []
+    pending = link_review.pending_game_ids(db, rows)
+    for game in game_revisions.attach(db, rows):
+        game["capture_runtime"] = game["runtime_type"]
+        if game["capture_runtime"] != "hosted":
+            if (game["capture_runtime"] not in EXTERNAL_RUNTIMES or game["status"] != "published"
+                    or game["creation_type"] not in ("game", "quiz")
+                    or game["id"] in pending):
+                continue
+        if game["game_revision"] or not game["thumbnail_path"] or auto_version(game["thumbnail_path"]):
+            games.append(game)
+    return games
 
 
 def _link_pending(game):
@@ -69,7 +88,14 @@ def _link_pending(game):
         return False
     from . import link_review
     with _read_only_db() as db:
-        return link_review.needs_review(db, game["id"], game["current_version"])
+        from .copyright_check import not_quiet_sql
+        row = fetchone(db, """SELECT v.runtime_type,g.status,g.creation_type
+                            FROM games g JOIN game_versions v ON v.game_id=g.id AND v.version_number=g.current_version
+                            WHERE g.id=? AND g.current_version=? AND """ + not_quiet_sql("g"),
+                       (game["id"], game["current_version"]))
+        return (not row or (row["runtime_type"] != "hosted" and
+                (row["status"] != "published" or row["creation_type"] not in ("game", "quiz")
+                 or link_review.needs_review(db, game["id"], game["current_version"]))))
 
 
 class ScreenshotPreflightFailed(RuntimeError):
@@ -85,8 +111,23 @@ def auto_version(path):
     return int(match[1]) if match else None
 
 
+def _with_revision(game):
+    if not config.CLEAN_INSTANCE or "game_revision" in game.keys() or "id" not in game.keys():
+        return dict(game)
+    with _read_only_db() as db:
+        return game_revisions.attach(db, [game])[0]
+
+
 def needs_image(game):
     old = game["thumbnail_path"]
+    if dict(game).get("game_revision") and game["status"] in ELIGIBLE:
+        state = _read_or_empty(_state_path(game))
+        capture = _capture(state.get("capture"))
+        if capture and _matches(game, capture):
+            # A draft picture is refreshed separately, respecting its own retry limit.
+            if state.get("state") == "ready" or (capture["offline"] and state.get("offline")):
+                return False
+        return True
     return game["status"] in ELIGIBLE and (
         not old or (auto_version(old) is not None
                     and auto_version(old) != int(game["current_version"]))
@@ -115,7 +156,11 @@ def _state_path(game, directory=None):
     # component, so no per-game folder (or listing of games/) is involved.
     public_id = safe_public_id(game["public_id"])
     folder = directory if directory is not None else _state_dir(create=False)
-    return folder / f"{public_id}-v{int(game['current_version'])}.json"
+    revision = _with_revision(game).get("game_revision")
+    suffix = f"-r{revision}" if revision else ""
+    if suffix and not re.fullmatch(r"-r[a-f0-9]{32}", suffix):
+        raise ValueError("Invalid capture revision.")
+    return folder / f"{public_id}-v{int(game['current_version'])}{suffix}.json"
 
 
 def _read(path):
@@ -170,7 +215,19 @@ def _capture(record):
     result = {"file": record["file"], "offline": record.get("offline") is True}
     if record.get("gameplay") is True and isinstance(record.get("sha256"), str):
         result.update(gameplay=True, sha256=record["sha256"])
+    if re.fullmatch(r"[0-9a-f]{64}", str(record.get("cover", ""))):
+        result["cover"] = record["cover"]
     return result
+
+
+def _matches(game, capture):
+    path = game["thumbnail_path"]
+    if not path or auto_version(capture["file"]) != int(game["current_version"]):
+        return False
+    if "cover" in capture:
+        return (auto_version(path) is None and
+                hashlib.sha256(str(path).encode()).hexdigest() == capture["cover"])
+    return Path(path).name == capture["file"]
 
 
 def _job_state(previous, state, attempts, *, outcome, **fields):
@@ -370,6 +427,7 @@ def _queue_label(game, state):
 
 def status(game):
     """Owner-facing status; never include URLs, errors, paths or credentials."""
+    game = _with_revision(game)
     if game["thumbnail_path"] and not needs_image(game):
         return {"state": "ready", "automatic": auto_version(game["thumbnail_path"]) is not None}
     if game["status"] not in ELIGIBLE or _link_pending(game):
@@ -380,6 +438,7 @@ def status(game):
 
 
 def retry(game):
+    game = _with_revision(game)
     if not enabled() or not needs_image(game) or _link_pending(game):
         return False
     with worker_lock():
@@ -487,6 +546,14 @@ def _commit(game, key, *, reused=False):
     # potentially referenced object or any earlier thumbnail on rollback.
     with get_db() as db:
         from . import link_review
+        manual = bool(game["thumbnail_path"] and not auto_version(game["thumbnail_path"]))
+        if config.CLEAN_INSTANCE:
+            # Acquire the same lock as the save path before reading the generation.
+            lock = " FOR UPDATE" if getattr(db, "dialect_name", "") == "mysql" else ""
+            row = fetchone(db, "SELECT status FROM games WHERE id=?" + lock, (game["id"],))
+            if (not row or row["status"] != game["status"] or
+                    game_revisions.current(db, game["id"]) != dict(game).get("game_revision", "")):
+                return False
         if link_review.needs_review(db, game["id"], game["current_version"]):
             return False
         result = execute(db, """UPDATE games SET thumbnail_path = ?
@@ -495,11 +562,13 @@ def _commit(game, key, *, reused=False):
               AND status IN ('draft', 'pending_review', 'published')
               AND EXISTS (SELECT 1 FROM users u WHERE u.id = games.owner_id
                           AND u.status = 'active' AND u.email_verified_at IS NOT NULL)""",
-            (key, game["id"], game["public_id"], game["owner_id"],
+            (game["thumbnail_path"] if manual else key, game["id"], game["public_id"], game["owner_id"],
              game["current_version"], game["thumbnail_path"] or ""))
         if result.rowcount != 1:
             return False
         details = {"version": game["current_version"]}
+        if manual:
+            details["well_only"] = True
         if reused:
             details["reused"] = True
         audit(db, None, "game.screenshot.automatic", "game", str(game["id"]), details)
@@ -547,24 +616,32 @@ def existing_image(game, state):
     return path
 
 
-def verified_gameplay(game):
-    """Check a published game's actual latest cover against the local worker receipt.
+def gameplay_receipt(game):
+    """Return the file and pinned digest. A teacher cover remains the 2D cover."""
+    if game["status"] != "published" or not game["thumbnail_path"]:
+        return None
+    game = _with_revision(game)
+    if not game.get("game_revision") and not auto_version(game["thumbnail_path"]):
+        return None
+    state = _read_or_empty(_state_path(game))
+    capture = _capture(state.get("capture"))
+    if (state.get("state") != "ready" or not capture or not capture.get("gameplay")
+            or capture["offline"] or not _matches(game, capture)):
+        return None
+    path = game_dir(game["public_id"]) / capture["file"]
+    if "cover" not in capture and path_for_database(path, preserve_legacy_absolute=False) != game["thumbnail_path"]:
+        return None
+    return path, capture["sha256"]
 
-    The caller must independently apply catalogue visibility and hosted-game rules.
-    Never accept old, unmarked screenshots or a replacement file using the same name.
-    """
+
+def verified_gameplay(game):
     try:
-        version = int(game["current_version"])
-        if game["status"] != "published" or auto_version(game["thumbnail_path"]) != version:
+        proof = gameplay_receipt(game)
+        if not proof:
             return False
-        state = _read_or_empty(_state_path(game))
-        capture = _capture(state.get("capture"))
-        if (not capture or not capture.get("gameplay")
-                or capture["file"] != Path(game["thumbnail_path"]).name):
-            return False
-        path = existing_image(game, state)
-        return bool(path and path_for_database(path, preserve_legacy_absolute=False) == game["thumbnail_path"]
-                    and hashlib.sha256(path.read_bytes()).hexdigest() == capture["sha256"])
+        path, sha = proof
+        return bool(not path.is_symlink() and path.is_file() and path.stat().st_size <= 2_000_000
+                    and hashlib.sha256(path.read_bytes()).hexdigest() == sha)
     except (KeyError, IndexError, OSError, TypeError, ValueError):
         return False
 
@@ -575,6 +652,9 @@ def _reuse(game, state_path, state, attempts):
     Returns the outcome counted for the tick, or None when there is no
     image to reuse and the game should be rendered.
     """
+    if dict(game).get("game_revision"):
+        # Never revive an earlier save's picture or an uncommitted receipt.
+        return None
     path = existing_image(game, state)
     if path is None:
         return None
@@ -632,9 +712,12 @@ def run_batch(render, *, limit=3, max_seconds=50, check=None, tick_seconds=240):
         # Missing images come first. Refreshing a published game's draft-era
         # image only uses what is left of the tick, so it never starves new
         # uploads. Neither probe touches a per-game folder.
-        missing = [game for game in games if needs_image(game)]
-        refreshable = [game for game in games if not needs_image(game) and game["status"] == "published"
-                       and auto_version(game["thumbnail_path"]) is not None]
+        missing, refreshable = [], []
+        for game in games:
+            if needs_image(game):
+                missing.append(game)
+            elif game["status"] == "published" and (dict(game).get("game_revision") or auto_version(game["thumbnail_path"])):
+                refreshable.append(game)
         attempted = 0
         checked = False
         for game in missing + refreshable:
@@ -689,7 +772,10 @@ def run_batch(render, *, limit=3, max_seconds=50, check=None, tick_seconds=240):
                 # Recorded before the commit, so a retained image is reused
                 # later only when this worker knows how it was rendered.
                 state["capture"] = {"file": path.name, "offline": offline}
-                if version["runtime_type"] == "hosted" and isinstance(pixels, GameplayCapture):
+                if game["thumbnail_path"] and not auto_version(game["thumbnail_path"]):
+                    # Bind a separate Well derivative to this exact creator-selected cover.
+                    state["capture"]["cover"] = hashlib.sha256(str(game["thumbnail_path"]).encode()).hexdigest()
+                if isinstance(pixels, GameplayCapture):
                     state["capture"].update(gameplay=True, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
                 saved = _commit(game, path_for_database(path, preserve_legacy_absolute=False))
                 result["saved" if saved else "superseded"] += 1

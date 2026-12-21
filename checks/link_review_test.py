@@ -97,6 +97,7 @@ class LinkReviewTest(unittest.TestCase):
             ("Magnetic Trails", "https://magnetic-trails.chatgpt.site/"),
             ("Number Stars", "https://chatgpt.com/canvas/shared/0123456789abcdef0123456789abcdef"),
             ("Lake Reflections", "https://gemini.google.com/share/0123456789ab"),
+            ("Moon Shadow", "https://share.gemini.google/AbCd1234EfGh"),
         ):
             with self.subTest(eligible=name):
                 game = self.submit(name, url, client=fx.other)
@@ -272,8 +273,12 @@ class LinkReviewTest(unittest.TestCase):
             approved = self.decision(waiting)
             with fx.db() as db:
                 self.assertIn(approved["id"], {row["id"] for row in shots._queue_games(db)})
-            self.assertEqual(renderer.render(approved, version), b"mock screenshot")
-            browser.assert_called_once_with({"url": waiting["external_url"], "allow_remote": True})
+            with patch.object(config, "AUTO_SCREENSHOT_PLAY", True), patch.object(renderer, "backend", return_value="local"):
+                picture = renderer.render(approved, version)
+                self.assertIsInstance(picture, renderer.GameplayCapture)
+                self.assertEqual(picture, b"mock screenshot")
+            browser.assert_called_once_with({"url": waiting["external_url"], "allow_remote": True,
+                                            "linked": True, "play": True, "verify_gameplay": True, "menu_ok": False})
             self.assertEqual(self.decision(approved, action="quarantine")["status"], "quarantined")
             browser.reset_mock()
             with self.assertRaises(renderer.ScreenshotRenderFailed):

@@ -18,7 +18,7 @@ else:
     import quarantine_test
 
 BASE = Path(__file__).resolve().parents[1]
-WEB = BASE / "02-TEACHERS/backend/portal/game-well/web"
+WEB = BASE.parent / "3D.Portal.Game/GameWell-1.0.13/web"
 
 
 class WellTest(unittest.TestCase):
@@ -29,12 +29,15 @@ class WellTest(unittest.TestCase):
         fx.setUp()
         from app.routes import game_well as gw
         cls.gw = gw
-        # Inspect exactly the files installed by this release.
-        built = {p.relative_to(WEB).as_posix(): p.read_bytes()
-                 for p in WEB.rglob("*") if p.is_file() and not p.name.startswith(".")}
+        sys.path.insert(0, str(BASE / "GameWell"))
+        try:
+            from runtime import compile_files
+            built = compile_files()
+        finally:
+            sys.path.pop(0)
         cls.entries = [name for name,body in built.items() if name.endswith(".js") and b"/game-well/catalogue?sort=popular" in body]
         cls.boots = [name for name in built if re.fullmatch(r"js/packed/(index|recovery)-[A-Z0-9]+\.js",name)]
-        for name, val in (("WEB", WEB), ("EXTRA", WEB.parent), ("BUILT", built)):
+        for name, val in (("WEB", WEB), ("EXTRA", BASE / "GameWell"), ("BUILT", built)):
             change = patch.object(gw, name, val)
             change.start()
             cls.addClassCleanup(change.stop)
@@ -141,6 +144,29 @@ const zero=teachers.map(g=>({...g,playCount:0}));
 assert.deepEqual(order(zero).games,zero);
 assert.deepEqual(top(zero,5).map(r=>r.game),zero.slice(0,5));
 assert.deepEqual(top(extras),[]);
+const shelf=Array.from({length:1001},(_,i)=>({slug:'teacher-'+i,handle:'u'+(i%13),version:1,playCount:i}));
+const wall=order(extras.concat(shelf)).games;
+assert.equal(wall[0].playCount,1000);
+assert.deepEqual(wall.slice(-extras.length),extras);
+assert.equal(new Set(wall.map(g=>g.slug)).size,1003);
+for(let offset=0;offset+72<=1001;offset+=72){
+  assert.equal(new Set(wall.slice(offset,offset+72).map(g=>g.handle)).size,13);
+}
+const real=[...Array(11).fill('A'),...Array(6).fill('B'),'C']
+    .map((handle,i)=>({handle,slug:'real-'+i,version:1,playCount:55-i}));
+const mixedWall=order(real).games;
+assert.equal(new Set(mixedWall.slice(0,12).map(g=>g.handle)).size,3);
+assert.equal(new Set(mixedWall.map(g=>g.slug)).size,18);
+assert.deepEqual(top(real).map(r=>r.game),real.slice(0,5));
+const {mergeLibrary,teacherQuery}=await import('./tooling/library-refresh.mjs');
+assert.equal(teacherQuery('?teacher=some_mentor'),'@some_mentor');
+assert.equal(teacherQuery('?teacher=//bad.invalid'),'');
+const current={games:real,shown:18,total:18};
+assert.equal(mergeLibrary(current,{games:[],shown:0,total:20,partial:true}),'');
+assert.equal(current.games.length,18);
+assert.equal(mergeLibrary(current,{games:real.map(g=>({...g,playCount:g.playCount+1})),shown:18,total:18}),'ranking:changed');
+assert.equal(mergeLibrary(current,{games:[...real,...shelf],shown:1019,total:1019}),'catalogue:changed');
+assert.equal(current.games.length,1019);
 let requests=0;
 globalThis.fetch=async()=>{requests++;throw Error('unexpected network');};
 for (const extra of extras)assert.equal(await record(extra),false);
@@ -196,6 +222,29 @@ assert.equal(requests,0);
             self.assertIn(b"jamb",scene.data)
             self.assertIn(b".neck-.04",scene.data)
             self.assertNotIn(b'==="ceiling"||',scene.data)
+        # Exercise the exact render loop with the supplied 1.0.13 dimensions.
+        module = (WEB.parent / "app/js/data/annex.js").as_uri()
+        source = (BASE/"GameWell/tooling/archive.js").read_text()
+        script = ('import {archiveShell,passage as P} from "' + module + '";\n'  +
+                  """import assert from "node:assert/strict";
+const B=[0,1], faces=[], boxes=[], before=JSON.stringify(archiveShell());
+const b={face:points=>faces.push(points),box:(p,s)=>boxes.push([p,s])};
+""" + source + """
+const plane=P.length/2;
+assert.equal(JSON.stringify(archiveShell()),before);
+assert.equal(faces.length,6);
+assert.equal(boxes.length,4);
+for(const [pos,span] of boxes) assert.ok(pos[2]+span[2]/2 < plane);
+for(const quad of faces) assert.ok(!quad.every(p=>Math.abs(p[2]-plane)<1e-6));
+for(const x of [-P.half,P.half]){
+ const side=faces.find(quad=>quad.every(p=>Math.abs(p[0]-x)<1e-6));
+ assert.ok(side);
+ const z=side.map(p=>p[2]);
+ assert.ok(Math.abs(Math.min(...z)-(plane-P.neck+.045))<1e-6);
+ assert.ok(Math.abs(Math.max(...z)-(plane-.044))<1e-6);
+}
+""")
+        subprocess.run(["node","--input-type=module"],input=script,text=True,check=True,timeout=10)
 
     def test_reviewed_selection_changes_and_quarantine(self):
         fx = self.fx

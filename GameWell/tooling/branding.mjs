@@ -41,6 +41,12 @@ export function translate(locale, input) {
   }
   if(locale==="es")data["gw.enterWell"]="Entrar en el {name}";
   if(locale==="ru")data["gw.enterWell"]="Войти в «{name}»";
+  data["gw.floorOrder"]={
+    en:"Games by different teachers", "zh-TW":"不同老師的遊戲", es:"Juegos de varios docentes",
+    ru:"Игры разных учителей", vi:"Trò chơi từ các giáo viên", th:"เกมจากคุณครูหลายคน",
+    "ms-MY":"Permainan pelbagai guru", ko:"여러 선생님의 게임", ja:"いろいろな先生のゲーム",
+    "zh-Hans":"不同老师的游戏"
+  }[locale];
   data["gw.siteRank"]={
     en:"Plays on Teachers.games", "zh-TW":"Teachers.games 遊玩次數", es:"Partidas en Teachers.games",
     ru:"Запуски на Teachers.games", vi:"Lượt chơi trên Teachers.games", th:"จำนวนครั้งที่เล่นบน Teachers.games",

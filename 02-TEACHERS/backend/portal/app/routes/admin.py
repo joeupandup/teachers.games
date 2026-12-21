@@ -137,6 +137,7 @@ def games():
             """SELECT g.*, u.username,
                       EXISTS(SELECT 1 FROM game_carousel c WHERE c.game_id = g.id) AS in_carousel,
                       v.version_number AS lesson_version, v.validation_json AS lesson_validation,
+                      v.runtime_type, v.external_url,
                       lt.game_version_id IS NOT NULL AS lesson_trusted
                FROM games g JOIN users u ON u.id = g.owner_id
                LEFT JOIN game_versions v ON v.game_id=g.id AND v.version_number=g.current_version
@@ -159,6 +160,11 @@ def games():
         rows = [dict(row, banned=row["id"] in banned, owner_strikes=strikes.get(row["owner_id"], 0)) for row in rows]
         rows = [dict(row, lesson_declaration=game_lesson_ready.declaration(
             {"validation_json": row["lesson_validation"]})) for row in rows]
+        if config.CLEAN_INSTANCE and not held and g.user["role"] == "admin":
+            from .game_well import cover_review
+            for game in rows:
+                if game["id"] not in waiting and not copyright_check.open_check(db, game["id"]):
+                    game["well_review"] = cover_review(db, game)
     return render_template("admin/games.html", games=rows, ban_reasons=BAN_REASON_LABELS,
                            held=held, records=records, counts=counts, term=term, page=page, pages=pages,
                            waiting_links=set(waiting))
@@ -308,6 +314,40 @@ def _quarantine_decision(game_id):
         })
     flash(mt("Released as unpublished." if release else "Moved to quarantine."), "success")
     return redirect(url_for("admin.games", status=None if release else "quarantined"))
+
+
+@bp.post("/admin/games/<int:game_id>/well-picture")
+@admin_required
+def well_picture(game_id):
+    """Verify evidence only. This action cannot publish or release a game."""
+    from .game_well import cover_review
+    if not config.CLEAN_INSTANCE or g.user["role"] != "admin":
+        abort(403)
+    choice = request.form.get("decision")
+    if choice not in ("verify", "withdraw"):
+        abort(400)
+    with get_db() as db:
+        game = fetchone(db, """SELECT g.*,v.runtime_type,v.external_url,
+                        EXISTS(SELECT 1 FROM game_carousel c WHERE c.game_id=g.id) AS in_carousel
+                        FROM games g JOIN game_versions v ON g.id=v.game_id AND g.current_version=v.version_number
+                        WHERE g.id=?""" + publication_queue.write_lock(db), (game_id,))
+        if not game:
+            abort(404)
+        if (not _same_upload(game) or copyright_check.active_ban(db, game_id)
+                or copyright_check.open_check(db, game_id) or link_review.needs_review(db, game_id)):
+            abort(409)
+        image = cover_review(db, dict(game))
+        if (not image or image["stamp"] != request.form.get("stamp")
+                or image["approved"] != (choice == "withdraw")):
+            abort(409)
+        key = "well-cover:" + str(game_id)
+        execute(db, "DELETE FROM publication_state WHERE state_key=?", (key,))
+        if choice == "verify":
+            execute(db, "INSERT INTO publication_state(state_key,value_bytes,issued_at) VALUES (?,?,?)",
+                    (key, bytes.fromhex(image["stamp"]), iso()))
+        audit(db, g.user["id"], "admin.well_picture." + choice, "game", str(game_id),
+              {"version": game["current_version"]})
+    return redirect(url_for("admin.games", q="#" + str(game_id)))
 
 
 def _approve_link(game_id):

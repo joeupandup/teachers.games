@@ -5,6 +5,7 @@ portal versions, never URLs. One-off files are opaque queue payloads, never a
 web asset. Keep one day's owner-only results. A crash cannot retry code forever.
 """
 from contextlib import contextmanager
+from datetime import timedelta
 import json
 import os
 from pathlib import Path
@@ -15,6 +16,8 @@ import time
 from flask import current_app, g, has_request_context, request
 
 from ..db import fetchall, get_db
+from . import game_revisions
+from .security import iso, utcnow
 from ..storage_paths import resolve_under_game_version
 from .bench_checks import Invalid, MAX_BYTES, MAX_FILES, make_brief, report, validate_html
 
@@ -32,6 +35,9 @@ CREATE TABLE IF NOT EXISTS jobs (
     state TEXT NOT NULL, started INTEGER, brief TEXT, reuse_until INTEGER,
     payload BLOB, result TEXT
 );
+CREATE TABLE IF NOT EXISTS job_edits (
+    token TEXT PRIMARY KEY, revision TEXT NOT NULL UNIQUE
+);
 CREATE INDEX IF NOT EXISTS by_teacher ON jobs(owner, created);
 CREATE TABLE IF NOT EXISTS limits (owner INTEGER, at INTEGER);
 CREATE INDEX IF NOT EXISTS by_time ON limits(at);
@@ -42,6 +48,7 @@ class Queue:
     def __init__(self, directory):
         self.path = Path(directory) / "private.sqlite3"
         self.last_ready = 0
+        self.next_recovery = time.monotonic() + 30
         if self.path.is_symlink() or self.path.resolve() != self.path:
             raise ValueError("Expected a private directory")
         self.path.parent.mkdir(exist_ok=True, mode=0o700)
@@ -68,6 +75,7 @@ class Queue:
         now = int(time.time())
         with self.db() as db:
             db.execute("DELETE FROM jobs WHERE created <= ?", (now - LIFETIME,))
+            db.execute("DELETE FROM job_edits WHERE token NOT IN (SELECT token FROM jobs)")
             db.execute("DELETE FROM limits WHERE at <= ?", (now - 3600,))
             db.execute("""UPDATE jobs SET state='failed',payload=NULL,brief=NULL,reuse_until=NULL
                        WHERE (state='running' AND started <= ?) OR (state='queued' AND created <= ?)""",
@@ -92,6 +100,11 @@ class Queue:
         saved = source or {}
         with self.db() as db:
             db.execute("BEGIN IMMEDIATE")
+            revision = saved.get("game_revision") if automatic else None
+            if revision:
+                previous = db.execute("SELECT token FROM job_edits WHERE revision=?", (revision,)).fetchone()
+                if previous:
+                    return previous[0]
             running = db.execute("SELECT owner FROM jobs WHERE state IN ('running','queued')").fetchall()
             if (len(running) >= MAX_JOBS or sum(r[0] == owner for r in running) >= MAX_PER_OWNER
                     or db.execute("SELECT COUNT(*) FROM limits WHERE owner=? AND at>?",
@@ -120,12 +133,16 @@ class Queue:
                 (token, owner, now, saved.get("id"), saved.get("public_id"), saved.get("current_version"),
                  saved.get("title", ""), "brief" if brief else "play", info.get("objective"), standard,
                  int(automatic), json.dumps(brief) if brief else None, until, payload))
+            if revision:
+                db.execute("INSERT INTO job_edits VALUES(?,?)", (token, revision))
             db.execute("INSERT INTO limits VALUES(?,?)", (owner,now))
         return token
 
     def list(self, owner, token=None):
         query = """SELECT token,created,game_id,public_id,version,label,mode,goal,standard,automatic,
-                   state,started,reuse_until,result FROM jobs WHERE owner=? AND created>?"""
+                   state,started,reuse_until,result,
+                   (SELECT revision FROM job_edits e WHERE e.token=jobs.token) AS edit
+                   FROM jobs WHERE owner=? AND created>?"""
         args = (owner, int(time.time()) - LIFETIME)
         if token is not None:
             query += " AND token=?"
@@ -141,7 +158,9 @@ class Queue:
                 continue
             data = dict(row)
             data["mine"] = bool(game and game["owner_id"] == owner)
-            data["outdated"] = bool(game and game["current_version"] != row["version"])
+            revision = data.pop("edit")
+            data["outdated"] = bool(game and (game["current_version"] != row["version"] or
+                                     (row["automatic"] and game["game_revision"] != (revision or ""))))
             if row["result"]:
                 data["result"] = json.loads(row["result"])
             items.append(data)
@@ -153,9 +172,17 @@ class Queue:
 
     def process_one(self, runner):
         self.last_ready = time.monotonic()
+        if self.last_ready >= self.next_recovery:
+            self.next_recovery = self.last_ready + 30
+            try:
+                _recover_saves(self)
+            except Exception:
+                # Portal maintenance must not stop private one-off jobs.
+                pass
         with self.db() as db:
             db.execute("BEGIN IMMEDIATE")
-            row = db.execute("""SELECT * FROM jobs WHERE state='queued' AND created>?
+            row = db.execute("""SELECT jobs.*, (SELECT revision FROM job_edits e
+                                WHERE e.token=jobs.token) AS edit FROM jobs WHERE state='queued' AND created>?
                                 ORDER BY created,rowid LIMIT 1""", (int(time.time())-3600,)).fetchone()
             if not row:
                 return False
@@ -166,11 +193,17 @@ class Queue:
         try:
             if row["game_id"]:
                 game = lookup(row["owner"], row["game_id"], row["version"], row["public_id"])
+                if row["automatic"] and game["game_revision"] != (row["edit"] or ""):
+                    raise Invalid("unavailableGame")
                 entry = playable(game)
             else:
                 entry = row["payload"]
                 validate_html(entry)
             data, code = runner(entry, json.loads(row["brief"]) if row["brief"] else None)
+            if row["game_id"]:
+                game = lookup(row["owner"], row["game_id"], row["version"], row["public_id"])
+                if row["automatic"] and game["game_revision"] != (row["edit"] or ""):
+                    raise Invalid("unavailableGame")
             result = report(data, code, row["mode"] == "brief")
             output = json.dumps(result)
             state = "done"
@@ -223,7 +256,8 @@ def sources(owner, game_id=None, *, shared_ids=None, slug=None, db=None):
         args += (game_id,)
     kills = kill_state(control_root())
     rows = fetchall(db, sql + " ORDER BY g.updated_at DESC,g.id DESC", args)
-    return [dict(r, requested_by=owner) for r in rows if not kills.denies(r["id"],r["username"])]
+    return [dict(r, requested_by=owner) for r in game_revisions.attach(db, rows)
+            if not kills.denies(r["id"],r["username"])]
 
 
 def lookup(owner, game_id, version, public_id=None):
@@ -314,18 +348,57 @@ def queue():
     return current_app.extensions.get("ludusbench_queue")
 
 
-def note_version(owner, game_id, version):
-    """Record intent only. Never enqueue uncommitted rows."""
+def note_version(owner, game_id, version, revision="", *, db=None):
+    """Record the latest committed save, with no game data or teacher key."""
     if has_request_context() and queue() is not None and g.user and g.user["id"] == owner:
-        g.bench_version = (owner, game_id, version)
+        g.bench_version = (owner, game_id, version, revision)
+        if db is not None and revision:
+            key = "bench-save:" + str(game_id)
+            db.execute("DELETE FROM publication_state WHERE state_key=?", (key,))
+            db.execute("""INSERT INTO publication_state(state_key,value_bytes,issued_at)
+                          SELECT ?,?,? FROM games g JOIN game_versions v ON g.id=v.game_id
+                          WHERE g.id=? AND g.owner_id=? AND v.version_number=? AND v.runtime_type='hosted'
+                            AND g.creation_type IN ('game','quiz') AND v.html_path IS NOT NULL""",
+                       (key, bytes.fromhex(revision), iso(), game_id, owner, version))
+
+
+def _scheduled(game_id, revision):
+    if revision:
+        with get_db() as db:
+            db.execute("DELETE FROM publication_state WHERE state_key=? AND value_bytes=?",
+                       ("bench-save:" + str(game_id), bytes.fromhex(revision)))
+
+
+def _recover_saves(worker):
+    """Catch up after a restart, burst or busy queue. Always respect intake limits."""
+    with get_db() as db:
+        pending = fetchall(db, """SELECT state_key,value_bytes FROM publication_state
+                    WHERE state_key LIKE ? AND issued_at < ?
+                    ORDER BY issued_at LIMIT 24""", ("bench-save:%", iso(utcnow()-timedelta(seconds=30))))
+    for row in pending:
+        game_id = int(row["state_key"].split(":")[1])
+        revision = bytes(row["value_bytes"]).hex()
+        with get_db() as db:
+            game = db.execute("SELECT owner_id,current_version FROM games WHERE id=?", (game_id,)).fetchone()
+        if game:
+            try:
+                source = lookup(game["owner_id"], game_id, game["current_version"])
+                if source["game_revision"] == revision:
+                    worker.add(game["owner_id"], source=source, automatic=True)
+            except Invalid as error:
+                if error.args and error.args[0] in ("unavailable", "busy"):
+                    continue
+        _scheduled(game_id, revision)
 
 
 def after_save(response):
     intent = getattr(g, "bench_version", None)
     if intent and 200 <= response.status_code < 400:
-        owner, game_id, version = intent
+        owner, game_id, version, revision = intent
         try:
             source = lookup(owner, game_id, version)
+            if source["game_revision"] != revision:
+                return response
             fields = {k[6:]: value for k, value in request.form.items() if k.startswith("bench_")}
             # Private optional key on a game upload. Never derive the right
             # answers from the game being tested or publish a teacher's key.
@@ -335,14 +408,15 @@ def after_save(response):
                         fields["goal"] = source.get("learning_objective") or ""
                     brief = make_brief(dict(fields, mode="brief"))
                 except Invalid:
-                    queue().add(owner, source=source)
+                    queue().add(owner, source=source, automatic=True)
                 else:
                     queue().add(owner, source=source, brief=brief, automatic=True,
                                 reuse=fields.get("reuse") == "1")
             else:
                 queue().add(owner, source=source, automatic=True)
+            _scheduled(game_id, revision)
         except Invalid:
-            # A paused/busy bench or unsupported game never blocks a save.
+            # The broker retries the latest save when capacity returns.
             pass
         except Exception:
             current_app.logger.warning("LudusBench could not schedule an optional play check.")

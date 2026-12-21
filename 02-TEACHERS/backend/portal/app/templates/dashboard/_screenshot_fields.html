@@ -1,7 +1,7 @@
 <section class="screenshot-editor" data-screenshot-editor aria-labelledby="screenshot-title" {% if automatic_screenshots_enabled and game is defined and not link_pending %}data-auto-screenshot-url="{{ url_for('dashboard.automatic_screenshot', game_id=game.id) }}"{% endif %}>
   <h3 id="screenshot-title">{{ t('creator.screenshot.title') }}</h3>
   {% if automatic_screenshots_enabled and not link_pending %}
-  <p class="hint">{{ mt('If you don’t add a screenshot, Teachers.games tries to start your hosted game in an isolated browser and take a picture during play. If that fails, you can upload your own screenshot.') if clean_instance else t('creator.screenshot.autoOn') }}</p>
+  <p class="hint">{{ mt('Every save requests a fresh gameplay screenshot. We keep your own cover. If a linked game needs sign-in or cannot start, upload a screenshot of the game in progress for staff to verify.') if clean_instance else t('creator.screenshot.autoOn') }}</p>
   {% if game is defined %}
   <p class="notice" data-auto-screenshot-status role="status" aria-live="polite">{{ t('creator.screenshot.checking') }}</p>
   <button class="btn btn-secondary" type="button" data-auto-screenshot-retry hidden>{{ t('creator.screenshot.retry') }}</button>

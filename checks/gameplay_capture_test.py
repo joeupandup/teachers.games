@@ -129,7 +129,7 @@ class CaptureTest(unittest.TestCase):
     def test_upload_notice(self):
         from app import config
         from app.services.moderation_copy import mt
-        notice = "If you don’t add a screenshot, Teachers.games tries to start your hosted game in an isolated browser and take a picture during play. If that fails, you can upload your own screenshot."
+        notice = "Every save requests a fresh gameplay screenshot. We keep your own cover. If a linked game needs sign-in or cannot start, upload a screenshot of the game in progress for staff to verify."
         langs = ("en", "zh-TW", "zh-Hans", "es", "ru", "vi", "th", "ms-MY", "ko", "ja")
         self.assertEqual(len({mt(notice, lang=code) for code in langs}), 10)
         with patch.object(config, "AUTO_SCREENSHOTS_ENABLED", True):

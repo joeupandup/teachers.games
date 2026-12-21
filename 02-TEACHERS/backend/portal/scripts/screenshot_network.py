@@ -64,7 +64,7 @@ class PinnedHTTPS(http.client.HTTPSConnection):
             raise
 
 
-def fetch(url, *, timeout=8):
+def fetch(url, *, timeout=8, document=False):
     deadline = time.monotonic() + timeout
     remaining_bytes = MAX_RESOURCE
     seen = set()
@@ -86,7 +86,15 @@ def fetch(url, *, timeout=8):
             raise ValueError("Invalid screenshot resource redirect.")
         # The next request always goes through public_target and a new pinned
         # TLS socket. Never hand a Location to the offline capture browser.
-        url = urljoin(url, location)
+        dest = urljoin(url, location)
+        if document:
+            source_host, target_host = urlsplit(url).hostname, urlsplit(dest).hostname
+            google_share = (source_host in {"g.co", "share.gemini.google"}
+                            and target_host == "gemini.google.com"
+                            and urlsplit(dest).path.startswith("/share/"))
+            if target_host != source_host and not google_share:
+                raise ValueError("Unexpected game host change.")
+        url = dest
     raise ValueError("Too many screenshot resource redirects.")
 
 

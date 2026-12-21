@@ -4,13 +4,32 @@ const teacher = game => !game.quick && !game.practice && Number.isSafeInteger(ga
 const score = game => teacher(game) ? Math.max(0, Number.isSafeInteger(game.playCount) ? game.playCount : 0) : -1;
 
 export function createPopularity() {
+  // Give each creator evenly spaced slots across the entire Well, not a
+  // quota per page. Keep their own games in play order. The most played
+  // game always opens the first level and the chart remains purely numeric.
   function order(games) {
-    return {games:games.slice().sort((a,b)=>score(b)-score(a)),ranked:true};
+    const ranked=games.slice().sort((a,b)=>score(b)-score(a));
+    const groups=new Map(), others=[], slots=[];
+    let first;
+    for (const game of ranked) {
+      if(!teacher(game)){others.push(game);continue;}
+      first ??= game;
+      const key=game.handle || game.teacher || "";
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push(game);
+    }
+    for (const group of groups.values()) group.forEach((game,i)=>{
+      slots.push({game,position:(i+0.5)/group.length});
+    });
+    slots.sort((a,b)=>a.position-b.position || score(b.game)-score(a.game));
+    const placed=slots.map(s=>s.game);
+    if(first && placed[0]!==first)placed.unshift(...placed.splice(placed.indexOf(first),1));
+    return {games:placed.concat(others),ranked:true};
   }
 
   function top(games,limit=5) {
     const seen=new Set();
-    return order(games).games
+    return games.slice().sort((a,b)=>score(b)-score(a))
       .filter(game=>teacher(game) && !seen.has(game.slug) && seen.add(game.slug))
       .slice(0,limit).map(game=>({game,plays:score(game)}));
   }

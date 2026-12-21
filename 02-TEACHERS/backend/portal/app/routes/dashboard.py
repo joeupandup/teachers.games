@@ -475,9 +475,8 @@ def _insert_version_row(db, game_id, vnum, changelog, html_path, source_zip_path
             validation.get("runtime_type", "hosted"), validation.get("external_url", ""),
         ),
     )
-    if config.CLEAN_INSTANCE and html_path and version["runtime_type"] == "hosted":
-        from ..services.bench_jobs import note_version
-        note_version(user_id, game_id, vnum)
+    from ..services import game_revisions
+    game_revisions.mark(db, game_id, user_id, vnum)
 
 
 def _read_thumbnail(files, errors):
@@ -615,6 +614,7 @@ def _pending_delete_path(game):
 
 def _clear_game_screenshot_state(public_id):
     """Remove this game's worker progress files, leaving shared worker state."""
+    import re
     from ..storage_paths import kind_dir
 
     raw_logs = config.STORAGE / "logs"
@@ -626,7 +626,7 @@ def _clear_game_screenshot_state(public_id):
     for path in state_dir.iterdir():
         if path.name.startswith(f"{public_id}-v") and path.name.endswith(".json"):
             version = path.name[len(public_id) + 2:-5].removesuffix(".copyright")
-            if version.isascii() and version.isdecimal() and int(version) >= 1:
+            if re.fullmatch(r"[1-9][0-9]*(?:-r[0-9a-f]{32})?", version):
                 if path.is_symlink() or not path.is_file():
                     raise StoragePathError("Screenshot state is unsafe to remove.")
                 path.unlink()
@@ -1148,6 +1148,8 @@ def game_edit(game_id):
                         game_search_content.ensure_current_index(db, game_id)
                     if status != game["status"]:
                         publication_queue.withdraw(db, game_id, "game_status")
+                    from ..services import game_revisions
+                    game_revisions.mark(db, game_id, g.user["id"], row["version_number"])
                     audit(db, g.user["id"], "game.rollback", "game", str(game_id), {"version": row["version_number"]})
                     flash(
                         t('flash.versionSelected', version=(row['version_number']))
@@ -1245,6 +1247,8 @@ def game_edit(game_id):
                         _record_rights_attestation(db, game_id, g.user["id"], now)
                     if status != game["status"]:
                         publication_queue.withdraw(db, game_id, "game_status")
+                    from ..services import game_revisions
+                    game_revisions.mark(db, game_id, g.user["id"], game["current_version"])
                     audit(db, g.user["id"], "game.update", "game", str(game_id), {"status": status})
                     from ..services.game_activity import record_publication
                     record_publication(db, game_id, already_public=game["status"] == "published")
@@ -1345,6 +1349,9 @@ def game_delete(game_id):
                 execute(db, """DELETE FROM publication_revisions WHERE game_id=? AND release_digest NOT IN
                     (SELECT SUBSTR(state_key,12) FROM publication_state WHERE state_key LIKE 'legal-hold:%')""",
                     (game_id,))
+                if config.CLEAN_INSTANCE:
+                    execute(db, "DELETE FROM publication_state WHERE state_key IN (?,?,?)",
+                            (f"game-edit:{game_id}", f"bench-save:{game_id}", f"well-cover:{game_id}"))
                 deleted = execute(
                     db, "DELETE FROM games WHERE id = ? AND owner_id = ?",
                     (game_id, g.user["id"]),

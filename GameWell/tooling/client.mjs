@@ -19,8 +19,32 @@ export function client(name, initial, archiveShell, sitePopularity) {
       edit('playBase: "",', 'playBase: "/game-well",');
       break;
     case "js/data/catalogue.js":
+      edit('if (card.external || card.members_only) return null;', 'if (card.members_only) return null;');
+      edit('if (!slug || slug.length > 160 || !title) return null;', `if (!/^[a-zA-Z0-9_-]{1,160}$/.test(slug) || !title) return null;
+  const linked=card.external===true;
+  const launch="/game-well/launch/"+slug+"/"+card.current_version;
+  if(card.external && (!linked || !Number.isSafeInteger(card.current_version) || card.current_version<1 ||
+      card.well_launch!==launch || !card.thumbnail))return null;
+  const cover = src => {
+    const url=absolute(src,apiBase);
+    if(!url||!/^[a-f0-9]{16}$/.test(card.image_key || ""))return url;
+    return url+(url.includes("?")?"&":"?")+"c="+card.image_key;
+  };`);
+      edit('    teacher: text(card.display_name || card.username, 80),', `    teacher: text(card.display_name || card.username, 80),
+    handle:text(card.username,80),
+    linked,provider:linked?text(card.provider,80):"",`);
+      edit('smallPicture:absolute(card.thumbnail_small,apiBase)', 'smallPicture:cover(card.thumbnail_small)');
+      edit('    playUrl: `${playRoot}/play-frame/${encodeURIComponent(slug)}`,',
+           '    playUrl: linked ? launch : `${playRoot}/play-frame/${encodeURIComponent(slug)}`,');
+      edit('  const cap = Math.max(0, Math.floor(Number(maxGames) || 0));',
+           '  const cap = bundledSamples ? Math.max(0, Math.floor(Number(maxGames) || 0)) : Number.MAX_SAFE_INTEGER;');
+      edit('const pages = Math.max(1, Math.min(Number(first.pages) || 1, 200));',
+           'const pages = Math.max(1, Number.isSafeInteger(first.pages) ? first.pages : 1);');
+      edit('    if (query) u.searchParams.set("q", query);', `    u.searchParams.set("view","well");
+    if (query) u.searchParams.set("q", query);`);
+      edit('credentials: "omit", cache: "no-store"', 'credentials: "omit", cache: "no-cache"');
       edit('new URL(`/api/library/catalogue?sort=title', 'new URL(`/game-well/catalogue?sort=popular');
-      edit('    picture: absolute(card.thumbnail, apiBase),',`    picture: absolute(card.thumbnail, apiBase),
+      edit('    picture: absolute(card.thumbnail, apiBase),',`    picture: cover(card.thumbnail),
     playCount: card.play_count,
     version: card.current_version,`);
       break;
@@ -48,6 +72,7 @@ export function client(name, initial, archiveShell, sitePopularity) {
       edit('src:"assets/brand/game-well.svg"','src:'+markURL);
       break;
     case "js/well/interface.js":
+      edit('$("input").placeholder=t("search.title")+"…";', '$("input").placeholder=t("search.placeholder")+"…";');
       edit('<strong>Game <em>Well</em></strong>', '<img class="gw-wordmark" alt="">');
       edit('  function relabel() {',`  function relabel() {
     const mark=$(".gw-wordmark");
@@ -59,7 +84,7 @@ export function client(name, initial, archiveShell, sitePopularity) {
       edit('t("studio.name")+" · Game Well"','t("studio.name")+" · "+t("app.name")');
       break;
     case "js/game/reward-viewer.js":
-      edit("teachers-games-reward.png","teachers-games-reward.webp");
+      edit('teachers-games-reward.png', 'teachers-games-reward.webp');
       edit('  const probe=probeGraphics();',`  lang.then(({lang,t})=>{
     const mark=document.querySelector(".reward-wordmark");
     if(mark){mark.src="assets/brand/game-well"+(lang==="en"?"":"-"+lang)+".svg";mark.alt=t("app.name");}
@@ -69,6 +94,16 @@ export function client(name, initial, archiveShell, sitePopularity) {
   const probe=probeGraphics();`);
       break;
     case "js/boot.js":
+      edit('  bus.emit("ready", {});', `  const teacher=teacherQuery(location.search);
+  if(teacher && well?.active && !deepLink.has("history") && !deepLink.has("quick"))well.find(teacher);
+  bus.emit("ready", {});`);
+      edit('import { loadCatalogue } from "./data/catalogue.js";', `import { loadCatalogue } from "./data/catalogue.js";
+import {watchLibrary,teacherQuery} from "well-field/library-refresh.mjs";`);
+      edit('  const plan = planFacility(catalogue.games);', `  // Bound lobby geometry only. The Well and list have the complete library.
+  const plan = planFacility(bus.popularity.order(catalogue.games).games.slice(0,144));
+  if(!cfg.bundledSamples)watchLibrary({catalogue,bus,
+    load:signal=>loadCatalogue({...cfg,delivery,signal}),
+    updateList:()=>state.list?.update(plan,catalogue)});`);
       edit('  state.catalogue=catalogue;',`  // The hosted teacher catalogue stays separate from owner-supplied placeholders.
   catalogue.placeholders=GAME_WELL_PLACEHOLDERS.map(([id,title,group,subject,summary])=>({
     practice:true,group,slug:"placeholder:"+id,title,summary,language:"English",
@@ -115,6 +150,27 @@ export function client(name, initial, archiveShell, sitePopularity) {
     case "js/core/popularity.js":
       return sitePopularity;
     case "js/ui/play.js":
+      edit('function onLaunch(bus,game,iframe,note){', `function linkedPlay(game,bus) {
+  if(!game.linked)return false;
+  const route="/game-well/launch/"+encodeURIComponent(game.slug)+"/"+game.version;
+  if(game.playUrl===route){
+    // Synchronous on the play gesture, so the Well stays open on phones.
+    window.open(route,"_blank","noopener,noreferrer");
+    bus?.popularity?.record(game).then(changed=>{if(changed)bus.emit("ranking:changed",game);});
+  }
+  return true;
+}
+function onLaunch(bus,game,iframe,note){`);
+      edit(`    if (open || opening) return;
+    opening = true;`, `    if (open || opening || linkedPlay(door.game,bus)) return;
+    opening = true;`);
+      edit(`  const focusBefore = document.activeElement;
+  let closed = false;`, `  if(linkedPlay(game,bus))return null;
+  const focusBefore = document.activeElement;
+  let closed = false;`);
+      edit('[i18n.t("door.play")]', '[i18n.t("door.play")+(g.linked?" ↗":"")]');
+      edit('text: i18n.t("door.by", { name: g.teacher })',
+           'text: i18n.t("door.by", { name: g.teacher })+(g.linked?" · "+g.provider:"")');
       edit('    bus.popularity.record(game.slug);\n    bus.emit("ranking:changed",game);',
            '    bus.popularity.record(game).then(changed=>{if(changed)bus.emit("ranking:changed",game);});');
       break;
@@ -124,7 +180,15 @@ export function client(name, initial, archiveShell, sitePopularity) {
       edit('const description=winners.length?scope():t("gw.firstRank");','const description=scope();');
       between('    dialog.append(winners.length?chart:', '    dialog.addEventListener("close"', '    dialog.append(chart);\n');
       break;
+    case "js/well/catalog.js":
+      edit('title, game.teacher, game.objective', 'title, game.teacher, game.handle&&"@"+game.handle, game.provider, game.objective');
+      break;
     case "js/well/search.js":
+      edit('focus(){filter="";input.focus();input.select();}', `focus(teacher){filter="";if(typeof teacher==="string")input.value=teacher;
+    input.focus({preventScroll:true});input.select();if(teacher)refresh();}`);
+      edit('[id && label(id),g.teacher].filter(Boolean)', '[id && label(id),g.teacher,g.linked&&g.provider+" ↗"].filter(Boolean)');
+      edit('  function refresh() {', `  bus.on("catalogue:changed",()=>{if(!panel.hidden)refresh();});
+  function refresh() {`);
       edit('const pool = catalogue.games.concat(remote);',
         'const pool = catalogue.games.concat(catalogue.placeholders,remote);');
       break;
@@ -136,7 +200,18 @@ export function client(name, initial, archiveShell, sitePopularity) {
   }else text(c,game.title,action?345:328,430,action?38:44);`);
       break;
     case "js/ui/list-mode.js":
-      edit('text:t("door.by",{name:g.teacher})','text:g.practice?g.sub:t("door.by",{name:g.teacher})');
+      edit('  let closeGame = null,stopVoice=()=>{},query="";',
+           '  let closeGame = null,stopVoice=()=>{},query=teacherQuery(location.search);');
+      edit('import {normalize,subjectOf} from "../well/catalog.js";', `import {normalize,subjectOf} from "../well/catalog.js";
+import {teacherQuery} from "well-field/library-refresh.mjs";`);
+      edit('import {normalize,subjectOf} from "../well/catalog.js";', `import {normalize,subjectOf} from "../well/catalog.js";
+import {planFacility} from "../data/planner.js";`);
+      edit('    function fill(){', `    function fill(){
+      if(catalogue?.games)plan=planFacility(catalogue.games);`);
+      edit('g.title,g.teacher,g.language', 'g.title,g.teacher,g.handle&&"@"+g.handle,g.provider,g.language');
+      edit('"aria-label":t("list.play",{title:g.title})',
+           '"aria-label":t("list.play",{title:g.title})+(g.linked?" · "+g.provider+" ↗":"")');
+      edit('text:t("door.by",{name:g.teacher})','text:g.practice?g.sub:t("door.by",{name:g.teacher})+(g.linked?" · "+g.provider+" ↗":"")');
       edit('      if(!plan||!byId.size)return;\n      for (const corr of plan.corridors) {','      for (const corr of plan&&byId.size?plan.corridors:[]) {');
       edit('        library.append(section);\n      }\n    }\n    // Keep the search',`        library.append(section);
       }
@@ -166,6 +241,46 @@ export function client(name, initial, archiveShell, sitePopularity) {
       edit('[69,68,70,0,1,11]','[69,68,70,60,61,71]');
       break;
     case "js/well/hub.js":
+      edit('  function find() {', '  function find(teacher) {');
+      edit(`    finishIntro();
+    search.focus();`, `    finishIntro();
+    search.focus(teacher);`);
+      edit('    $(".gw-game p").textContent=[g.teacher, g.age].filter(Boolean).join(" · ");',
+           '    $(".gw-game p").textContent=[g.teacher,g.age,g.linked&&g.provider].filter(Boolean).join(" · ");');
+      edit('    $(".gw-play span").textContent=t(stars.has(g.slug)?"gw.again":"door.play");',
+           '    $(".gw-play span").textContent=t(stars.has(g.slug)?"gw.again":"door.play")+(g.linked?" ↗":"");');
+      edit('    if(settings.motion) {entering=performance.now();wake();}',
+           '    if(!g.linked && settings.motion) {entering=performance.now();wake();}');
+      edit('  function updateUser() {', `  let catalogueChanged=false;
+  function applyCatalogue(){
+    if(!catalogueChanged || play.isOpen || entering || transfer || down || walking || keys.size)return;
+    const choice=panes.records[selected];
+    if(choice && pending?.games.includes(choice))return;
+    catalogueChanged=false;
+    reorder(page);
+    level=clamp(level,1,Math.ceil(pool.slice(page*SIZE,(page+1)*SIZE).length/12)||1);
+    refresh();wake();
+  }
+  bus.on("catalogue:changed",()=>{
+    library.length=0;
+    for(const item of catalogue.games)library.push(item);
+    pending=order();catalogueChanged=true;
+    refreshRanks();applyCatalogue();wake();
+  });
+  function updateUser() {`);
+      edit('  function update(dt,time){', `  function update(dt,time){
+    if(catalogueChanged)applyCatalogue();`);
+      edit(`    pending=null;
+    selected=-1;showCard();`, `    pending=null;catalogueChanged=false;
+    selected=-1;showCard();`);
+      edit(`    page=n;
+    panes.show`, `    page=clamp(n,0,Math.max(0,Math.ceil(pool.length/SIZE)-1));
+    panes.show`);
+      edit('    let index=pool.indexOf(g);', `    if(catalogueChanged)reorder(page);
+    let index=pool.indexOf(g);`);
+      edit(`    selected=-1;panes.illuminate(-1);showCard();
+    refresh();wake();`, `    selected=-1;panes.illuminate(-1);showCard();
+    applyCatalogue();refresh();wake();`);
       // Start on Very Hot, including on a fresh device and when all counts
       // are zero. Keep the entrance, Look up and the camera path intact.
       edit('SIZE, wallOrder, windowRotation, floorSlots','SIZE, floorSlots');

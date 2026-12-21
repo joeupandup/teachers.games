@@ -54,6 +54,19 @@
           {% if held and current_user.role != 'admin' %}<small>{{ mt('Only an administrator can release this upload.') }}</small>
           {% else %}{{ decision(g, g.id, g.title, held) }}{% endif %}
         {% endif %}
+        {% if g.well_review %}
+          <details class="tg-manage">
+            <summary class="mod-btn">{{ lt('Game Well screenshot') }}{{ symbol('more') }}</summary>
+            <form method="post" action="{{ url_for('admin.well_picture', game_id=g.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              {{ version_fields(g) }}
+              <input type="hidden" name="stamp" value="{{ g.well_review.stamp }}">
+              <p><a href="{{ url_for('public.game_detail', slug=g.slug) }}" target="_blank" rel="noopener noreferrer">{{ mt('Review upload') }} ↗</a></p>
+              <img loading="lazy" width="220" alt="{{ g.title }}" src="{{ url_for('play_api.game_thumb', slug=g.slug, v=g.well_review.stamp) }}">
+              <p><button class="mod-btn" name="decision" value="{{ 'withdraw' if g.well_review.approved else 'verify' }}">{{ lt('Withdraw verification') if g.well_review.approved else lt('I verified this gameplay screenshot') }}</button></p>
+            </form>
+          </details>
+        {% endif %}
         {% if not held and not g.banned %}
           <details class="tg-manage">
             <summary class="mod-btn">{{ mt('Manage') }}{{ symbol('more') }}</summary>

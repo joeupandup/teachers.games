@@ -27,6 +27,7 @@ EXTERNAL_RUNTIMES = {"external_launch", "external_embed"}
 PROVIDERS = {
     "claude.ai": "Claude", "claude.site": "Claude",
     "chatgpt.com": "ChatGPT", "gemini.google.com": "Gemini",
+    "share.gemini.google": "Gemini", "g.co": "Google",
     "canva.com": "Canva", "lovable.app": "Lovable", "lovable.dev": "Lovable",
     "base44.app": "Base44", "vercel.app": "Vercel", "chatgpt.site": "ChatGPT",
     "v0.app": "v0", "v0.dev": "v0", "replit.app": "Replit", "replit.com": "Replit",

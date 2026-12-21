@@ -171,16 +171,29 @@ def render(game, version):
         # A job can wait in the queue while staff review or a new version changes the link.
         # Re-check the current record immediately before handing any URL to the browser.
         from ..db import fetchone, get_db
-        from . import link_review
+        from . import game_revisions, link_review
+        from .copyright_check import not_quiet_sql
+        from .creations import EXTERNAL_RUNTIMES
         with get_db() as db:
             current = fetchone(db, """SELECT v.version_number, v.external_url, v.runtime_type
                 FROM games g JOIN game_versions v ON v.game_id=g.id AND v.version_number=g.current_version
                 JOIN users u ON u.id=g.owner_id
-                WHERE g.id=? AND g.status IN ('draft','pending_review','published')
-                  AND u.status='active' AND u.email_verified_at IS NOT NULL""", (game["id"],))
-            if (not current or current["version_number"] != game["current_version"]
+                WHERE g.id=? AND g.status='published' AND g.creation_type IN ('game','quiz')
+                  AND u.status='active' AND u.email_verified_at IS NOT NULL
+                  AND NOT EXISTS (SELECT 1 FROM game_bans b WHERE b.game_id=g.id AND b.lifted_at IS NULL)
+                  AND """ + not_quiet_sql("g"), (game["id"],))
+            if (not current or version["runtime_type"] not in EXTERNAL_RUNTIMES
+                    or current["version_number"] != game["current_version"]
+                    or ("game_revision" in game.keys()
+                        and game["game_revision"] != game_revisions.current(db, game["id"]))
                     or current["runtime_type"] != version["runtime_type"]
                     or current["external_url"] != version["external_url"]
                     or link_review.needs_review(db, game["id"], current["version_number"])):
                 raise ScreenshotRenderFailed("game-not-rendered")
+        if config.AUTO_SCREENSHOT_PLAY:
+            if backend() != "local":
+                raise ScreenshotRenderFailed("game-not-started")
+            return GameplayCapture(run_browser({
+                "url": public_creation_url(version["external_url"]), "allow_remote": True,
+                "linked": True, "play": True, "verify_gameplay": True, "menu_ok": False}))
     return run_browser({"url": public_creation_url(version["external_url"]), "allow_remote": True})

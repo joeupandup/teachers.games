@@ -5,7 +5,7 @@ Called only by the site worker, never by a public web request. Local Chromium's
 OS sandbox is mandatory. Remote jobs use a disposable Cloudflare-managed browser
 with direct web egress denied and private resources fulfilled over CDP.
 
-A hosted game's job may ask for play (job["play"]): the game is started first,
+An approved game's job may ask for play (job["play"]): the game is started first,
 the way a player would start it (screenshot_play.py), so its picture shows play
 and not the menu. Only then does this disposable browser press anything.
 """
@@ -107,6 +107,13 @@ STRICT_INIT = """(() => {
 # A gradient behind an empty React/Vue mount is not a completed game capture.
 # Restrict this check to empty app mounts; canvas, SVG, text and CSS-only games
 # with populated markup remain eligible. This never changes authored content.
+LINK_BLOCKED = r"""() => {
+  const text = [document.title, document.body?.innerText || ''].join(' ').slice(0,12000);
+  if (/\b(sign in|sign up|log in|login|access denied|verify you are human|captcha|accept cookies|cookie settings|subscribe now|consent required|allow notifications|continue with google)\b/i.test(text)) return true;
+  return !!Array.from(document.querySelectorAll('form, iframe, [role=dialog], [role=alertdialog], article, [contenteditable=true]'))
+    .some(el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+}"""
+
 EMPTY_APP_MOUNT = """() => {
   const mounts = Array.from(document.querySelectorAll('#root, #app, #__next'));
   const body = document.body;
@@ -233,13 +240,13 @@ def capture(job):
         if job.get("executable"):
             options["executable_path"] = job["executable"]
         remote = job.get("cdp")
-        # Pressing anything is for a hosted game's own files in this local,
-        # offline browser only: never the provider checks, a remote browser or
-        # someone else's page behind an external link.
-        play = bool(job.get("play") and job.get("root") and not remote and not job.get("preflight"))
+        # Fetch the approved page and static assets, then freeze network before input.
         strict = bool(job.get("verify_gameplay"))
-        if strict and (not play or job.get("url") or job.get("allow_remote")):
-            raise GameNotStarted("Local gameplay verification requires a hosted, offline game.")
+        linked = bool(strict and job.get("linked") and job.get("allow_remote")
+                      and not job.get("root") and str(job.get("url", "")).startswith("https://"))
+        play = bool(job.get("play") and (job.get("root") or linked) and not remote and not job.get("preflight"))
+        if strict and (not play or (not linked and (job.get("url") or job.get("allow_remote")))):
+            raise GameNotStarted("Gameplay verification requires an isolated local browser.")
         if remote:
             diagnostic_stage("cdp-connect")
             browser = connect_remote(playwright.chromium, remote)
@@ -293,6 +300,7 @@ def capture(job):
             # seconds. The worker's own limit for this child is longer still.
             deadline = time.monotonic() + (PLAY_SECONDS if play else 24)
             budget = {"requests": 0, "bytes": 0}
+            frozen = False
 
             def route_request(route):
                 nonlocal rejected
@@ -300,6 +308,9 @@ def capture(job):
                 if strict and request.resource_type == "document" and budget["requests"]:
                     # A game that leaves its entry page needs a teacher-provided screenshot.
                     rejected = True
+                    return route.abort()
+                if linked and (frozen or request.resource_type not in
+                               {"document", "script", "image", "font", "stylesheet", "media"}):
                     return route.abort()
                 budget["requests"] += 1
                 if (request.method != "GET" or budget["requests"] > 150
@@ -320,7 +331,13 @@ def capture(job):
                     elif job.get("root") and urlsplit(url).netloc == urlsplit(ORIGIN).netloc:
                         code, headers, body = local_resource(job, url)
                     elif url.startswith("https://") and job.get("allow_remote"):
-                        code, headers, body = fetch(url, timeout=max(1, min(5, deadline - time.monotonic())))
+                        code, headers, body = fetch(url, timeout=max(1, min(5, deadline - time.monotonic())),
+                                                    document=linked and request.resource_type == "document")
+                        if linked and request.resource_type == "document":
+                            mime = headers.get("content-type", "").split(";")[0].strip().lower()
+                            if mime not in ("text/html", "application/xhtml+xml"):
+                                rejected = True
+                                return route.abort()
                     else:
                         return route.abort()
                     if budget["bytes"] + len(body) > JOB_BYTES:
@@ -374,11 +391,16 @@ def capture(job):
                     raise ValueError("Game interface has not rendered.")
                 if play:
                     diagnostic_stage("screenshot")
-                    player = Play(page, deadline=deadline - 2, trial=bool(job.get("trial")), origin=ORIGIN,
+                    if linked:
+                        frozen = True
+                        if rejected or page.evaluate(LINK_BLOCKED):
+                            raise GameNotStarted("Linked game needs interaction.")
+                    origin = "https://" + urlsplit(job["url"]).netloc if linked else ORIGIN
+                    player = Play(page, deadline=deadline - 2, trial=bool(job.get("trial")), origin=origin,
                                   shoot=lambda: page.screenshot(type="png", timeout=8000))
                     if strict:
                         image = None if rejected else verified_play(player)
-                        if not image or rejected:
+                        if not image or rejected or (linked and page.evaluate(LINK_BLOCKED)):
                             raise GameNotStarted("No verified gameplay picture.")
                         diagnostic_stage("screenshot-complete")
                         sys.stderr.write("CBG_CAPTURE:verified-gameplay-v1\n")

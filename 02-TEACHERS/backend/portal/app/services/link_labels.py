@@ -8,6 +8,39 @@ def lt(key):
 
 
 _LABELS = {
+    "Game Well screenshot": {
+        "zh-TW": "Game Well 遊戲截圖",
+        "es": "Captura de Game Well",
+        "ru": "Снимок игры для Game Well",
+        "vi": "Ảnh chụp Game Well",
+        "th": "ภาพหน้าจอ Game Well",
+        "ms-MY": "Tangkapan skrin Game Well",
+        "ko": "Game Well 스크린샷",
+        "ja": "Game Well のスクリーンショット",
+        "zh-Hans": "Game Well 游戏截图",
+    },
+    "Withdraw verification": {
+        "zh-TW": "撤銷驗證",
+        "es": "Retirar la verificación",
+        "ru": "Отозвать подтверждение",
+        "vi": "Hủy xác minh",
+        "th": "ถอนการยืนยัน",
+        "ms-MY": "Tarik balik pengesahan",
+        "ko": "확인 취소",
+        "ja": "確認を取り消す",
+        "zh-Hans": "撤销验证",
+    },
+    "I verified this gameplay screenshot": {
+        "zh-TW": "我已確認這是遊戲進行中的截圖",
+        "es": "He verificado que la captura muestra el juego en marcha",
+        "ru": "Я проверил, что на снимке виден игровой процесс",
+        "vi": "Tôi đã xác minh ảnh này chụp lúc chơi",
+        "th": "ฉันตรวจสอบแล้วว่าภาพนี้แสดงการเล่นจริง",
+        "ms-MY": "Saya mengesahkan tangkapan skrin permainan ini",
+        "ko": "실제 플레이 화면임을 확인했습니다",
+        "ja": "実際のプレイ画面であることを確認しました",
+        "zh-Hans": "我已确认这是游戏进行中的截图",
+    },
     "Link review": {
         "zh-TW": "連結審核",
         "es": "Revisión de enlaces",

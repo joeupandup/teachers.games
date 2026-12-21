@@ -9,16 +9,16 @@ def mt(key, *, lang=None):
 
 
 _LABELS = {
-    "If you don’t add a screenshot, Teachers.games tries to start your hosted game in an isolated browser and take a picture during play. If that fails, you can upload your own screenshot.": {
-        "zh-TW": "如果你沒有提供螢幕截圖，Teachers.games 會嘗試在隔離的瀏覽器中啟動你託管在本站的遊戲，並擷取遊玩中的畫面。如果失敗，你可以自行上傳截圖。",
-        "es": "Si no añades una captura, Teachers.games intentará iniciar tu juego alojado aquí en un navegador aislado y tomar una captura durante la partida. Si no lo consigue, puedes subir la tuya.",
-        "ru": "Если вы не добавите скриншот, Teachers.games попробует запустить размещённую здесь игру в изолированном браузере и сделать снимок во время игры. Если это не удастся, вы сможете загрузить свой скриншот.",
-        "vi": "Nếu bạn không thêm ảnh chụp màn hình, Teachers.games sẽ thử mở trò chơi được lưu trữ tại đây trong trình duyệt cách ly và chụp ảnh khi chơi. Nếu không thành công, bạn có thể tự tải ảnh lên.",
-        "th": "หากคุณไม่ได้เพิ่มภาพหน้าจอ Teachers.games จะลองเปิดเกมที่ฝากไว้ที่นี่ในเบราว์เซอร์ที่แยกจากระบบและจับภาพขณะเล่น หากทำไม่ได้ คุณสามารถอัปโหลดภาพหน้าจอเองได้",
-        "ms-MY": "Jika anda tidak menambah tangkapan skrin, Teachers.games akan cuba memulakan permainan yang dihoskan di sini dalam pelayar terpencil dan mengambil tangkapan skrin semasa bermain. Jika percubaan itu gagal, anda boleh memuat naik tangkapan skrin sendiri.",
-        "ko": "스크린샷을 추가하지 않으면 Teachers.games가 이곳에 올린 게임을 격리된 브라우저에서 실행해 플레이 화면을 캡처합니다. 캡처에 실패하면 직접 스크린샷을 업로드할 수 있습니다.",
-        "ja": "スクリーンショットを追加しない場合、Teachers.games はここにアップロードされたゲームを隔離されたブラウザーで起動し、プレイ中の画面の撮影を試みます。撮影できなかった場合は、ご自身でスクリーンショットをアップロードできます。",
-        "zh-Hans": "如果你没有添加截图，Teachers.games 会尝试在隔离的浏览器中启动托管在本站的游戏，并截取游戏进行中的画面。如果失败，你可以自行上传截图。",
+    "Every save requests a fresh gameplay screenshot. We keep your own cover. If a linked game needs sign-in or cannot start, upload a screenshot of the game in progress for staff to verify.": {
+        "zh-TW": "每次儲存都會重新要求擷取遊戲畫面，並保留你上傳的封面。如果連結的遊戲需要登入或無法啟動，請上傳遊玩中的畫面供管理員審核。",
+        "es": "Cada vez que guardas, solicitamos una nueva captura de la partida y conservamos tu portada. Si el juego enlazado pide iniciar sesión o no arranca, sube una captura de la partida para que el equipo la revise.",
+        "ru": "При каждом сохранении мы заново запрашиваем снимок игры и сохраняем вашу обложку. Если игра по ссылке требует входа или не запускается, загрузите снимок игрового процесса для проверки сотрудниками.",
+        "vi": "Mỗi lần lưu, hệ thống sẽ yêu cầu chụp lại màn hình khi chơi và giữ nguyên ảnh bìa của bạn. Nếu trò chơi liên kết yêu cầu đăng nhập hoặc không mở được, hãy tải ảnh chụp lúc chơi lên để nhân viên xác minh.",
+        "th": "ทุกครั้งที่บันทึก ระบบจะขอจับภาพขณะเล่นใหม่โดยเก็บภาพปกของคุณไว้ หากเกมที่ลิงก์ต้องเข้าสู่ระบบหรือเปิดไม่ได้ โปรดอัปโหลดภาพขณะเล่นให้เจ้าหน้าที่ตรวจสอบ",
+        "ms-MY": "Setiap kali anda menyimpan, kami meminta tangkapan skrin baharu semasa bermain dan mengekalkan imej muka depan anda. Jika permainan terpaut memerlukan log masuk atau tidak dapat dimulakan, muat naik tangkapan skrin semasa bermain untuk semakan petugas.",
+        "ko": "저장할 때마다 새 플레이 화면 캡처를 요청하고 직접 올린 표지는 유지합니다. 링크한 게임에 로그인이 필요하거나 게임이 시작되지 않으면 플레이 화면을 캡처해 올려 주세요. 담당자가 확인합니다.",
+        "ja": "保存するたびにプレイ画面の再撮影を依頼します。ご自身で設定した表紙はそのまま残ります。リンク先でログインが必要な場合や起動できない場合は、プレイ中の画面をアップロードしてください。担当者が確認します。",
+        "zh-Hans": "每次保存都会重新请求截取游戏画面，并保留你上传的封面。如果链接的游戏需要登录或无法启动，请上传游戏进行中的截图供管理员审核。",
     },
     "If we don’t recognize a link, an administrator checks it before the game goes public.": {
         "zh-TW": "如果系統無法辨識連結，系統管理員會在遊戲公開前先審核。",
