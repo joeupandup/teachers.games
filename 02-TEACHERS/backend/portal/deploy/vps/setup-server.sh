@@ -7,13 +7,16 @@
 #   bash deploy/vps/setup-server.sh database
 #   bash deploy/vps/setup-server.sh release /root/teachers-games   # a checkout of the repository, or an unpacked bundle
 #   bash deploy/vps/setup-server.sh web teachersgames.org teachers.games
-#       # the site's own address, then one that only forwards to it; certbot asks the owner for an e-mail and the terms.
-#       # "web teachersgames.org" alone serves one address; run it again later with both, and the site stays on HTTPS.
+#       # the site's own address, then the ones that only forward to it (one, or a list); certbot asks the owner
+#       # for an e-mail and the terms.
+#       # "web teachersgames.org" alone serves one address; run it again later with more, and the site stays on HTTPS.
 #   bash deploy/vps/setup-server.sh install       # the owner types the two accounts' e-mails and the posting name;
 #       # after "web", because the two links it writes expire an hour later and open only at the address with HTTPS
 #   bash deploy/vps/setup-server.sh start
 #   bash deploy/vps/setup-server.sh backups
 #   bash deploy/vps/setup-server.sh pictures      # optional: automatic pictures of games during play; "pictures off"
+#   bash deploy/vps/setup-server.sh workers 2     # optional: the number of gunicorn workers (1 to 8; one at the start)
+#   bash deploy/vps/setup-server.sh short-links <file>   # the evacuation: the old portal's short links, for nginx
 #
 # Each step checks what it needs first and can be run again. Nothing here prints a password or a key.
 # The guide is INSTALL-ON-A-VPS.md beside this script.
@@ -24,6 +27,7 @@ SITE_USER=teachers
 DB_NAME=teachers_tg_clean          # the installer accepts only names ending in _tg_clean
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PORTAL_IN_RELEASE=02-TEACHERS/backend/portal
+SHORT_LINKS=/etc/nginx/teachers-games-short-links.map   # nginx-https.conf includes it; empty until the evacuation
 
 say() { printf '\n== %s\n' "$*"; }
 die() { printf '\nStopped: %s\n' "$*" >&2; exit 1; }
@@ -167,36 +171,72 @@ valid_address() {
   [[ "$1" =~ ^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$ ]]
 }
 
-render() {
-  # The nginx settings for one stage ("http" or "https"), printed: the site's own address, and if given, a second
-  # address that only forwards to it. Needs no root, so the tests can read exactly what a server would get.
-  local stage="$1" domain="$2" alias="${3:-}"
-  valid_address "$domain" || die "$domain is not a plain address."
-  sed "s/DOMAIN/$domain/g" "$HERE/nginx-$stage.conf"
-  if [ -n "$alias" ]; then
+render_aliases() {
+  # The settings of the addresses that only forward to the site, printed. "$3" holds the names already used.
+  local stage="$1" domain="$2" seen=" $3 " alias
+  shift 3
+  for alias in "$@"; do
+    [ -n "$alias" ] || continue
     valid_address "$alias" || die "$alias is not a plain address."
     [ "$alias" != "$domain" ] || die "the second address must differ from the first."
+    case "$seen" in *" $alias "*) die "$alias is named twice." ;; esac
+    seen="$seen$alias "
     printf '\n'
     sed -e "s/ALIAS/$alias/g" -e "s/DOMAIN/$domain/g" "$HERE/nginx-alias-$stage.conf"
-  fi
+  done
+}
+
+render() {
+  # The nginx settings for one stage ("http" or "https"), printed: the site's own address, and if given, the
+  # addresses that only forward to it. Needs no root, so the tests can read exactly what a server would get.
+  local stage="$1" domain="$2"
+  shift 2
+  valid_address "$domain" || die "$domain is not a plain address."
+  sed "s/DOMAIN/$domain/g" "$HERE/nginx-$stage.conf"
+  render_aliases "$stage" "$domain" "" "$@"
+}
+
+check_short_links() {
+  # The evacuation's list of short links, as scripts/evacuation/forwarding.py writes it. Every line must be one
+  # short link (any letter case) and one plain /games/<slug> path, and nothing else: nginx would take any other
+  # line as it stands, and send visitors wherever it says. Needs no root, so the tests can try it.
+  local file="${1:-}" line number=0 entries=0 codes=" " code
+  local entry='^~\*\^/g/([23456789abcdefghjkmnpqrstuvwxyz]{4,15})\$ /games/[a-z0-9][a-z0-9-]{0,79};$'
+  [ -n "$file" ] && [ -f "$file" ] && [ ! -L "$file" ] || die "name the file of short links."
+  while IFS= read -r line || [ -n "$line" ]; do
+    number=$((number + 1))
+    case "$line" in ""|"#"*) continue ;; esac
+    [[ "$line" =~ $entry ]] || die "line $number of the short links is not one short link and one /games/<slug> path."
+    code="${BASH_REMATCH[1]}"
+    case "$codes" in *" $code "*) die "line $number of the short links names a short link a second time." ;; esac
+    codes="$codes$code "
+    entries=$((entries + 1))
+  done < "$file"
+  echo "$entries short link(s), each to a plain /games/<slug> path."
 }
 
 step_web() {
-  local domain="${1:-}" alias="${2:-}" origin stage=http
+  local domain="${1:-}" alias="${2:-}" origin stage=http more=() other
   [ -n "$domain" ] || die "name the site's address, for example teachersgames.org."
+  # After the site's own address and the first forwarding address: any further forwarding addresses.
+  [ "$#" -le 2 ] || more=("${@:3}")
   origin="$(site_origin)"
   [ "$domain" = "$origin" ] \
     || die "this release serves only $origin (app/clean_instance.py). Another address needs a code change, on the owner's word."
   local names=(-d "$domain") conf=/etc/nginx/sites-available/teachers-games
   [ -z "$alias" ] || names+=(-d "$alias")
+  for other in ${more[@]+"${more[@]}"}; do names+=(-d "$other"); done
+  # The list of the old portal's short links: empty until the evacuation puts one there (step: short-links).
+  [ -e "$SHORT_LINKS" ] || install -m 0644 /dev/null "$SHORT_LINKS"
   # Run again once the site has its certificate (to add the second address, say), the site stays on HTTPS while
   # Let's Encrypt checks the names: the HTTPS settings answer its checks on plain HTTP, for both addresses. Until the
   # certificate holds the second address, that address forwards over plain HTTP but warns over HTTPS.
   [ ! -s "/etc/letsencrypt/live/$domain/fullchain.pem" ] || stage=https
 
-  say "nginx ($stage), so that Let's Encrypt can check ${domain}${alias:+ and $alias}"
+  say "nginx ($stage), so that Let's Encrypt can check ${domain}${alias:+ and $alias}${more[*]+ ${more[*]}}"
   # Written aside first: a mistyped address stops here and leaves the working settings as they were.
   render "$stage" "$domain" "$alias" > "$conf.new"
+  [ "${#more[@]}" -eq 0 ] || render_aliases "$stage" "$domain" "$alias" "${more[@]}" >> "$conf.new"
   mv "$conf.new" "$conf"
   ln -sfn "$conf" /etc/nginx/sites-enabled/teachers-games
   rm -f /etc/nginx/sites-enabled/default
@@ -212,9 +252,42 @@ step_web() {
 
   say "nginx, HTTPS"
   render https "$domain" "$alias" > "$conf.new"
+  [ "${#more[@]}" -eq 0 ] || render_aliases https "$domain" "$alias" "${more[@]}" >> "$conf.new"
   mv "$conf.new" "$conf"
   nginx -t
   systemctl reload nginx
+}
+
+step_short_links() {
+  # The evacuation: put the list of the old portal's short links where nginx reads it. The list in place is
+  # kept beside it, so that going back is one move.
+  local file="${1:-}"
+  check_short_links "$file"
+  grep -q "include $SHORT_LINKS;" /etc/nginx/sites-available/teachers-games 2>/dev/null \
+    || die "nginx does not read a list of short links yet: run the web step of this release first."
+  say "The old portal's short links, for nginx"
+  [ ! -e "$SHORT_LINKS" ] || cp -p "$SHORT_LINKS" "$SHORT_LINKS.previous"
+  install -m 0644 "$file" "$SHORT_LINKS.new"
+  mv "$SHORT_LINKS.new" "$SHORT_LINKS"
+  if ! nginx -t; then
+    [ ! -e "$SHORT_LINKS.previous" ] || cp -p "$SHORT_LINKS.previous" "$SHORT_LINKS"
+    die "nginx refused the list; the list that was in place is back."
+  fi
+  systemctl reload nginx
+  # nginx takes a moment to hand over to the new list. Ask it, on this machine, until a listed link forwards.
+  local origin first answer=""
+  origin="$(site_origin)"
+  first="$(sed -n 's/^~\*\^\(\/g\/[0-9a-z]*\)\$ .*/\1/p' "$SHORT_LINKS" | head -1)"
+  if [ -n "$first" ]; then
+    for _ in 1 2 3 4 5 6 7 8 9 10; do
+      answer="$(curl -sk -o /dev/null -w '%{http_code}' --resolve "$origin:443:127.0.0.1" "https://$origin$first" || true)"
+      [ "$answer" != 302 ] || break
+      sleep 1
+    done
+    [ "$answer" = 302 ] || die "the list is in place, but a listed short link answers $answer here, not 302."
+    echo "A listed short link answers 302 on this machine."
+  fi
+  echo "In place. To go back: cp -p $SHORT_LINKS.previous $SHORT_LINKS && nginx -t && systemctl reload nginx"
 }
 
 step_start() {
@@ -242,9 +315,67 @@ step_backups() {
   install -m 0644 "$HERE/teachers-games-backup.service" /etc/systemd/system/teachers-games-backup.service
   install -m 0644 "$HERE/teachers-games-backup.timer" /etc/systemd/system/teachers-games-backup.timer
   systemctl daemon-reload
-  systemctl enable --now teachers-games-backup.timer
+  systemctl enable teachers-games-backup.timer
+  systemctl restart teachers-games-backup.timer
   systemctl start teachers-games-backup.service
   ls -l "$BASE/backups"
+}
+
+# The PC never joins the site group. Its one key can only run this fixed reader.
+step_copy_key() {
+  local home=/var/lib/tg-copy pub="${1:-}" key kind body
+  [ -f "$pub" ] && [ "$(wc -l < "$pub")" -le 1 ] || die "provide one public key file"
+  read -r kind body _ < "$pub" || die "need one line ending in a newline"
+  [[ "$kind" = ssh-ed25519 && "$body" =~ ^[a-zA-Z0-9+/]{68}$ ]] || die "expected a new Ed25519 public key"
+  key="$kind $body"
+  ssh-keygen -l -f - <<< "$key" || die "invalid public key"
+  if ! id tg-copy >/dev/null 2>&1; then
+    useradd --system --home-dir "$home" --no-create-home --shell /bin/sh tg-copy
+  fi
+  [ "$(getent passwd tg-copy | cut -d: -f6-7)" = "$home:/bin/sh" ] || die "unexpected account"
+  install -d -o root -g root -m 0755 "$home" "$home/.ssh"
+  install -o root -g root -m 0644 "$HERE/copy_gate.py" /usr/local/lib/teachers-copy.py
+  touch /var/log/teachers-games-fetch.log
+  chown "$SITE_USER" /var/log/teachers-games-fetch.log
+  chmod 0600 /var/log/teachers-games-fetch.log
+  local rule
+  rule=$(mktemp /etc/sudoers.d/.tg-copy.XXXXXX)
+  echo 'tg-copy ALL=(teachers) NOPASSWD: /usr/bin/python3 -I /usr/local/lib/teachers-copy.py' > "$rule"
+  chmod 0440 "$rule"
+  visudo -cf "$rule"
+  mv "$rule" /etc/sudoers.d/tg-copy
+  printf 'restrict,command="/usr/bin/sudo -n -u teachers /usr/bin/python3 -I /usr/local/lib/teachers-copy.py" %s\n' "$key" > "$home/.ssh/authorized_keys"
+  chmod 0644 "$home/.ssh/authorized_keys"
+  sshd -t
+  say "Only this PC key can now fetch. Compare the server fingerprint on the PC."
+  ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+}
+
+step_workers() {
+  # The number of gunicorn workers, kept in the site's private settings file (deploy/vps/gunicorn.conf.py reads
+  # it). Each worker holds up to DB_POOL_SIZE + DB_MAX_OVERFLOW database connections: one and one spare as
+  # installed, so n workers take at most 2 x n of MariaDB's connections (151 as Ubuntu installs it).
+  local count="${1:-}" settings="$BASE/data/teachers.games.env" origin
+  [[ "$count" =~ ^[1-8]$ ]] || die "name the number of workers, from 1 to 8."
+  [ -f "$settings" ] || die "run the install first (step: install)."
+  say "gunicorn workers: $count"
+  if grep -q '^TEACHERS_WEB_WORKERS=' "$settings"; then
+    sed -i "s/^TEACHERS_WEB_WORKERS=.*/TEACHERS_WEB_WORKERS=\"$count\"/" "$settings"
+  else
+    printf 'TEACHERS_WEB_WORKERS="%s"\n' "$count" >> "$settings"
+  fi
+  chown "$SITE_USER:$SITE_USER" "$settings" && chmod 600 "$settings"
+  systemctl restart teachers-games
+  origin="$(site_origin)"
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
+    if curl -fsS -H "Host: $origin" -H "X-Forwarded-Proto: https" http://127.0.0.1:8000/health/ready; then
+      echo
+      echo "Workers now: $(pgrep -c -P "$(systemctl show -p MainPID --value teachers-games)" || true). One worker again: setup-server.sh workers 1"
+      return
+    fi
+    sleep 2
+  done
+  die "the site did not answer /health/ready; read: journalctl -u teachers-games"
 }
 
 # The properties a worker round runs with, read from its own unit file, so the browser check below runs under
@@ -314,6 +445,10 @@ main() {
     render "$@"
     return
   fi
+  if [ "$step" = check-short-links ]; then
+    check_short_links "$@"
+    return
+  fi
   checks
   case "$step" in
     system) step_system ;;
@@ -324,8 +459,11 @@ main() {
     web) step_web "$@" ;;
     start) step_start ;;
     backups) step_backups ;;
+    copy-key) step_copy_key "$@" ;;
     pictures) step_pictures "$@" ;;
-    *) die "name a step: system, ssh, database, release, install, web, start, backups or pictures." ;;
+    workers) step_workers "$@" ;;
+    short-links) step_short_links "$@" ;;
+    *) die "name a step: system, ssh, database, release, install, web, start, backups, copy-key, pictures, workers or short-links." ;;
   esac
 }
 

@@ -15,7 +15,7 @@ class RecordValidationError(PublicationError):
 
 
 PINS = {
-    "published-game-v5.schema.json": "6fccf01c85deff3165d6a21df8e7ced5e6a53f201bd99bd449ca38d5db46a8f9",
+    "published-game-v6.schema.json": "12d83670667dc749f8e7c8d300b9cc2b773a5769a9dbb72cee922c379ccb7928",
     "lesson-link-v4.schema.json": "ae354b0ca99207f1b19be0447cfe73638a9164d5fac453b7f36682e8edd2e76d",
     "lesson-v1.4.schema.json": "594d10d7bfa60a3a27783ff2db875d7cdd7b6acee1d5506e58d90f0be08ae11e",
 }

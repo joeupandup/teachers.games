@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta name="application-version" content="1.0.13">
+  <title>Game Well · teachers.games</title>
+  <link rel="icon" href="assets/brand/teachers-games-book.svg">
+  <link rel="preload" as="image" href="assets/brand/teachers-games-logo-below-dark.svg" fetchpriority="high">
+  <link rel="preload" href="assets/fonts/Fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" data-game-styles href="css/index.css">
+  <script async src="js/startup.js"></script>
+<script type="module" src="music.js"></script></head>
+<body class="is-loading">
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div id="loading" class="loading" role="status" aria-live="polite">
+    <div class="loading-card">
+      <div class="loading-brand">
+        <img src="assets/brand/teachers-games-logo-below-dark.svg" alt="teachers.games" width="1234" height="1209" fetchpriority="high">
+        <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+      </div>
+      <p class="loading-title" data-i18n="loading.title">Opening the doors…</p>
+      <div class="loading-bar" aria-hidden="true"><span id="loading-fill"></span></div>
+      <p class="loading-step" id="loading-step">Getting ready</p>
+      <div class="loading-actions">
+        <a href="?mode=list" class="link-button" id="loading-list" data-i18n="loading.useList">Show the list instead</a>
+        <a href="" class="link-button loading-retry" data-i18n="error.retry">Try again</a>
+      </div>
+    </div>
+  </div>
+  <div id="hud" class="hud" hidden></div>
+  <div id="panel-layer" class="panel-layer"></div>
+  <div id="game-layer" class="game-layer" hidden></div>
+  <div id="list-mode" class="list-mode" hidden></div>
+  <div id="announcer" class="visually-hidden" aria-live="polite"></div>
+  <noscript>
+    <div class="noscript">Game Well needs JavaScript. You can still play every game on teachers.games.</div>
+  </noscript>
+  <!-- Keep this after the interface and independent of startup.js. In
+       WebKit a pending deferred module can hold up unrelated scripts. -->
+  <script async type="module" id="game-entry" src="js/packed/index-WNGL6ZBP.js" data-recovery="js/packed/recovery-NUOWLE7I.js"></script>
+</body>
+</html>

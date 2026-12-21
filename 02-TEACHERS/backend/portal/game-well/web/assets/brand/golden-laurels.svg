@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 -58 128 116" stroke-linejoin="round" stroke-linecap="round">
+  <title>Golden laurels</title>
+  <defs>
+    <linearGradient id="sun" x2=".28" y2="1">
+      <stop stop-color="#fff6a8"/><stop offset=".4" stop-color="#ffe05c"/><stop offset=".73" stop-color="#ffbf42"/><stop offset="1" stop-color="#f18b38"/>
+    </linearGradient>
+  </defs>
+  <g id="branch">
+    <path d="M-12 52L0 43L15 38L28 31L39 20L45 6L46 -9L42 -21L32 -35" fill="none" stroke="#50395e" stroke-width="8"/>
+    <path d="M-12 52L0 43L15 38L28 31L39 20L45 6L46 -9L42 -21L32 -35" fill="none" stroke="#ffcf5e" stroke-width="4.5"/>
+    <path d="M36 -31C34.69 -44.98 27.02 -51.64 13 -51C17.04 -40.16 24.7 -33.49 36 -31Z" fill="url(#sun)" stroke="#50395e" stroke-width="3.5" paint-order="stroke"/>
+    <path d="M28.6 -35.5L25.02 -38.35L21.8 -41.15L18.7 -44.08" stroke="#fff5a3" stroke-width="1.9" fill="none"/>
+    <path d="M43 -17C52.6 -25.73 52.26 -34.06 42 -42C37.6 -33.48 37.93 -25.14 43 -17Z" fill="url(#sun)" stroke="#50395e" stroke-width="3.5" paint-order="stroke"/>
+    <path d="M41.66 -23.96L41.42 -27.7L41.28 -31.2L41.22 -34.71" stroke="#fff5a3" stroke-width="1.9" fill="none"/>
+    <path d="M43 -16C39.47 -24.44 33.14 -28.44 24 -28C25.66 -16.6 31.99 -12.6 43 -16Z" fill="url(#sun)" stroke="#50395e" stroke-width="3.5" paint-order="stroke"/>
+    <path d="M35.8 -16.38L32.55 -17.54L29.89 -19.22L27.59 -21.48" stroke="#fff5a3" stroke-width="1.9" fill="none"/>
+    <path d="M46 1C59.4 -4.27 62.74 -13.27 56 -26C47.84 -18.79 44.5 -9.79 46 1Z" fill="url(#sun)" stroke="#50395e" stroke-width="3.5" paint-order="stroke"/>
+    <path d="M47.71 -6.96L49.12 -11.05L50.52 -14.83L52 -18.58" stroke="#fff5a3" stroke-width="1.9" fill="none"/>
+    <path d="M46 0C45.09 -9.1 40.43 -15.44 32 -19C28.83 -6.89 33.49 -0.56 46 0Z" fill="url(#sun)" stroke="#50395e" stroke-width="3.5" paint-order="stroke"/>
+    <path d="M38.82 -2.91L36 -5.23L34.04 -7.89L32.73 -11.03" stroke="#fff5a3" stroke-width="1.9" fill="none"/>
+    <path d="M41 17C56.07 16.55 62.4 8.88 60 -6C49.94 -1.41 43.61 6.26 41 17Z" fill="url(#sun)" stroke="#50395e" stroke-width="3.5" paint-order="stroke"/>
+    <path d="M45.6 9.96L48.42 6.49L51.08 3.27L53.76 0.07" stroke="#fff5a3" stroke-width="1.9" fill="none"/>
+    <path d="M41 17C44.48 7.9 43.15 -0.44 37 -8C28.26 1.95 29.59 10.28 41 17Z" fill="url(#sun)" stroke="#50395e" stroke-width="3.5" paint-order="stroke"/>
+    <path d="M35.68 10.67L34.16 7.07L33.6 3.57L33.87 -0.06" stroke="#fff5a3" stroke-width="1.9" fill="none"/>
+    <path d="M28 32C42.46 37.04 51.13 32.04 54 17C42.78 17.58 34.12 22.58 28 32Z" fill="url(#sun)" stroke="#50395e" stroke-width="3.5" paint-order="stroke"/>
+    <path d="M34.76 26.91L38.63 24.6L42.27 22.5L45.94 20.45" stroke="#fff5a3" stroke-width="1.9" fill="none"/>
+    <path d="M28 32C33.65 24.22 34.65 15.89 31 7C19.54 14.08 18.54 22.41 28 32Z" fill="url(#sun)" stroke="#50395e" stroke-width="3.5" paint-order="stroke"/>
+    <path d="M24.44 24.47L23.92 20.61L24.34 17.11L25.64 13.71" stroke="#fff5a3" stroke-width="1.9" fill="none"/>
+    <path d="M6 40C18.2 50.9 28.86 49.57 38 36C26.64 31.8 15.97 33.13 6 40Z" fill="url(#sun)" stroke="#50395e" stroke-width="3.5" paint-order="stroke"/>
+    <path d="M14.82 37.72L19.6 37.04L24.08 36.48L28.57 35.99" stroke="#fff5a3" stroke-width="1.9" fill="none"/>
+    <path d="M8 40C16.38 35.06 20.71 27.72 21 18C7.14 19.71 2.81 27.04 8 40Z" fill="url(#sun)" stroke="#50395e" stroke-width="3.5" paint-order="stroke"/>
+    <path d="M7.61 31.46L8.66 27.63L10.48 24.55L13.12 21.95" stroke="#fff5a3" stroke-width="1.9" fill="none"/>
+  </g>
+  <use href="#branch" transform="scale(-1 1)"/>
+</svg>

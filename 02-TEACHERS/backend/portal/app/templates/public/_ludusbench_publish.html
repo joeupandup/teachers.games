@@ -1,0 +1,35 @@
+{% if clean_instance and bench_active %}
+  {% set words = bench_words() %}
+  <details class="lb-publish">
+    <summary>
+      <img width="32" height="25" alt="" src="{{ url_for('static', filename='revival/assets/ludusbench.svg') }}">
+      LudusBench · {{ words.auto }}
+    </summary>
+    <p class="small">{{ words.autoHelp }}</p>
+    <label class="field">{{ words.goal }}
+      <input name="bench_goal" type="text" maxlength="200" autocomplete="off" placeholder="{{ words.exampleGoal }}">
+    </label>
+    <div class="lb-publish-row">
+      <label class="field">{{ words.band }}
+        <select name="bench_band">{% for band in ['A','B','C'] %}<option value="{{ band }}"{% if band=='B' %} selected{% endif %}>{{ words.bands[loop.index0] }}</option>{% endfor %}</select>
+      </label>
+      <label class="field">{{ words.language }}
+        <select name="bench_language">{% for code, name in language_names.items() %}<option value="{{ code }}"{% if code==locale %} selected{% endif %}>{{ name }}</option>{% endfor %}</select>
+      </label>
+    </div>
+    <label class="field">{{ words.key }}
+      <span class="small">{{ words.keyHelp }}</span>
+      <textarea name="bench_key" rows="4" maxlength="16500" autocomplete="off" spellcheck="false"
+        placeholder="1 + 2 | 3&#10;2 + 2 | 4&#10;3 + 2 | 5&#10;4 + 2 | 6"></textarea>
+    </label>
+    <p class="small" role="status" hidden data-bench-hint
+       data-question="{{ words.keyError }}" data-missing="{{ words.briefError }}"></p>
+    <label class="field">{{ words.standard }}
+      <input name="bench_standard" type="text" maxlength="200" autocomplete="off">
+      <span class="small">{{ words.standardHelp }}</span>
+    </label>
+    <label class="check"><input type="checkbox" name="bench_reuse" value="1"> {{ words.reuse }}</label>
+    <p class="small">{{ words.inlinePrivacy }}</p>
+    <a class="text-link" href="{{ url_for('ludusbench.method', lang=locale) }}" target="_blank" rel="noopener">{{ words.method }} ↗</a>
+  </details>
+{% endif %}

@@ -1,0 +1,46 @@
+/* Fit title cards below the two brands and the Well's Back button. Only
+   the opening panels change. The playfields keep their native coordinates. */
+@media (orientation:landscape) and (max-height:790px) {
+  html body :is(#title,#titleScreen,#home-screen,#screen-title) h1 {
+    font-size:clamp(38px,min(7.35vw,11.4vh),88px)!important;
+  }
+  html body :is(.launch-copy,.penguin-start,.launch-controls,.ice-controls,.route-content) {
+    padding-block:clamp(8px,3vh,24px)!important;
+    gap:clamp(6px,1.35vh,13px)!important;
+  }
+  html body #titleScreen:has(.penguin-opening,.launch-layout,.lab-opening),
+  html body #title:has(.launch-layout,.ice-opening) {padding-block:min(2vh,14px)!important}
+  html body #title:has(.route-opening) {padding-block:48px 14px!important}
+  html body .route-content .game-title{font-size:clamp(41px,min(7vw,11vh),84px)!important}
+  html body #titleScreen:has(.lab-opening) .lab-opening {padding-block:6px!important}
+  html body .lab-opening .lab-poster {max-height:39vh!important}
+  html body .lab-opening .title-controls {padding-block:10px!important;gap:8px!important}
+}
+@media (orientation:landscape) and (max-height:545px) {
+  html body :is(#title,#titleScreen,#home-screen,#screen-title) h1 {font-size:clamp(30px,9vh,48px)!important}
+  html body :is(.launch-copy,.penguin-start,.launch-controls,.ice-controls,.route-content,.home-copy,.garden-setup,.robot-intro,.clinic-intro,.laundry-intro) {
+    padding-block:6px!important;gap:5px!important
+  }
+  html body :is(.launch-copy,.penguin-start,.launch-controls,.ice-controls,.route-content,.home-copy,.garden-setup,.robot-intro,.clinic-intro,.laundry-intro) p {font-size:14px!important;line-height:1.15!important;margin-block:2px!important}
+  html body #title:has(.route-opening) {padding-block:38px 5px!important}
+  html body #title .route-content .title-controls,
+  html body #titleScreen .title-wrap,
+  html body #titleScreen #titlePanels {gap:4px!important}
+  html body #titleScreen,html body #title,html body #screen-title,html body #home-screen {
+    overflow-y:auto!important;overscroll-behavior:contain;scroll-padding-bottom:12px
+  }
+}
+@media (orientation:landscape) and (max-height:360px) {
+  html body :is(#title,#titleScreen,#home-screen,#screen-title) h1{font-size:29px!important}
+  html body :is(.launch-layout,.route-opening,.penguin-opening,.ice-opening,.lab-opening,.garden-setup,.home-shell,.robot-opening,.clinic-intro,.laundry-lobby,.hero-copy) {zoom:.88}
+  html body :is(.intro,.title-wrap,.launch-copy,.penguin-start,.route-content,.home-copy) :is(button,select) {min-height:39px}
+  html body #title .setup-card{zoom:.866}
+  html body #screen-title .t-ui{zoom:.945}
+  html body #titleScreen #titleStack{zoom:.84}
+  html body #screen-title #titleStack{zoom:.90}
+  html body .lab-opening{zoom:.81}
+  html body .penguin-opening{zoom:.83}
+  html body .route-opening{zoom:.855}
+  html body #title .route-content{gap:2px!important}
+  html body #titleScreen .penguin-start{gap:3px!important}
+}

@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% from 'public/_ludusbench_art.html' import logo, arrow, symbol %}
+{% block title %}{{ lb.submit }} · LudusBench{% endblock %}
+{% block meta_description %}{{ lb.submitIntro }}{% endblock %}
+{% block body_attributes %}class="lb-page"{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='revival/ludusbench.css') }}">{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='revival/ludusbench_submit.js') }}"></script>{% endblock %}
+{% block content %}
+<article class="lb-method lb-submit">
+  <a class="lb-link lb-return" href="{{ url_for('.home', lang=locale) }}">{{ arrow('back') }}{{ lb.backHome }}</a>
+  <header class="lb-intro">
+    <div><h1>{{ lb.submit }}</h1><p>{{ lb.submitIntro }}</p></div>
+    {{ logo() }}
+  </header>
+  <div class="lb-submit-grid">
+    <div>
+    {% if error %}<p class="lb-alert" role="alert">{{ lb[error] }}</p>{% endif %}
+    {% if not g.user %}
+      <section class="lb-box lb-signin">
+        <h2>{{ lb.signin }}</h2>
+        <p>{{ lb.signinHelp }}</p>
+        {% if config.get('LUDUSBENCH_PREVIEW_SIGNIN') %}
+          {% if locale == 'en' %}<p><strong>Local preview</strong> · Try a sample draft with a temporary teacher account. You won’t need a password.</p>{% endif %}
+          <form method="post" action="{{ config.LUDUSBENCH_PREVIEW_SIGNIN }}?lang={{ locale }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="lb-button" type="submit">{{ lb.signin }}{{ arrow() }}</button>
+          </form>
+        {% else %}
+          <a class="lb-button" href="{{ url_for('auth.login', next=url_for('.submit', lang=locale), lang=locale) }}">{{ lb.signin }}{{ arrow() }}</a>
+        {% endif %}
+        <a class="lb-link" href="{{ url_for('.home', lang=locale, _anchor='self-check') }}">{{ lb.start }}{{ arrow() }}</a>
+      </section>
+    {% elif active %}
+      {% set source = data.get('source', 'game' if selected else 'file') %}
+      {% set brief = data.get('mode', 'play') == 'brief' %}
+      <form class="lb-box lb-entry" method="post" enctype="multipart/form-data" autocomplete="off">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <fieldset>
+          <legend>{{ lb.source }}</legend>
+          <div class="lb-options lb-source">
+            <label><input type="radio" name="source" value="file"{% if source not in ('game','link') %} checked{% endif %}>{{ lb.upload }}</label>
+            {% if games %}<label><input type="radio" name="source" value="game"{% if source == 'game' %} checked{% endif %}>{{ lb.mine }}</label>{% endif %}
+            <label><input type="radio" name="source" value="link"{% if source == 'link' %} checked{% endif %}>{{ lb.link }}</label>
+          </div>
+          <div data-show="file">
+            <input type="file" name="file" accept=".htm,.html,text/html" aria-label="{{ lb.upload }}" aria-describedby="lb-file-help">
+            <small id="lb-file-help">{{ lb.fileHelp }}</small>
+          </div>
+          <div data-show="link">
+            <input type="text" name="address" inputmode="url" maxlength="1000" autocapitalize="none" spellcheck="false"
+                   aria-label="{{ lb.link }}" placeholder="https://teachersgames.org/games/…" value="{{ data.get('address','') }}" aria-describedby="lb-link-help">
+            <small id="lb-link-help">{{ lb.linkHelp }}</small>
+          </div>
+          {% if games %}
+          <div data-show="game">
+            <select name="game" aria-label="{{ lb.select }}">
+              <option value="">{{ lb.select }}</option>
+              {% for game in games %}
+                {% set ref = game.id|string ~ '/' ~ game.current_version|string %}
+                <option value="{{ ref }}" data-goal="{{ (game.learning_objective or '')[:200] }}"{% if config.get('LUDUSBENCH_PREVIEW_SIGNIN') and game.title == 'Make a Sum' and game.current_version == 1 %} data-example="1"{% endif %}{% if data.get('game') == ref or (not data and selected == game) %} selected{% endif %}>{{ game.title }} · {{ status_label(game.status) }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          {% endif %}
+        </fieldset>
+
+        <fieldset>
+          <legend>{{ lb.kind }}</legend>
+          <div class="lb-options">
+            {% for value in ['play', 'brief'] %}
+              <label><input type="radio" name="mode" value="{{ value }}"{% if (value == 'brief') == brief %} checked{% endif %}>
+                <span>{{ lb[value] }}<small>{{ lb[value ~ 'Help'] }}</small></span>
+              </label>
+            {% endfor %}
+          </div>
+          <div class="lb-brief" data-show="brief">
+            <label>{{ lb.goal }}
+              <input type="text" maxlength="200" name="goal" placeholder="{{ lb.exampleGoal }}" value="{{ data.get('goal', (selected.learning_objective or '')[:200] if selected else '') }}">
+            </label>
+            <div class="lb-fields">
+              <label>{{ lb.band }}
+                <select name="band">{% for level in ['A','B','C'] %}<option value="{{ level }}"{% if data.get('band', 'B') == level %} selected{% endif %}>{{ lb.bands[loop.index0] }}</option>{% endfor %}</select>
+              </label>
+              <label>{{ lb.language }}
+                <select name="language">{% for code in languages %}<option value="{{ code }}"{% if data.get('language', locale) == code %} selected{% endif %}>{{ language_names[code] }}</option>{% endfor %}</select>
+              </label>
+            </div>
+            <label>{{ lb.key }}
+              <small>{{ lb.keyHelp }}</small>
+              <textarea rows="5" name="key" maxlength="16500" spellcheck="false" placeholder="1 + 2 | 3&#10;2 + 2 | 4&#10;3 + 2 | 5&#10;4 + 2 | 6">{{ data.get('key','') }}</textarea>
+            </label>
+            {% if config.get('LUDUSBENCH_PREVIEW_SIGNIN') %}<button class="lb-link" type="button" data-example-key hidden>{{ lb.exampleKey }} · Make a Sum</button>{% endif %}
+            <label>{{ lb.standard }}
+              <input type="text" name="standard" maxlength="200" value="{{ data.get('standard','') }}">
+              <small>{{ lb.standardHelp }}</small>
+            </label>
+            {% if games %}<label class="lb-reuse" data-show="reuse"><input type="checkbox" name="reuse" value="1"{% if data.get('reuse') %} checked{% endif %}>{{ lb.reuse }}</label>{% endif %}
+          </div>
+        </fieldset>
+        <small>{{ lb.privacy }}</small>
+        <button class="lb-button" type="submit">{{ lb.send }}{{ arrow() }}</button>
+      </form>
+    {% else %}
+      <section class="lb-box"><p>{{ lb.unavailable }}</p><a class="lb-link" href="{{ url_for('.home', lang=locale, _anchor='self-check') }}">{{ lb.start }}{{ arrow() }}</a></section>
+    {% endif %}
+    </div>
+    <aside class="lb-side">
+      {% if recent %}
+        <section class="lb-recent">
+          <h2>{{ lb.recent }}</h2>
+          {% for row in recent %}
+            <a href="{{ url_for('.result', token=row.token, lang=locale) }}"><strong>{{ row.label or lb.offline }}</strong>
+              <span>{{ lb[row.mode] }} · {{ lb[row.state] }}{{ arrow() }}</span>
+              <small><time datetime="{{ row.timestamp }}">{{ row.time_label }}</time>{% if row.outdated %} · {{ lb.older }}{% endif %}</small></a>
+          {% endfor %}
+        </section>
+      {% endif %}
+      <section class="lb-reminder">
+        <h2>{{ symbol('play') }}{{ lb.auto }}</h2>
+        <p>{{ lb.autoHelp if active else lb.unavailable }}</p>
+        <a class="lb-link" href="{{ url_for('.method', lang=locale) }}">{{ lb.method }}{{ arrow() }}</a>
+      </section>
+    </aside>
+  </div>
+</article>
+{% endblock %}

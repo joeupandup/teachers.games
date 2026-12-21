@@ -33,7 +33,20 @@
     if (++link.count > PER_SECOND || ++link.total > PER_FRAME) return;
     const data = event.data;
     if (!plain(data) || data.classboard !== V || (data.type !== 'hello' && data.type !== 'ready')) return;
-    let size;
+    // Measure before stringify. One huge string field must not be copied into a second string first.
+    let size = 2;
+    const pending = [data];
+    while (pending.length) {
+      const item = pending.pop();
+      if (typeof item === 'string') size += item.length;
+      else if (Array.isArray(item)) { size += 2; for (const part of item) pending.push(part); }
+      else if (plain(item)) {
+        size += 2;
+        for (const key of Object.keys(item)) { size += key.length + 3; pending.push(item[key]); }
+      } else size += 8;
+      if (size > MAX_IN) break;
+    }
+    if (size > MAX_IN) return;
     try { size = JSON.stringify(data).length; } catch { return; }
     if (size > MAX_IN) return;
     if (data.type === 'hello') {

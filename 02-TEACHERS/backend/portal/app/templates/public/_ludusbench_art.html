@@ -1,0 +1,67 @@
+{# All illustrations are decorative. The adjacent label always names the action. #}
+{% macro arrow(where='right') -%}
+<svg aria-hidden="true" class="lb-arrow lb-{{ where }}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+{%- endmacro %}
+
+{% macro logo() -%}
+<div class="lb-sign">
+  <img width="300" height="230" alt="" src="{{ url_for('static', filename='revival/assets/ludusbench.svg') }}">
+  <strong translate="no">Ludus<span>Bench</span></strong>
+</div>
+{%- endmacro %}
+
+{% macro hero() -%}
+<div class="lb-art">
+  <svg viewBox="0 0 460 340" aria-hidden="true" fill="none" class="lb-doodles" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M70 175C16 140 10 208 42 212c42 6 0-114 37-136" stroke="var(--lb-dash)" stroke-width="3" stroke-dasharray="6 10"/>
+    <path d="M381 89c87-42 68 70 33 52-27-14-16-55 10 13q10 23-3 42" stroke="var(--lb-dash)" stroke-width="3" stroke-dasharray="6 10"/>
+    <path d="m67 25 6 17 18 7-18 6-6 18-6-18-17-6 17-7Z" fill="#ffce40" stroke="#ad6804" stroke-width="3"/>
+    <path d="m385 228 5 13 12 5-12 5-5 13-5-13-12-5 12-5Z" fill="#ffcb38" stroke="#ce8318" stroke-width="3"/>
+    <g stroke="var(--lb-accent)"><path d="m38 104 15 6m-4-11-6 16m346-84-9 17m27-4-16 13m24 5-15 6M45 261l17-13m-6 21-5-24"/></g>
+    <path d="m369 308 16-12 9 14 17-15" stroke="#2ea692"/>
+    <circle cx="55" cy="154" r="5" fill="#fe8672"/><circle cx="418" cy="212" r="6" fill="#5095ff"/>
+    <path d="m68 281 11 22-26-2Z" fill="none" stroke="#ea8268" stroke-width="4"/>
+  </svg>
+  {{ logo() }}
+</div>
+{%- endmacro %}
+
+{% macro pupil(i) -%}
+<svg aria-hidden="true" class="lb-pupil" viewBox="0 0 92 85" stroke="#102143" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="rotate({{ [-5,7,-3,6][i] }} 46 47)">
+    <path d="M46 22V11"/>
+    <circle cx="46" cy="9" r="5.6" fill="var(--lb-bot)"/>
+    <rect x="4" y="38" width="84" height="19" rx="6" fill="var(--lb-bot)"/>
+    <path d="M34 70v9h24v-9" fill="#fff"/>
+    <rect x="11" y="18" width="70" height="55" rx="19" fill="var(--lb-bot)"/>
+    <path stroke="#fff" stroke-opacity=".7" d="M19 33q2-8 13-8h6"/>
+    <rect x="18.5" y="32" width="55" height="32" rx="13" fill="#fffdf3" stroke-width="3"/>
+    {% if i == 0 %}
+      <g fill="#d2f3ff"><circle cx="32" cy="46" r="10"/><circle cx="60" cy="46" r="10"/></g>
+      <path d="M42 46q4-4 8 0M32 45v2m28-2v2M42 55q4 5 8 0"/>
+    {% elif i == 1 %}
+      <path d="M28 43l7-3m19 1 6 4M32 47v2m25-1v2M42 57q4-5 8 0"/>
+      <path d="M72 14q1-9 10-6 8 5-2 11v3m0 7v.2" stroke-width="4"/>
+    {% elif i == 2 %}
+      <path d="M27 45q5 7 10 0m17 0q5 7 10 0M42 55q4 4 8 0"/>
+      <circle cx="75" cy="63" r="13" fill="#fff4bd"/>
+      <path d="M75 55v8l6 3" stroke-width="3"/>
+    {% else %}
+      <path d="m27 43 8 4-8 4M53 46q6-8 12-1"/>
+      <path d="M40 51h12q-1 13-12 0Z" fill="#fc957b" stroke-width="2.5"/>
+      <g transform="rotate(15 75 18)"><rect x="64" y="7" width="21" height="21" rx="4" fill="#fff7e4"/><path stroke-width="4" d="M70 13h.1m9 9h.1m-4.6-4.5h.1"/></g>
+    {% endif %}
+  </g>
+</svg>
+{%- endmacro %}
+
+{% macro symbol(icon) -%}
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {% if icon=='printer' %}<path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1"/>
+  {% elif icon=='copy' %}<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>
+  {% elif icon=='play' %}<path d="M5 6h14c2 0 3 5 3 11 0 3-3 3-4 2l-3-3H9l-3 3c-1 1-4 1-4-2C2 11 3 6 5 6Z"/><path d="M5 11h5m-2.5-2.5v5M15 12h.1m2.5-2h.1"/>
+  {% elif icon=='book' %}<path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/>
+  {% else %}<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+  {% endif %}
+</svg>
+{%- endmacro %}

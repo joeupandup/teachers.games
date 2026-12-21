@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% from 'public/_ludusbench_art.html' import hero, arrow, pupil, symbol %}
+{% block title %}{{ lb.title }}{% endblock %}
+{% block meta_description %}{{ lb.intro }}{% endblock %}
+{% block body_attributes %}class="lb-page"{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='revival/ludusbench.css') }}">{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='revival/ludusbench.js') }}"></script>{% endblock %}
+{% block content %}
+<article class="lb-home">
+  <header class="lb-hero">
+    <div class="lb-welcome">
+      <h1>{{ lb.headline }}</h1>
+      <p>{{ lb.intro }}</p>
+      <div class="lb-actions">
+        <a class="lb-button" href="{{ url_for('ludusbench.submit', lang=locale) }}">{{ lb.submit }}{{ arrow() }}</a>
+        <a class="lb-link" href="{{ url_for('ludusbench.method', lang=locale) }}">{{ lb.method }}{{ arrow() }}</a>
+      </div>
+    </div>
+    {{ hero() }}
+  </header>
+
+  <section class="lb-lab" id="self-check" aria-labelledby="lb-review" tabindex="-1">
+    <div class="lb-row">
+      <h2 id="lb-review">{{ lb.review }}</h2>
+      <button class="lb-link lb-print" type="button" hidden>{{ symbol('printer') }}{{ lb.print }}</button>
+    </div>
+    <p class="lb-guide">{{ lb.guide }}</p>
+    <div class="lb-workspace">
+      <div class="lb-choices" aria-labelledby="lb-review" hidden>
+        {% for who, question, action, first, second in lb.pupils %}
+          <button type="button" class="lb-choice lb-p{{ loop.index0 }}" id="pupil-{{ loop.index0 }}"
+                  aria-controls="play-{{ loop.index0 }}">{{ pupil(loop.index0) }}<span>{{ who }}</span></button>
+        {% endfor %}
+      </div>
+      {% for who, question, action, first, second in lb.pupils %}
+        <section class="lb-test lb-p{{ loop.index0 }}" id="play-{{ loop.index0 }}">
+          <h3 class="lb-fallback">{{ who }}</h3>
+          <div class="lb-test-instruction">
+            <h3>{{ question }}</h3>
+            <p>{{ action }}</p>
+          </div>
+          <fieldset>
+            <legend>{{ lb.improvements }}</legend>
+            {% for note in (first, second) %}
+              <label><input type="checkbox" autocomplete="off"><span>{{ note }}</span></label>
+            {% endfor %}
+          </fieldset>
+        </section>
+      {% endfor %}
+      <div class="lb-controls" hidden>
+        <div class="lb-tools">
+          <button class="lb-link lb-copy" type="button" disabled>{{ symbol('copy') }}{{ lb['copy'] }}</button>
+          <button class="lb-link lb-clear" type="button" hidden>{{ lb['clear'] }}</button>
+          <span class="lb-message" role="status" data-success="{{ lb.copied }}"></span>
+        </div>
+        <button class="lb-next lb-link" type="button">{{ lb.next }}{{ arrow() }}</button>
+        <label class="lb-manual-copy" hidden>{{ lb.copyHelp }}<textarea readonly rows="5"></textarea></label>
+      </div>
+    </div>
+    <p class="lb-privacy">{{ lb.manual }}</p>
+  </section>
+</article>
+{% endblock %}

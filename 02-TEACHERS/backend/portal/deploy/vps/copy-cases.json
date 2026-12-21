@@ -1,0 +1,15 @@
+[
+  {"case":"good","local":0,"age":0,"server":"good","good":1,"added":1,"failed":false,"alert":false},
+  {"case":"cut short","local":30,"age":1,"server":"short","good":30,"added":0,"failed":true,"alert":false},
+  {"case":"changed byte","local":1,"age":1,"server":"changed","good":1,"added":0,"failed":true,"alert":false},
+  {"case":"still writing","local":1,"age":1,"server":"writing","good":1,"added":0,"failed":true,"alert":false},
+  {"case":"nothing new","local":1,"age":0,"server":"good","good":1,"added":0,"failed":false,"alert":false},
+  {"case":"thirty first","local":30,"age":1,"server":"good","good":30,"added":1,"failed":false,"alert":false},
+  {"case":"over three days","local":1,"age":4,"server":"empty","good":1,"added":0,"failed":true,"alert":true},
+  {"case":"no answer","local":31,"age":1,"server":"down","good":31,"added":0,"failed":true,"alert":false},
+  {"case":"catch up","local":1,"age":7,"server":"multiple","good":3,"added":2,"failed":false,"alert":false},
+  {"case":"exactly 72 hours","local":1,"age":3,"server":"older","good":1,"added":0,"failed":false,"alert":false},
+  {"case":"short links missing from list","local":0,"age":0,"server":"partial","good":0,"added":0,"failed":true,"alert":true},
+  {"case":"bad and good together","local":30,"age":2,"server":"mixed","good":31,"added":1,"failed":true,"alert":false},
+  {"case":"first run offline","local":0,"age":0,"server":"down","good":0,"added":0,"failed":true,"alert":true}
+]

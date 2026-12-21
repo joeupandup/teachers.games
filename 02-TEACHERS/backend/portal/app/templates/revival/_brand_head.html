@@ -1,3 +1,10 @@
   <meta name="theme-color" content="#fbf8f2">
+  {% if clean_instance %}
+    {% with card = page_card() %}{% include 'revival/_identity.html' %}{% endwith %}
+  {% else %}
   <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='revival/assets/teachers-games-book.svg') }}">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='revival/assets/teachers-games-book-32.png') }}">
+  {% endif %}
+  {% if clean_instance and current_user and current_user.role in ('admin', 'moderator') and not short_profile_surface %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='revival/staff-nav.css') }}">
+  {% endif %}

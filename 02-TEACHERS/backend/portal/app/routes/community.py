@@ -7,6 +7,7 @@ from flask import Blueprint, abort, g, jsonify, request
 from app.db import execute, fetchall, fetchone, get_db
 from app.services.security import iso
 from app.services.avatars import avatar_url
+from app.services.copyright_check import not_quiet_sql
 from app.services.public_profile_urls import public_profile_url
 
 
@@ -17,6 +18,10 @@ SELECT = """SELECT r.*, u.username, u.display_name, u.avatar_key, u.avatar_path,
     LEFT JOIN games gm ON gm.id=r.game_id AND gm.slug=r.source_game_slug"""
 PUBLIC = """r.status='published' AND u.status='active' AND
     (r.game_id IS NULL OR (gm.status='published' AND gm.owner_id=r.owner_id))"""
+# The lists for everyone (the recipe list and its sitemap) also leave out a quiet game's recipe (D94), as search and the
+# home page leave out the game. PUBLIC and is_public() do not: the recipe still opens by its link and is still on its
+# teacher's page.
+LISTED = PUBLIC + " AND " + not_quiet_sql("gm")
 LIMITS = {'title': 120, 'summary': 280, 'prompt': 20000, 'notes': 3000,
           'subject': 120, 'made_with': 100, 'game_language': 80}
 
@@ -115,7 +120,7 @@ def recipe_error(error):
 
 @bp.get('/api/community/recipes')
 def recipe_list():
-    clauses = [PUBLIC]
+    clauses = [LISTED]
     values = []
     query = request.args.get('q', '').strip()[:200]
     kind = request.args.get('kind', '')

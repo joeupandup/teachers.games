@@ -14,10 +14,10 @@ from markupsafe import Markup
 from .. import config
 from ..db import fetchall, fetchone, get_db
 from ..i18n import HTML_LANG, current_locale, normalize_locale, with_locale
-from ..services import catalogue, copyright_check
-from ..services.auth_service import can_preview_game
+from ..services import catalogue, copyright_check, paper
+from ..services.auth_service import can_preview_game, owner_access_frozen
 from ..services.avatars import AVATAR_CHOICES, avatar_url, cover_details, selected_avatar
-from ..services.creations import CREATION_SECTIONS, CREATION_TYPES, external_card_ids, external_runtime
+from ..services.creations import CREATION_SECTIONS, CREATION_TYPES, external_card_ids
 from ..services.csrf import ensure_csrf_token
 from ..services.profile_theme import read_theme, theme_style
 from ..services.public_profile_urls import (public_profile_url,
@@ -27,7 +27,7 @@ from . import community
 from ..services import game_activity, related_games
 from ..services import comments, stars, members_only, lesson_moments
 from ..services import starter_quizzes
-from .public import _current_version
+from .public import _current_version, _preview_runtime
 
 bp = Blueprint("revival", __name__)
 GAME_SELECT = """SELECT gm.*, u.username,u.display_name,u.avatar_key,u.avatar_path,
@@ -61,6 +61,7 @@ def with_card_stars(db, rows, *, laurels=False):
     if kills.targets:
         rows = [row for row in rows if not kills.denies(row["id"], row["username"])]
     ids = [row["id"] for row in rows]
+    facts = paper.card_facts(db, rows) if config.CLEAN_INSTANCE else {}
     star_cards = stars.card_info(db, ids)
     locked = members_only.members_only_ids(db, ids)
     external = external_card_ids(db, ids)
@@ -68,6 +69,8 @@ def with_card_stars(db, rows, *, laurels=False):
     games = []
     for row in rows:
         data = public_game(row)
+        if row["id"] in facts:
+            data.update(facts[row["id"]])
         if row["id"] in external and row["id"] not in locked:
             data["external"] = True
         if row["status"] == "published" and row["owner_id"] in pairs:
@@ -114,13 +117,23 @@ def game_data(slug, *, public_only=False):
             abort(404)
         data = public_game(row)
         version = _current_version(db, row)
-        data["external"] = external_runtime(version)
+        if config.CLEAN_INSTANCE and row["creation_type"] == "paper":
+            data["paper"] = paper.unpack(version)
+            if not data["paper"]:
+                abort(404)
+        data["external"], pending = _preview_runtime(db, row, version)
+        if pending:
+            data["link_pending"] = True
         from ..services import game_lesson_ready
         if current_app.config["LESSONS_ENABLED"]:
             data["release"] = {"lesson": game_lesson_ready.block(db, version) if row["status"] == "published" else None}
         data["package"] = bool(version and version["source_zip_path"])
         data["categories"] = [r["category_id"] for r in fetchall(db, "SELECT category_id FROM game_categories WHERE game_id=?", (row["id"],))]
         data["owned"] = bool(g.user and row["owner_id"] == g.user["id"])
+        if (pending and data["owned"] and not public_only and request.endpoint == "revival.studio"
+                and request.args.get("edit") == "1"):
+            # Editable text only. The player always rechecks the destination independently.
+            data["edit_external_url"] = version["external_url"]
         if data["owned"]:
             # D94: only the game's teacher is told about a copyright flag or ban.
             data["copyright"] = copyright_check.notice(db, row["id"])
@@ -246,7 +259,7 @@ def read_model(resource, *, public_only=False):
         with get_db() as db:
             result = catalogue.browse(db, filters, 1, page_size=5)
             games = with_card_stars(db, result["games"])
-        keep = ("slug", "title", "username", "display_name", "language_focus", "thumbnail", "stars", "external",
+        keep = ("creation_type", "classroom_mode", "duration_minutes", "students", "slug", "title", "username", "display_name", "language_focus", "thumbnail", "stars", "external",
                 "members_only")
         # Board codes (7 Nov 2026): a game's four characters typed into the board's search come first, as their
         # own suggestion. Never a jump: an ordinary four-letter word passes the check letter about once in 31.
@@ -361,14 +374,32 @@ def read_model(resource, *, public_only=False):
     if not g.user:
         abort(401)
     if resource == "dashboard":
+        from ..services import link_review
+        from .dashboard import quarantine_row
+        from ..services import case_review
         with get_db() as db:
             rows = fetchall(db, GAME_SELECT + " WHERE gm.owner_id=? ORDER BY gm.updated_at DESC,gm.id DESC", (g.user["id"],))
-            games = [public_game(row) for row in rows]
-            star_counts = stars.card_info(db, [row["id"] for row in rows])
-            for game in games:
+            games = []
+            checkable = set()
+            if config.CLEAN_INSTANCE:
+                from ..services import bench_jobs
+                checkable = {r["id"] for r in bench_jobs.sources(g.user["id"], db=db)}
+            star_counts = stars.card_info(db, [row["id"] for row in rows if not owner_access_frozen(row)])
+            for row in rows:
+                if owner_access_frozen(row):
+                    games.append(quarantine_row(db, row))
+                    continue
+                game = public_game(row)
+                if row["id"] in checkable:
+                    game["bench_available"] = True
+                if case_review.current(db, row):
+                    game["case_review_url"] = url_for("dashboard.case_study", game_id=row["id"])
+                if row["status"] == "pending_review" and link_review.needs_review(db, row["id"], row["current_version"]):
+                    game["link_pending"] = True
                 game["stars"] = star_counts.get(game["id"], {"count": 0})
                 # D94: the teacher's own copyright notice for each game (held, quiet or banned), if any.
                 game["copyright"] = copyright_check.notice(db, game["id"])
+                games.append(game)
             return jsonify(games=games, activity=game_activity.totals(db, g.user["id"]))
     if resource == "my-recipes":
         return community.my_recipes()
@@ -560,6 +591,11 @@ def page_response(legacy_content=None, *, profile_username=None, short_profile_s
         view = "home"
     elif endpoint in ("public.explore", "public.category_page"):
         view = "games"
+        if config.CLEAN_INSTANCE and request.args.get("type") == "paper":
+            from ..services.paper_copy import at
+            title = at("Paper & Whiteboard Activities")
+            description = at("Find everything you need to run each activity right here.")
+            canonical += "?type=paper"
         if endpoint == "public.category_page":
             with get_db() as db:
                 category = fetchone(db, "SELECT slug FROM categories WHERE slug=? AND is_active=1", (args["slug"],))
@@ -594,8 +630,8 @@ def page_response(legacy_content=None, *, profile_username=None, short_profile_s
         view = "publish"
         if endpoint == "dashboard.game_edit":
             with get_db() as db:
-                row = fetchone(db, "SELECT slug FROM games WHERE id=? AND owner_id=?", (args["game_id"], g.user["id"] if g.user else 0))
-            if not row:
+                row = fetchone(db, "SELECT slug, status FROM games WHERE id=? AND owner_id=?", (args["game_id"], g.user["id"] if g.user else 0))
+            if not row or owner_access_frozen(row):
                 abort(404)
             initial["id"] = row["slug"]
     elif endpoint == "dashboard.settings_profile":
@@ -668,8 +704,10 @@ def page_response(legacy_content=None, *, profile_username=None, short_profile_s
     elif path.startswith("/edit/"):
         view = "publish"
         game = game_data(args["slug"])
-        if not game["owned"]:
+        if not game["owned"] or owner_access_frozen(game):
             abort(404)
+        if game.get("paper"):
+            return redirect(url_for("dashboard.paper_edit", game_id=game["id"]))
         initial["id"] = game["slug"]
     elif path == "/recipes/new" or path.endswith("/edit"):
         view = "share-recipe"
@@ -687,7 +725,9 @@ def page_response(legacy_content=None, *, profile_username=None, short_profile_s
     elif path.startswith("/published/"):
         view = "success"
         game = game_data(args["slug"])
-        if not game["owned"]:
+        if game.get("paper") and game["owned"]:
+            return redirect(url_for("public.game_detail", slug=game["slug"]))
+        if not game["owned"] or owner_access_frozen(game):
             abort(404)
         initial["id"] = game["slug"]
     else:
@@ -733,6 +773,8 @@ def register(app):
         # flashes and error handling remain authoritative. Enhance only successful
         # HTML. Its already-escaped main content remains the no-JavaScript view.
         if request.method != "GET" or request.args.get("classic") == "1" or request.headers.get("X-Classboard-Form") == "1":
+            return response
+        if getattr(g, "paper_detail", False):
             return response
         if response.status_code != 200 or response.mimetype != 'text/html':
             return response

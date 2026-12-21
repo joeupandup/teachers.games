@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import zipfile
 
-from flask import abort, send_file
+from flask import abort, current_app, send_file
 
 
 ROOT = Path(__file__).resolve().parents[1] / "starters" / "cbg-quiz"
@@ -26,7 +26,15 @@ def play():
     hashes = " ".join("'sha256-" + base64.b64encode(hashlib.sha256(script).digest()).decode("ascii") + "'"
                       for script in scripts)
     script_sources = hashes or "'none'"
-    response = send_file(ROOT / "index.html", mimetype="text/html", max_age=0)
+    head = current_app.extensions.get("teachers_starter_head")
+    if head:
+        # Add only platform metadata to the response. Keep all source bytes,
+        # script hashes, the download and the game itself intact.
+        page = source.replace(b"<style>", head() + b"<style>", 1)
+        response = send_file(io.BytesIO(page), mimetype="text/html", max_age=0,
+                             etag=hashlib.sha256(page).hexdigest())
+    else:
+        response = send_file(ROOT / "index.html", mimetype="text/html", max_age=0)
     response.headers["Content-Security-Policy"] = (
         "default-src 'none'; img-src 'self' data: blob:; style-src 'unsafe-inline'; "
         f"script-src {script_sources}; "

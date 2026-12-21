@@ -7,6 +7,7 @@ from flask import Blueprint, g, jsonify, request, send_file
 from .. import config
 from ..db import fetchall, fetchone, get_db
 from ..services import collections as folders
+from ..services.copyright_check import not_quiet_sql
 
 bp = Blueprint("collections", __name__)
 
@@ -37,14 +38,15 @@ def read(resource, *, public_only=False, approved_games=None):
                 if not user:
                     raise folders.CollectionError("Sign in to organise your folders.", 401)
                 needle = "%" + request.args.get("q", "")[:200].replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%"
-                games = fetchall(db, """SELECT gm.id,gm.slug,gm.title,gm.creation_type,gm.status,u.username,u.display_name
+                games = fetchall(db, f"""SELECT gm.id,gm.slug,gm.title,gm.creation_type,gm.status,u.username,u.display_name
                     FROM games gm JOIN users u ON u.id=gm.owner_id AND u.status='active'
-                    WHERE (gm.status='published' OR (gm.owner_id=? AND gm.status IN ('draft','unpublished','pending_review')))
+                    WHERE ((gm.status='published' AND {not_quiet_sql("gm")})
+                           OR (gm.owner_id=? AND gm.status IN ('published','draft','unpublished','pending_review')))
                     AND (gm.title LIKE ? ESCAPE '!' OR gm.language_focus LIKE ? ESCAPE '!')
                     ORDER BY CASE WHEN gm.owner_id=? THEN 0 ELSE 1 END,gm.title,gm.id LIMIT 40""",
                     (user["id"], needle, needle, user["id"]))
                 from . import community
-                recipes = fetchall(db, community.SELECT + " WHERE (" + community.PUBLIC +
+                recipes = fetchall(db, community.SELECT + " WHERE (" + community.LISTED +
                     " OR r.owner_id=?) AND r.title LIKE ? ESCAPE '!' ORDER BY r.updated_at DESC,r.id DESC LIMIT 40",
                     (user["id"], needle))
                 return jsonify(games=[dict(r) for r in games], recipes=[community.serialize(r) for r in recipes])

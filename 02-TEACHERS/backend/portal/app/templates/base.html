@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{% block meta_description %}{{ t('common.meta.defaultDescription') }}{% endblock %}">
   <title>{% block title %}{{ t('brand.tag.creatorPortal') }}{% endblock %} · Teachers.games</title>
+  {% if clean_instance %}
+    {% set native_title = self.title()|striptags %}
+    {% set native_description = self.meta_description()|striptags %}
+  {% endif %}
   {% include 'revival/_brand_head.html' %}
   <link rel="stylesheet" href="{{ url_for('static', filename='css/portal.css') }}">
   <script src="{{ url_for('static',filename='revival/boot.js') }}"></script>
   <link rel="stylesheet" href="{{ url_for('static',filename='revival/assets/fonts/fonts.css') }}">
   <link rel="stylesheet" href="{{ url_for('static',filename='revival/styles.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='revival/teachers-look.css') }}">
+  {% if clean_instance %}
+  <link rel="stylesheet" href="{{ url_for('static',filename='revival/paper-browse.css') }}">
+  {% endif %}
   {% block head %}{% endblock %}
 </head>
 <body data-classboard-native {% block body_attributes %}{% endblock %}>
@@ -23,7 +30,7 @@
   {% include 'revival/_native_header.html' %}
 
   {% set reading_page = request.endpoint in ['public.about','public.terms','public.privacy','public.community_guidelines','public.publish_guide'] %}
-  <main id="main" class="container {{ 'wrap-read' if reading_page else 'wrap-form' }}">
+  <main id="main" tabindex="-1" class="container {{ 'wrap-read' if reading_page else 'wrap-form' }}">
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
         <div class="flash-stack" role="status">
@@ -41,7 +48,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="{{ url_for('static',filename='revival/native.js') }}"></script>
   <script src="{{ url_for('static',filename='revival/i18n.js') }}" defer></script>
-  <script src="{{ url_for('static',filename='revival/i18n-complete.js') }}" defer></script>
+  {% with native_labels=locale %}{% include 'revival/_catalog.html' %}{% endwith %}
   <script src="{{ url_for('static',filename='revival/board-messages.js') }}" defer></script>
   <script src="{{ url_for('static',filename='revival/app.js') }}" defer></script>
 

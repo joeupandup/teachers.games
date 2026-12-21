@@ -1,0 +1,36 @@
+/* Both the desktop and compact top bar keep the book and the Well together. */
+.topbar .brand-space .brand-sub {
+  display:block; width:clamp(58px, 23vw, 122px); height:35px; object-fit:contain;
+  padding:0; filter:none; transform:none; flex:0 1 auto; min-width:0;
+}
+.topbar .brand-space .well-link{ min-width:0; flex:0 1 auto; }
+.topbar .brand-space .brand { flex:none; }
+@container (max-width: 296px){
+  .topbar .brand-space .brand-sub { width:clamp(49px, 60cqw, 112px); max-width:calc(100cqw - 62px); }
+}
+@container (min-width: 297px) and (max-width: 381px) {
+  .topbar .brand-space .brand-sub { width:clamp(78px, calc(100cqw - 221px), 117px); }
+}
+@media(max-width:620px) and (min-width:521px), (max-height:449px) and (max-width:620px){
+  .topbar:not(.list-only) .brand-space .brand-sub { width:clamp(47px, 10vw, 65px); }
+}
+#gw .gw-logo .gw-wordmark { width:5.25em; height:1.4em; object-fit:contain; transform:rotate(3deg); }
+#gw .gw-logo:has(.gw-wordmark) {filter:none}
+#gw .gw-logo .gw-brand{flex:none}
+@media(max-width:500px){ #gw .gw-logo .gw-wordmark{ max-width:60vw; } }
+@media (prefers-reduced-motion:reduce) {
+  .gw-wordmark,.well-link .brand-sub {animation:none}
+}
+
+/* The owner games have their own brand strip. Keep the Well's Back and
+   Close actions, and return the duplicate navigation row to the game. */
+body:has(#game-layer:not([hidden]) iframe[src^="/game-well/placeholders/"]) #hud .topbar { display:none!important }
+body:has(#hud:not([hidden])) #game-layer:has(iframe[src^="/game-well/placeholders/"]) { top:0 }
+@media (max-height:500px) {
+  #game-layer:has(iframe[src^="/game-well/placeholders/"]) .game-bar {
+    height:41px; min-height:41px; padding-block:2px;
+  }
+  #game-layer:has(iframe[src^="/game-well/placeholders/"]) .game-bar :is(.btn-back,.game-exit) {
+    height:36px; min-height:36px;
+  }
+}

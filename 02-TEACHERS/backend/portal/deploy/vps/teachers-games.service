@@ -6,6 +6,8 @@
 # own transaction so that every try counts, and they run while the request holds its connection. With no spare they
 # waited ten seconds for themselves and failed (the VPS practice run's connection recorder, 29 Nov 2026). The file's
 # 0 was chosen for a shared cPanel host's connection cap; this server's own MariaDB has room for two.
+# The number of workers is one, unless TEACHERS_WEB_WORKERS in the settings file says more (gunicorn.conf.py reads
+# it; "setup-server.sh workers <n>" writes it). The site then holds at most workers x 2 database connections.
 [Unit]
 Description=Teachers.games (gunicorn)
 After=network-online.target mariadb.service
@@ -22,7 +24,10 @@ Environment=TRUST_PROXY=1
 Environment=TRUSTED_PROXY_IPS=127.0.0.1
 Environment=PYTHONDONTWRITEBYTECODE=1
 Environment=DB_MAX_OVERFLOW=1
-ExecStart=/srv/teachers-games/release/.venv/bin/gunicorn -c deploy/vps/gunicorn.conf.py passenger_teachers_wsgi:application
+# --no-control-socket: gunicorn 25.1+ opens a control socket in $HOME/.gunicorn by default, and this service's home
+# (/srv/teachers-games) is read-only here, so every start logged "Control server error" (evacuation build, 4 Dec
+# 2026). The site never uses gunicornc; a reload stays "kill -HUP".
+ExecStart=/srv/teachers-games/release/.venv/bin/gunicorn -c deploy/vps/gunicorn.conf.py --no-control-socket passenger_teachers_wsgi:application
 ExecReload=/bin/kill -s HUP $MAINPID
 Restart=on-failure
 RestartSec=5

@@ -33,7 +33,7 @@
   {% if not trusted %}<p>{{ rt('The uploader is waiting for listing trust.') }}</p>{% endif %}
   <section class="panel">
     <h2>{{ rt('Staff preview') }}</h2>
-    <iframe title="{{ game.title }}" sandbox="allow-scripts" referrerpolicy="no-referrer" loading="lazy"
+    <iframe title="{{ game.title }}" sandbox="allow-scripts allow-forms" referrerpolicy="no-referrer" loading="lazy"
             width="640" height="360" style="max-width:100%" src="{{ preview(manifest.entry) }}"></iframe>
     {% if inner_pages %}
       <h3>{{ rt('Open each inner page') }}</h3>

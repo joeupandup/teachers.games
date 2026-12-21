@@ -20,12 +20,15 @@ CREATION_SECTIONS = {
     "simulation": "Simulations", "quiz": "Quizzes", "reading": "Reading activities",
     "teacher_utility": "Teacher utilities",
 }
+if config.CLEAN_INSTANCE:
+    CREATION_TYPES["paper"] = CREATION_SECTIONS["paper"] = "Paper & Whiteboard Activities"
+
 EXTERNAL_RUNTIMES = {"external_launch", "external_embed"}
 PROVIDERS = {
     "claude.ai": "Claude", "claude.site": "Claude",
     "chatgpt.com": "ChatGPT", "gemini.google.com": "Gemini",
     "canva.com": "Canva", "lovable.app": "Lovable", "lovable.dev": "Lovable",
-    "base44.app": "Base44",
+    "base44.app": "Base44", "vercel.app": "Vercel", "chatgpt.site": "ChatGPT",
     "v0.app": "v0", "v0.dev": "v0", "replit.app": "Replit", "replit.com": "Replit",
 }
 
@@ -96,7 +99,8 @@ def external_runtime(version):
 
 
 def validate_creation_fields(form, errors):
-    if form.get("creation_type", "game") not in CREATION_TYPES:
+    # Only the structured activity form can create a paper version.
+    if form.get("creation_type", "game") not in CREATION_TYPES or form.get("creation_type") == "paper":
         errors.append(t('val.creationType'))
     if len(form.get("learning_objective", "")) > 600:
         errors.append(t('val.learningObjectiveLen'))

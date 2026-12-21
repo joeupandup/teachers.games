@@ -203,13 +203,15 @@ def report(db, user, comment_id, reason):
     counts = fetchone(db, """SELECT COUNT(*) AS n,
         COALESCE(SUM(CASE WHEN reporter_kind='account' THEN 1 ELSE 0 END),0) AS accounts
         FROM game_comment_reports WHERE comment_id=?""", (comment_id,))
-    if counts["accounts"] >= AUTO_HIDE_REPORTS:
+    # MariaDB returns the SUM() as a Decimal (SQLite an int); both counts are whole numbers.
+    reports, account_reports = int(counts["n"]), int(counts["accounts"])
+    if account_reports >= AUTO_HIDE_REPORTS:
         execute(db, """UPDATE game_comments SET report_count=?, status='pending', held_reason='reported', updated_at=?
-                       WHERE id=? AND status='visible'""", (counts["n"], now, comment_id))
+                       WHERE id=? AND status='visible'""", (reports, now, comment_id))
     else:
-        execute(db, "UPDATE game_comments SET report_count=? WHERE id=?", (counts["n"], comment_id))
+        execute(db, "UPDATE game_comments SET report_count=? WHERE id=?", (reports, comment_id))
     audit(db, user["id"] if user else None, "comment.report", "game_comment", str(comment_id),
-          {"reason": reason, "reports": counts["n"], "account_reports": counts["accounts"]})
+          {"reason": reason, "reports": reports, "account_reports": account_reports})
     return {"ok": True}
 
 

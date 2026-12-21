@@ -1,0 +1,9 @@
+{% if clean_instance %}
+  <script type="application/json" id="paper-labels">{{ paper_labels(native_labels|default(none)) }}</script>
+{% endif %}
+{% if config.LIGHT_FIRST_VISIT %}
+  <script src="{{ url_for('static',filename='revival/i18n-' + locale + '.js') }}" defer
+    {% for code in language_names %}data-book-{{ code|lower }}="{{ url_for('static',filename='revival/i18n-' + code + '.js') }}" {% endfor %}></script>
+{% else %}
+  <script src="{{ url_for('static',filename='revival/i18n-complete.js') }}" defer></script>
+{% endif %}

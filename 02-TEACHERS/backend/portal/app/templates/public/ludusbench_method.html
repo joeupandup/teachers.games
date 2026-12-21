@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% from 'public/_ludusbench_art.html' import logo, arrow, pupil, symbol %}
+{% block title %}{{ lb.method }}{% endblock %}
+{% block meta_description %}{{ lb.methodIntro }}{% endblock %}
+{% block body_attributes %}class="lb-page"{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='revival/ludusbench.css') }}">{% endblock %}
+{% block content %}
+{% set back = url_for('ludusbench.home', lang=locale, _anchor='self-check') %}
+<article class="lb-method">
+  <a class="lb-link lb-return" href="{{ back }}">{{ arrow('back') }}{{ lb.back }}</a>
+  <header class="lb-intro">
+    <div>
+      <h1>{{ lb.method }}</h1>
+      <p>{{ lb.methodIntro }}</p>
+    </div>
+    {{ logo() }}
+  </header>
+  <div class="lb-paths">
+    <section>
+      <h2>{{ symbol('book') }}{{ lb.briefTitle }}</h2>
+      <p>{{ lb.briefBody }} {{ lb.standardHelp }}</p>
+      <p>{{ lb.verdict }}</p>
+    </section>
+    <section>
+      <h2>{{ symbol('play') }}{{ lb.gameTitle }}</h2>
+      <p>{{ lb.gameBody }}</p>
+      <details>
+        <summary>{{ lb.questionsTitle }}{{ arrow('down') }}</summary>
+        <ul>{% for question in lb.questions %}<li>{{ question }}</li>{% endfor %}</ul>
+      </details>
+    </section>
+  </div>
+
+  <div class="lb-reading">
+    <div>
+      <section><h2>{{ lb.unansweredTitle }}</h2><p>{{ lb.unansweredBody }}</p></section>
+      <section><h2>{{ lb.simTitle }}</h2><p>{{ lb.simBody }}</p></section>
+      <section><h2>{{ lb.limitTitle }}</h2><p>{{ lb.limitBody }}</p></section>
+    </div>
+    <aside>
+      <h2>{{ lb.builderTitle }}</h2>
+      <ul>{% for rule in lb.rules %}<li>{{ rule }}</li>{% endfor %}</ul>
+    </aside>
+  </div>
+  <div class="lb-actions">
+    <a class="lb-button" href="{{ url_for('ludusbench.submit', lang=locale) }}">{{ lb.submit }}{{ arrow() }}</a>
+    <a class="lb-link" href="{{ back }}">{{ lb.start }}{{ arrow() }}</a>
+  </div>
+</article>
+{% endblock %}

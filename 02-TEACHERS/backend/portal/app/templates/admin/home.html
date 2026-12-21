@@ -1,32 +1,37 @@
 {% extends "base.html" %}
-{% block title %}{{ t('admin.title') }}{% endblock %}
+{% from "admin/_moderation.html" import symbol with context %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/moderation.css') }}">{% endblock %}
+{% block title %}{{ mt('Administration panel') }}{% endblock %}
 {% block content %}
-<div class="section-head">
-  <h1>{{ t('admin.heading') }}</h1>
-  <img src="{{ url_for('static', filename='revival/assets/teachers-games-book.svg') }}" alt="" width="64" height="43">
-</div>
-<div class="stat-grid">
-  <div class="stat-card"><strong>{{ stats.users }}</strong><span>{{ t('admin.stat.users') }}</span></div>
-  <div class="stat-card"><strong>{{ stats.published }}</strong><span>{{ t('status.published') }}</span></div>
-  <div class="stat-card"><strong>{{ stats.pending }}</strong><span>{{ t('admin.stat.pending') }}</span></div>
-  <div class="stat-card"><strong>{{ stats.quarantined }}</strong><span>{{ t('admin.stat.quarantined') }}</span></div>
-  <div class="stat-card"><strong>{{ stats.reports }}</strong><span>{{ t('admin.stat.openReports') }}</span></div>
-  <a class="stat-card" href="{{ url_for('admin.copyright') }}"><strong>{{ stats.copyright }}</strong><span>{{ rt('Copyright checks waiting') }}</span></a>
-</div>
+<div class="tg-admin">
+  <div class="tg-heading"><h1>{{ mt('Administration panel') }}</h1><span>v{{ portal_version }}</span></div>
+  <div class="tg-columns">
 <nav class="mod-nav" aria-label="{{ t('admin.heading') }}">
-  <a class="mod-btn" href="{{ url_for('admin.users') }}">{{ t('admin.stat.users') }}</a>
-  <a class="mod-btn" href="{{ url_for('admin.games') }}">{{ t('admin.nav.games') }}</a>
-  <a class="mod-btn" href="{{ url_for('admin.copyright') }}">{{ rt('Copyright checks') }}</a>
-  <a class="mod-btn" href="{{ url_for('admin.categories') }}">{{ t('admin.nav.categories') }}</a>
-  <a class="mod-btn" href="{{ url_for('admin.reports') }}">{{ t('admin.nav.reports') }}</a>
+
+  <a class="mod-btn" href="{{ url_for('admin.games') }}">{{ symbol('games') }}{{ mt('Games and uploads') }}<b>{{ stats.uploads }}</b></a>
+  {% if clean_instance %}<a class="mod-btn tg-links" href="{{ url_for('admin.games', status='links') }}">{{ symbol('link') }}{{ lt('Link review') }}<b>{{ stats.links }}</b></a>{% endif %}
+  {% if clean_instance %}<a class="mod-btn tg-isolated" href="{{ url_for('admin.games', status='quarantined') }}">{{ symbol('hold') }}{{ mt('Quarantine') }}<b>{{ stats.quarantined }}</b></a>{% endif %}
+  <a class="mod-btn" href="{{ url_for('admin.copyright') }}">{{ symbol('checks') }}{{ rt('Copyright checks') }}<b>{{ stats.copyright }}</b></a>
+
+  <a class="mod-btn" href="{{ url_for('admin.reports') }}">{{ symbol('reports') }}{{ t('admin.nav.reports') }}<b>{{ stats.reports }}</b></a>
+  {% if current_user.role == 'admin' %}
+  <a class="mod-btn" href="{{ url_for('admin.users') }}">{{ symbol('users') }}{{ t('admin.stat.users') }}<b>{{ stats.users }}</b></a>
+  <a class="mod-btn" href="{{ url_for('admin.categories') }}">{{ symbol('categories') }}{{ t('admin.nav.categories') }}</a>
+  {% endif %}
   {% if not clean_instance %}<a class="mod-btn" href="{{ url_for('admin.listing_queue') }}">{{ rt('ClassBoardGames.com listing review') }}</a>{% endif %}
   {% if lesson_library_open %}
   <a class="mod-btn" href="{{ url_for('lesson_library_moderation.editor_queue', lang=locale) }}">{{ rt('Lesson library review') }}</a>
   {% endif %}
-  <a class="mod-btn" href="{{ url_for('admin.ratings') }}">{{ t('admin.nav.ratings') }}</a>
-  <a class="mod-btn" href="{{ url_for('admin.feedback') }}">{{ t('admin.nav.feedback') }}</a>
-  <a class="mod-btn" href="{{ url_for('admin.audit_log') }}">{{ t('admin.nav.audit') }}</a>
+  <a class="mod-btn" href="{{ url_for('admin.ratings') }}">{{ symbol('ratings') }}{{ t('admin.nav.ratings') }}</a>
+  <a class="mod-btn" href="{{ url_for('admin.feedback') }}">{{ symbol('feedback') }}{{ t('admin.nav.feedback') }}</a>
+  {% if current_user.role == 'admin' %}<a class="mod-btn" href="{{ url_for('admin.audit_log') }}">{{ symbol('audit') }}{{ t('admin.nav.audit') }}</a>{% endif %}
 </nav>
+<div class="tg-overview">
+<div class="stat-grid">
+  <div class="stat-card"><strong>{{ stats.published }}</strong><span>{{ t('status.published') }}</span></div>
+  <div class="stat-card"><strong>{{ stats.pending }}</strong><span>{{ t('admin.stat.pending') }}</span></div>
+  <a class="stat-card tg-isolated" href="{{ url_for('admin.games', status='quarantined') }}">{{ symbol('hold') }}<strong>{{ stats.quarantined }}</strong><span>{{ mt('Quarantine') }}</span></a>
+</div>
 <section class="panel mt-2">
   <h2>{{ rt('Recorded activity') }}</h2>
   <div class="stat-grid">
@@ -36,7 +41,7 @@
   </div>
   <p class="hint">{{ rt('Since activity tracking began. Share clicks are not confirmed shares. Page opens, play starts and classroom use are different measures.') }}</p>
 </section>
-<div class="panel" style="margin-top:1rem">
+<div class="panel">
   <h2>{{ t('admin.recentActivity') }}</h2>
   <div class="table-wrap">
     <table>
@@ -55,5 +60,8 @@
       </tbody>
     </table>
   </div>
+</div>
+</div>
+</div>
 </div>
 {% endblock %}

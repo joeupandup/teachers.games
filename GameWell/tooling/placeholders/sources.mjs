@@ -1,0 +1,20 @@
+// Only the 16 owner-supplied originals are eligible. Keep their original files untouched.
+export const sources = [
+  {"id":1,"slug":"feed-the-monster","title":"Feed the Monster","group":"quiz","subject":"english","summary":"Answer a question to feed your monster. Fill the food tray to win.","sha256":"8f451039a141ea39a07b1f2a3ba6bdf6cb9cac7841190daf3f0518aa18f218e0"},
+  {"id":2,"slug":"volcano-rumble","title":"Volcano Rumble","group":"quiz","subject":"science","summary":"Earn lava with each correct answer and make your volcano erupt.","sha256":"8d30237f1497e92f6894788197a97a4db9351f171af21d5674478851cf761167"},
+  {"id":3,"slug":"rocket-rally","title":"Rocket Rally","group":"quiz","subject":"science","summary":"Answer to fuel your rocket, then blast off.","sha256":"40ea38e40df839534a8b5c0a5851e9549987aff4b9fe6e6644cd579ceb82e843"},
+  {"id":4,"slug":"dino-egg-hatch","title":"Dino Egg Hatch","group":"quiz","subject":"science","summary":"Crack your egg one question at a time and hatch a dinosaur.","sha256":"a6ac449b55bb22d03696a390d05176abb6e1fd429ed1f7d7af31a70ce47f7719"},
+  {"id":5,"slug":"garden-grower","title":"Garden Grower","group":"quiz","subject":"science","summary":"Answer to water your plant and make it bloom.","sha256":"78ea442f1ea7fb10d5561bd297b6bdd32cbfb942c2c8e19cfc70b0dc26910d7d"},
+  {"id":8,"slug":"train-builder","title":"Train Builder","group":"quiz","subject":"maths","summary":"Add a carriage for each correct answer and send your train on its way.","sha256":"06cdb19340fea5370035c34a79b2404e4aad117b0d651ac129608f43e644e5c0"},
+  {"id":9,"slug":"hot-air-balloon","title":"Hot Air Balloon","group":"quiz","subject":"world","summary":"Answer to release sandbags and lift your balloon.","sha256":"cb93e4a77e6d853c67fcd683c90498454444bf1c6dd50450b6bec484bb41db0c"},
+  {"id":10,"slug":"ice-cream-wobble","title":"Ice Cream Wobble","group":"quiz","subject":"maths","summary":"Earn a scoop with each correct answer and balance your tower.","sha256":"f4274b2706bc7600e581fc024f98a53827ee4a7aaf57e53617dfb80d81e28417"},
+  {"id":12,"slug":"penguin-slide","title":"Penguin Slide","group":"early","subject":"english","summary":"Read a word and catch the penguin with the matching picture.","sha256":"56f0ca406f0c231a053f76cedc92507f5c7280fe194f6b64dd7a22ec0693c607"},
+  {"id":13,"slug":"falling-stars","title":"Falling Stars","group":"early","subject":"english","summary":"Listen and catch the matching picture as the stars fall.","sha256":"34c43265f6d23fcc9fa39f16696c704ea43f7bc986c10c9faaa7da8da4d5b087"},
+  {"id":14,"slug":"shark-alarm","title":"Shark Alarm","group":"early","subject":"english","summary":"Dance with the sea creatures and freeze when the shark appears.","sha256":"1fa63ddf2cd6dbd486248e16b17b501d8787d55e8a98b0be81fa6dd98c84f553"},
+  {"id":16,"slug":"colour-cauldron","title":"Colour Cauldron","group":"early","subject":"english","summary":"Spin the wheel and find something in the named colour.","sha256":"4c6dcb9665e4c478852d82f54ba80a9fc75e4bec6313c9c7961159324747943c"},
+  {"id":17,"slug":"robot-says","title":"Robot Says","group":"early","subject":"english","summary":"Listen to simple action words. Move only when the robot says.","sha256":"e2fa08ade41ab6851d911f843b7d84ee54f38917082b64fd225c73f93a0995eb"},
+  {"id":20,"slug":"flashlight-hide-and-seek","title":"Flashlight Hide & Seek","group":"early","subject":"english","summary":"Find the named object with a torch.","sha256":"2efc1956233df747b118466a6255ced9262af4de46994523405ff78fb96ed966"},
+  {"id":21,"slug":"vet-clinic","title":"Vet Clinic","group":"early","subject":"english","summary":"Listen to the animal and choose what it needs.","sha256":"1ed861e69072cc8fd8d8bd1eaffa81bb34d5b7b7ac4aa9fc8d460220b525fd30"},
+  {"id":22,"slug":"laundry-day","title":"Laundry Day","group":"early","subject":"english","summary":"Find clothes of the right colour and hang them on the line.","sha256":"93bca3f688defa865e6f558c8f5e74cbdda0d602d6a21952799b173bc322ed30"}
+];
+export const catalogue=sources.map(({slug,title,group,subject,summary})=>[slug,title,group,subject,summary]);

@@ -160,9 +160,11 @@ shared-host limits. Connection capacity must account for every Passenger worker.
   the site refuses a form sent from inside a frame unless the frame's page is
   same-origin, which a site page inside a game's sandboxed frame is not (Fetch
   Metadata, `app/services/csrf.py`). A page from another site (an external embed)
-  keeps `allow-scripts allow-pointer-lock` in its frame. In the lesson preview the
-  wrapper's `allow-scripts` box (lesson contract) wins, so Submit buttons stay dead
-  there;
+  keeps `allow-scripts allow-pointer-lock` in its frame. The lesson preview and the
+  listing review frame a game with the ClassBoardGames.com board's box,
+  `allow-scripts allow-forms` (D102, 28 Nov 2026; lessons contract v1.5, integration
+  contract v1.6): there too a game's own Submit buttons work, the game's page keeps
+  `form-action 'none'`, and pointer lock stays off;
 - `default-src 'none'`, `connect-src 'none'`, `form-action 'none'`, and limited
   asset sources constrain classroom code; explicit HTTPS scripts, styles,
   images, fonts, and media are allowed without exposing portal credentials;

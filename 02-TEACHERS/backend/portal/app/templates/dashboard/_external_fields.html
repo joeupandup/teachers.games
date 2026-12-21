@@ -2,7 +2,7 @@
   <div class="form-row">
     <label for="external-url">{{ t('creator.external.url') }}</label>
     <input type="url" id="external-url" name="external_url" maxlength="2048" value="{{ source_form.external_url or '' }}" placeholder="https://…" aria-describedby="external-help">
-    <p class="hint" id="external-help">{{ t('creator.external.urlHelp') }}</p>
+    <p class="hint" id="external-help">{{ t('creator.external.urlHelp') }}{% if clean_instance %}{{ sentence_gap() }}{{ mt('If we don’t recognize a link, an administrator checks it before the game goes public.') }}{% endif %}</p>
   </div>
   <div class="form-row">
     <label for="runtime-type">{{ t('creator.external.howOpen') }}</label>

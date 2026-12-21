@@ -12,7 +12,7 @@ from flask import Blueprint, abort, g, jsonify, make_response, render_template
 
 from .. import config
 from ..db import execute, fetchone, get_db
-from ..services.auth_service import audit, login_required
+from ..services.auth_service import audit, login_required, owner_access_frozen
 from ..services.csrf import validate_csrf
 from ..services.terminal_capability import (
     DEFAULT_LAUNCH_SCOPES,
@@ -70,10 +70,10 @@ def create_terminal_blueprint(
             _lock_owner(db, user_id)
             game = fetchone(
                 db,
-                "SELECT id, public_id, owner_id, title FROM games WHERE id = ?",
+                "SELECT id, public_id, owner_id, title, status FROM games WHERE id = ?",
                 (game_id,),
             )
-            if not game or int(game["owner_id"]) != user_id:
+            if not game or int(game["owner_id"]) != user_id or owner_access_frozen(game):
                 abort(404)
 
             placeholders = ",".join("?" for _ in ACTIVE_RUN_STATUSES)

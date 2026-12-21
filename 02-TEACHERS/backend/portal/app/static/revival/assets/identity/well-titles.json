@@ -1,0 +1,300 @@
+{
+  "titles": {
+    "en": {
+      "app.name": "Game Well",
+      "place.amazon.name": "Amazon Rainforest",
+      "place.reef.name": "Great Barrier Reef",
+      "place.antarctica.name": "Antarctica",
+      "place.moon.name": "The Moon",
+      "place.mars.name": "Mars",
+      "place.solar.name": "The Solar System",
+      "place.giza.name": "Pyramids of Giza",
+      "place.stonehenge.name": "Stonehenge",
+      "place.yushan.name": "Yushan (Jade Mountain)",
+      "place.alexandria.name": "Library of Alexandria",
+      "place.nightmarket.name": "Taiwan Night Market",
+      "place.beehive.name": "A Beehive",
+      "place.sunflowers.name": "Farm & Orchard",
+      "studio.name": "History studio",
+      "hive.honey": "How bees make honey",
+      "hive.city": "City beekeeping",
+      "hive.arcade": "Urban Bee",
+      "farm.history": "How farming began",
+      "farm.food": "From farm to plate",
+      "farm.eggs": "Catch Eggs with a Basket"
+    },
+    "zh-TW": {
+      "app.name": "遊戲之井",
+      "place.amazon.name": "亞馬遜雨林",
+      "place.reef.name": "大堡礁",
+      "place.antarctica.name": "南極洲",
+      "place.moon.name": "月球",
+      "place.mars.name": "火星",
+      "place.solar.name": "太陽系",
+      "place.giza.name": "吉薩金字塔",
+      "place.stonehenge.name": "巨石陣",
+      "place.yushan.name": "玉山",
+      "place.alexandria.name": "亞歷山大圖書館",
+      "place.nightmarket.name": "台灣夜市",
+      "place.beehive.name": "蜂巢",
+      "place.sunflowers.name": "農場與果園",
+      "studio.name": "歷史工作室",
+      "hive.honey": "蜜蜂怎麼釀蜜？",
+      "hive.city": "城市養蜂",
+      "hive.arcade": "城市小蜜蜂",
+      "farm.history": "農業的起源",
+      "farm.food": "從農場到餐桌",
+      "farm.eggs": "用籃子接雞蛋"
+    },
+    "es": {
+      "app.name": "Pozo de Juegos",
+      "place.amazon.name": "Selva amazónica",
+      "place.reef.name": "Gran Barrera de Coral",
+      "place.antarctica.name": "Antártida",
+      "place.moon.name": "La Luna",
+      "place.mars.name": "Marte",
+      "place.solar.name": "El sistema solar",
+      "place.giza.name": "Pirámides de Guiza",
+      "place.stonehenge.name": "Stonehenge",
+      "place.yushan.name": "Yushan (Monte Jade)",
+      "place.alexandria.name": "Biblioteca de Alejandría",
+      "place.nightmarket.name": "Mercado nocturno de Taiwán",
+      "place.beehive.name": "Una colmena",
+      "place.sunflowers.name": "Granja y huerto",
+      "studio.name": "Taller de historia",
+      "hive.honey": "Cómo se hace la miel",
+      "hive.city": "Apicultura urbana",
+      "hive.arcade": "Abeja urbana",
+      "farm.history": "El origen de la agricultura",
+      "farm.food": "De la granja al plato",
+      "farm.eggs": "Atrapa huevos con una cesta"
+    },
+    "ru": {
+      "app.name": "Колодец игр",
+      "place.amazon.name": "Тропический лес Амазонии",
+      "place.reef.name": "Большой Барьерный риф",
+      "place.antarctica.name": "Антарктида",
+      "place.moon.name": "Луна",
+      "place.mars.name": "Марс",
+      "place.solar.name": "Солнечная система",
+      "place.giza.name": "Пирамиды Гизы",
+      "place.stonehenge.name": "Стоунхендж",
+      "place.yushan.name": "Юйшань (Нефритовая гора)",
+      "place.alexandria.name": "Александрийская библиотека",
+      "place.nightmarket.name": "Ночной рынок Тайваня",
+      "place.beehive.name": "Улей",
+      "place.sunflowers.name": "Ферма и сад",
+      "studio.name": "Студия истории",
+      "hive.honey": "Как делают мёд",
+      "hive.city": "Пчёлы в городе",
+      "hive.arcade": "Городская пчёлка",
+      "farm.history": "Как появилось земледелие",
+      "farm.food": "С фермы на стол",
+      "farm.eggs": "Лови яйца в корзину"
+    },
+    "vi": {
+      "app.name": "Giếng Trò Chơi",
+      "place.amazon.name": "Rừng mưa Amazon",
+      "place.reef.name": "Rạn san hô Great Barrier",
+      "place.antarctica.name": "Châu Nam Cực",
+      "place.moon.name": "Mặt Trăng",
+      "place.mars.name": "Sao Hỏa",
+      "place.solar.name": "Hệ Mặt Trời",
+      "place.giza.name": "Kim tự tháp Giza",
+      "place.stonehenge.name": "Stonehenge",
+      "place.yushan.name": "Núi Ngọc Sơn (Yushan)",
+      "place.alexandria.name": "Thư viện Alexandria",
+      "place.nightmarket.name": "Chợ đêm Đài Loan",
+      "place.beehive.name": "Tổ ong",
+      "place.sunflowers.name": "Nông trại và vườn cây",
+      "studio.name": "Xưởng lịch sử",
+      "hive.honey": "Ong làm mật thế nào?",
+      "hive.city": "Nuôi ong ở phố",
+      "hive.arcade": "Ong phố",
+      "farm.history": "Nông nghiệp ra đời",
+      "farm.food": "Từ nông trại đến bàn ăn",
+      "farm.eggs": "Hứng trứng bằng giỏ"
+    },
+    "th": {
+      "app.name": "บ่อน้ำแห่งเกม",
+      "place.amazon.name": "ป่าฝนแอมะซอน",
+      "place.reef.name": "เกรตแบร์ริเออร์รีฟ",
+      "place.antarctica.name": "แอนตาร์กติกา",
+      "place.moon.name": "ดวงจันทร์",
+      "place.mars.name": "ดาวอังคาร",
+      "place.solar.name": "ระบบสุริยะ",
+      "place.giza.name": "พีระมิดแห่งกีซา",
+      "place.stonehenge.name": "สโตนเฮนจ์",
+      "place.yushan.name": "ภูเขาอวี้ซาน (ภูเขาหยก)",
+      "place.alexandria.name": "หอสมุดอะเล็กซานเดรีย",
+      "place.nightmarket.name": "ตลาดกลางคืนไต้หวัน",
+      "place.beehive.name": "รังผึ้ง",
+      "place.sunflowers.name": "ฟาร์มและสวนผลไม้",
+      "studio.name": "สตูดิโอประวัติศาสตร์",
+      "hive.honey": "ผึ้งทำน้ำผึ้งได้อย่างไร",
+      "hive.city": "เลี้ยงผึ้งในเมือง",
+      "hive.arcade": "ผึ้งน้อยในเมือง",
+      "farm.history": "จุดกำเนิดเกษตรกรรม",
+      "farm.food": "จากฟาร์มสู่จาน",
+      "farm.eggs": "ใช้ตะกร้ารับไข่"
+    },
+    "ms-MY": {
+      "app.name": "Telaga Permainan",
+      "place.amazon.name": "Hutan Hujan Amazon",
+      "place.reef.name": "Great Barrier Reef",
+      "place.antarctica.name": "Antartika",
+      "place.moon.name": "Bulan",
+      "place.mars.name": "Marikh",
+      "place.solar.name": "Sistem Suria",
+      "place.giza.name": "Piramid Giza",
+      "place.stonehenge.name": "Stonehenge",
+      "place.yushan.name": "Yushan (Gunung Jed)",
+      "place.alexandria.name": "Perpustakaan Iskandariah",
+      "place.nightmarket.name": "Pasar malam Taiwan",
+      "place.beehive.name": "Sarang Lebah",
+      "place.sunflowers.name": "Ladang dan dusun",
+      "studio.name": "Studio sejarah",
+      "hive.honey": "Cara lebah membuat madu",
+      "hive.city": "Penternakan lebah bandar",
+      "hive.arcade": "Lebah bandar",
+      "farm.history": "Asal usul pertanian",
+      "farm.food": "Dari ladang ke pinggan",
+      "farm.eggs": "Sambut Telur dalam Bakul"
+    },
+    "ko": {
+      "app.name": "게임 우물",
+      "place.amazon.name": "아마존 열대 우림",
+      "place.reef.name": "그레이트배리어리프",
+      "place.antarctica.name": "남극 대륙",
+      "place.moon.name": "달",
+      "place.mars.name": "화성",
+      "place.solar.name": "태양계",
+      "place.giza.name": "기자의 피라미드",
+      "place.stonehenge.name": "스톤헨지",
+      "place.yushan.name": "옥산(위산)",
+      "place.alexandria.name": "알렉산드리아 도서관",
+      "place.nightmarket.name": "대만 야시장",
+      "place.beehive.name": "벌집",
+      "place.sunflowers.name": "농장과 과수원",
+      "studio.name": "역사 스튜디오",
+      "hive.honey": "꿀이 만들어지는 과정",
+      "hive.city": "도시 양봉",
+      "hive.arcade": "도시 꿀벌",
+      "farm.history": "농사의 시작",
+      "farm.food": "농장에서 식탁까지",
+      "farm.eggs": "바구니로 달걀 받기"
+    },
+    "ja": {
+      "app.name": "ゲームの井戸",
+      "place.amazon.name": "アマゾンの熱帯雨林",
+      "place.reef.name": "グレート・バリア・リーフ",
+      "place.antarctica.name": "南極大陸",
+      "place.moon.name": "月",
+      "place.mars.name": "火星",
+      "place.solar.name": "太陽系",
+      "place.giza.name": "ギザのピラミッド",
+      "place.stonehenge.name": "ストーンヘンジ",
+      "place.yushan.name": "玉山（ぎょくざん）",
+      "place.alexandria.name": "アレクサンドリア図書館",
+      "place.nightmarket.name": "台湾の夜市",
+      "place.beehive.name": "ミツバチの巣",
+      "place.sunflowers.name": "農場と果樹園",
+      "studio.name": "歴史スタジオ",
+      "hive.honey": "はちみつができるまで",
+      "hive.city": "街の養蜂",
+      "hive.arcade": "街のミツバチ",
+      "farm.history": "農業の始まり",
+      "farm.food": "農場から食卓へ",
+      "farm.eggs": "かごで卵をキャッチ"
+    },
+    "zh-Hans": {
+      "app.name": "游戏之井",
+      "place.amazon.name": "亚马孙雨林",
+      "place.reef.name": "大堡礁",
+      "place.antarctica.name": "南极洲",
+      "place.moon.name": "月球",
+      "place.mars.name": "火星",
+      "place.solar.name": "太阳系",
+      "place.giza.name": "吉萨金字塔",
+      "place.stonehenge.name": "巨石阵",
+      "place.yushan.name": "玉山",
+      "place.alexandria.name": "亚历山大图书馆",
+      "place.nightmarket.name": "台湾夜市",
+      "place.beehive.name": "蜂巢",
+      "place.sunflowers.name": "农场与果园",
+      "studio.name": "历史工作室",
+      "hive.honey": "蜜蜂怎么酿蜜？",
+      "hive.city": "城市养蜂",
+      "hive.arcade": "城市小蜜蜂",
+      "farm.history": "农业的起源",
+      "farm.food": "从农场到餐桌",
+      "farm.eggs": "用篮子接鸡蛋"
+    }
+  },
+  "games": {
+    "feed-the-monster": [
+      "Feed the Monster",
+      "Team quiz. Answer a question to feed your monster. Fill the food tray to win."
+    ],
+    "volcano-rumble": [
+      "Volcano Rumble",
+      "Team quiz. Earn lava with each correct answer and make your volcano erupt."
+    ],
+    "rocket-rally": [
+      "Rocket Rally",
+      "Team quiz. Answer to fuel your rocket, then blast off."
+    ],
+    "dino-egg-hatch": [
+      "Dino Egg Hatch",
+      "Team quiz. Crack your egg one question at a time and hatch a dinosaur."
+    ],
+    "garden-grower": [
+      "Garden Grower",
+      "Team quiz. Answer to water your plant and make it bloom."
+    ],
+    "train-builder": [
+      "Train Builder",
+      "Team quiz. Add a carriage for each correct answer and send your train on its way."
+    ],
+    "hot-air-balloon": [
+      "Hot Air Balloon",
+      "Team quiz. Answer to release sandbags and lift your balloon."
+    ],
+    "ice-cream-wobble": [
+      "Ice Cream Wobble",
+      "Team quiz. Earn a scoop with each correct answer and balance your tower."
+    ],
+    "penguin-slide": [
+      "Penguin Slide",
+      "English for very early learners. Read a word and catch the penguin with the matching picture."
+    ],
+    "falling-stars": [
+      "Falling Stars",
+      "English for very early learners. Listen and catch the matching picture as the stars fall."
+    ],
+    "shark-alarm": [
+      "Shark Alarm",
+      "English for very early learners. Dance with the sea creatures and freeze when the shark appears."
+    ],
+    "colour-cauldron": [
+      "Colour Cauldron",
+      "English for very early learners. Spin the wheel and find something in the named colour."
+    ],
+    "robot-says": [
+      "Robot Says",
+      "English for very early learners. Listen to simple action words. Move only when the robot says."
+    ],
+    "flashlight-hide-and-seek": [
+      "Flashlight Hide & Seek",
+      "English for very early learners. Find the named object with a torch."
+    ],
+    "vet-clinic": [
+      "Vet Clinic",
+      "English for very early learners. Listen to the animal and choose what it needs."
+    ],
+    "laundry-day": [
+      "Laundry Day",
+      "English for very early learners. Find clothes of the right colour and hang them on the line."
+    ]
+  }
+}

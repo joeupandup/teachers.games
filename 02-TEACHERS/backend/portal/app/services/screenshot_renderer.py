@@ -30,6 +30,10 @@ FAILURE_KINDS = {b"ValueError": "game-not-rendered", b"TimeoutError": "browser-t
 PLAY_TIMEOUT = 95
 
 
+class GameplayCapture(bytes):
+    """Only the local runner may return this after verifying a gameplay frame."""
+
+
 class ScreenshotRenderFailed(RuntimeError):
     """A capture failed for this game. Carries a fixed label, never child text."""
     def __init__(self, kind="unknown"):
@@ -120,6 +124,10 @@ def _run_browser(job, *, timeout, diagnostics=None):
                     raise ScreenshotServiceUnavailable("configuration", 900)
             if process.returncode:
                 raise ScreenshotRenderFailed(FAILURE_KINDS.get(marker, "unknown"))
+            # A partial deployment with a legacy browser would silently ignore
+            # verify_gameplay. Never mark its unverified output as gameplay.
+            if job.get("verify_gameplay") and marker != b"CBG_CAPTURE:verified-gameplay-v1":
+                raise ScreenshotRenderFailed("game-not-started")
             if len(output) > 12 * 1024 * 1024:
                 raise ScreenshotRenderFailed("too-large")
             return base64.b64decode(output, validate=True)
@@ -144,6 +152,13 @@ def render(game, version):
         source = resolve_under_game_version(version["html_path"], game["public_id"], version["version_number"])
         if source.is_symlink() or not source.is_file():
             raise ValueError("Missing game source.")
+        if config.CLEAN_INSTANCE and config.AUTO_SCREENSHOT_PLAY:
+            # Strictly local. No outside resources, forms, dialogs or title-screen fallback.
+            if backend() != "local":
+                raise ScreenshotRenderFailed("game-not-started")
+            return GameplayCapture(run_browser({
+                "root": str(source.parent), "entry": source.name, "play": True,
+                "verify_gameplay": True, "allow_remote": False, "menu_ok": False}))
         return run_browser({"root": str(source.parent), "entry": source.name,
                             # Match existing draft privacy: third-party
                             # dependencies run only for published hosted games.
@@ -152,4 +167,20 @@ def render(game, version):
                             "play": bool(getattr(config, "AUTO_SCREENSHOT_PLAY", True)),
                             "menu_ok": bool(getattr(config, "AUTO_SCREENSHOT_MENU_PICTURES", False))})
     from .creations import public_creation_url
+    if config.CLEAN_INSTANCE:
+        # A job can wait in the queue while staff review or a new version changes the link.
+        # Re-check the current record immediately before handing any URL to the browser.
+        from ..db import fetchone, get_db
+        from . import link_review
+        with get_db() as db:
+            current = fetchone(db, """SELECT v.version_number, v.external_url, v.runtime_type
+                FROM games g JOIN game_versions v ON v.game_id=g.id AND v.version_number=g.current_version
+                JOIN users u ON u.id=g.owner_id
+                WHERE g.id=? AND g.status IN ('draft','pending_review','published')
+                  AND u.status='active' AND u.email_verified_at IS NOT NULL""", (game["id"],))
+            if (not current or current["version_number"] != game["current_version"]
+                    or current["runtime_type"] != version["runtime_type"]
+                    or current["external_url"] != version["external_url"]
+                    or link_review.needs_review(db, game["id"], current["version_number"])):
+                raise ScreenshotRenderFailed("game-not-rendered")
     return run_browser({"url": public_creation_url(version["external_url"]), "allow_remote": True})

@@ -348,7 +348,9 @@ def listing_preview(game_id, capability, asset):
     if document:
         prefix = url_for("admin.listing_preview", game_id=game_id, capability=capability, asset="sentinel",
                          _external=True).removesuffix("sentinel")
-        csp = (f"sandbox allow-scripts; default-src 'none'; base-uri 'none'; form-action 'none'; "
+        # D102: the board's box, so a game's own Submit buttons work while a moderator plays it; form-action 'none'
+        # keeps every form from sending anything. The review page's frame has the same box (listing_review.html).
+        csp = (f"sandbox allow-scripts allow-forms; default-src 'none'; base-uri 'none'; form-action 'none'; "
                f"frame-ancestors 'self'; script-src 'unsafe-inline' {prefix}; style-src 'unsafe-inline' {prefix}; "
                f"img-src {prefix} data:; media-src {prefix}; font-src {prefix}; connect-src {prefix} blob:; "
                f"frame-src {prefix}inner/; child-src {prefix}inner/; webrtc 'block'")

@@ -11,16 +11,21 @@
     </div>
     <h1>{{ game.title }}</h1>
     <p class="lede">{{ t('edit.lede') }}</p>
+    {% if clean_instance and game.creation_type in ('game','quiz') and not link_pending and not game.status == 'archived' %}
+      <a class="text-link" href="{{ url_for('ludusbench.submit', game=game.id, lang=locale) }}">LudusBench · {{ bench_words().submit }}</a>
+    {% endif %}
   </div>
+  {% if not link_pending %}
   <div class="pill-row">
     <a class="btn btn-secondary" href="{{ url_for('public.game_play', slug=game.slug) }}">{{ t('edit.preview') }}</a>
     <a class="btn btn-ghost" href="{{ url_for('public.game_detail', slug=game.slug) }}">{{ t('edit.publicPage') }}</a>
   </div>
+  {% endif %}
 </div>
 
 <div class="publication-notice" role="status">
   {% if game.status == 'published' %}<strong>{{ t('edit.notice.published.title') }}</strong><p>{{ t('edit.notice.published.body') }}</p><a href="{{ url_for('public.explore', q=game.title, creator=current_user.username, sort='newest') }}">{{ t('edit.notice.findInAllGames') }}</a>
-  {% elif game.status == 'pending_review' %}<strong>{{ t('edit.notice.pending.title') }}</strong><p>{{ t('edit.notice.pending.body') }}</p>
+  {% elif game.status == 'pending_review' %}<strong>{{ t('edit.notice.pending.title') }}</strong><p>{{ mt('This link is awaiting review. The game stays private until an administrator approves it.') if link_pending else t('edit.notice.pending.body') }}</p>
   {% elif game.status == 'draft' %}<strong>{{ t('edit.notice.draft.title') }}</strong><p>{{ t('edit.notice.draft.body') }}</p>
   {% elif game.status == 'quarantined' %}<strong>{{ t('edit.notice.quarantined.title') }}</strong><p>{{ t('edit.notice.quarantined.body') }}</p>
   {% else %}<strong>{{ t('edit.notice.hidden.title', status=(status_label(game.status))) }}</strong><p>{{ t('edit.notice.hidden.body') }}</p>{% endif %}
@@ -79,7 +84,7 @@
     {% with metadata=details %}{% include "dashboard/_classroom_notes.html" %}{% endwith %}
     <div class="pill-row">
       <button class="btn btn-primary" type="submit" name="action" value="save">{{ t('common.actions.save') }}</button>
-      {% if game.status not in ('published', 'quarantined') %}
+      {% if game.status not in ('published', 'quarantined') and not (link_pending and game.status == 'pending_review') %}
         <button class="btn btn-secondary" type="submit" name="action" value="publish">{{ t('edit.publish') }}</button>
       {% elif game.status == 'published' %}
         <button class="btn btn-secondary" type="submit" name="action" value="unpublish">{{ t('edit.unpublish') }}</button>
@@ -161,6 +166,7 @@
     </label>
     {% endif %}
 
+    {% if game.creation_type in ('game', 'quiz') %}{% include "public/_ludusbench_publish.html" %}{% endif %}
     <button class="btn btn-primary" type="submit">{{ t('edit.saveNewVersion') }}</button>
   </div>
 </form>

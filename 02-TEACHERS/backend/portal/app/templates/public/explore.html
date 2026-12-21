@@ -1,12 +1,20 @@
 {% extends "base.html" %}
 {% from "_macros.html" import catalog_card, pagination %}
-{% block title %}{{ t('catalog.title') }}{% endblock %}
+{% set is_paper = clean_instance and filters.type == 'paper' %}
+{% block title %}{{ at('Paper & Whiteboard Activities') if is_paper else t('catalog.title') }}{% endblock %}
 {% block content %}
 <div class="catalog-page">
   <header class="section-head catalog-heading"><div>
     <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>{{ t('catalog.shelfCount', count=total) }}</div>
-    <h1>{{ t('catalog.title') }}</h1>
-    <p class="lede">{{ t('catalog.lede') }}</p>
+    {% if is_paper %}
+      <h1>{{ at('Paper & Whiteboard Activities') }}</h1>
+      <p class="lede">{{ at('Find everything you need to run each activity right here.') }}</p>
+      {% if current_user or not signup_closed %}<a class="btn btn-primary" href="{{ url_for('dashboard.paper_new') }}">{{ at('Upload an activity') }}</a>{% endif %}
+    {% else %}
+      <h1>{{ t('catalog.title') }}</h1>
+      <p class="lede">{{ t('catalog.lede') }}</p>
+      {% if clean_instance %}<a href="{{ url_for('public.explore', type='paper') }}">{{ at('Paper & Whiteboard Activities') }}</a>{% endif %}
+    {% endif %}
   </div></header>
 
   <form class="catalogue-search panel" method="get" action="{{ url_for('public.explore') }}" role="search">
@@ -21,10 +29,14 @@
     <div class="catalog-filter-row">
       <details class="catalog-filter-disclosure" id="catalog-filters"><summary aria-label="{{ t('catalog.filter.activeAria', count=active_count) }}">{{ t('catalog.filter.short') }}{% if active_count %} · {{ active_count }}{% endif %}</summary>
         <div class="catalogue-filters">
-          <label>{{ t('catalog.filter.creationType') }}<select name="type"><option value="">{{ t('catalog.filter.allCreationTypes') }}</option>{% for key, label in creation_types.items() %}<option value="{{ key }}" {% if filters.type == key %}selected{% endif %}>{{ system_text(label) }}</option>{% endfor %}</select></label>
+          <label>{{ t('catalog.filter.creationType') }}<select name="type"><option value="">{{ t('catalog.filter.allCreationTypes') }}</option>{% for key, label in creation_types.items() %}<option value="{{ key }}" {% if filters.type == key %}selected{% endif %}>{{ at(label) if key == "paper" else system_text(label) }}</option>{% endfor %}</select></label>
           <label>{{ t('catalog.filter.category') }}<select name="category"><option value="">{{ t('catalog.filter.allCategories') }}</option>{% for c in categories %}<option value="{{ c.slug }}" {% if filters.category == c.slug %}selected{% endif %}>{{ category_text(c) }}</option>{% endfor %}</select></label>
           <label>{{ t('catalog.filter.ageLevel') }}<select name="age"><option value="">{{ t('catalog.filter.allAgeLevels') }}</option>{% if filters.age and filters.age not in ages %}<option selected value="{{ filters.age }}">{{ filters.age }}</option>{% endif %}{% for age in ages %}<option value="{{ age }}" {% if filters.age == age %}selected{% endif %}>{{ age }}</option>{% endfor %}</select></label>
+          {% if is_paper %}
+          <label>{{ at('Activity format') }}<select name="mode"><option value="">{{ at('All formats') }}</option>{% for key,label in paper_formats.items() %}<option value="{{ key }}" {% if key==filters.mode %}selected{% endif %}>{{ at(label) }}</option>{% endfor %}</select></label>
+          {% else %}
           <label>{{ t('catalog.filter.classroomMode') }}<select name="mode"><option value="">{{ t('catalog.filter.allClassroomModes') }}</option>{% if filters.mode and filters.mode not in classroom_modes %}<option selected value="{{ filters.mode }}">{{ filters.mode }}</option>{% endif %}{% for mode in classroom_modes %}<option value="{{ mode }}" {% if filters.mode == mode %}selected{% endif %}>{{ system_text(mode) }}</option>{% endfor %}</select></label>
+          {% endif %}
           <label>{{ t('catalog.filter.subject') }}<input name="subject" value="{{ filters.subject }}" maxlength="180" placeholder="{{ t('catalog.filter.subjectPlaceholder') }}"></label>
           <label>{{ t('catalog.filter.creator') }}<input name="creator" value="{{ filters.creator }}" maxlength="30" placeholder="{{ t('catalog.filter.creatorPlaceholder') }}"></label>
           <div class="catalog-filter-actions"><button class="btn btn-secondary" type="submit">{{ t('catalog.filter.apply') }}</button><a href="{{ url_for('public.explore') }}">{{ t('catalog.filter.clear') }}</a></div>
@@ -45,7 +57,8 @@
   </div>
   {{ pagination(page, pages, 'public.explore', filters) }}
   {% else %}
-  <div class="empty-state"><img src="{{ url_for('static', filename='revival/assets/teachers-games-book.svg') }}" alt=""><h3>{{ t('catalog.empty.title') }}</h3><p class="muted">{{ t('catalog.empty.body') }}</p><a class="btn btn-secondary" href="{{ url_for('public.explore') }}">{{ t('catalog.empty.showAll') }}</a>{% if current_user or not signup_closed %}<a class="btn btn-primary" href="{{ url_for('dashboard.games_new') if current_user else url_for('auth.register') }}">{{ t('common.actions.addCreation') }}</a>{% endif %}</div>
+  {% if is_paper %}<p>{{ at('No matching activities') }}</p>
+  {% else %}<div class="empty-state"><img src="{{ url_for('static', filename='revival/assets/teachers-games-book.svg') }}" alt=""><h3>{{ t('catalog.empty.title') }}</h3><p class="muted">{{ t('catalog.empty.body') }}</p><a class="btn btn-secondary" href="{{ url_for('public.explore') }}">{{ t('catalog.empty.showAll') }}</a>{% if current_user or not signup_closed %}<a class="btn btn-primary" href="{{ url_for('dashboard.games_new') if current_user else url_for('auth.register') }}">{{ t('common.actions.addCreation') }}</a>{% endif %}</div>{% endif %}
   {% endif %}
 </div>
 {% endblock %}

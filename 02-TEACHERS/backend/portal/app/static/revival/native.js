@@ -24,7 +24,7 @@
     const group=event.target.closest('#footer [role="radiogroup"],#header [role="radiogroup"]');if(!group||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key))return;
     const buttons=[...group.querySelectorAll('button[role="radio"]')],index=buttons.indexOf(event.target);if(index<0)return;
     event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(['ArrowRight','ArrowDown'].includes(event.key)?1:-1)+buttons.length)%buttons.length;
-    buttons[next].focus();buttons[next].click();
+    buttons[next].focus();if(buttons[next].type!=="submit")buttons[next].click();
   });
   // The lesson bag's count (7 Nov 2026): the same bag as the main pages, kept in this browser. Other tabs
   // follow, and the link says the count in words, in the page's language (the server sends the forms).

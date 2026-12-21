@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% from "admin/_moderation.html" import decision with context %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/moderation.css') }}">{% endblock %}
 {% block title %}Admin · Reports{% endblock %}
 {% block content %}
 <div class="section-head">
@@ -18,6 +20,10 @@
           {% if r.game_slug %}<a class="mod-link" href="{{ url_for('public.game_detail', slug=r.game_slug) }}">{{ r.game_title }}</a>
           {% elif r.deleted_game_id or r.game_id %}<span class="muted">{{ t('admin.removedGame', id=(r.deleted_game_id or r.game_id)) }}</span>
           {% else %}<span class="muted">{{ t('admin.removedGameUnknown') }}</span>{% endif %}
+          {% if clean_instance and r.game_slug %}
+            {% if r.game_status == 'quarantined' %}<a class="mod-link" href="{{ url_for('admin.games', status='quarantined', q='#' ~ r.game_id) }}">{{ mt('This upload is in quarantine.') }}</a>
+            {% else %}{{ decision(r, r.game_id, r.game_title) }}{% endif %}
+          {% endif %}
           {% if r.preview_cap %}
             <p><a class="mod-link" href="{{ url_for('admin.listing_preview', game_id=r.game_id, capability=r.preview_cap, asset=r.preview_entry) }}">{{ rt('Staff preview') }} · {{ rt('Version') }} {{ r.version_number }}</a></p>
           {% endif %}

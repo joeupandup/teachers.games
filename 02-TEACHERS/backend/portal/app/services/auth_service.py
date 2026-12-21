@@ -612,14 +612,36 @@ def admin_required(view):
     return wrapped
 
 
+def _audit_json_value(value):
+    """The database values JSON has no type for, as MariaDB hands them back.
+
+    MariaDB returns SUM() as a Decimal and DATE/DATETIME columns as date objects, where SQLite gives int and text.
+    A whole Decimal is written as a number, any other Decimal as its exact text, a date as ISO text. Anything else
+    still fails as json.dumps fails, so a real fault (a set, bytes, an object) is not hidden.
+    """
+    import datetime
+    from decimal import Decimal
+
+    if isinstance(value, Decimal):
+        return int(value) if value.is_finite() and value == value.to_integral_value() else str(value)
+    if isinstance(value, (datetime.date, datetime.datetime)):
+        return value.isoformat()
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")
+
+
 def audit(db, actor_id, action, entity_type="", entity_id="", meta=None):
     import json
     execute(
         db,
         """INSERT INTO audit_events(actor_id,action,entity_type,entity_id,meta_json,created_at)
            VALUES (?,?,?,?,?,?)""",
-        (actor_id, action, entity_type, entity_id, json.dumps(meta or {}), iso()),
+        (actor_id, action, entity_type, entity_id, json.dumps(meta or {}, default=_audit_json_value), iso()),
     )
+
+
+def owner_access_frozen(game) -> bool:
+    """Teachers.games keeps a quarantined upload intact for staff review."""
+    return config.CLEAN_INSTANCE and game["status"] == "quarantined"
 
 
 def can_preview_game(user, game) -> bool:
@@ -631,4 +653,4 @@ def can_preview_game(user, game) -> bool:
         return False
     if user.get("role") in ("admin", "moderator"):
         return True
-    return user.get("id") == game["owner_id"]
+    return user.get("id") == game["owner_id"] and not owner_access_frozen(game)

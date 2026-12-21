@@ -10,9 +10,25 @@ Do not set TRUST_PROXY=1 merely because the app runs under Passenger.
 """
 import ipaddress
 import hashlib
-from ..db import get_db, fetchone, execute
+import logging
+import random
+import time
+from ..db import get_db, fetchall, fetchone, execute
 from .security import iso, utcnow
 from .. import config
+
+log = logging.getLogger("cbg.rate_limit")
+
+# MariaDB/MySQL lock conflicts after which the whole counting transaction has been rolled back and may run again:
+# 1213 deadlock (MariaDB rolled the victim back), 1205 lock wait timeout (get_db() rolls the rest back).
+LOCK_CONFLICT_CODES = (1213, 1205)
+COUNT_ATTEMPTS = 3
+
+
+def _lock_conflict(error):
+    original = getattr(error, "orig", error)
+    args = getattr(original, "args", ())
+    return args[0] if args and args[0] in LOCK_CONFLICT_CODES else None
 
 
 def _addr_is_trusted_proxy(remote: str) -> bool:
@@ -130,20 +146,52 @@ def check_rate_limit(action: str, *, key: str = "", limit: int = 10, window_seco
 
     own_key_limit = key_limit is not None
     key_limit = max(3, limit // 2) if key_limit is None else max(1, int(key_limit))
-    with get_db() as db:
-        # Indexed pruning keeps the bounded counter table from growing forever.
-        execute(
-            db,
-            "DELETE FROM rate_limit_buckets WHERE action = ? AND bucket_start < ?",
-            (action, bucket_start - (window * 2)),
-        )
-        if own_key_limit and key_subject:
-            key_count = increment(db, key_subject)
-            # Over its own number: refused here, and the shared address is not charged.
-            ip_count = increment(db, ip_subject) if key_count <= key_limit else 0
-        else:
-            ip_count = increment(db, ip_subject)
-            key_count = increment(db, key_subject) if key_subject else 0
+
+    def count():
+        with get_db() as db:
+            if getattr(db, "dialect_name", "sqlite") == "mysql":
+                # The counters need no snapshot. Under MariaDB's REPEATABLE READ the pruning took gap locks, and two
+                # visitors' first counts of a new window then waited on each other's gap to insert: deadlock 1213
+                # and a 500 (evacuation build, 4 Dec 2026). READ COMMITTED takes no gap locks. It applies to this
+                # transaction only, so the pooled connection keeps its default for the next request.
+                execute(db, "SET TRANSACTION ISOLATION LEVEL READ COMMITTED")
+            # Pruning keeps the bounded counter table from growing forever. It reads the expired keys without locks
+            # and deletes only those, by their full key. A DELETE by action alone also locked this window's rows
+            # as it scanned them, the address row among them, and deadlocked with the visitors counting there.
+            expired = fetchall(
+                db,
+                """SELECT subject_hash, bucket_start FROM rate_limit_buckets
+                   WHERE action = ? AND bucket_start < ? ORDER BY subject_hash, bucket_start LIMIT 200""",
+                (action, bucket_start - (window * 2)),
+            )
+            for row in expired:
+                execute(
+                    db,
+                    "DELETE FROM rate_limit_buckets WHERE action = ? AND subject_hash = ? AND bucket_start = ?",
+                    (action, row["subject_hash"], row["bucket_start"]),
+                )
+            if own_key_limit and key_subject:
+                key_count = increment(db, key_subject)
+                # Over its own number: refused here, and the shared address is not charged.
+                ip_count = increment(db, ip_subject) if key_count <= key_limit else 0
+            else:
+                ip_count = increment(db, ip_subject)
+                key_count = increment(db, key_subject) if key_subject else 0
+        return ip_count, key_count
+
+    # A lock conflict rolls back every count of the attempt, so running the whole transaction again counts each try
+    # exactly once. Bounded: the last conflict is raised as before.
+    for attempt in range(1, COUNT_ATTEMPTS + 1):
+        try:
+            ip_count, key_count = count()
+            break
+        except Exception as error:
+            code = _lock_conflict(error)
+            if code is None or attempt == COUNT_ATTEMPTS:
+                raise
+            log.warning("rate counter %s: database lock conflict %s, counting again (attempt %d of %d)",
+                        action, code, attempt + 1, COUNT_ATTEMPTS)
+            time.sleep(random.uniform(0.005, 0.03) * attempt)
 
     allowed = ip_count <= limit and (not key_subject or key_count <= key_limit)
     return allowed, 0 if allowed else max(1, window - (epoch % window))

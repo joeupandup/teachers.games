@@ -20,7 +20,7 @@ from urllib.parse import quote, unquote, urlsplit
 
 from screenshot_network import fetch
 from player_html import force_base
-from screenshot_play import PLAYER_NAME, PLAY_SECONDS, Play
+from screenshot_play import PLAYER_NAME, PLAY_SECONDS, Play, verified_play
 
 DIAGNOSTIC = False
 DIAGNOSTIC_STAGE = "payload"
@@ -88,6 +88,19 @@ REMOTE_INIT = """(() => {
   for (const name of ['RTCPeerConnection', 'webkitRTCPeerConnection', 'RTCDataChannel',
                        'WebTransport']) {
     Object.defineProperty(globalThis, name, {value: undefined, writable: false, configurable: false});
+  }
+})()"""
+
+# Chromium's sandbox silently suppresses some modal prompts. A game relying
+# on these should fail closed even where it receives the default response.
+STRICT_INIT = """(() => {
+  let requested = false;
+  Object.defineProperty(window, '__captureDialog', {get: () => requested});
+  for (const key of ['alert', 'confirm', 'prompt']) {
+    Object.defineProperty(window, key, {value: () => {
+      requested = true;
+      return key === 'confirm' ? false : key === 'prompt' ? null : undefined;
+    }});
   }
 })()"""
 
@@ -224,6 +237,9 @@ def capture(job):
         # offline browser only: never the provider checks, a remote browser or
         # someone else's page behind an external link.
         play = bool(job.get("play") and job.get("root") and not remote and not job.get("preflight"))
+        strict = bool(job.get("verify_gameplay"))
+        if strict and (not play or job.get("url") or job.get("allow_remote")):
+            raise GameNotStarted("Local gameplay verification requires a hosted, offline game.")
         if remote:
             diagnostic_stage("cdp-connect")
             browser = connect_remote(playwright.chromium, remote)
@@ -236,10 +252,12 @@ def capture(job):
                 verify_remote_guardrails(browser)
             try:
                 diagnostic_stage("new-context")
-                context = browser.new_context(**context_options(bool(remote)))
-                if remote:
+                context = browser.new_context(**context_options(bool(remote) or strict))
+                if remote or strict:
                     diagnostic_stage("context-isolation")
                     context.add_init_script(REMOTE_INIT)
+                    if strict:
+                        context.add_init_script(STRICT_INIT)
                     context.route_web_socket("**/*", lambda socket: socket.close())
                 diagnostic_stage("new-page")
                 page = context.new_page()
@@ -249,7 +267,14 @@ def capture(job):
                 diagnostic_error(error)
                 raise ScreenshotIsolationUnavailable("Remote screenshot isolation unavailable.") from None
             context.on("page", lambda extra: extra.close() if extra != page else None)
-            page.on("dialog", lambda dialog: answer_dialog(dialog, play))
+            rejected = False
+
+            def dialog_handler(dialog):
+                nonlocal rejected
+                if strict:
+                    rejected = True
+                return answer_dialog(dialog, play and not strict)
+            page.on("dialog", dialog_handler)
             if remote and job.get("preflight"):
                 # Before installing our resource route, prove an ordinary web
                 # navigation cannot leave the remote browser. No game content
@@ -270,7 +295,12 @@ def capture(job):
             budget = {"requests": 0, "bytes": 0}
 
             def route_request(route):
+                nonlocal rejected
                 request = route.request
+                if strict and request.resource_type == "document" and budget["requests"]:
+                    # A game that leaves its entry page needs a teacher-provided screenshot.
+                    rejected = True
+                    return route.abort()
                 budget["requests"] += 1
                 if (request.method != "GET" or budget["requests"] > 150
                         or budget["bytes"] > JOB_BYTES or time.monotonic() >= deadline):
@@ -296,7 +326,9 @@ def capture(job):
                     if budget["bytes"] + len(body) > JOB_BYTES:
                         return route.abort()
                     budget["bytes"] += len(body)
-                    if remote and request.resource_type == "document":
+                    if strict and request.resource_type == "document":
+                        headers["permissions-policy"] = "camera=(), microphone=(), geolocation=(), display-capture=(), payment=()"
+                    if (remote or strict) and request.resource_type == "document":
                         # An additional CSP intersects with any provider policy;
                         # it never relaxes an original content-security-policy.
                         existing = headers.get("content-security-policy", "")
@@ -342,8 +374,16 @@ def capture(job):
                     raise ValueError("Game interface has not rendered.")
                 if play:
                     diagnostic_stage("screenshot")
-                    image, outcome = Play(page, deadline=deadline - 2, trial=bool(job.get("trial")), origin=ORIGIN,
-                                          shoot=lambda: page.screenshot(type="png", timeout=8000)).run()
+                    player = Play(page, deadline=deadline - 2, trial=bool(job.get("trial")), origin=ORIGIN,
+                                  shoot=lambda: page.screenshot(type="png", timeout=8000))
+                    if strict:
+                        image = None if rejected else verified_play(player)
+                        if not image or rejected:
+                            raise GameNotStarted("No verified gameplay picture.")
+                        diagnostic_stage("screenshot-complete")
+                        sys.stderr.write("CBG_CAPTURE:verified-gameplay-v1\n")
+                        return image
+                    image, outcome = player.run()
                     # A fixed label only, never the game's text: gameplay,
                     # as-loaded (nothing asked to be pressed) or title.
                     sys.stderr.write("CBG_PLAY:" + json.dumps({"outcome": outcome}) + "\n")

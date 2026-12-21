@@ -11,7 +11,14 @@
         <td>{{ e.id }}</td>
         <td>{{ e.created_at }}</td>
         <td>{{ e.username or '—' }}</td>
-        <td>{{ e.action }}</td>
+        {% set review = decisions.get(e.id) %}
+        <td>
+          {% if review %}
+          <strong>{{ mt('Moved to quarantine.' if e.action == 'admin.quarantine' else 'Released as unpublished.') }}</strong>
+          <br>{{ rt('Version') }} {{ review.version }} · {{ mt('Previously') }} {{ status_label(review.previous) }}
+          {% if review.note %}<div class="report-details">{{ review.note }}</div>{% endif %}
+          {% else %}{{ e.action }}{% endif %}
+        </td>
         <td>{{ e.entity_type }} {{ e.entity_id }}</td>
       </tr>
       {% endfor %}

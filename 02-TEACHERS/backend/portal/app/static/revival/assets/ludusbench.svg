@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 460" fill="none">
+  <title>LudusBench</title>
+  <g stroke="#041638" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#9b550e" d="M112 140h49v83h-49zM445 140h49v83h-49z"/>
+    <path fill="#cb7620" stroke="none" d="M121 176h31v27h-31zM454 176h31v27h-31z"/>
+    <path fill="#041638" d="M102 344h40l-6 47q-2 11-15 11H88zM503 344h-44l7 47q2 11 16 11h34z"/>
+    <path fill="#cf7d1f" d="M70 347h59l-13 78q-2 14-16 14H71q-18 0-15-19zM534 347h-60l12 78q2 14 16 14h28q17 0 14-19z"/>
+    <path fill="#aa5c11" stroke="none" d="M76 365h40l-4 21-40 1zM528 365h-42l4 21 41-1z"/>
+    <rect x="74" y="18" width="461" height="135" rx="39" fill="#d59432"/>
+    <path fill="#e8a848" stroke="none" d="M122 28h346C442 77 305 122 154 144h-41q-29-1-30-30V58q0-30 31-30z"/>
+    <path stroke-width="22" stroke-dasharray=".01 46.49" d="M128 64v48M481 64v48"/>
+    <path d="M19 299q0-10 5-17l46-67q12-14 36-14h390q22 0 40 18l41 67q4 6 4 14v25q0 32-32 33H51q-32-1-32-33z" fill="#bb701d"/>
+    <path d="M20 301q0-7 6-15l44-68q12-17 37-17h388q23 0 40 18l42 67q5 7 4 13-2 22-34 22H53q-31 0-33-20" fill="#ffcd78" stroke-width="0"/>
+    <path d="M414 210h82q24 0 33 16l36 57-27 36-149 1q75-35 25-110" fill="#ffc060" stroke-width="0"/>
+    <path d="M19 299q0-8 5-16l46-67q13-15 36-15h390q23 0 40 18l41 67q4 6 4 14" />
+    <path fill="#041638" stroke="none" d="M25 302q1 14 27 16l60 3H50q-25 0-25-5zM576 302q-1 14-27 16l-60 3h65q22-1 22-5z"/>
+    <path fill="#1058e7" stroke-width="14" d="M151 227h28q10 0 8 9l-2 12h26q12 0 10 8l-3 14q-1 7-10 7h-27l-3 15q-1 8-10 8h-30q-9 0-7-8l3-15h-27q-11 0-8-9l4-13q2-7 10-7h27l3-14q2-7 8-7z"/>
+    <g fill="#ffbf03" stroke-width="13">
+      <ellipse cx="374" cy="269" rx="35" ry="22"/>
+      <ellipse cx="470" cy="269" rx="35" ry="22"/>
+    </g>
+    <path fill="#e9a00c" stroke="none" d="M346 270q28 18 56 0-3 15-28 15t-28-15m96 0q28 18 56 0-3 15-28 15t-28-15"/>
+  </g>
+</svg>

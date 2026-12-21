@@ -1,0 +1,55 @@
+/* Scoped to the question dialog's shadow root. */
+:host{all:initial;color-scheme:light}
+dialog,button{font:700 1rem/1.25 ui-rounded,"Nunito",system-ui,sans-serif;color:#1e3652}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+dialog{position:fixed;inset:0;padding:0;border:3px solid #152f50;width:min(850px,94vw);max-width:96vw;max-height:94dvh;overflow:auto;
+  background:#fff9e9;border-radius:26px;box-shadow:0 7px 0 #152f50,0 20px 72px #10173266;margin:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#102040af}
+header{display:flex;align-items:center;gap:12px;background:#244467;color:white;padding:10px 16px;font-size:clamp(15px,2vw,21px)}
+#team{flex:none;color:#172e4c;background:#ffd067;border:2px dashed #c27631;border-radius:24px;padding:5px 14px;font-weight:900}
+#topic{flex:1;overflow-wrap:anywhere}
+button{display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:2px solid #203a59;min-height:46px;
+ border-radius:16px;background:#fff;box-shadow:0 4px #203a59;touch-action:manipulation;transition:background .12s,color .12s}
+.leave{width:42px;min-height:40px;background:#ffffff22;color:white;font:600 28px/1 system-ui;border:0;border-radius:50%;box-shadow:none;flex:none}
+button:focus-visible{outline:4px solid #2799ef;outline-offset:4px}
+@media(hover:hover){button:enabled:hover{background:#ffdf82;color:#153558}}
+button:enabled:active{box-shadow:0 1px #203a59;transform:translateY(3px)}
+main{padding:clamp(16px,3vw,32px) clamp(14px,3vw,34px) 16px;text-align:center}
+#kind{font-size:clamp(13px,1.7vw,18px);letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px;color:#526478}
+h2{font:900 clamp(23px,3.4vw,40px)/1.2 ui-rounded,system-ui,sans-serif;margin:0 auto clamp(18px,3vw,34px);text-wrap:balance;outline:0;overflow-wrap:anywhere}
+#answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5vw,18px)}
+#answers button{background:#ecf3ff;min-height:clamp(74px,9vw,110px);padding:10px 14px;position:relative;
+  font-size:clamp(19px,2.65vw,30px);font-weight:850;overflow-wrap:anywhere}
+#answers button:nth-child(2){background:#ccf1e7}
+#answers button:nth-child(3){background:#ffe4c6}
+#answers .key{position:absolute;left:10px;top:-12px;background:#203a59;color:white;font-size:14px;min-width:26px;padding:3px;border-radius:9px}
+@media(hover:hover){#answers button:enabled:hover{background:#ffdf82}}
+#answers button.right{background:#b6f0c9;color:#104c39;border-color:#216848;box-shadow:0 4px #216848}
+#answers button.miss{background:#ffd2c6;color:#86341e}
+#answers button:disabled:not(.right,.miss){opacity:.55}
+#word,dialog[data-mode=build] #answers{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(5px,1vw,12px)}
+#word{margin-bottom:22px}
+#word span,dialog[data-mode=build] #answers button{padding:0;width:clamp(31px,9vw,72px);font:900 clamp(19px,5vw,39px)/1.35 ui-monospace,monospace}
+#word span{border-bottom:4px solid #577492;color:#284980;height:1.45em}
+dialog[data-mode=build] #answers button{min-height:clamp(43px,10vw,76px);background:#ffde8c;border-radius:11px}
+dialog[data-mode=build] #answers button.miss{background:#ffae89}
+#result{margin-top:20px;min-height:1.4em;font-size:clamp(16px,2.4vw,24px);color:#8f391e}
+dialog[data-state=right] #result{color:#156047}
+#next{margin:16px auto 6px;background:#224970;color:white;padding:8px 24px;font-size:18px}
+@media(max-width:560px){
+  #answers{grid-template-columns:1fr;gap:12px}
+  #answers button{min-height:54px;padding:9px 40px}
+  #answers .key{top:50%;transform:translateY(-50%)}
+  header{gap:8px;padding:7px 10px}
+  #team{padding:4px 9px}
+}
+@media(max-height:410px){
+  main{padding:10px 14px 12px}header{padding:4px 12px}
+  #kind{margin-bottom:4px}h2{font-size:22px;margin-bottom:15px}
+  #answers button{min-height:44px;font-size:18px}
+  #result{margin-top:12px;font-size:16px}#next{margin:6px auto 4px;min-height:36px}
+  #word{margin:0 auto 10px}
+  #word span,dialog[data-mode=build] #answers button{min-height:36px;font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}

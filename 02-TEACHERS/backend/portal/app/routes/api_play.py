@@ -29,7 +29,7 @@ from ..storage_paths import (
     resolve_under_game_version,
 )
 from .. import config
-from ..services.auth_service import can_preview_game
+from ..services.auth_service import can_preview_game, owner_access_frozen
 from ..services import members_only
 from ..services.player_security import (
     frame_ancestor_sources,
@@ -407,21 +407,30 @@ def _current_version(db, game):
     return version
 
 
+def _preview_identity(game):
+    # Preview frames cannot read the portal session. Scope their signed access
+    # to this staff-only hold, invalidating older owner and previous hold links.
+    if owner_access_frozen(game):
+        return dict(game, status=f"staff-quarantine-{game['status_serial']}")
+    return game
+
+
 def _load_game(slug, preview_handle="", *, asset_capability=False):
     """Authorize a frame or asset and say how: "public", "draft" or "member"."""
     with get_db() as db:
         game = fetchone(db, "SELECT * FROM games WHERE slug = ?", (slug,))
         kind = ""
         if game and preview_handle:
+            identity = _preview_identity(game)
             if asset_capability:
-                if preview_handle_allows(preview_handle, game):
+                if preview_handle_allows(preview_handle, identity):
                     kind = "draft"
                 elif member_handle_allows(db, preview_handle, game):
                     kind = "member"
             elif preview_session_allows(
                 request.cookies.get(_preview_cookie_name(), ""),
                 preview_handle,
-                game,
+                identity,
             ):
                 kind = "draft"
             elif member_session_allows(
@@ -475,7 +484,7 @@ def preview_bootstrap(slug, preview_token):
             and preview_token_allows(preview_token, game, viewer_id=viewer_id)
         ):
             abort(404)
-        handle, signed_cookie = issue_preview_session(game)
+        handle, signed_cookie = issue_preview_session(_preview_identity(game))
         cookie_name, max_age, same_site = _preview_cookie_name(), preview_token_ttl(), "Strict"
         secure = bool(current_app.config.get("SESSION_COOKIE_SECURE", True))
     if not handle or not signed_cookie:
@@ -878,7 +887,7 @@ def _downloadable_game(db, slug):
            WHERE g.slug = ?""",
         (slug,),
     )
-    if not game:
+    if not can_preview_game(g.user, game):
         abort(404)
     if members_only.in_carousel(db, game["id"]):
         if members_only.may_copy(g.user, game):

@@ -1,0 +1,32 @@
+  {% if inline_icon %}
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ inline_icon }}">
+  {% else %}
+  <meta name="application-name" content="Teachers.games">
+  <meta name="apple-mobile-web-app-title" content="Teachers.games">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/static/revival/assets/identity/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/static/revival/assets/identity/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/static/revival/assets/identity/pinned-tab.svg" color="#017cfc">
+  {% if not omit_manifest %}<link rel="manifest" href="/site.webmanifest">{% endif %}
+  {% endif %}
+  {% if card %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Teachers.games">
+  <meta property="og:locale" content="{{ card.locale }}">
+  <meta property="og:title" content="{{ card.title }}">
+  <meta property="og:description" content="{{ card.description }}">
+  <meta property="og:url" content="{{ card.url }}">
+  <meta property="og:image" content="{{ card.image }}">
+  {% if card.image.startswith('https://') %}<meta property="og:image:secure_url" content="{{ card.image }}">{% endif %}
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ card.alt }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ card.title }}">
+  <meta name="twitter:description" content="{{ card.description }}">
+  <meta name="twitter:image" content="{{ card.image }}">
+  <meta name="twitter:image:alt" content="{{ card.alt }}">
+  {% endif %}

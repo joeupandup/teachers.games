@@ -6,7 +6,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.CBG_PLAYWRIGHT_MODULE || "../tests/browser/node_modules/playwright");
 const base = process.env.CBG_BROWSER_BASE;
 assert.equal(new URL(base).hostname, "127.0.0.1");
-const browser = await chromium.launch({ headless: true, channel: process.env.CBG_BROWSER_CHANNEL || (process.platform === "darwin" ? "chrome" : undefined) });
+const browser = await chromium.launch({ chromiumSandbox: true, headless: true, channel: process.env.CBG_BROWSER_CHANNEL || (process.platform === "darwin" ? "chrome" : undefined) });
 const checks = {};
 const screenshots = process.env.CBG_CREATION_SCREENSHOTS;
 try {

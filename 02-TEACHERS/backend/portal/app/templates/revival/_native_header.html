@@ -18,6 +18,7 @@
 {%- endmacro %}
 {%- macro games_links() -%}
   <a href="{{ url_for('public.explore') }}">{{ rt('Browse by picture') }}</a>
+  {% if clean_instance %}<a href="{{ url_for('public.explore', type='paper', lang=locale) }}">{{ at('Paper & Whiteboard Activities') }}</a>{% endif %}
   <a href="{{ url_for('public.explore', _anchor='catalog-filters') }}">{{ rt('Browse by subject') }}</a>
   <a href="{{ url_for('public.explore', _anchor='catalog-filters') }}">{{ rt('Browse by age') }}</a>
   <a href="{{ url_for('public.home', _anchor='popular-title') }}">{{ rt('Popular now') }}</a>
@@ -26,7 +27,11 @@
 {%- endmacro %}
 {%- macro create_links() -%}
   <a href="{{ url_for('revival.make_game', lang=locale) }}">{{ rt('Make a game') }}</a>
+  {% if clean_instance and not short_profile_surface %}
+    <a class="ludusbench-nav" href="{{ url_for('ludusbench.home', lang=locale) }}"{% if request.endpoint == 'ludusbench.home' %} aria-current="page"{% endif %}><img src="{{ url_for('static', filename='revival/assets/ludusbench.svg') }}" width="28" height="22" alt="">LudusBench</a>
+  {% endif %}
   {% if current_user or not signup_closed %}<a href="{{ url_for('dashboard.games_new') }}">{{ rt('Post your game') }}</a>{% endif %}
+  {% if clean_instance and (current_user or not signup_closed) %}<a href="{{ url_for('dashboard.paper_new', lang=locale) }}">{{ at('Upload an activity') }}</a>{% endif %}
   <a href="{{ url_for('revival.recipes', lang=locale) }}">{{ rt('Game recipes') }}</a>
   <a href="{{ url_for('revival.creators', lang=locale) }}">{{ rt('For creators') }}</a>
 {%- endmacro %}
@@ -43,6 +48,13 @@
   </div></details>
 {%- endmacro %}
 {% from 'revival/_brand.html' import brand with context %}
+{% macro game_well_link() -%}
+  {%- set names = {"es":"Pozo de Juegos","ja":"ゲームの井戸","ko":"게임 우물","ms-MY":"Telaga Permainan","ru":"Колодец игр","th":"บ่อน้ำแห่งเกม","vi":"Giếng Trò Chơi","zh-Hans":"游戏之井","zh-TW":"遊戲之井","en":"Game Well"} -%}
+  {%- set code = locale if locale in names else 'en' -%}
+  <a class="game-well-link" href="{{ BASE_PATH }}/game-well/?lang={{ code }}" title="{{ names[code] }}">
+    <img src="{{ BASE_PATH }}/game-well/assets/brand/game-well{{ '-' ~ code if code != 'en' else '' }}.svg" width="115" height="32" alt="{{ names[code] }}">
+  </a>
+{%- endmacro %}
 {# The top bar (owner, 22 Nov 2026): the logo with the games menu straight under it, Create Games, Full Curricula,
    the search, then board view, the satchel, the languages, the account and ClassBoard Games. #}
 {% set groups = [('Games', games_links), ('Create Games', create_links), ('Full curricula', curricula_links)] %}
@@ -52,8 +64,10 @@
     <nav class="top-doors" aria-label="{{ rt('Primary navigation') }}">
       {% for label, links in groups %}
       <details class="door{% if loop.first %} door-browse{% endif %}"><summary{% if loop.first %} aria-label="{{ rt(label) }}"{% endif %}>{% if not loop.first %}{{ rt(label) }}{% endif %}{{ ico('chevron') }}</summary><div class="door-panel door-list"{% if loop.first %} data-native-games{% endif %}>{{ links() }}</div></details>
+      {% if loop.first and clean_instance %}{{ game_well_link() }}{% endif %}
       {% endfor %}
     </nav>
+    {% if clean_instance %}{{ game_well_link() }}{% endif %}
     <form class="top-search" data-form="search" role="search" method="get" action="{{ url_for('public.explore') }}">
       {{ ico('search') }}
       <input type="search" name="q" autocomplete="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-haspopup="dialog" aria-expanded="false" aria-controls="top-suggest" aria-label="{{ rt('Find a game about…') }}" placeholder="{{ rt('Find a game about…') }}">
@@ -72,6 +86,22 @@
       <details class="account-menu{% if current_user %} is-signed-in{% endif %}"><summary aria-label="{{ rt('Account') if current_user else rt('Sign in') }}">{% if current_user %}<img class="avatar" src="{{ avatar_url(current_user) }}" width="44" height="44" alt=""><i class="account-tick" aria-hidden="true"></i>{% else %}{{ ico('user') }}<span class="account-word">{{ rt('Sign in') }}</span>{% endif %}</summary><div class="account-panel">
         {% if current_user %}
         <div class="ap-head"><img class="avatar" src="{{ avatar_url(current_user) }}" width="40" height="40" alt=""><span><small>{{ rt('Account') }}</small><b>@{{ current_user.username }}</b></span></div>
+        {% if clean_instance and current_user and current_user.role in ('admin', 'moderator') and not short_profile_surface %}
+          {% macro staff_label(key, id) -%}
+            <span id="{{ id }}"{% for code in language_names %} data-label-{{ code|lower }}="{{ mt(key, lang=code) }}"{% endfor %}>{{ mt(key) }}</span>
+          {%- endmacro %}
+          <nav class="staff-nav" aria-labelledby="staff-panel-label">
+            <a class="staff-panel" href="{{ url_for('admin.home', lang=locale) }}">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3 8.5 8 11 5-2.5 8-6 8-11V5Z"/><path d="m8.5 11.5 2.5 2.5 5-5"/></svg>
+              {{ staff_label('Administration panel', 'staff-panel-label') }}
+              {{ ico('arrow') }}
+            </a>
+            <a class="staff-quarantine" href="{{ url_for('admin.games', status='quarantined', lang=locale) }}">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1.5"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M12 11v3m0 3h.01"/></svg>
+              {{ staff_label('Quarantine', 'staff-quarantine-label') }}
+            </a>
+          </nav>
+        {% endif %}
         <a href="{{ url_for('public.teacher_profile', username=current_user.username) }}">{{ rt('View my portfolio') }}</a>
         <a href="{{ url_for('dashboard.home') }}">{{ rt('My creations') }}</a>
         <a href="{{ url_for('revival.folders', lang=locale) }}">{{ rt('My folders') }}</a>

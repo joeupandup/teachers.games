@@ -161,7 +161,7 @@ class Catalogue:
             "release": release,
             "play": {"mode": "public_release",
                      "url": f"{self.play}/r/{release_hash}/" + manifest["entry"].replace(" ", "%20"),
-                     "frame_sandbox": "allow-scripts",
+                     "frame_sandbox": "allow-scripts allow-forms",
                      "frame_allow": "autoplay" if lesson and lesson.get("turn") else "fullscreen; autoplay",
                      "fallback_url": (f"{FALLBACK_ORIGIN}{FALLBACK_PREFIX}{release_hash}/" + manifest["entry"].replace(" ", "%20") if self.fallback else None),
                      "referrer_policy": "no-referrer"},

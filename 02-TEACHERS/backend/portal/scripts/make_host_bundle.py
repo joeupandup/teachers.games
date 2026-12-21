@@ -26,6 +26,10 @@ TOP = "teachers-games"
 # The installed site stays empty (D86, D87). look_show.py is outside the portal.
 NOT_ON_THE_HOST = {
     "seed_demo.py",
+    "measure_first_visit.py",
+    "verify_first_visit.py",
+    "first_visit_chrome.mjs",
+    "check_language_switch.cjs",
     "demo_content.py",
     "demo_publish_locally.py",
     "run_demo_locally.py",
@@ -70,6 +74,12 @@ def unwanted(name):
     return (base in NOT_ON_THE_HOST or "look_show" in base
             or base == ".env" or base.startswith(".env")
             or name.startswith(PORTAL + "/tests/") or "__pycache__" in parts
+            # The evacuation's practice harness runs on this Mac only (Docker, made-up data).
+            or name.startswith(PORTAL + "/scripts/evacuation/practice/")
+            # The copy program and the key-file tool run on the old host and the restore proof on the lead's Mac:
+            # none of them on a server.
+            or name in (PORTAL + "/scripts/evacuation/capture_portal.py", PORTAL + "/scripts/evacuation/key_file.py",
+                        PORTAL + "/scripts/evacuation/restore_proof.py")
             or any(part.startswith("._") or part == ".DS_Store" for part in parts))
 
 

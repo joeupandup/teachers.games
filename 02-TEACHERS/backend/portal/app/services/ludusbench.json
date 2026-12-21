@@ -1,0 +1,772 @@
+{
+  "en": {
+    "title": "Test your game with LudusBench",
+    "headline": "What does your game teach?",
+    "intro": "Does the game reward the skill you meant to teach? Submit a game for a private check, or play it yourself from a pupil’s point of view.",
+    "start": "Start the self-check",
+    "method": "How LudusBench works",
+    "review": "Play like a pupil",
+    "guide": "Open your game in another tab. Choose a pupil, try their approach and tick the changes you’d like to make.",
+    "print": "Print checklist",
+    "improvements": "Changes to try",
+    "copy": "Copy my notes",
+    "copied": "Notes copied",
+    "manual": "This checklist stays in your browser. Only the separate submission page sends a game for testing.",
+    "pupils": [
+      [
+        "Knows the answers",
+        "Does knowing the skill lead to a win?",
+        "Pick the skill you want pupils to practise. Play a whole round using the correct answers, then play again.",
+        "Give each part of the learning goal a turn.",
+        "Make correct answers count and let pupils start fresh."
+      ],
+      [
+        "Makes mistakes",
+        "Does the game help me try again?",
+        "Choose a wrong answer twice. Look at the feedback, then try the right answer. Could the hint have helped you get there?",
+        "Explain the mistake with a clue pupils can use.",
+        "Let pupils correct an answer and see why it works."
+      ],
+      [
+        "Takes time",
+        "Can I stop to think?",
+        "Pause at a question as if you were reading it slowly. Come back and finish your turn. What changed while you waited?",
+        "Keep the question and instructions available.",
+        "Give thinking time without losing a turn or points."
+      ],
+      [
+        "Guesses",
+        "Can I win without using the skill?",
+        "Try tapping the same spot every time, then choose at random. Watch for patterns that give away the answer.",
+        "Vary the position of the correct answer.",
+        "Tie progress to using the skill, so rapid taps alone can’t win."
+      ]
+    ],
+    "next": "Next pupil",
+    "methodIntro": "LudusBench tests small web games. Simulated pupils know the answers, make mistakes, wait or guess. The checks look at what the game asks, accepts and rewards.",
+    "briefTitle": "With a teacher’s brief",
+    "briefBody": "A brief describes the learners, the skill and the expected answers. LudusBench uses its answer key to check whether the right answers work, the target skill gets practice and mistakes lead to useful help.",
+    "gameTitle": "Without a brief",
+    "gameBody": "A play check answers each question with yes, no or not measured. It gives no score or pass. Without an answer key it can’t tell which answers are right or judge what pupils learn.",
+    "questionsTitle": "What can a play check tell me?",
+    "questions": [
+      "Does the game start?",
+      "Can a pupil reach the end?",
+      "Does play freeze?",
+      "Does it try to leave the page or use the internet?",
+      "Are buttons large enough, spaced out and within reach?",
+      "Can random taps earn full marks?",
+      "Does waiting cost a pupil a turn or points?"
+    ],
+    "unansweredTitle": "What does “Not measured” mean?",
+    "unansweredBody": "There wasn’t enough evidence to decide. Dragging, answers drawn on a canvas or an unnamed picture can stop the pupil from following a game. A teacher can try that part by hand.",
+    "limitTitle": "What still needs a teacher?",
+    "limitBody": "A game can pass and still have problems. In one trial, the checks missed a request for a child’s first name. Check privacy and subject accuracy yourself. Ask a pupil to explain their answer to find out what they understood.",
+    "simTitle": "Where do the tests run?",
+    "simBody": "Most results come from simulated pages. Checking button size, reach and real audio playback needs a browser. A person still needs to listen to the voice and check that the pictures make sense.",
+    "builderTitle": "Make your game easier to test",
+    "rules": [
+      "Use a self-contained HTML page that works offline. Avoid pop-ups, outside links and requests for personal details.",
+      "Use real buttons with clear names. Give pictures a text label and offer a tap instead of requiring a drag.",
+      "Make questions, feedback and the end of the game readable as text or through the browser’s speech feature.",
+      "Let pupils play again with a clean board, without reloading the page."
+    ],
+    "back": "Back to the self-check",
+    "clear": "Clear choices",
+    "copyHelp": "Select and copy these notes",
+    "verdict": "A pass or a fail describes this particular test. The weights, score limits and pass mark are the author’s defaults. They haven’t been calibrated for classroom use."
+  },
+  "zh-TW": {
+    "title": "用 LudusBench 測試你的遊戲",
+    "headline": "你的遊戲教了什麼？",
+    "intro": "玩家用上你想教的能力才能得分嗎？送出遊戲取得私人報告，或站在學生的角度自己試玩。",
+    "start": "開始自我檢查",
+    "method": "LudusBench 如何運作",
+    "review": "像學生一樣玩",
+    "guide": "在另一個分頁開啟遊戲。選一種學生的玩法，實際試試，再勾選想改進的地方。",
+    "print": "列印清單",
+    "improvements": "可以試試的調整",
+    "copy": "複製我的筆記",
+    "copied": "已複製筆記",
+    "manual": "這份清單只留在瀏覽器裡。只有在提交頁面送出遊戲才會進行測試。",
+    "pupils": [
+      [
+        "知道答案",
+        "掌握這項能力就能贏嗎？",
+        "先選一項想讓學生練習的能力。每題都答對，玩完一輪再重玩。",
+        "練習到學習目標的每一部分。",
+        "答對要有進展，重玩時要能重新開始。"
+      ],
+      [
+        "答錯了",
+        "遊戲會幫助我再試一次嗎？",
+        "故意答錯兩次。看看提示，再選正確答案。提示有幫你找出答案嗎？",
+        "給學生能用來修正錯誤的線索。",
+        "讓學生改答案，並理解為什麼答對了。"
+      ],
+      [
+        "慢慢想",
+        "我能停下來想一想嗎？",
+        "像在慢慢讀題一樣，先停一下再回來完成這一回合。等待時發生了什麼變化？",
+        "讓題目和說明一直看得見。",
+        "給學生思考時間，不扣分也不跳過回合。"
+      ],
+      [
+        "用猜的",
+        "不用這項能力也能贏嗎？",
+        "每題都點同一個位置，再改成隨機選。留意有沒有洩漏答案的規律。",
+        "變換正確答案的位置。",
+        "讓學生必須用上這項能力，別讓快速點擊就能贏。"
+      ]
+    ],
+    "next": "下一位學生",
+    "methodIntro": "LudusBench 會測試小型網頁學習遊戲。模擬學生會答對、犯錯、等待或猜測。測試會觀察遊戲問了什麼、接受哪些答案，以及怎樣才能得分。",
+    "briefTitle": "有教師提供的學習要求",
+    "briefBody": "教師說明學生程度、目標與預期答案。LudusBench 會比對答案，檢查遊戲有沒有練到目標、判斷正誤是否合理，以及答錯時有沒有實用的協助。",
+    "gameTitle": "沒有學習要求",
+    "gameBody": "試玩檢查會回答「是」、「否」或「未測量」。不給分，也不判定通過。沒有答案表就無法核對正確答案或判斷學習成效。",
+    "questionsTitle": "試玩檢查能告訴我什麼？",
+    "questions": [
+      "遊戲能開始嗎？",
+      "學生能玩到結束嗎？",
+      "遊戲會卡住嗎？",
+      "遊戲會嘗試離開頁面或連上網路嗎？",
+      "按鈕大小、間距和位置方便操作嗎？",
+      "隨機點擊也能得滿分嗎？",
+      "停下來思考會失去回合或分數嗎？"
+    ],
+    "unansweredTitle": "「未測量」是什麼意思？",
+    "unansweredBody": "證據不足，無法判斷。拖曳、畫布上的答案或沒有文字標籤的圖片，可能讓模擬學生無法繼續。教師可以親自試試那一段。",
+    "limitTitle": "還有哪些地方需要教師判斷？",
+    "limitBody": "遊戲通過測試仍可能有問題。曾有一次，測試漏掉了要求孩子輸入名字的畫面。請自行確認隱私與內容正確性，也可請學生解釋答案，了解他們學到了什麼。",
+    "simTitle": "在哪裡測試？",
+    "simBody": "多數結果來自模擬頁面。按鈕大小、能否點到，以及聲音是否真的播放，需要用瀏覽器測試。語音和圖片是否合適仍要親自確認。",
+    "builderTitle": "讓遊戲更容易測試",
+    "rules": [
+      "使用可離線運作的獨立 HTML 網頁，避免彈出視窗、外部連結和索取個人資料。",
+      "使用名稱清楚的按鈕，為圖片加上文字標籤，並提供點按選項代替拖曳。",
+      "題目、回饋和結束畫面要能用文字閱讀或由瀏覽器朗讀。",
+      "讓學生無須重新載入頁面就能從頭再玩。"
+    ],
+    "back": "返回自我檢查",
+    "clear": "清除選擇",
+    "copyHelp": "選取並複製筆記",
+    "verdict": "通過或未通過只適用於這次測試。權重、分數上限與通過門檻皆為作者設定的預設值，尚未經課堂實測校準。"
+  },
+  "es": {
+    "title": "Prueba tu juego con LudusBench",
+    "headline": "¿Qué enseña tu juego?",
+    "intro": "¿El juego recompensa la habilidad que quieres enseñar? Envíalo para obtener un informe privado o pruébalo desde el punto de vista del alumnado.",
+    "start": "Empezar la autoevaluación",
+    "method": "Cómo funciona LudusBench",
+    "review": "Juega como un alumno",
+    "guide": "Abre el juego en otra pestaña. Elige un perfil, prueba su estrategia y marca los cambios que te gustaría hacer.",
+    "print": "Imprimir lista",
+    "improvements": "Cambios que puedes probar",
+    "copy": "Copiar mis notas",
+    "copied": "Notas copiadas",
+    "manual": "Esta lista se queda en el navegador. Solo se envía un juego desde la página de pruebas.",
+    "pupils": [
+      [
+        "Sabe las respuestas",
+        "¿Dominar la habilidad permite ganar?",
+        "Elige la habilidad que quieres practicar. Completa una partida con respuestas correctas y vuelve a jugar.",
+        "Dar cabida a cada parte del objetivo de aprendizaje.",
+        "Hacer que los aciertos cuenten y permitir empezar de cero."
+      ],
+      [
+        "Se equivoca",
+        "¿El juego me ayuda a volver a intentarlo?",
+        "Falla dos veces. Lee la pista y luego acierta. ¿La pista te habría ayudado a encontrar la respuesta?",
+        "Explicar el error con una pista útil.",
+        "Permitir corregir la respuesta y entender por qué funciona."
+      ],
+      [
+        "Se toma su tiempo",
+        "¿Puedo parar a pensar?",
+        "Haz una pausa como si estuvieras leyendo despacio. Vuelve para terminar el turno. ¿Qué cambió mientras esperabas?",
+        "Mantener visibles la pregunta y las instrucciones.",
+        "Dar tiempo para pensar sin perder turnos ni puntos."
+      ],
+      [
+        "Adivina",
+        "¿Puedo ganar sin usar la habilidad?",
+        "Pulsa siempre en el mismo sitio y después elige al azar. Busca patrones que revelen la respuesta.",
+        "Variar la posición de la respuesta correcta.",
+        "Exigir que se use la habilidad para avanzar sin que baste con pulsar deprisa."
+      ]
+    ],
+    "next": "Siguiente perfil",
+    "methodIntro": "LudusBench prueba pequeños juegos educativos en páginas web. Los alumnos simulados aciertan, se equivocan, esperan o adivinan. Las pruebas observan qué pide, acepta y recompensa el juego.",
+    "briefTitle": "Con una consigna docente",
+    "briefBody": "La consigna describe el grupo, la habilidad y las respuestas esperadas. LudusBench usa la clave para comprobar los aciertos, la práctica de los objetivos y la ayuda que ofrece tras un error.",
+    "gameTitle": "Sin una consigna",
+    "gameBody": "La prueba de jugabilidad responde con sí, no o sin medir. No da una puntuación ni un aprobado. Sin una clave no puede determinar si la respuesta es correcta o si se aprende.",
+    "questionsTitle": "¿Qué revela la prueba de jugabilidad?",
+    "questions": [
+      "¿Empieza el juego?",
+      "¿Se puede llegar al final?",
+      "¿Se bloquea el juego?",
+      "¿Intenta salir de la página o conectarse a internet?",
+      "¿Los botones son grandes, están separados y quedan al alcance?",
+      "¿Se logra la puntuación máxima pulsando al azar?",
+      "¿Esperar cuesta puntos o un turno?"
+    ],
+    "unansweredTitle": "¿Qué significa «Sin medir»?",
+    "unansweredBody": "No hay pruebas suficientes para decidir. Arrastrar objetos, las respuestas dibujadas o las imágenes sin etiqueta pueden impedir que el alumno simulado avance. Prueba tú esa parte.",
+    "limitTitle": "¿Qué debe valorar el docente?",
+    "limitBody": "Un juego puede superar la prueba y tener problemas. En un ensayo se pasó por alto una petición del nombre de un menor. Comprueba la privacidad y la exactitud del contenido. Pide al alumno que explique una respuesta para saber qué entendió.",
+    "simTitle": "¿Dónde se hacen las pruebas?",
+    "simBody": "La mayoría de los resultados provienen de páginas simuladas. Medir los botones, su alcance y la reproducción de audio requiere un navegador. Una persona debe escuchar la voz y revisar las imágenes.",
+    "builderTitle": "Facilita las pruebas de tu juego",
+    "rules": [
+      "Usa una página HTML autónoma que funcione sin conexión. Evita ventanas emergentes, enlaces externos y peticiones de datos personales.",
+      "Usa botones con nombres claros, etiqueta las imágenes y ofrece la opción de tocar en lugar de arrastrar.",
+      "Presenta preguntas, comentarios y el final del juego como texto o mediante la voz del navegador.",
+      "Permite empezar una partida nueva sin recargar la página."
+    ],
+    "back": "Volver a la autoevaluación",
+    "clear": "Borrar selección",
+    "copyHelp": "Selecciona y copia estas notas",
+    "verdict": "El resultado se refiere solo a esta prueba. Los pesos, topes y umbral de aprobado son valores iniciales del autor y aún no se han calibrado en el aula."
+  },
+  "ru": {
+    "title": "Проверьте игру с LudusBench",
+    "headline": "Чему учит ваша игра?",
+    "intro": "Помогает ли нужный навык победить? Отправьте игру на проверку с личным отчётом или посмотрите на неё глазами ученика.",
+    "start": "Проверить самостоятельно",
+    "method": "Как работает LudusBench",
+    "review": "Сыграйте за ученика",
+    "guide": "Откройте игру в другой вкладке. Выберите ученика, попробуйте его способ игры и отметьте, что хотите изменить.",
+    "print": "Распечатать список",
+    "improvements": "Что можно изменить",
+    "copy": "Скопировать заметки",
+    "copied": "Заметки скопированы",
+    "manual": "Этот список остаётся в браузере. Игра отправляется на проверку только с отдельной страницы.",
+    "pupils": [
+      [
+        "Знает ответы",
+        "Помогает ли знание победить?",
+        "Выберите навык для тренировки. Пройдите раунд без ошибок, затем сыграйте ещё раз.",
+        "Дать возможность отработать каждую часть учебной цели.",
+        "Учитывать правильные ответы и позволять начать сначала."
+      ],
+      [
+        "Ошибается",
+        "Помогает ли игра попробовать ещё раз?",
+        "Дважды ошибитесь. Посмотрите на подсказку, а затем ответьте верно. Помогла бы подсказка найти ответ?",
+        "Объяснять ошибку с помощью полезной подсказки.",
+        "Дать возможность исправить ответ и понять, почему он верен."
+      ],
+      [
+        "Не торопится",
+        "Могу ли я остановиться и подумать?",
+        "Сделайте паузу, словно медленно читаете вопрос. Вернитесь и завершите ход. Что изменилось за время ожидания?",
+        "Оставить вопрос и инструкции на экране.",
+        "Дать время подумать без потери хода или очков."
+      ],
+      [
+        "Угадывает",
+        "Можно ли победить без нужного навыка?",
+        "Нажимайте в одно место, затем выбирайте наугад. Ищите закономерности, которые выдают ответ.",
+        "Менять положение правильного ответа.",
+        "Для продвижения должен требоваться навык, одних быстрых нажатий недостаточно."
+      ]
+    ],
+    "next": "Следующий ученик",
+    "methodIntro": "LudusBench проверяет небольшие учебные веб-игры. Виртуальные ученики отвечают верно, ошибаются, ждут или угадывают. Проверка показывает, что игра спрашивает, какие ответы принимает и за что поощряет.",
+    "briefTitle": "Есть задание учителя",
+    "briefBody": "В задании указаны ученики, навык и ожидаемые ответы. По ключу LudusBench проверяет, учитываются ли верные ответы, отрабатывается ли навык и получает ли ученик помощь при ошибке.",
+    "gameTitle": "Нет задания",
+    "gameBody": "Проверка игры даёт ответы «да», «нет» или «не измерено». Баллов и зачёта нет. Без ключа нельзя определить, какой ответ верен и чему научился ученик.",
+    "questionsTitle": "Что покажет пробная игра?",
+    "questions": [
+      "Игра запускается?",
+      "Ученик может дойти до конца?",
+      "Игра зависает?",
+      "Пытается ли игра покинуть страницу или выйти в интернет?",
+      "Кнопки достаточно крупные, доступны и расположены на расстоянии друг от друга?",
+      "Можно ли набрать максимум случайными нажатиями?",
+      "Теряет ли ученик ход или очки, если ждёт?"
+    ],
+    "unansweredTitle": "Что значит «Не измерено»?",
+    "unansweredBody": "Недостаточно данных для вывода. Перетаскивание, нарисованные ответы и картинки без подписей могут помешать виртуальному ученику. Учитель может проверить эту часть вручную.",
+    "limitTitle": "Что остаётся учителю?",
+    "limitBody": "Даже прошедшая проверку игра может содержать ошибки. Однажды тест пропустил просьбу ввести имя ребёнка. Проверьте конфиденциальность и точность материала. Попросите ученика объяснить ответ, чтобы узнать, что он понял.",
+    "simTitle": "Где проходят тесты?",
+    "simBody": "Большинство результатов получено на виртуальных страницах. Размер и доступность кнопок, воспроизведение звука проверяют в настоящем браузере. Оценить голос и смысл иллюстраций может человек.",
+    "builderTitle": "Как облегчить проверку игры",
+    "rules": [
+      "Сделайте автономную HTML-страницу. Избегайте всплывающих окон, внешних ссылок и запросов личных данных.",
+      "Подпишите кнопки и изображения. Предложите нажатие как альтернативу перетаскиванию.",
+      "Представьте вопросы, подсказки и итог в виде текста или озвучьте их средствами браузера.",
+      "Дайте начать новую игру без перезагрузки страницы."
+    ],
+    "back": "Вернуться к самопроверке",
+    "clear": "Снять отметки",
+    "copyHelp": "Выделите и скопируйте заметки",
+    "verdict": "Итог относится только к этому тесту. Веса, ограничения и проходной балл заданы автором по умолчанию. В классе их пока не калибровали."
+  },
+  "vi": {
+    "title": "Thử trò chơi với LudusBench",
+    "headline": "Trò chơi của bạn dạy điều gì?",
+    "intro": "Trò chơi có thưởng cho kỹ năng bạn muốn dạy không? Gửi trò chơi để nhận báo cáo riêng hoặc tự chơi từ góc nhìn của học sinh.",
+    "start": "Tự kiểm tra",
+    "method": "Cách LudusBench hoạt động",
+    "review": "Chơi như học sinh",
+    "guide": "Mở trò chơi ở thẻ khác. Chọn một kiểu học sinh, thử cách chơi đó rồi đánh dấu những điều bạn muốn sửa.",
+    "print": "In danh sách",
+    "improvements": "Thay đổi nên thử",
+    "copy": "Sao chép ghi chú",
+    "copied": "Đã sao chép ghi chú",
+    "manual": "Danh sách này chỉ nằm trong trình duyệt. Trò chơi chỉ được gửi đi từ trang nộp riêng.",
+    "pupils": [
+      [
+        "Biết đáp án",
+        "Nắm vững kỹ năng có giúp mình thắng không?",
+        "Chọn kỹ năng cần luyện. Trả lời đúng đến hết một lượt rồi chơi lại.",
+        "Cho học sinh luyện từng phần của mục tiêu.",
+        "Ghi nhận đáp án đúng và cho phép bắt đầu lại từ đầu."
+      ],
+      [
+        "Trả lời sai",
+        "Trò chơi có giúp mình thử lại không?",
+        "Cố ý trả lời sai hai lần. Xem gợi ý rồi chọn đáp án đúng. Gợi ý có giúp bạn tự tìm ra đáp án không?",
+        "Đưa ra manh mối giúp học sinh hiểu lỗi sai.",
+        "Cho học sinh sửa đáp án và hiểu vì sao đáp án mới đúng."
+      ],
+      [
+        "Cần thời gian",
+        "Mình có thể dừng lại để suy nghĩ không?",
+        "Dừng ở một câu hỏi như khi đang đọc chậm. Quay lại để hoàn thành lượt. Trong lúc chờ, điều gì đã thay đổi?",
+        "Luôn hiển thị câu hỏi và hướng dẫn.",
+        "Cho thời gian suy nghĩ mà không bị mất lượt hay mất điểm."
+      ],
+      [
+        "Đoán mò",
+        "Mình có thể thắng mà không dùng kỹ năng không?",
+        "Nhấn vào cùng một chỗ nhiều lần rồi chọn ngẫu nhiên. Tìm quy luật có thể làm lộ đáp án.",
+        "Thay đổi vị trí đáp án đúng.",
+        "Yêu cầu vận dụng kỹ năng để đi tiếp, tránh việc nhấn nhanh là thắng."
+      ]
+    ],
+    "next": "Học sinh tiếp theo",
+    "methodIntro": "LudusBench thử các trò chơi học tập nhỏ chạy trên trang web. Học sinh mô phỏng trả lời đúng, mắc lỗi, chờ hoặc đoán. Các phép thử xem trò chơi hỏi gì, chấp nhận câu trả lời nào và thưởng cho điều gì.",
+    "briefTitle": "Khi có yêu cầu của giáo viên",
+    "briefBody": "Yêu cầu nêu rõ đối tượng học, kỹ năng và đáp án mong đợi. LudusBench dùng bảng đáp án để kiểm tra cách chấm, mức độ luyện tập và hỗ trợ khi học sinh mắc lỗi.",
+    "gameTitle": "Khi chưa có yêu cầu",
+    "gameBody": "Kết quả chơi thử là có, không hoặc chưa đo được. Không chấm điểm hay kết luận đạt. Thiếu bảng đáp án thì không thể kiểm tra câu trả lời đúng hay đánh giá việc học.",
+    "questionsTitle": "Chơi thử cho biết điều gì?",
+    "questions": [
+      "Trò chơi có bắt đầu được không?",
+      "Học sinh có thể chơi đến hết không?",
+      "Trò chơi có bị treo không?",
+      "Trò chơi có cố rời trang hoặc truy cập mạng không?",
+      "Các nút có đủ lớn, đủ cách nhau và dễ nhấn không?",
+      "Nhấn ngẫu nhiên có đạt điểm tối đa không?",
+      "Chờ có làm mất lượt hay mất điểm không?"
+    ],
+    "unansweredTitle": "“Chưa đo được” nghĩa là gì?",
+    "unansweredBody": "Chưa đủ bằng chứng để kết luận. Việc kéo thả, đáp án vẽ trên màn hình hoặc hình ảnh chưa đặt tên có thể làm học sinh mô phỏng không đi tiếp được. Giáo viên có thể tự thử phần đó.",
+    "limitTitle": "Giáo viên còn cần xem gì?",
+    "limitBody": "Trò chơi đạt yêu cầu vẫn có thể có lỗi. Một lần thử đã bỏ sót yêu cầu trẻ nhập tên. Hãy tự kiểm tra quyền riêng tư và độ chính xác của nội dung. Đề nghị học sinh giải thích đáp án để biết các em đã hiểu gì.",
+    "simTitle": "Kiểm tra ở đâu?",
+    "simBody": "Hầu hết kết quả đến từ trang mô phỏng. Cần trình duyệt thật để đo kích thước, khả năng nhấn nút và phát âm thanh. Con người vẫn cần nghe giọng đọc và xem hình minh họa.",
+    "builderTitle": "Giúp trò chơi dễ kiểm tra hơn",
+    "rules": [
+      "Dùng một trang HTML độc lập hoạt động ngoại tuyến. Tránh cửa sổ bật lên, liên kết ngoài và yêu cầu thông tin cá nhân.",
+      "Dùng nút có tên rõ ràng. Thêm nhãn cho hình ảnh và cho phép nhấn thay vì phải kéo.",
+      "Để câu hỏi, phản hồi và kết thúc trò chơi có thể đọc được bằng văn bản hoặc giọng đọc của trình duyệt.",
+      "Cho phép chơi lại từ đầu mà không cần tải lại trang."
+    ],
+    "back": "Quay lại tự kiểm tra",
+    "clear": "Bỏ chọn",
+    "copyHelp": "Chọn và sao chép ghi chú",
+    "verdict": "Kết quả đạt hay chưa đạt chỉ áp dụng cho lần thử này. Trọng số, trần điểm và ngưỡng đạt là giá trị mặc định của tác giả, chưa được hiệu chỉnh trong lớp học."
+  },
+  "th": {
+    "title": "ทดสอบเกมด้วย LudusBench",
+    "headline": "เกมของคุณสอนอะไร",
+    "intro": "เกมให้รางวัลเมื่อใช้ทักษะที่คุณต้องการสอนหรือเปล่า ส่งเกมเพื่อรับรายงานส่วนตัว หรือลองเล่นเองในมุมของนักเรียน",
+    "start": "เริ่มตรวจด้วยตนเอง",
+    "method": "LudusBench ทำงานอย่างไร",
+    "review": "ลองเล่นแบบนักเรียน",
+    "guide": "เปิดเกมในอีกแท็บ เลือกลักษณะของนักเรียน ลองเล่นแบบนั้น แล้วทำเครื่องหมายตรงสิ่งที่อยากปรับ",
+    "print": "พิมพ์รายการตรวจ",
+    "improvements": "สิ่งที่ควรลองปรับ",
+    "copy": "คัดลอกบันทึก",
+    "copied": "คัดลอกบันทึกแล้ว",
+    "manual": "รายการนี้อยู่ในเบราว์เซอร์ของคุณเท่านั้น ระบบจะส่งเกมไปทดสอบเมื่อคุณส่งผ่านหน้าเฉพาะ",
+    "pupils": [
+      [
+        "รู้คำตอบ",
+        "ใช้ทักษะที่เรียนแล้วชนะได้ไหม",
+        "เลือกทักษะที่ต้องการฝึก ตอบถูกทุกข้อจนจบรอบ แล้วเล่นอีกครั้ง",
+        "ให้ได้ฝึกครบทุกส่วนของเป้าหมาย",
+        "ให้การตอบถูกมีผลต่อเกม และเริ่มใหม่ได้ตั้งแต่ต้น"
+      ],
+      [
+        "ตอบผิด",
+        "เกมช่วยให้ฉันลองอีกครั้งไหม",
+        "ตั้งใจตอบผิดสองครั้ง ดูคำแนะนำ แล้วตอบให้ถูก คำใบ้ช่วยให้คิดหาคำตอบเองได้ไหม",
+        "ให้คำใบ้ที่ช่วยให้เข้าใจข้อผิดพลาด",
+        "เปิดโอกาสให้แก้คำตอบและเข้าใจเหตุผล"
+      ],
+      [
+        "ใช้เวลาคิด",
+        "หยุดคิดก่อนได้ไหม",
+        "หยุดที่คำถามเหมือนกำลังอ่านช้า ๆ แล้วกลับมาเล่นให้จบตา มีอะไรเปลี่ยนไประหว่างที่รอ",
+        "ให้คำถามและคำแนะนำยังอยู่บนหน้าจอ",
+        "ให้เวลาคิดโดยไม่เสียตาหรือคะแนน"
+      ],
+      [
+        "เดาสุ่ม",
+        "ชนะโดยไม่ใช้ทักษะได้ไหม",
+        "กดตำแหน่งเดิมทุกครั้ง แล้วลองเลือกแบบสุ่ม สังเกตว่ามีรูปแบบที่บอกใบ้คำตอบหรือไม่",
+        "สลับตำแหน่งของคำตอบที่ถูก",
+        "ให้ต้องใช้ทักษะเพื่อไปต่อ กดเร็วอย่างเดียวต้องไม่ชนะ"
+      ]
+    ],
+    "next": "นักเรียนคนถัดไป",
+    "methodIntro": "LudusBench ทดสอบเกมการเรียนรู้ขนาดเล็กบนเว็บ นักเรียนจำลองจะตอบถูก ตอบผิด รอ หรือเดา ระบบตรวจว่าเกมถามอะไร ยอมรับคำตอบใด และให้รางวัลกับอะไร",
+    "briefTitle": "เมื่อครูกำหนดโจทย์",
+    "briefBody": "โจทย์บอกกลุ่มผู้เรียน ทักษะ และคำตอบที่คาดหวัง LudusBench ใช้เฉลยตรวจว่าเกมตัดสินคำตอบถูกต้องหรือไม่ ได้ฝึกตรงเป้าหมายไหม และช่วยเหลือเมื่อตอบผิดอย่างไร",
+    "gameTitle": "เมื่อไม่มีโจทย์จากครู",
+    "gameBody": "การทดสอบการเล่นจะตอบว่า ใช่ ไม่ใช่ หรือยังวัดไม่ได้ ไม่มีคะแนนหรือผลผ่าน หากไม่มีเฉลย ระบบไม่สามารถระบุว่าคำตอบใดถูกหรือประเมินการเรียนรู้ได้",
+    "questionsTitle": "การทดสอบการเล่นบอกอะไรได้บ้าง",
+    "questions": [
+      "เริ่มเกมได้ไหม",
+      "เล่นจนจบได้ไหม",
+      "เกมค้างไหม",
+      "เกมพยายามออกจากหน้าหรือเชื่อมต่ออินเทอร์เน็ตไหม",
+      "ปุ่มใหญ่พอ มีระยะห่างและกดถึงไหม",
+      "กดสุ่มแล้วได้คะแนนเต็มไหม",
+      "รอแล้วเสียตาหรือคะแนนไหม"
+    ],
+    "unansweredTitle": "“ยังวัดไม่ได้” หมายถึงอะไร",
+    "unansweredBody": "หลักฐานไม่พอตัดสิน การลาก คำตอบที่วาดบนผืนภาพ หรือภาพที่ไม่มีชื่อ อาจทำให้นักเรียนจำลองไปต่อไม่ได้ ครูลองส่วนนั้นด้วยตนเองได้",
+    "limitTitle": "ครูยังต้องตรวจอะไร",
+    "limitBody": "เกมที่ผ่านอาจยังมีปัญหา ในการทดลองครั้งหนึ่ง ระบบมองข้ามการขอให้เด็กกรอกชื่อ โปรดตรวจความเป็นส่วนตัวและความถูกต้องของเนื้อหา ให้นักเรียนอธิบายคำตอบเพื่อดูว่าเข้าใจอะไรบ้าง",
+    "simTitle": "ทดสอบที่ไหน",
+    "simBody": "ผลส่วนใหญ่มาจากหน้าเว็บจำลอง ขนาดและการเข้าถึงปุ่ม รวมถึงการเล่นเสียงจริงต้องใช้เบราว์เซอร์ และต้องมีคนฟังเสียงและตรวจความเหมาะสมของภาพ",
+    "builderTitle": "ทำให้ทดสอบเกมได้ง่ายขึ้น",
+    "rules": [
+      "ใช้หน้า HTML เดี่ยวที่ทำงานได้โดยไม่ต้องต่ออินเทอร์เน็ต หลีกเลี่ยงหน้าต่างป๊อปอัป ลิงก์ภายนอก และการขอข้อมูลส่วนตัว",
+      "ใช้ปุ่มที่มีชื่อชัดเจน ใส่คำอธิบายภาพ และให้แตะแทนการลากได้",
+      "ใช้ข้อความหรือเสียงอ่านของเบราว์เซอร์สำหรับคำถาม คำแนะนำ และตอนจบเกม",
+      "ให้เริ่มเล่นใหม่ได้โดยไม่ต้องโหลดหน้าเว็บใหม่"
+    ],
+    "back": "กลับไปตรวจด้วยตนเอง",
+    "clear": "ล้างตัวเลือก",
+    "copyHelp": "เลือกแล้วคัดลอกบันทึกเหล่านี้",
+    "verdict": "ผลผ่านหรือไม่ผ่านใช้กับการทดสอบนี้เท่านั้น น้ำหนัก เพดานคะแนน และเกณฑ์ผ่านเป็นค่าเริ่มต้นที่ผู้สร้างกำหนด ยังไม่ได้ปรับเทียบจากการใช้งานในห้องเรียน"
+  },
+  "ms-MY": {
+    "title": "Uji permainan anda dengan LudusBench",
+    "headline": "Apakah yang diajar oleh permainan anda?",
+    "intro": "Adakah permainan memberi ganjaran untuk kemahiran yang ingin diajar? Hantar permainan untuk semakan peribadi atau cuba sendiri dari sudut pandangan murid.",
+    "start": "Mulakan semakan kendiri",
+    "method": "Cara LudusBench berfungsi",
+    "review": "Bermain seperti murid",
+    "guide": "Buka permainan di tab lain. Pilih gaya murid, cuba cara mereka bermain dan tandakan perubahan yang ingin dibuat.",
+    "print": "Cetak senarai semak",
+    "improvements": "Perubahan untuk dicuba",
+    "copy": "Salin nota saya",
+    "copied": "Nota disalin",
+    "manual": "Senarai ini kekal dalam pelayar anda. Permainan hanya dihantar dari halaman penyerahan khas.",
+    "pupils": [
+      [
+        "Tahu jawapan",
+        "Bolehkah saya menang jika menguasai kemahiran ini?",
+        "Pilih kemahiran untuk dilatih. Jawab semua soalan dengan betul sehingga tamat satu pusingan, kemudian main lagi.",
+        "Latih setiap bahagian objektif pembelajaran.",
+        "Pastikan jawapan betul dikira dan murid boleh mula semula."
+      ],
+      [
+        "Membuat kesilapan",
+        "Adakah permainan membantu saya mencuba lagi?",
+        "Pilih jawapan salah dua kali. Lihat maklum balas dan kemudian pilih jawapan betul. Adakah petunjuk itu membantu?",
+        "Terangkan kesilapan dengan petunjuk yang berguna.",
+        "Beri peluang membetulkan jawapan dan memahami sebabnya."
+      ],
+      [
+        "Mengambil masa",
+        "Bolehkah saya berhenti untuk berfikir?",
+        "Berhenti seketika seolah-olah sedang membaca perlahan-lahan. Kembali dan habiskan giliran. Apakah yang berubah semasa menunggu?",
+        "Kekalkan paparan soalan dan arahan.",
+        "Beri masa untuk berfikir tanpa kehilangan giliran atau mata."
+      ],
+      [
+        "Meneka",
+        "Bolehkah saya menang tanpa menggunakan kemahiran itu?",
+        "Tekan tempat yang sama setiap kali, kemudian pilih secara rawak. Cari pola yang membocorkan jawapan.",
+        "Ubah kedudukan jawapan betul.",
+        "Pastikan kemajuan bergantung pada kemahiran supaya menekan dengan pantas sahaja tidak mencukupi."
+      ]
+    ],
+    "next": "Murid seterusnya",
+    "methodIntro": "LudusBench menguji permainan pembelajaran kecil yang dibina sebagai halaman web. Murid simulasi menjawab dengan betul, membuat kesilapan, menunggu atau meneka. Semakan meneliti soalan, jawapan yang diterima dan ganjaran yang diberi.",
+    "briefTitle": "Dengan tugasan guru",
+    "briefBody": "Tugasan menerangkan kumpulan murid, kemahiran dan jawapan yang dijangkakan. LudusBench menggunakan skema jawapan untuk menyemak pemarkahan, latihan kemahiran dan bantuan selepas kesilapan.",
+    "gameTitle": "Tanpa tugasan",
+    "gameBody": "Hasil semakan permainan ialah ya, tidak atau tidak diukur. Tiada markah atau keputusan lulus. Tanpa skema jawapan, ketepatan jawapan dan hasil pembelajaran tidak dapat dinilai.",
+    "questionsTitle": "Apakah yang boleh diketahui daripada ujian bermain?",
+    "questions": [
+      "Adakah permainan boleh dimulakan?",
+      "Bolehkah murid bermain hingga tamat?",
+      "Adakah permainan tersekat?",
+      "Adakah permainan cuba keluar dari halaman atau menggunakan internet?",
+      "Adakah butang cukup besar, berjarak dan mudah dicapai?",
+      "Bolehkah sentuhan rawak mendapat markah penuh?",
+      "Adakah murid hilang giliran atau mata jika menunggu?"
+    ],
+    "unansweredTitle": "Apakah maksud “Tidak diukur”?",
+    "unansweredBody": "Bukti tidak mencukupi untuk membuat keputusan. Seretan, jawapan yang dilukis pada kanvas atau gambar tanpa nama boleh menghalang murid simulasi. Guru boleh mencuba bahagian itu sendiri.",
+    "limitTitle": "Apakah yang masih perlu dinilai oleh guru?",
+    "limitBody": "Permainan yang lulus mungkin masih bermasalah. Dalam satu ujian, permintaan nama pertama kanak-kanak tidak dikesan. Semak privasi dan ketepatan isi sendiri. Minta murid menerangkan jawapan untuk mengetahui apa yang difahami.",
+    "simTitle": "Di manakah ujian dijalankan?",
+    "simBody": "Kebanyakan hasil datang daripada halaman simulasi. Saiz dan capaian butang serta main balik audio sebenar memerlukan pelayar. Seseorang masih perlu mendengar suara dan menilai kesesuaian gambar.",
+    "builderTitle": "Mudahkan permainan anda diuji",
+    "rules": [
+      "Gunakan halaman HTML kendiri yang boleh dimainkan di luar talian. Elakkan tetingkap timbul, pautan luar dan permintaan maklumat peribadi.",
+      "Gunakan butang bernama jelas. Labelkan gambar dan sediakan pilihan sentuh selain menyeret.",
+      "Pastikan soalan, maklum balas dan paparan akhir boleh dibaca sebagai teks atau melalui suara pelayar.",
+      "Benarkan murid memulakan permainan baharu tanpa memuatkan semula halaman."
+    ],
+    "back": "Kembali ke semakan kendiri",
+    "clear": "Kosongkan pilihan",
+    "copyHelp": "Pilih dan salin nota ini",
+    "verdict": "Lulus atau gagal hanya merujuk kepada ujian ini. Wajaran, had markah dan markah lulus ialah tetapan asal penulis yang belum ditentukur di bilik darjah."
+  },
+  "ko": {
+    "title": "LudusBench로 게임 테스트하기",
+    "headline": "이 게임에서 무엇을 배울까요?",
+    "intro": "가르치려는 능력을 발휘해야 점수를 얻을 수 있나요? 게임을 제출해 나만의 보고서를 받거나 학생의 입장에서 직접 플레이해 보세요.",
+    "start": "직접 점검하기",
+    "method": "LudusBench 사용 원리",
+    "review": "학생처럼 플레이하기",
+    "guide": "다른 탭에서 게임을 여세요. 학생 유형을 고른 뒤 그 방식대로 플레이하고 바꾸고 싶은 점을 선택하세요.",
+    "print": "목록 인쇄",
+    "improvements": "개선할 점",
+    "copy": "메모 복사",
+    "copied": "메모를 복사했습니다",
+    "manual": "이 목록은 브라우저에만 남습니다. 게임은 별도의 제출 페이지에서만 전송됩니다.",
+    "pupils": [
+      [
+        "정답을 아는 학생",
+        "실력을 발휘하면 이길 수 있나요?",
+        "연습할 능력을 하나 고르세요. 모든 문제를 맞히며 한 판을 마친 뒤 다시 플레이하세요.",
+        "학습 목표의 모든 부분을 연습하도록 구성하기.",
+        "정답을 결과에 반영하고 처음부터 다시 시작할 수 있게 하기."
+      ],
+      [
+        "실수하는 학생",
+        "다시 풀어 볼 수 있게 도와주나요?",
+        "일부러 두 번 틀리고 도움말을 본 뒤 정답을 고르세요. 도움말만으로 답을 찾을 수 있었나요?",
+        "틀린 이유를 이해하는 데 쓸 수 있는 단서 주기.",
+        "답을 고치고 왜 맞는지 확인할 기회 주기."
+      ],
+      [
+        "천천히 생각하는 학생",
+        "잠깐 멈춰 생각해도 되나요?",
+        "문제를 천천히 읽듯 잠시 멈췄다가 돌아와 차례를 마치세요. 기다리는 동안 무엇이 달라졌나요?",
+        "문제와 안내를 계속 볼 수 있도록 하기.",
+        "기다려도 점수나 차례를 잃지 않도록 하기."
+      ],
+      [
+        "찍는 학생",
+        "실력을 쓰지 않고도 이길 수 있나요?",
+        "계속 같은 자리를 누른 뒤 무작위로 고르세요. 정답을 알려 주는 규칙이 있는지 살펴보세요.",
+        "정답의 위치 바꾸기.",
+        "빠르게 누르는 것만으로는 이길 수 없도록 학습한 능력과 진행을 연결하기."
+      ]
+    ],
+    "next": "다음 학생",
+    "methodIntro": "LudusBench는 작은 웹 학습 게임을 테스트합니다. 가상 학생이 정답을 맞히고, 실수하고, 기다리거나 찍어 봅니다. 게임이 무엇을 묻고 어떤 답과 행동에 보상을 주는지 확인합니다.",
+    "briefTitle": "교사가 과제를 정한 경우",
+    "briefBody": "대상 학생과 학습할 능력, 예상 답을 제시합니다. 정답표를 바탕으로 채점이 올바른지, 목표를 연습하는지, 실수했을 때 도움이 되는지 확인합니다.",
+    "gameTitle": "과제를 정하지 않은 경우",
+    "gameBody": "플레이 결과는 예, 아니요, 측정 안 됨으로 표시됩니다. 점수나 합격 판정은 없습니다. 정답표가 없으면 답이 맞는지, 학생이 무엇을 배웠는지 알 수 없습니다.",
+    "questionsTitle": "플레이 검사로 무엇을 알 수 있나요?",
+    "questions": [
+      "게임이 시작되나요?",
+      "끝까지 플레이할 수 있나요?",
+      "진행이 멈추나요?",
+      "현재 페이지를 벗어나거나 인터넷에 연결하려고 하나요?",
+      "버튼이 충분히 크고 간격이 적당하며 누르기 쉬운가요?",
+      "무작위로 눌러도 만점을 받을 수 있나요?",
+      "기다리면 점수나 차례를 잃나요?"
+    ],
+    "unansweredTitle": "‘측정 안 됨’은 무슨 뜻인가요?",
+    "unansweredBody": "판단할 근거가 부족합니다. 끌어 놓기, 화면에 그린 답이나 이름 없는 이미지 때문에 가상 학생이 진행하지 못할 수 있습니다. 교사가 그 부분을 직접 확인하세요.",
+    "limitTitle": "교사가 확인할 부분은 무엇인가요?",
+    "limitBody": "검사를 통과해도 문제가 남을 수 있습니다. 한 실험에서는 어린이의 이름을 묻는 화면을 놓쳤습니다. 개인정보 보호와 내용의 정확성을 직접 확인하세요. 학생에게 답을 설명하게 해 이해한 내용을 알아보세요.",
+    "simTitle": "어디서 테스트하나요?",
+    "simBody": "대부분의 결과는 모의 페이지에서 나옵니다. 버튼의 크기와 접근성, 실제 음성 재생은 브라우저에서 확인해야 합니다. 음성과 그림이 적절한지는 사람이 살펴야 합니다.",
+    "builderTitle": "테스트하기 쉬운 게임 만들기",
+    "rules": [
+      "오프라인에서 작동하는 독립 HTML 페이지를 사용하세요. 팝업과 외부 링크, 개인정보 요청은 피하세요.",
+      "버튼 이름을 명확히 쓰고 이미지에 설명을 붙이세요. 끌기 대신 터치로도 조작할 수 있게 하세요.",
+      "문제, 피드백, 게임 종료를 텍스트나 브라우저 음성으로 전달하세요.",
+      "페이지를 새로 고치지 않고 처음부터 다시 플레이할 수 있게 하세요."
+    ],
+    "back": "직접 점검으로 돌아가기",
+    "clear": "선택 지우기",
+    "copyHelp": "메모를 선택해 복사하세요",
+    "verdict": "통과 여부는 이번 테스트에만 해당합니다. 가중치, 점수 상한, 통과 기준은 제작자가 정한 기본값이며 실제 수업을 통해 보정되지 않았습니다."
+  },
+  "ja": {
+    "title": "LudusBench でゲームをテスト",
+    "headline": "ゲームで何を学べますか？",
+    "intro": "身につけてほしい力を使うと得点できるでしょうか。ゲームを送って自分だけのレポートを受け取るか、学習者の立場で試してみましょう。",
+    "start": "自分でチェックする",
+    "method": "LudusBench の仕組み",
+    "review": "学習者になってプレイ",
+    "guide": "別のタブでゲームを開きましょう。学習者のタイプを選び、その遊び方を試して、改善したい点にチェックを入れます。",
+    "print": "チェック表を印刷",
+    "improvements": "試したい改善点",
+    "copy": "メモをコピー",
+    "copied": "メモをコピーしました",
+    "manual": "このチェック表はブラウザ内だけで使います。ゲームの送信は専用ページから行います。",
+    "pupils": [
+      [
+        "答えを知っている",
+        "習った力を使えば勝てますか？",
+        "練習したい力を決めます。すべて正解して最後まで進み、もう一度プレイしましょう。",
+        "学習目標のすべての項目を練習できるようにする。",
+        "正解が結果に反映され、最初からやり直せるようにする。"
+      ],
+      [
+        "間違える",
+        "もう一度挑戦する助けがありますか？",
+        "わざと二度間違え、ヒントを見てから正解を選びます。ヒントから答えを考えられましたか？",
+        "間違いに気づける具体的なヒントを出す。",
+        "答えを直して、正解の理由を理解できるようにする。"
+      ],
+      [
+        "じっくり考える",
+        "考える時間がありますか？",
+        "ゆっくり読むつもりで問題の途中で待ち、戻って続きを進めます。その間に何が変わりましたか？",
+        "問題と説明を表示したままにする。",
+        "待っても順番や得点を失わずに考えられるようにする。"
+      ],
+      [
+        "当てずっぽう",
+        "力を使わなくても勝てますか？",
+        "同じ場所を押し続け、次はランダムに選びます。正解がわかってしまうパターンを探しましょう。",
+        "正解の位置を変える。",
+        "連打だけでは進めず、学んだ力が必要な仕組みにする。"
+      ]
+    ],
+    "next": "次の学習者",
+    "methodIntro": "LudusBench は小さなウェブ学習ゲームをテストします。模擬学習者が正解したり、間違えたり、待ったり、勘で選んだりします。何が出題され、どんな答えや行動が評価されるかを調べます。",
+    "briefTitle": "先生の課題設定がある場合",
+    "briefBody": "対象者、練習する力、正しい答えを指定します。解答表と照らし合わせて、正誤判定、目標に沿った練習、間違えたときの手助けを確認します。",
+    "gameTitle": "課題設定がない場合",
+    "gameBody": "遊びやすさを「はい」「いいえ」「未測定」で示します。点数や合格判定はありません。解答表がないと、答えの正しさや学習効果は判断できません。",
+    "questionsTitle": "遊びやすさのチェックでわかること",
+    "questions": [
+      "ゲームを開始できますか？",
+      "最後まで進めますか？",
+      "途中で固まりますか？",
+      "ページの外に移動したり、インターネットに接続したりしようとしますか？",
+      "ボタンは十分な大きさと間隔で、押せる場所にありますか？",
+      "ランダムに押しても満点になりますか？",
+      "待つと順番や得点を失いますか？"
+    ],
+    "unansweredTitle": "「未測定」とは？",
+    "unansweredBody": "判断に必要な情報が足りません。ドラッグ、画面に描かれた答え、名前のない画像などで模擬学習者が進めない場合があります。先生がその部分を試してみてください。",
+    "limitTitle": "先生が確認すること",
+    "limitBody": "合格しても問題が残ることがあります。以前のテストでは、子どもの名前を入力させる画面を見落としました。個人情報と内容の正確さを確認し、学習者に答えの理由を説明してもらいましょう。",
+    "simTitle": "どこでテストしますか？",
+    "simBody": "ほとんどの結果は模擬ページから得られます。ボタンの大きさや押しやすさ、実際の音声再生にはブラウザが必要です。声や画像が適切かどうかは人が確認します。",
+    "builderTitle": "テストしやすいゲームにする",
+    "rules": [
+      "オフラインで動く単独の HTML ページを使います。ポップアップ、外部リンク、個人情報の入力を避けましょう。",
+      "ボタンにわかりやすい名前を付け、画像に説明を付けます。ドラッグの代わりにタップでも操作できるようにします。",
+      "問題、フィードバック、終了画面は文字かブラウザの読み上げで伝えます。",
+      "ページを再読み込みせずに最初から遊べるようにします。"
+    ],
+    "back": "セルフチェックに戻る",
+    "clear": "選択をクリア",
+    "copyHelp": "メモを選択してコピー",
+    "verdict": "合否はこのテストに限った結果です。重み、点数の上限、合格基準は作者の初期設定で、授業での検証に基づく調整はまだ行われていません。"
+  },
+  "zh-Hans": {
+    "title": "用 LudusBench 测试你的游戏",
+    "headline": "你的游戏教了什么？",
+    "intro": "玩家用上你想教的能力才能得分吗？送出游戏取得个人报告，或站在学生的角度自己试玩。",
+    "start": "开始自我检查",
+    "method": "LudusBench 如何运作",
+    "review": "像学生一样玩",
+    "guide": "在另一个标签页打开游戏。选一种学生的玩法，实际试试，再勾选想改进的地方。",
+    "print": "打印清单",
+    "improvements": "可以试试的调整",
+    "copy": "复制我的笔记",
+    "copied": "已复制笔记",
+    "manual": "这份清单只留在浏览器里。只有在提交页面送出游戏才会进行测试。",
+    "pupils": [
+      [
+        "知道答案",
+        "掌握这项能力就能赢吗？",
+        "先选一项想让学生练习的能力。每题都答对，玩完一轮再重玩。",
+        "练习到学习目标的每一部分。",
+        "答对要有进展，重玩时要能重新开始。"
+      ],
+      [
+        "答错了",
+        "游戏会帮助我再试一次吗？",
+        "故意答错两次。看看提示，再选正确答案。提示有帮你找出答案吗？",
+        "给学生能用来修正错误的线索。",
+        "让学生改答案，并理解为什么答对了。"
+      ],
+      [
+        "慢慢想",
+        "我能停下来想一想吗？",
+        "像在慢慢读题一样，先停一下再回来完成这一回合。等待时发生了什么变化？",
+        "让题目和说明一直看得见。",
+        "给学生思考时间，不扣分也不跳过回合。"
+      ],
+      [
+        "靠猜测",
+        "不用这项能力也能赢吗？",
+        "每题都点同一个位置，再改成随机选。留意有没有泄漏答案的规律。",
+        "变换正确答案的位置。",
+        "让学生必须用上这项能力，别让快速点击就能赢。"
+      ]
+    ],
+    "next": "下一位学生",
+    "methodIntro": "LudusBench 会测试小型网页学习游戏。模拟学生会答对、犯错、等待或猜测。测试会观察游戏问了什么、接受哪些答案，以及怎样才能得分。",
+    "briefTitle": "有教师提供的学习要求",
+    "briefBody": "教师说明学生程度、目标与预期答案。LudusBench 会比对答案，检查游戏有没有练到目标、判断正误是否合理，以及答错时有没有实用的协助。",
+    "gameTitle": "没有学习要求",
+    "gameBody": "试玩检查会回答「是」、「否」或「未测量」。不给分，也不判定通过。没有答案表就无法核对正确答案或判断学习成效。",
+    "questionsTitle": "试玩检查能告诉我什么？",
+    "questions": [
+      "游戏能开始吗？",
+      "学生能玩到结束吗？",
+      "游戏会卡住吗？",
+      "游戏会尝试离开页面或连上网络吗？",
+      "按钮大小、间距和位置方便操作吗？",
+      "随机点击也能得满分吗？",
+      "停下来思考会失去回合或分数吗？"
+    ],
+    "unansweredTitle": "「未测量」是什么意思？",
+    "unansweredBody": "证据不足，无法判断。拖拽、画布上的答案或没有文字标签的图片，可能让模拟学生无法继续。教师可以亲自试试那一段。",
+    "limitTitle": "还有哪些地方需要教师判断？",
+    "limitBody": "游戏通过测试仍可能有问题。曾有一次，测试漏掉了要求孩子输入名字的界面。请自行确认隐私与内容正确性，也可请学生解释答案，了解他们学到了什么。",
+    "simTitle": "在哪里测试？",
+    "simBody": "多数结果来自模拟页面。按钮大小、能否点到，以及声音是否真的播放，需要用浏览器测试。语音和图片是否合适仍要亲自确认。",
+    "builderTitle": "让游戏更容易测试",
+    "rules": [
+      "使用可离线运作的独立 HTML 网页，避免弹窗、外部链接和索取个人信息。",
+      "使用名称清楚的按钮，为图片加上文字标签，并提供点击选项代替拖拽。",
+      "题目、反馈和结束界面要能用文字阅读或由浏览器朗读。",
+      "让学生无须重新加载页面就能从头再玩。"
+    ],
+    "back": "返回自我检查",
+    "clear": "清除选择",
+    "copyHelp": "选取并复制笔记",
+    "verdict": "通过或未通过只适用于这次测试。权重、分数上限与通过门槛皆为作者设定的预设值，尚未经课堂实测校准。"
+  }
+}

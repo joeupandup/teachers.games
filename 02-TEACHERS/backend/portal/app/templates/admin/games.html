@@ -1,24 +1,68 @@
 {% extends "base.html" %}
-{% block title %}Admin · Games{% endblock %}
+{% from "admin/_moderation.html" import decision, version_fields, symbol with context %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/moderation.css') }}">{% endblock %}
+{% block title %}{{ mt('Quarantine' if held else 'Games and uploads') }}{% endblock %}
 {% block content %}
-<div class="section-head"><h1>{{ t('admin.games.heading') }}</h1><a href="{{ url_for('admin.home') }}">{{ t('admin.homeLink') }}</a></div>
-<div class="table-wrap">
-  <table>
-    <thead><tr><th>{{ t('dash.col.title') }}</th><th>{{ t('admin.col.owner') }}</th><th>{{ t('dash.col.status') }}</th><th>{{ t('admin.col.featured') }}</th>{% if current_user.role == 'admin' and not clean_instance %}<th>{{ t('admin.col.carousel') }}</th>{% endif %}<th>{{ t('dash.col.actions') }}</th></tr></thead>
-    <tbody>
-      {% for g in games %}
-      <tr>
-        <td>{{ g.title }}</td>
-        <td>@{{ g.username }}</td>
-        <td><span class="status-pill status-{{ g.status }}">{{ g.status|replace('_',' ') }}</span>{% if g.banned %} <span class="status-pill status-quarantined">{{ rt('Banned') }}</span>{% endif %}{% if g.owner_strikes %}<br><small>{{ rt('Removed games of this teacher: {count}', count=g.owner_strikes) }}</small>{% endif %}</td>
-        <td>{{ t('admin.yes') if g.featured else t('admin.no') }}</td>
-        {% if current_user.role == 'admin' and not clean_instance %}<td>{{ t('admin.yes') if g.in_carousel else t('admin.no') }}</td>{% endif %}
-        <td>
-          <div class="mod-actions"><form method="post" action="{{ url_for('admin.game_status', game_id=g.id) }}" class="inline-admin-form">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<div class="tg-admin">
+  <div class="tg-heading">
+    <h1>{{ mt('Quarantine' if held else 'Games and uploads') }}</h1>
+    <a href="{{ url_for('admin.home') }}">{{ t('admin.homeLink') }}</a>
+  </div>
+  {% if clean_instance %}
+  <nav class="tg-queues" aria-label="{{ t('admin.nav.games') }}">
+    <a href="{{ url_for('admin.games', q=term or none) }}" {% if not held %}aria-current="page"{% endif %}>{{ symbol('games') }}{{ mt('Games and uploads') }}<b>{{ counts.uploads }}</b></a>
+    <a href="{{ url_for('admin.games', status='links') }}">{{ symbol('link') }}{{ lt('Link review') }}<b>{{ waiting_links|length }}</b></a>
+    <a href="{{ url_for('admin.games', status='quarantined', q=term or none) }}" {% if held %}aria-current="page"{% endif %}>{{ symbol('hold') }}{{ mt('Quarantine') }}<b>{{ counts.held }}</b></a>
+  </nav>
+  <form class="tg-search" method="get" action="{{ url_for('admin.games') }}" role="search">
+    <input type="hidden" name="lang" value="{{ locale }}">
+    {% if held %}<input type="hidden" name="status" value="quarantined">{% endif %}
+    <input type="search" name="q" value="{{ term }}" maxlength="100" aria-label="{{ mt('Search by title or teacher') }}" placeholder="{{ mt('Search by title or teacher') }}">
+    <button class="mod-btn mod-primary" type="submit">{{ rt('Search') }}</button>
+    {% if term %}<a href="{{ url_for('admin.games', status='quarantined' if held else none) }}">{{ rt('Clear') }}</a>{% endif %}
+  </form>
+  {% endif %}
+  {% if held %}<p class="tg-explain">{{ mt('Only staff can open this upload. Its files and versions will be kept.') }}</p>{% endif %}
+  <div class="tg-list">
+  {% for g in games %}
+    <article id="upload-{{ g.id }}" class="tg-upload">
+      <div class="tg-description">
+        <div class="tg-meta">
+          <span class="tg-status tg-{{ g.status }}">{{ status_label(g.status) }}</span>
+          {% if g.banned %}<strong>{{ rt('Banned') }}</strong>{% endif %}
+          {% if g.featured %}<span>{{ t('admin.col.featured') }}</span>{% endif %}
+          {% if g.in_carousel and not clean_instance %}<span>{{ t('admin.inCarousel') }}</span>{% endif %}
+          <span>#{{ g.id }} · {{ rt('Version') }} {{ g.current_version }}</span>
+        </div>
+        <h2><a href="{{ url_for('public.game_detail', slug=g.slug) }}">{{ g.title }}</a></h2>
+        <div class="tg-meta"><strong>@{{ g.username }}</strong> · {{ (g.updated_at|string)[:10] }}
+          {% if g.owner_strikes %} · {{ rt('Removed games of this teacher: {count}', count=g.owner_strikes) }}{% endif %}
+        </div>
+        {% set record = records.get(g.id) %}
+        {% if held and record and not g.banned %}
+        <div class="tg-record">
+          {{ mt('Quarantined by') }} <strong>@{{ record.username or '—' }}</strong> · {{ (record.created_at|string)[:16]|replace('T',' ') }}
+          · {{ mt('Previously') }} {{ status_label(record.details.previous) }}
+          {% if record.details.note %}<p>{{ record.details.note }}</p>{% endif %}
+        </div>
+        {% endif %}
+      </div>
+      <div class="tg-tools">
+        {% if g.id in waiting_links %}<a class="mod-btn tg-review-link" href="{{ url_for('admin.games', status='links', q='#' ~ g.id) }}">{{ symbol('link') }}{{ lt('Link review') }}</a>{% endif %}
+        {% if held %}<a class="mod-btn" href="{{ url_for('public.game_detail', slug=g.slug) }}">{{ mt('Review upload') }}</a>{% endif %}
+        {% if clean_instance and not g.banned %}
+          {% if held and current_user.role != 'admin' %}<small>{{ mt('Only an administrator can release this upload.') }}</small>
+          {% else %}{{ decision(g, g.id, g.title, held) }}{% endif %}
+        {% endif %}
+        {% if not held and not g.banned %}
+          <details class="tg-manage">
+            <summary class="mod-btn">{{ mt('Manage') }}{{ symbol('more') }}</summary>
+            <form method="post" action="{{ url_for('admin.game_status', game_id=g.id) }}" class="inline-admin-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            {{ version_fields(g) }}
             <select name="status" aria-label="{{ t('dash.col.status') }} · {{ g.title }}">
-              {% for s in ['published','pending_review','unpublished','quarantined','archived','draft'] %}
-              <option value="{{ s }}" {% if g.status==s %}selected{% endif %}>{{ s }}</option>
+              {% for s in ['published','pending_review','unpublished','quarantined','archived','draft'] if not clean_instance or s != 'quarantined' %}
+              <option value="{{ s }}" {% if g.status==s %}selected{% endif %}>{{ status_label(s) }}</option>
               {% endfor %}
             </select>
             <select name="featured" aria-label="{{ t('admin.col.featured') }} · {{ g.title }}">
@@ -31,14 +75,17 @@
             </select>{% endif %}
             <button class="mod-btn mod-primary" type="submit">{{ t('admin.update') }}</button>
           </form>
+          </details>
+          {% endif %}
           {% if g.banned %}{% if current_user.role == 'admin' %}<form method="post" action="{{ url_for('admin.game_unban', game_id=g.id) }}" class="inline-admin-form">
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
             <button class="mod-btn mod-approve" type="submit">{{ rt('Lift the ban') }}</button>
           </form>{% endif %}
-          {% else %}<details class="ban-game">
+          {% elif not held %}<details class="ban-game">
             <summary>{{ rt('Ban this game') }}</summary>
             <form method="post" action="{{ url_for('admin.game_ban', game_id=g.id) }}" class="inline-admin-form">
               <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              {{ version_fields(g) }}
               <label>{{ rt('Reason') }} <select name="reason" required>{% for value, label in ban_reasons %}<option value="{{ value }}">{{ rt(label) }}</option>{% endfor %}</select></label>
               <label>{{ rt('Note for the teacher (optional)') }} <input name="note" maxlength="1000"></label>
               <button class="mod-btn mod-delete" type="submit">{{ rt('Ban') }}</button>
@@ -55,11 +102,19 @@
               <button class="mod-btn" type="submit">{{ rt('Stop lessons' if g.lesson_trusted else 'Allow lessons') }}</button>
             </form>
           </details>
-          {% endif %}</div>
-        </td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+          {% endif %}
+      </div>
+    </article>
+  {% else %}
+    <p class="tg-no-results">{{ mt('No uploads in quarantine.' if held and not term else 'No matching uploads.') }}</p>
+  {% endfor %}
+  </div>
+  {% if pages > 1 %}
+  <nav class="tg-pages" aria-label="{{ mt('Quarantine' if held else 'Games and uploads') }}">
+    {% if page > 1 %}<a class="mod-btn" href="{{ url_for('admin.games', status='quarantined' if held else none, q=term or none, page=page-1) }}">{{ rt('Previous') }}</a>{% endif %}
+    <strong>{{ page }} / {{ pages }}</strong>
+    {% if page < pages %}<a class="mod-btn" href="{{ url_for('admin.games', status='quarantined' if held else none, q=term or none, page=page+1) }}">{{ rt('Next') }}</a>{% endif %}
+  </nav>
+  {% endif %}
 </div>
 {% endblock %}

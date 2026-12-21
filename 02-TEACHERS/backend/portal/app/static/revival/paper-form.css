@@ -1,0 +1,230 @@
+/* Paper activities share the native site's type, colour and appearance controls. */
+#paper-editor {
+  max-width: 1100px;
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+}
+.pw-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+}
+#paper-editor h1 {
+  font-size: clamp(32px, 4vw, 44px);
+  margin: 16px 0 8px;
+}
+.pw-intro {
+  margin: 0 0 24px;
+  color: var(--secondary);
+  font-size: 17px;
+}
+.pw-errors {
+  color: var(--ink);
+  background: var(--softgold);
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  padding: 15px 20px 15px 36px;
+  font-size: 16px;
+}
+.pw-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.pw-block, .pw-sheet {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.pw-block {
+  display: grid;
+  grid-column: 1;
+  gap: 18px;
+  padding: clamp(20px, 3vw, 32px);
+}
+.pw-block h2 {
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(21px, 2vw, 26px);
+}
+.pw-block h2 span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 900;
+  background: var(--softblue);
+  color: var(--link);
+}
+.pw-field, .pw-pair, .pw-timing {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  align-items: start;
+}
+.pw-pair, .pw-timing {
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+}
+.pw-timing {grid-template-columns: 1.45fr 1fr 1fr}
+.pw-field label, .pw-block summary {
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 800;
+}
+.pw-field p, .pw-optional {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+}
+#paper-editor .pw-field :is(input, select, textarea) {
+  font: 500 16px/1.5 var(--font);
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: none;
+}
+#paper-editor .pw-field :is(input, textarea)::placeholder {color: var(--muted); opacity: 1}
+#paper-editor .pw-field :is(input, select, textarea):focus {
+  outline: 3px solid var(--softblue);
+  border-color: var(--blue);
+  outline-offset: 1px;
+}
+#paper-editor .pw-field :is(input, textarea):user-invalid {border-color: var(--gold)}
+.pw-field option {color: var(--ink); background: var(--surface)}
+.pw-block details {
+  background: var(--well);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.pw-block summary {cursor: pointer}
+.pw-categories {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+  gap: 12px;
+}
+.pw-categories label, .pw-consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: var(--secondary);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pw-block input[type=checkbox] {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--blue);
+  margin: 2px 0 0;
+  flex: none;
+}
+.pw-actions {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.pw-preview {min-width: 0; grid-column: 1}
+.pw-preview h2 {margin: 0 0 12px; font-size: 20px}
+.pw-sheet {overflow: hidden}
+.pw-sheet-top {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background-color: var(--softblue);
+  background-image: radial-gradient(color-mix(in srgb, var(--link) 20%, transparent) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.pw-sheet-info {padding: 21px}
+.pw-sheet-info strong {font-size: 14px; color: var(--link); font-weight: 900}
+.pw-sheet-info h3 {font-size: 24px; margin: 5px 0 10px; font-weight: 900}
+.pw-sheet-info p {font-size: 15px; color: var(--secondary); margin: 0 0 12px}
+.pw-sheet-info :is(h3, p) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.pw-facts {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 13px;
+  color: var(--secondary);
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 8px 17px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.pw-facts span {display: flex; gap: 5px; align-items: start}
+.pw-facts svg {
+  margin-top: 2px;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  flex: none;
+}
+.pw-badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--green);
+  background: var(--softgreen);
+  padding: 5px 10px;
+  border-radius: 8px;
+  margin-top: 14px;
+}
+@media (min-width: 875px) {
+  .pw-layout:has(.pw-preview:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) clamp(290px, 28vw, 350px);
+    column-gap: clamp(24px, 3vw, 40px);
+  }
+  .pw-preview {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    position: sticky;
+    top: 100px;
+  }
+}
+@media (max-width: 874px) {
+  .pw-sheet {display: grid; grid-template-columns: minmax(90px, 28%) minmax(0, 1fr)}
+  .pw-sheet-top {padding: 10px}
+  .pw-sheet-info {padding: 16px}
+  .pw-sheet-info h3 {font-size: 20px}
+}
+@media (max-width: 640px) {
+  .pw-pair {grid-template-columns: minmax(0, 1fr)}
+  .pw-timing {grid-template-columns: repeat(2, minmax(0, 1fr))}
+  .pw-timing .pw-field:first-child {grid-column: 1 / -1}
+  .pw-layout {gap: 16px}
+  .pw-intro {font-size: 16px; margin-bottom: 16px}
+  .pw-back {font-size: 14px}
+  .pw-block {padding: 18px 16px; border-radius: 16px}
+  .pw-actions .btn {flex: 1 1 155px}
+}

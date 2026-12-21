@@ -17,15 +17,23 @@
   });
 
   // --- Caps Lock hint ------------------------------------------------------
+  var capsHintCount = 0;
   document.querySelectorAll('input[type="password"]').forEach(function (input) {
+    capsHintCount += 1;
     var hint = document.createElement("div");
     hint.className = "hint";
     hint.hidden = true;
+    hint.id = (input.id || "password") + "-caps-" + capsHintCount;
+    hint.setAttribute("role", "status");
+    hint.setAttribute("aria-live", "polite");
     hint.textContent = window.cbgI18n.t("auth.capsLock");
     input.insertAdjacentElement("afterend", hint);
     input.addEventListener("keyup", function (e) {
       var on = e.getModifierState && e.getModifierState("CapsLock");
       hint.hidden = !on;
+      // Only a shown hint describes the field: a hidden one's words would still be read out with it.
+      if (on) input.setAttribute("aria-describedby", hint.id);
+      else input.removeAttribute("aria-describedby");
     });
   });
 

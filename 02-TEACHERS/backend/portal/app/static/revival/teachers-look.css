@@ -72,6 +72,34 @@ img.teachers-logo.teachers-logo-dark, img.hero-logo.hero-logo-dark,
 #header .mobile-menu .door-sub .dp-chips .chip { min-height: 44px; justify-content: flex-start; }
 #header .mobile-menu .dp-chart a { display: grid; }
 
+/* On the desktop the Games arrow stays with the book. On small boards the
+   same link sits immediately beside the book when the menu folds away. */
+#header .game-well-link {
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  min-height: 44px; border-radius: 12px;
+}
+#header .game-well-link img { width: clamp(94px, 8.3vw, 126px); height: 35px; object-fit: contain; }
+#header .game-well-link:is(:hover, :focus-visible) { background: var(--softblue); }
+#header .game-well-link:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+@media (min-width: 1024px) {
+  #header .header-inner > .game-well-link { display: none; }
+  #header .top-doors .game-well-link { margin-inline: 0 6px; }
+}
+@media (max-width: 559px) {
+  #header .wrap.header-inner:has(> .game-well-link) { width: calc(100% - 20px); gap: 5px; }
+  #header .header-inner:has(> .game-well-link) .teachers-brand {
+    background: center / contain no-repeat url(assets/teachers-games-book.svg);
+    width: 38px; height: 42px; flex: none;
+  }
+  #header .header-inner:has(> .game-well-link) .teachers-brand img { display: none; }
+  #header .game-well-link img { width: clamp(72px, calc(100vw - 298px), 106px); height: 32px; }
+}
+@media (max-width: 374px) {
+  #header .header-inner:has(> .game-well-link) .teachers-brand { width: 32px; }
+  #header .wrap.header-inner:has(> .game-well-link) { width: calc(100% - 12px); padding-inline: 0; gap: 3px; }
+  #header .game-well-link img { width: clamp(54px, calc(100vw - 260px), 98px); }
+}
+
 /* Search: the box gives way before the bar overflows; its extra controls belong to the phone layout. */
 #header .top-search { min-width: 150px; }
 .top-search input::placeholder { color: var(--muted); opacity: 1; }
@@ -183,6 +211,22 @@ img.teachers-logo.teachers-logo-dark, img.hero-logo.hero-logo-dark,
   #header .top-search { min-width: 142px; padding-left: 10px; gap: 4px; }
   #header .top-search input[name=q] { padding-inline: 2px; }
   #header .door-classboard > summary { padding-inline: 6px; font-size: 9.5px; }
+}
+@media (min-width: 1281px) and (max-width: 1399px) {
+  /* As on smaller screens, let the search button carry the lens so long labels keep room for typing. */
+  #header .game-well-link + .top-search > .ico,
+  #header .game-well-link + .top-search > button[type="submit"] > span { display: none; }
+  #header .game-well-link + .top-search > button[type="submit"] > .ico { display: block; width: 17px; height: 17px; }
+}
+@media (min-width: 1024px) and (max-width: 1130px) {
+  /* Keep all three menu labels and the search field on the narrower boards. */
+  #header .header-inner:has(> .game-well-link) { gap: 5px; }
+  #header .header-inner:has(> .game-well-link) .top-doors .door > summary { font-size: 14px; padding-inline: 5px; }
+  #header .game-well-link + .top-search { min-width: 130px; }
+  #header .game-well-link ~ .utilities .door-classboard > summary { width: 44px; height: 44px; align-items: center; }
+  #header .game-well-link ~ .utilities .door-classboard > summary > span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
 }
 @media (max-width: 1023px) {
   #header .top-doors, #header .top-search, #header .door-classboard { display: none; }

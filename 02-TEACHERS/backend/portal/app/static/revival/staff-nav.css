@@ -1,0 +1,41 @@
+/* Give staff the first action in the avatar menu, including on small screens. */
+#header .account-menu .account-panel:has(.staff-nav) {
+  max-height: min(680px, calc(100dvh - 95px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#header .account-panel .staff-nav {
+  display: grid;
+  gap: 3px;
+  margin: 3px 2px 5px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 5px;
+}
+#header .staff-nav a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.3;
+  text-decoration: none;
+  border-radius: 10px;
+  min-height: 40px;
+  overflow-wrap: anywhere;
+}
+#header .staff-nav .staff-panel {
+  min-height: 48px;
+  background: var(--link);
+  color: var(--surface);
+  font-size: 15px;
+  font-weight: 900;
+}
+#header .staff-nav .ico { width: 20px; height: 20px; flex: none; }
+#header .staff-panel .ico:last-child { margin-left: auto; width: 17px; height: 17px; }
+#header .staff-nav a:hover { background: var(--softblue); color: var(--link); }
+#header .staff-nav .staff-panel:hover { background: var(--ink); color: var(--surface); }
+#header .staff-nav a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.game-section .tg-review { background: var(--softgold); border: 1px solid var(--gold); }
+.game-section .tg-review h2 { margin-block: 12px; }

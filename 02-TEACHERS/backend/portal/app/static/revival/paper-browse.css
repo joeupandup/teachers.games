@@ -1,0 +1,151 @@
+/* The activity library uses the same tabs and card grid as the games library. */
+.search-modes.with-paper .search-mode {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.search-modes.with-paper .search-mode > .ico { flex: none; }
+.paper-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-top: 28px;
+}
+.paper-intro > div { flex: 1 1 510px; min-width: 0; }
+.paper-intro p { color: var(--secondary); margin: 6px 0 0; }
+.paper-intro h1 { overflow-wrap: anywhere; }
+.page-top .paper-intro h1 { margin-bottom: 0; }
+.paper-gallery [name="activity_mobile"] { display: none; }
+.paper-intro .btn, .paper-home .text-link { gap: 7px; }
+.paper-home .text-link { padding: 8px; font-size: 15px; }
+.paper-home .text-link .ico { width: 16px; height: 16px; }
+.paper-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 850;
+  line-height: 1.35;
+  color: var(--green);
+  background: var(--softgreen);
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+}
+.paper-badge .ico { width: 16px; height: 16px; }
+.paper-gallery { padding: 0 0 48px; }
+.paper-gallery .catalogue-toolbar .search-box {
+  display: flex;
+  min-width: 0;
+  max-width: 1060px;
+  padding: 5px;
+  gap: 5px;
+}
+.paper-gallery .catalogue-toolbar select { max-width: 100%; min-height: 54px; }
+.paper-gallery .search-box input { font-size: 16px; }
+.paper-formats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.paper-formats label { display: inline-flex; cursor: pointer; }
+.paper-formats .chip { font-size: 14px; min-height: 40px; line-height: 1.3; font-weight: 750; }
+.paper-formats .ico { width: 16px; height: 16px; }
+.paper-formats :checked + .chip { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.paper-formats :focus-visible + .chip { outline: 3px solid var(--blue); outline-offset: 3px; }
+.paper-gallery .game-grid { grid-template-columns: repeat(auto-fill,minmax(min(100%,275px),1fr)); }
+.paper-gallery .paper-card .thumb { aspect-ratio: auto; min-height: 124px; padding: 12px; }
+.paper-gallery .results-line { min-height: 24px; margin-block: 16px; font-size: 14px; }
+.paper-gallery .empty > .ico { width: 50px; height: 50px; color: var(--link); margin-bottom: 12px; }
+.paper-gallery .empty h2 { font-size: 24px; margin-bottom: 12px; }
+
+/* Coloured exercise book covers distinguish a written resource from an interactive game. */
+.paper-card { --cover-paper: var(--softblue); --cover-ink: var(--link); }
+.paper-card[data-paper-kind=whiteboard] { --cover-paper: var(--softgreen); --cover-ink: var(--green); }
+.paper-card[data-paper-kind=speaking] { --cover-paper: var(--softpurple); --cover-ink: var(--purple); }
+.paper-card[data-paper-kind=traditional] { --cover-paper: var(--softgold); --cover-ink: #924500; }
+:root[data-theme=dark] .paper-card[data-paper-kind=traditional] { --cover-ink: var(--gold); }
+.paper-card[data-paper-kind=case_study] { --cover-paper: #ffe7e5; --cover-ink: #a4374e; }
+:root[data-theme=dark] .paper-card[data-paper-kind=case_study] { --cover-paper: #422238; --cover-ink: #ffb3bc; }
+.paper-card .thumb {
+  --ruling: color-mix(in srgb, var(--cover-ink) 9%, transparent);
+  display: grid;
+  place-items: center;
+  color: var(--cover-ink);
+  background-color: var(--cover-paper);
+  background-image: linear-gradient(var(--ruling) 1px,transparent 1px),
+    linear-gradient(90deg,var(--ruling) 1px,transparent 1px);
+  background-position: center;
+  background-size: 20px 20px;
+  text-decoration: none;
+}
+.paper-card .thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 6%;
+  width: 8px;
+  background: radial-gradient(circle, var(--cover-ink) 2.6px, transparent 3.4px) center / 8px 20px;
+  opacity: .42;
+}
+.paper-card .paper-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  max-width: 80%;
+  text-align: center;
+  line-height: 1.15;
+  font-size: 16px;
+}
+.paper-cover .ico { width: 40px; height: 40px; stroke-width: 1.65; }
+.paper-cover b { font-weight: 900; }
+.paper-card.compact .paper-cover { font-size: 12px; gap: 4px; }
+.paper-card.compact .paper-cover .ico { width: 25px; height: 25px; }
+.paper-card .card-subject, .paper-card .paper-facts { overflow-wrap: anywhere; }
+.paper-card .paper-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 15px;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.4;
+  color: var(--secondary);
+  margin: 3px 0 10px;
+}
+.paper-facts > span { display: inline-flex; gap: 6px; align-items: center; min-width: 0; }
+.paper-facts .ico { color: var(--muted); width: 16px; height: 16px; flex: none; }
+@media (min-width: 721px) and (max-width: 1160px) {
+  .search-modes.with-paper {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+}
+@media (max-width: 720px) {
+  .search-modes.with-paper { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .search-modes.with-paper .search-mode {
+    flex-direction: row;
+    text-align: start;
+    gap: 6px;
+    padding: 6px 8px;
+  }
+  .search-modes.with-paper .search-mode b { font-size: 13px; }
+  .paper-intro { gap: 12px; margin: 18px 0 8px; }
+  .paper-intro p { font-size: 15px; line-height: 1.4; }
+  .paper-gallery .catalogue-toolbar select { min-height: 44px; min-width: 0; }
+  .paper-gallery [name="activity_mobile"] { display: block; }
+  .paper-gallery .paper-formats { display: none; }
+  .paper-gallery .paper-card .thumb { min-height: 0; padding: 18px 0; }
+  .paper-gallery .paper-cover { flex-direction: row; }
+  .paper-gallery .paper-cover .ico { width: 28px; height: 28px; }
+  .paper-gallery .results-line { font-size: 13px; }
+  .paper-gallery .empty { padding: 24px 14px; }
+}
+@media (max-width: 359px) {
+  .paper-gallery .catalogue-toolbar select { flex-basis: 100%; }
+}
+

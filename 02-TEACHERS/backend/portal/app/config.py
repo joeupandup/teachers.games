@@ -281,6 +281,7 @@ from . import clean_instance
 
 CBG_ENVIRONMENT = os.environ.get("CBG_ENVIRONMENT", "production")
 CLEAN_INSTANCE = CBG_ENVIRONMENT in clean_instance.PROFILES
+PORTAL_VERSION = "3.3" if CLEAN_INSTANCE else "3.2"
 if not CLEAN_INSTANCE and CBG_ENVIRONMENT not in ("production", "staging", "demo"):
     _fatal("CBG_ENVIRONMENT must be exactly production, staging, demo, clean or clean-local.")
 CLEAN_SIGNUP_OPEN = _strict_bool("TEACHERS_SIGNUP_OPEN", "0") if CLEAN_INSTANCE else False

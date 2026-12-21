@@ -7,7 +7,7 @@ const { chromium } = require(process.env.CBG_PLAYWRIGHT_MODULE || "playwright");
 const base = process.env.CBG_BROWSER_BASE;
 assert.equal(new URL(base).hostname, "127.0.0.1");
 
-const browser = await chromium.launch({headless: true, channel: process.env.CBG_BROWSER_CHANNEL || "chrome"});
+const browser = await chromium.launch({chromiumSandbox: true, headless: true, channel: process.env.CBG_BROWSER_CHANNEL || "chrome"});
 const game = "/games/browser-containment-fixture?lang=en";
 const external = [];
 const checks = {};
@@ -626,7 +626,7 @@ try {
   assert.equal(await admin.locator("main h1").innerText(), "ClassBoardGames.com 上架審核");
   await admin.locator("main a[href^='/admin/listings/']").first().click();
   await admin.locator("main iframe").waitFor();
-  assert.equal(await admin.locator("main iframe").getAttribute("sandbox"), "allow-scripts");
+  assert.equal(await admin.locator("main iframe").getAttribute("sandbox"), "allow-scripts allow-forms");
   assert.equal(await admin.locator("main iframe").getAttribute("referrerpolicy"), "no-referrer");
   await fits(admin, "listing review");
   checks.listing_review_preview = true;

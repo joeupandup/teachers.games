@@ -1,10 +1,10 @@
-# Every night at about 03:30 UTC (11:30 in Taiwan), and at the next start if the server was off then.
+# Every night at about 19:00 UTC (03:00 in Taiwan), and at the next start if the server was off then.
 [Unit]
 Description=Nightly Teachers.games backup
 
 [Timer]
-OnCalendar=*-*-* 03:30:00 UTC
-RandomizedDelaySec=15min
+OnCalendar=*-*-* 19:00:00 UTC
+AccuracySec=1min
 Persistent=true
 
 [Install]

@@ -11,7 +11,7 @@
   function open(mode) {
     game = document.createElement('iframe');
     game.title = 'Lesson game';
-    game.setAttribute('sandbox', 'allow-scripts');
+    game.setAttribute('sandbox', 'allow-scripts allow-forms');
     game.referrerPolicy = 'no-referrer';
     game.allow = mode === 'lesson' ? 'autoplay' : 'fullscreen; autoplay';
     if (mode === 'lesson') entry.hash = 'classboard=' + key;

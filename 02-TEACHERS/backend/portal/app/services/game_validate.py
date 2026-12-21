@@ -144,6 +144,64 @@ ROOT_ABSOLUTE_REFERENCE = (
     re.compile(r"\bimport\s*\(\s*[\"'`]\s*/(?!/)", re.I),
     re.compile(r"\bimport(?:\s+[\s\S]*?\s+from)?\s*[\"'`]\s*/(?!/)", re.I),
 )
+_IMPORT_WORD_RE = re.compile(r"\bimport", re.I)
+_FROM_WORD_RE = re.compile(r"\bfrom\b", re.I)
+_IMPORT_FROM_KIND = {
+    REMOTE_HTTPS_REFERENCE[4]: "https",
+    INSECURE_REMOTE_REFERENCE[4]: "insecure",
+    ROOT_ABSOLUTE_REFERENCE[4]: "root",
+}
+
+
+def _quoted_start(text: str, index: int):
+    """Where the quoted text begins when a quote follows `index` after any spaces, else None."""
+    length = len(text)
+    while index < length and text[index].isspace():
+        index += 1
+    if index >= length or text[index] not in "\"'`":
+        return None
+    index += 1
+    while index < length and text[index].isspace():
+        index += 1
+    return index
+
+
+def _import_addresses(text):
+    """Where each quoted address begins that an import-from rule can read: after the word `import`, and after a
+    ` from` that has an `import` and a space anywhere before it. `text` may be a _Scan.
+
+    The plain rule tries every later `from` again for each `import`, and a run of spaces again for each `from`. This
+    reads each word once, and its answer serves all three rules. A name like `importer` also starts with `import`,
+    but only an `import` with a space after it can have a `from`.
+    """
+    raw = text.text if isinstance(text, _Scan) else text
+    places = []
+    first = None
+    for match in _finditer(_IMPORT_WORD_RE, text):
+        end = match.end()
+        places.append(_quoted_start(raw, end))
+        if first is None and end < len(raw) and raw[end].isspace():
+            first = end
+    if first is not None:
+        places.extend(_quoted_start(raw, match.end()) for match in _finditer(_FROM_WORD_RE, text)
+                      if match.start() > first and raw[match.start() - 1].isspace())
+    return [place for place in places if place is not None]
+
+
+def _has_import_url(text, kind: str) -> bool:
+    """Same hits as the import-from rule of this kind, plus `import from "..."` with one space, which is no valid
+    import. `text` may be a _Scan, which keeps the places for the other two rules."""
+    if isinstance(text, _Scan):
+        text, places = text.text, text.import_addresses()
+    else:
+        places = _import_addresses(text)
+    if kind == "https":
+        return any(text[place:place + 8].lower() == "https://" for place in places)
+    if kind == "insecure":
+        return any(text[place:place + 7].lower() == "http://" or text.startswith("//", place) for place in places)
+    return any(text.startswith("/", place) and not text.startswith("//", place) for place in places)
+
+
 REMOTE_NETWORK_CALL = (
     re.compile(r"\bnew\s+(?:WebSocket|EventSource)\s*\(", re.I),
     re.compile(r"\b(?:webkit)?RTCPeerConnection\b", re.I),
@@ -178,6 +236,7 @@ _CSS_ESCAPE_RE = re.compile(
     r"\\([0-9a-fA-F]{1,6})(?:\r\n|[ \t\r\n\f])?|\\([^\n\r\f])"
 )
 _META_TAG_RE = re.compile(r"<\s*meta\b[^>]*>", re.I)
+_META_OPEN_RE = re.compile(r"<\s*meta\b", re.I)
 _REFRESH_ATTR_RE = re.compile(r"http-equiv\s*=\s*[\"']?\s*refresh\b", re.I)
 _URL_ATTR_RE = re.compile(
     r"""\b(src|href|poster|action|formaction|cite|data|imagesrcset|srcset|ping|xlink:href|xml:base|to|values|background|codebase|archive|dynsrc|lowsrc)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""",
@@ -604,6 +663,8 @@ def _import_map_errors(text: str):
 def _json_import_map_errors(text: str):
     try:
         parsed = json.loads(text)
+    except RecursionError:
+        return ["archive member could not be read safely."]
     except (json.JSONDecodeError, TypeError, ValueError):
         return []
     if not isinstance(parsed, dict):
@@ -613,13 +674,39 @@ def _json_import_map_errors(text: str):
     return _import_map_errors(text)
 
 
+def _iter_meta_chunks(text: str):
+    """Each `<meta` tag, including a final unclosed one.
+
+    A search that restarts `[^>]*` at every `<meta` walks the rest of the page
+    each time. This walk advances past each `>` and reads an unclosed tail once.
+    """
+    pos = 0
+    length = len(text)
+    while pos < length:
+        match = _META_OPEN_RE.search(text, pos)
+        if match is None:
+            return
+        end = text.find(">", match.end())
+        if end < 0:
+            yield text[match.start():]
+            return
+        yield text[match.start():end + 1]
+        pos = end + 1
+
+
+def _chunk_refreshes(chunk: str) -> bool:
+    decoded = _decoded_markup(chunk)
+    compact = _compact_scheme_text(decoded)
+    if _REFRESH_ATTR_RE.search(decoded) or _REFRESH_ATTR_RE.search(compact):
+        return True
+    if re.search(r"http-equiv[^=]*=\s*[\"']?\s*refresh\b", decoded, re.I):
+        return True
+    return bool(not chunk.endswith(">") and _REFRESH_ATTR_RE.search(chunk))
+
+
 def _meta_refresh_errors(text: str):
-    for match in _META_TAG_RE.finditer(text):
-        decoded = _decoded_markup(match.group(0))
-        compact = _compact_scheme_text(decoded)
-        if _REFRESH_ATTR_RE.search(decoded) or _REFRESH_ATTR_RE.search(compact):
-            return [REFRESH_MSG]
-        if re.search(r"http-equiv[^=]*=\s*[\"']?\s*refresh\b", decoded, re.I):
+    for chunk in _iter_meta_chunks(text):
+        if _chunk_refreshes(chunk):
             return [REFRESH_MSG]
     return []
 
@@ -859,16 +946,23 @@ def _network_possible(text: str) -> bool:
     return _NETWORK_POSSIBLE_RE.search(text) is not None
 
 
+def _rule_hits(pattern, text: str) -> bool:
+    kind = _IMPORT_FROM_KIND.get(pattern)
+    if kind is not None:
+        return _has_import_url(text, kind)
+    return pattern.search(text) is not None
+
+
 def _remote_findings_short(text: str):
     errors = []
     warnings = []
-    if "//" in text and any(pattern.search(text) for pattern in INSECURE_REMOTE_REFERENCE):
+    if "//" in text and any(_rule_hits(pattern, text) for pattern in INSECURE_REMOTE_REFERENCE):
         errors.append(HTTP_REMOTE_MSG)
-    if "/" in text and any(pattern.search(text) for pattern in ROOT_ABSOLUTE_REFERENCE):
+    if "/" in text and any(_rule_hits(pattern, text) for pattern in ROOT_ABSOLUTE_REFERENCE):
         errors.append(ROOT_ABSOLUTE_MSG)
     if _network_possible(text) and any(pattern.search(text) for pattern in REMOTE_NETWORK_CALL):
         errors.append(NETWORK_CALL_MSG)
-    if "://" in text and any(pattern.search(text) for pattern in REMOTE_HTTPS_REFERENCE):
+    if "://" in text and any(_rule_hits(pattern, text) for pattern in REMOTE_HTTPS_REFERENCE):
         warnings.append(
             t('val.warn.httpsDeps')
         )
@@ -912,10 +1006,13 @@ def _forbidden_any_re():
     never stricter than needed to decide whether the per-rule loop must run.
     """
     tag_rules = {_forbidden_tag_re(name).pattern: name for name in FORBIDDEN_EMBED_TAGS}
+    # The meta-refresh rule is a `[^>]*` walk. _meta_refresh_errors reads it in
+    # one pass. Leaving it in this alternation makes every `<meta` rescan the page.
+    meta_refresh = FORBIDDEN_HTML[-1][0]
     names = [tag_rules[pattern.pattern] for pattern, _message in FORBIDDEN_HTML
              if pattern.pattern in tag_rules]
     parts = [f"(?:{pattern.pattern})" for pattern, _message in FORBIDDEN_HTML
-             if pattern.pattern not in tag_rules]
+             if pattern.pattern not in tag_rules and pattern is not meta_refresh]
     if names:
         parts.insert(0, r"<(?:[\w.-]+:)?(?:" + "|".join(names) + r")(?=[\t\n\f\r />]|$)")
     return re.compile("|".join(parts), re.I)
@@ -970,7 +1067,9 @@ def _anchors_table():
         anchors[group[1]] = after(r"\s*=", "imagesrcset", "srcset")
         anchors[group[2]] = after(r"\s*\(", "url") + after(r"\s", "@import")
         anchors[group[3]] = after(r"\s*\(", "import")
-        anchors[group[4]] = after(r"[\s\"'`]", "import")
+    # The import-from rules (group[4]) are read by _import_addresses, from these two words.
+    anchors[_IMPORT_WORD_RE] = after(None, "import")
+    anchors[_FROM_WORD_RE] = after(None, "from")
     anchors[INSECURE_REMOTE_REFERENCE[5]] = after(r"\s*[.=]", "location")
     for pattern, words in zip(REMOTE_NETWORK_CALL, (
         after(r"\s", "new"),
@@ -1023,7 +1122,7 @@ def _anchor_case(text: str):
 class _Scan:
     """One large text plus the places where each rule can start in it."""
 
-    __slots__ = ("text", "remote", "_case", "_present", "_starts")
+    __slots__ = ("text", "remote", "_case", "_present", "_starts", "_imports")
 
     def __init__(self, text: str, case=None):
         self.text = text
@@ -1031,6 +1130,7 @@ class _Scan:
         self._case = case
         self._present = {}
         self._starts = {}
+        self._imports = None
 
     def _has(self, literal: str) -> bool:
         present = self._present.get(literal)
@@ -1078,9 +1178,18 @@ class _Scan:
             index = find(word, index + 1)
         return starts
 
+    def import_addresses(self):
+        """_import_addresses of this text, read once for the three import-from rules."""
+        if self._imports is None:
+            self._imports = _import_addresses(self)
+        return self._imports
+
     def search(self, pattern) -> bool:
         if not self._needs_met(pattern):
             return False
+        kind = _IMPORT_FROM_KIND.get(pattern)
+        if kind is not None:
+            return _has_import_url(self, kind)
         lists = self._start_lists(pattern)
         if lists is None:
             return pattern.search(self.text) is not None
@@ -1213,6 +1322,8 @@ class _DocumentCheck:
         forbidden = []
         if _search(_FORBIDDEN_ANY_RE, work) or _search(_FORBIDDEN_ANY_RE, folded):
             for pattern, message in FORBIDDEN_HTML:
+                if pattern is FORBIDDEN_HTML[-1][0]:
+                    continue
                 scanned = work if _search(pattern, work) else folded
                 if _search(pattern, scanned):
                     forbidden.append(message)
@@ -1538,7 +1649,11 @@ def _collision_key(canonical: str) -> str:
     return unicodedata.normalize("NFKC", canonical).casefold()
 
 
-def _safe_member(name: str):
+def _finder_note_name(name: str) -> bool:
+    return name.startswith("__MACOSX/") and name.rsplit("/", 1)[-1].startswith("._")
+
+
+def _safe_member(name: str, *, from_zip=False):
     if not isinstance(name, str) or not name or "\\" in name:
         return None
     is_directory = name.endswith("/")
@@ -1560,6 +1675,11 @@ def _safe_member(name: str):
         or canonical_size > MAX_ARCHIVE_PATH_BYTES
     ):
         return None
+    # Only Finder's exact top-level folder is exempt from the reserved-name rule, and only for
+    # a potential note or for a folder entry: the Mac's ditto writes those too, and nothing unpacks them.
+    # All other components still pass the usual checks. Verify the bytes later.
+    if from_zip and (_finder_note_name(name) or (is_directory and name.startswith("__MACOSX/"))):
+        parts, part_sizes = parts[1:], part_sizes[1:]
     if any(
         size > MAX_ARCHIVE_COMPONENT_BYTES
         or part.endswith((".", " "))
@@ -1571,8 +1691,8 @@ def _safe_member(name: str):
 
 
 def _is_desktop_metadata(safe: str) -> bool:
-    """Finder creates this file at any depth; it is not a game resource."""
-    return safe.rsplit("/", 1)[-1] == ".DS_Store"
+    """A Finder file already checked by _safe_member. Keep it only in the original upload."""
+    return safe.rsplit("/", 1)[-1] == ".DS_Store" or _finder_note_name(safe)
 
 
 def validate_zip_bytes(data: bytes, mode: str = "static_zip"):
@@ -1625,7 +1745,7 @@ def validate_zip_bytes(data: bytes, mode: str = "static_zip"):
 
         compressed_total = 0
         for info in members:
-            safe = _safe_member(info.filename)
+            safe = _safe_member(info.filename, from_zip=True)
             if safe is None:
                 errors.append(t('val.zip.unsafePath', filename=(info.filename)))
                 continue
@@ -1752,8 +1872,13 @@ def validate_zip_bytes(data: bytes, mode: str = "static_zip"):
         if not errors:
             for info in metadata_members:
                 try:
-                    if _read_inspected_member(zf, info) is None:
+                    member_data = _read_inspected_member(zf, info)
+                    if member_data is None:
                         errors.append(f"Archive member size metadata does not match the payload: {info.filename}")
+                    elif info.filename.startswith("__MACOSX/") and (
+                        info.orig_filename != info.filename or not member_data.startswith(b"\x00\x05\x16\x07")
+                    ):
+                        errors.append(t('val.zip.unsafePath', filename=info.filename))
                 except Exception:
                     errors.append(f"{info.filename}: archive member could not be read safely.")
 
@@ -1976,7 +2101,7 @@ def extract_zip_to(data: bytes, dest: Path):
     resolved_dest = _prepare_extract_dest(dest)
     with zipfile.ZipFile(io.BytesIO(data)) as zf:
         for info in zf.infolist():
-            safe = _safe_member(info.filename)
+            safe = _safe_member(info.filename, from_zip=True)
             if safe is None or info.is_dir() or _is_desktop_metadata(safe):
                 continue
             target = dest.joinpath(*Path(safe).parts)

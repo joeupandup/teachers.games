@@ -188,7 +188,7 @@ def init_i18n(app):
     def interface_request():
         endpoint = request.endpoint or ""
         return (not player_session_blocked(request.path, endpoint)
-                and endpoint != "static" and not endpoint.startswith(("play_api.", "discovery."))
+                and endpoint != "static" and not endpoint.startswith(("play_api.", "discovery.", "game_well."))
                 and endpoint not in {"terminal_integration.staging_identity", "public.profile_photo", "public.profile_cover", "public.health", "public.readiness"}
                 and not portal_local_path(request.path).startswith((
                     "/static/", "/avatars/", "/covers/", "/download/", "/game-thumb/",
@@ -213,7 +213,13 @@ def init_i18n(app):
             response.headers["Content-Language"] = HTML_LANG[current_locale()]
             response.vary.add("Accept-Language")
             response.vary.add("Cookie")
-            if normalize_locale(request.args.get("lang")):
+            # Only a page the visitor opens remembers a language. The page script asks the server in English
+            # (lang=en) in the background, for /api/ reads and for its form saves, and translates the answer itself;
+            # remembering that put every visitor back in English at the next page (12 Dec 2026). Browsers mark a
+            # background call with a Sec-Fetch-Mode other than "navigate"; /api/ never remembers, whatever the client.
+            opened = request.headers.get("Sec-Fetch-Mode", "navigate") == "navigate"
+            if (normalize_locale(request.args.get("lang")) and opened
+                    and not portal_local_path(request.path).startswith("/api/")):
                 response.set_cookie(COOKIE, current_locale(), max_age=31536000, secure=request.is_secure, httponly=True, samesite="Lax", path="/")
         return response
 

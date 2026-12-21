@@ -616,3 +616,136 @@ class Play:
                 self.log({"action": "press:" + best["word"], "while": "playing"})
                 self.page.wait_for_timeout(SETTLE_MS)
                 started, schedule = time.monotonic(), list(PLAY_AT[1:2] if self.slow else PLAY_AT)
+
+# Teachers.games only. A false negative leaves a teacher free to supply a screenshot.
+# No guessed clicks, forms, consent actions, names, links, or blind keyboard events.
+GAMEPLAY_MS = 2500
+GAME_CONTROLS = (frozenset(START_WORDS[10]) - {"go", "start the", "▶", "►", "⏵", "▷"}) | {
+    "start belt", "start the game", "start round", "start quiz", "start adventure",
+    "play solo", "single player", "one player", "start level", "play level 1",
+    "easy", "medium", "normal", "beginner", "level 1", "easy mode", "single player game",
+    "簡單", "简单", "初級", "初级", "かんたん", "쉬움", "легко", "dễ", "ง่าย", "mudah", "fácil",
+}
+GUARDED_SCREEN = r"""() => {
+  const visible = e => {
+    const b = e.getBoundingClientRect(), s = getComputedStyle(e);
+    return b.width >= 8 && b.height >= 8 && b.bottom > 0 && b.top < innerHeight &&
+      b.right > 0 && b.left < innerWidth && s.visibility === 'visible' &&
+      s.display !== 'none' && Number(s.opacity) >= .05;
+  };
+  const shown = q => Array.from(document.querySelectorAll(q)).filter(visible);
+  const unsafe = 'a, area, form, label, input, select, textarea, [contenteditable], [form], [formaction], '+
+      '[download], [target], [role=link], [role=alertdialog], iframe, [aria-haspopup], nav';
+  const controls = [];
+  for (const el of shown('button, [role=button]')) {
+    const b = el.getBoundingClientRect(), x = b.x + b.width/2, y = b.y + b.height/2;
+    const hit = document.elementFromPoint(x,y);
+    if (!hit || !el.contains(hit)) continue;
+    const text = (el.innerText || el.getAttribute('aria-label') || el.title || '').trim();
+    const blocked = !!(el.disabled || el.form || el.closest(unsafe) || el.querySelector(unsafe) ||
+        hit.closest(unsafe) || el.matches(':disabled,[aria-disabled=true]'));
+    controls.push({text:text.slice(0,120), x,y, area:b.width*b.height, blocked});
+    if (controls.length >= 200) break;
+  }
+  const canvas = shown('canvas').some(e => {
+    const b=e.getBoundingClientRect();
+    return b.width*b.height >= .2*innerWidth*innerHeight;
+  });
+  const game = shown('[role=grid],[data-game-board],[data-score],[data-question],'+
+    '[class*=board i],[class*=score i],[class*=puzzle i],[class*=timer i],[class*=question i],'+
+    '[id*=board i],[id*=score i],[id*=timer i],[id*=question i],[id*=quiz i],[id*=round i],'+
+    '[id*=race i],[id*=mapcards i],[id*=lab i],[id*=belt i],[id*=grid i]').length;
+  return {controls, canvas, game,
+    blocked: window.__captureDialog || !!shown('input:not([type=range]), textarea, select, form, '+
+      '[contenteditable=true], [role=alertdialog], iframe, article, video, audio[controls], [aria-busy=true]').length};
+}"""
+
+
+def _game_label(text):
+    return normalise(text).strip("▶►▷⏵️ ")
+
+
+def _guarded_start(screen):
+    choices = [item for item in screen["controls"] if not item["blocked"]
+               and _game_label(item["text"]) in GAME_CONTROLS]
+    return max(choices, key=lambda item: (_game_label(item["text"]) in START_WORDS[10], item["area"]),
+               default=None)
+
+
+def _has_menu(screen):
+    # A prominent unresolved start button, including a disabled one, is a menu.
+    return any(_game_label(c["text"]) in GAME_CONTROLS or
+               c["area"] >= 9000 and words_score(c["text"])[0] >= 10 for c in screen["controls"])
+
+
+def verified_play(player):
+    """Return an in-play frame, or none if the start cannot be established safely.
+
+    Same-page teacher games only. Assess the UI again after each click. The final
+    screenshot comes after a full uninterrupted interval without a visible menu.
+    """
+    page = player.page
+
+    def inspect():
+        if player.navigated or not page.url.startswith(player.origin + "/"):
+            return None
+        screen = page.evaluate(GUARDED_SCREEN)
+        text = page.evaluate(VISIBLE_TEXT_JS)
+        if screen["blocked"] or over(text["text"]):
+            return None
+        screen["countdown"] = countdown(text["text"], text["big"])
+        screen["question"] = bool(re.search(r"[?？]", text["text"]))
+        return screen
+
+    before = player.shoot()
+    pressed = set()
+    countdown_steps = 0
+    while player._left() > GAMEPLAY_MS / 1000 + 2:
+        screen = inspect()
+        if not screen:
+            break
+        control = _guarded_start(screen)
+        if control:
+            label = _game_label(control["text"])
+            if len(pressed) >= MAX_ACTIONS or label in pressed:
+                break
+            # Re-query before tapping, to avoid a button which moved or became a form.
+            current = page.evaluate(GUARDED_SCREEN)
+            if current["blocked"] or _guarded_start(current) != control:
+                break
+            page.mouse.click(control["x"], control["y"])
+            pressed.add(label)
+            player.log({"action": "start", "step": len(pressed)})
+            page.wait_for_timeout(SETTLE_MS)
+            continue
+        if screen["countdown"]:
+            countdown_steps += 1
+            if countdown_steps > 12:
+                break
+            page.wait_for_timeout(SETTLE_MS)
+            continue
+        if _has_menu(screen):
+            break
+        page.wait_for_timeout(GAMEPLAY_MS)
+        after = inspect()
+        if not after:
+            break
+        if _guarded_start(after) or after["countdown"]:
+            continue
+        if _has_menu(after):
+            break
+        active = sum(not c["blocked"] for c in after["controls"])
+        board = after["game"] or (after["question"] and active >= 2)
+        # Auto-running games need an actual game surface plus controls. Motion
+        # alone could be a cover animation or an advertisement.
+        if pressed:
+            if not (board or after["canvas"]):
+                break
+        elif not (board and active >= 2):
+            break
+        image = player.shoot()
+        if player.navigated or not usable(image) or (pressed and change(before, image) < 0.02):
+            break
+        player.log({"outcome": "gameplay", "settled_ms": GAMEPLAY_MS, "actions": len(pressed)})
+        return image
+    return None

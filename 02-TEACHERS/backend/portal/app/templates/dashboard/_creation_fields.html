@@ -1,7 +1,7 @@
 <div class="form-row">
   <label for="creation-type">{{ t('creator.field.creationType') }}</label>
   <select id="creation-type" name="creation_type">
-    {% for key, label in creation_types.items() %}<option value="{{ key }}" {% if metadata.creation_type == key %}selected{% endif %}>{{ system_text(label) }}</option>{% endfor %}
+    {% for key, label in creation_types.items() if key != "paper" %}<option value="{{ key }}" {% if metadata.creation_type == key %}selected{% endif %}>{{ system_text(label) }}</option>{% endfor %}
   </select>
 </div>
 <fieldset class="category-options moment-options"><legend>{{ t('creator.field.moments') }}</legend>

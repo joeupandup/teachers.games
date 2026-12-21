@@ -14,6 +14,7 @@ const { chromium } = require(process.env.CBG_PLAYWRIGHT_MODULE || "playwright");
 const base = process.env.CBG_BROWSER_BASE;
 assert.equal(new URL(base).hostname, "127.0.0.1");
 const browser = await chromium.launch({
+  chromiumSandbox: true,
   headless: true,
   channel: process.env.CBG_BROWSER_CHANNEL || undefined,
   args: ["--autoplay-policy=user-gesture-required"],
@@ -390,13 +391,17 @@ try {
   await page.locator('#top-suggest a[href*="browser-containment-fixture"]').waitFor();
   results.checks.chosen_navigation_and_native_search = true;
   await verifyChosenHome(page);
+  // The visitor's language stays chosen. The check above ends on the 國語 home page, whose script asks the
+  // server in English in the background; that used to put the next page back in English (12 Dec 2026).
+  await page.goto(`${base}/`);
+  assert.match(await page.evaluate(() => document.documentElement.lang), /^zh/, "a page without ?lang keeps 國語");
   results.checks.chosen_home_signed_in_viewports = true;
 
 
   // One tap to play: the ▶ on a home-page card opens the game over the page in full screen, the game
   // answers taps inside its sandbox, and Back to games closes it and returns focus to that ▶. The home page
   // shows two rows of the newest games, so the check uses the newest public game (a package).
-  await page.goto(`${base}/`);
+  await page.goto(`${base}/?lang=en`);
   const cardPlay = page.locator('.gcard button[data-action="quickplay"][data-slug="browser-revival-zip"]');
   await cardPlay.click();
   const sheet = page.locator(".quickplay");

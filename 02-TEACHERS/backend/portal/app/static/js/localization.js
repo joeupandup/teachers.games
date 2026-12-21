@@ -27,8 +27,21 @@
     if (event.target.form && !event.target.form.hasAttribute('data-language-form') && !event.target.form.classList.contains('top-search')) dirty = true;
   });
   forms.forEach(function (form) {
+    var confirmed = false;
     form.addEventListener('submit', function (event) {
-      if (dirty && !window.confirm(window.cbgI18n.t('common.language.unsavedChanges'))) event.preventDefault();
+      if (confirmed || event.defaultPrevented) return;
+      if (dirty && !window.confirm(window.cbgI18n.t('common.language.unsavedChanges'))) {
+        event.preventDefault();
+        return;
+      }
+      var button = event.submitter;
+      if (!window.CBGChooseLanguage || !button || button.name !== 'lang') return;
+      event.preventDefault();
+      window.CBGChooseLanguage(button.value).then(function (ready) {
+        if (!ready || !button.isConnected) return;
+        confirmed = true;
+        try { form.requestSubmit(button); } finally { confirmed = false; }
+      });
     });
     var menu = form.querySelector('details');
     if (!menu) return;

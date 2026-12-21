@@ -2124,3 +2124,17 @@ button.ready-thumb:hover,button.ready-thumb:focus-visible{outline:3px solid var(
 /* The space after a flag's label follows the page's language live: none after a full-width colon (國語, 简体, 日本語). */
 .cart-flag-level,.cart-flag-line{margin-inline-end:.3em}
 html:lang(zh) :is(.cart-flag-level,.cart-flag-line),html:lang(ja) :is(.cart-flag-level,.cart-flag-line){margin-inline-end:0}
+
+/* Private game checks. These controls are only emitted by Teachers.games. */
+.ludusbench-nav img,.lb-check-link img,.lb-publish summary img{display:inline-block;width:29px;height:auto;flex:none;vertical-align:middle}
+.ludusbench-nav img{margin-inline-end:6px}
+.lb-publish{display:block;padding:16px 18px;margin:18px 0;border-radius:16px;background:var(--softblue);color:var(--ink)}
+.lb-publish summary{font-size:1rem;font-weight:900;cursor:pointer;color:var(--link)}
+.lb-publish summary img{margin-inline:3px}
+.lb-publish .small{font-weight:650;color:var(--secondary);line-height:1.5}
+.lb-publish .field,.lb-publish .check{display:block;margin-top:14px;font-weight:800}
+.lb-publish .check input{width:auto;display:inline;accent-color:var(--blue)}
+.lb-publish .field :is(input,select,textarea){display:block;width:100%;min-width:0;padding:10px;border:1px solid var(--border);border-radius:10px;color:var(--ink);background:var(--surface);font:inherit}
+.lb-publish-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:0 12px}
+form[data-form="publish"][data-method="external"] .lb-publish,form[data-ingest-form]:has([name="ingest_path"][value="external"]:checked) .lb-publish{display:none}
+

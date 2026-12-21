@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 import re
 
+from .. import config
 from ..db import fetchall, fetchone
 from . import game_search_content, search_text
 
@@ -90,6 +91,10 @@ def conditions(filters, owner_id=None, *, text=True, subject=True):
         # D94: a game with an open copyright check shows on its teacher's page, not in search or browse.
         from .copyright_check import not_quiet_sql
         clauses.append(not_quiet_sql("g"))
+    if (config.CLEAN_INSTANCE and owner_id is None and not filters.get("type")
+            and not filters.get("q") and not filters.get("category")):
+        # Regular games browse and board picks stay separate from the paper library.
+        clauses.append("g.creation_type <> 'paper'")
     if text and filters.get("q"):
         fields = ("g.title", "g.summary", "g.description", "g.learning_objective",
                   "g.language_focus", "g.made_with", "u.username", "u.display_name")

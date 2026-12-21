@@ -65,7 +65,7 @@ def _frame_ancestors(policy):
 
 def _strip_framework_redirect_html(resp):
     """Drop Werkzeug 'Redirecting…' HTML; browsers follow Location anyway."""
-    if not (300 <= resp.status_code < 400):
+    if not (300 <= resp.status_code < 400) or resp.status_code == 304:
         return
     if getattr(resp, "direct_passthrough", False):
         return
@@ -80,6 +80,12 @@ def _strip_framework_redirect_html(resp):
 
 def _limit_request_body():
     """Reject oversized bodies before CSRF or view code reads the stream."""
+    if request.endpoint == "ludusbench.submit":
+        from .services.bench_checks import MAX_BYTES
+        request.max_content_length = MAX_BYTES + 128 * 1024
+        request.max_form_memory_size = 128 * 1024
+        request.max_form_parts = 16
+        return
     if request.endpoint in GAME_PACKAGE_ENDPOINTS:
         ceiling = config.MAX_GAME_PACKAGE_BYTES + (3 * 1024 * 1024)
         request.max_content_length = ceiling
@@ -112,6 +118,10 @@ def create_app():
         static_folder="static",
         static_url_path="/static",
     )
+    from . import static_delivery
+    app.config["LIGHT_FIRST_VISIT"] = os.environ.get("CBG_LIGHT_FIRST_VISIT", "1") != "0"
+    static_delivery.install(app)
+
     # FLASK_DEBUG must not enable the Werkzeug debugger on Passenger/WSGI.
     # Pin TESTING / PROPAGATE so leftover env flags cannot re-enable
     # exception passthrough (CBG-SEC-038 leftovers).
@@ -188,9 +198,14 @@ def create_app():
     )
     from .routes.terminal import create_terminal_blueprint
 
+    if config.CLEAN_INSTANCE:
+        from .routes import identity
+
     def stateless_public_resource(path):
         local = path[len(config.BASE_PATH):] if config.BASE_PATH and path.startswith(config.BASE_PATH + "/") else path
-        return (local.startswith(("/static/", "/avatars/", "/covers/", "/sitemaps/", "/api/library/", "/api/profile/", "/api/teacher-shares/"))
+        if config.CLEAN_INSTANCE and identity.is_resource(local):
+            return True
+        return (local.startswith(("/static/", "/game-well/", "/avatars/", "/covers/", "/sitemaps/", "/api/library/", "/api/profile/", "/api/teacher-shares/"))
                 or local in {"/robots.txt", "/sitemap.xml"}
                 or lesson_board.is_board_request(path, config.BASE_PATH))
 
@@ -237,6 +252,17 @@ def create_app():
     app.register_blueprint(auth_bp, url_prefix=prefix)
     if config.CLEAN_INSTANCE:
         app.add_url_rule("/set-first-password", "auth.first_password", first_password, methods=["GET", "POST"])
+    if config.CLEAN_INSTANCE:
+        identity.install(app, prefix)
+        from .routes.game_well import bp as game_well_bp, opens as well_opens_bp
+        app.register_blueprint(game_well_bp, url_prefix=(prefix or "") + "/game-well")
+        app.register_blueprint(well_opens_bp, url_prefix=(prefix or "") + "/api/game-well")
+        from .routes import paper
+        from .routes.ludusbench import bp as ludusbench_bp
+        app.register_blueprint(ludusbench_bp, url_prefix=prefix)
+        from .services.bench_jobs import after_save
+        app.after_request(after_save)
+        paper.register_routes(app, prefix or "")
     app.register_blueprint(dash_bp, url_prefix=prefix)
     from .routes import publication  # registers staff listing routes
     app.config["PUBLICATION_OWNER_ID"] = config.PUBLICATION_OWNER_ID
@@ -276,7 +302,7 @@ def create_app():
             "publish_mode": config.PUBLISH_MODE,
             "csrf_token": ensure_csrf_token(),
             "mail_configured": config.mail_ready(),
-            "portal_version": "3.2",
+            "portal_version": config.PORTAL_VERSION,
             "terminal_launch_enabled": config.TERMINAL_LAUNCH_ENABLED,
             "automatic_screenshots_enabled": config.AUTO_SCREENSHOTS_ENABLED,
             **config.GAME_PACKAGE_LIMIT.template_context(),
@@ -398,12 +424,28 @@ def create_app():
                 or config.CLEAN_INSTANCE and not config.CLEAN_SEARCH_INDEX):
             resp.headers["X-Robots-Tag"] = "noindex, nofollow"
         if lesson_board.is_board_request(request.path, config.BASE_PATH):
-            return lesson_board.response_headers(resp)
+            resp = lesson_board.response_headers(resp)
+            # A shut or rejected board answer is still a page. Successful JSON
+            # stays on the board headers and does not take the portal policy.
+            if resp.mimetype == "text/html" or resp.status_code >= 400:
+                policy = resp.headers.get("Content-Security-Policy", "")
+                if _frame_ancestors(policy) is None:
+                    policy = (policy.rstrip("; ") + "; frame-ancestors 'none'").lstrip("; ")
+                    resp.headers["Content-Security-Policy"] = policy
+                resp.headers["X-Frame-Options"] = "DENY"
+            return resp
         # The portal embeds account state and CSRF tokens even in public HTML.
         # Published thumbnails may reuse browser-cached bytes only after a
         # visibility check. Keep these credential-aware URLs out of shared
         # caches; drafts, errors and account HTML must still never be stored.
-        if not player_surface_kind(request.path) and request.endpoint != "static":
+        # The Game Well shell and art are stateless, fingerprinted resources.
+        # The blueprint also rechecks visibility on every cover revalidation.
+        well_resource = (request.endpoint in {"game_well.resource", "game_well.home", "game_well.picture"}
+                         and resp.status_code in (200, 206, 304))
+        identity_resource = (request.blueprint == "discovery.identity"
+                             and resp.status_code in (200, 206, 304))
+        if (not player_surface_kind(request.path) and request.endpoint != "static"
+                and not well_resource and not identity_resource):
             if (request.endpoint == "play_api.game_thumb"
                     and resp.status_code in (200, 304)
                     and getattr(g, "revalidate_thumbnail", False)):
@@ -460,6 +502,12 @@ def create_app():
         # the terminal launch), and none of those carries a site form; the player's own documents set their own rule;
         # a redirect shows nothing and keeps what it had. Every other page refuses every frame, in every browser:
         # X-Frame-Options says the same to browsers that do not read frame-ancestors.
+        # D102 (28 Nov 2026): the games in the lesson preview and the listing review, Teachers.games' previews of the
+        # ClassBoardGames.com board, may use their own Submit buttons too (allow-scripts allow-forms), and this rule
+        # covers them as well. No page here names a ClassBoardGames.com origin as a framer: only the fallback player
+        # does, and it answers before Flask (routes/publication_fallback.py). This holds outside the legacy
+        # setting with the portal at https://classboardgames.com/upload (config.py), where 'self' would be the board
+        # itself; integration v1.6 §18 forbids that setting, and it is recorded as open.
         policy = resp.headers.get("Content-Security-Policy")
         if (policy is not None and _frame_ancestors(policy) is None and not 300 <= resp.status_code < 400
                 and not player_surface_kind(request.path)):
@@ -581,7 +629,11 @@ def create_app():
         return render_template("errors/500.html"), 500
 
     from .services.revival_copy import rt
-    app.jinja_env.globals["rt"] = rt
+    from .services.moderation_copy import mt
+    from .services.link_labels import lt
+    from .services.paper_copy import at, browse_copy
+    from .services.paper import FORMATS
+    app.jinja_env.globals.update(rt=rt, mt=mt, lt=lt, at=at, paper_formats=FORMATS, paper_labels=browse_copy)
     from .services.revival_copy import rt_forms
     app.jinja_env.globals["rt_forms"] = rt_forms
     from .routes import cartridges, collections, community, feedback, game_lessons, lesson_records, lesson_sharing, ratings, revival

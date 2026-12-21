@@ -115,6 +115,7 @@
     {% with metadata=form %}{% include "dashboard/_classroom_notes.html" %}{% endwith %}
   </div>
 
+  {% include "public/_ludusbench_publish.html" %}
   <div class="pill-row">
     <button class="btn btn-secondary btn-lg" type="submit" name="action" value="draft">{{ t('creator.saveDraft') }}</button>
     <button class="btn btn-primary btn-lg" type="submit" name="action" value="publish">{{ t('creator.publishCreation') }}</button>

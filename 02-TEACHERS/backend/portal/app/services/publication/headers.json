@@ -9,7 +9,7 @@
     "X-DNS-Prefetch-Control": "off"
   },
   "permissions": "geolocation=(), microphone=(), camera=(), payment=(), usb=(), serial=(), bluetooth=(), clipboard-read=(), clipboard-write=(), display-capture=()",
-  "document": "sandbox allow-scripts; default-src 'none'; img-src {package} data: blob:; media-src {package} data: blob:; style-src 'unsafe-inline' {package}; script-src 'unsafe-inline' {package} 'unsafe-eval'; font-src {package} data:; worker-src {package} blob:; connect-src {package} blob:; manifest-src {package}; form-action 'none'; frame-src {package}inner/; child-src {package}inner/; base-uri 'none'; object-src 'none'; webrtc 'block'",
+  "document": "sandbox allow-scripts allow-forms; default-src 'none'; img-src {package} data: blob:; media-src {package} data: blob:; style-src 'unsafe-inline' {package}; script-src 'unsafe-inline' {package} 'unsafe-eval'; font-src {package} data:; worker-src {package} blob:; connect-src {package} blob:; manifest-src {package}; form-action 'none'; frame-src {package}inner/; child-src {package}inner/; base-uri 'none'; object-src 'none'; webrtc 'block'",
   "svg": "sandbox; default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'",
   "inert": "sandbox; default-src 'none'",
   "home": {"Cache-Control": "no-cache", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'"},

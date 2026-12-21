@@ -12,9 +12,11 @@ import json
 import os
 from pathlib import Path
 
+from .. import config
 from ..db import execute, fetchall, fetchone
 from ..storage_paths import game_dir
-from .security import iso
+from .security import iso, parse_iso
+from .upload_limits import EXTRACTED_GAME_MAX_FILES
 
 IMAGE = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp"}
 AUDIO = {".mp3", ".ogg", ".oga", ".wav", ".m4a", ".aac", ".flac", ".opus"}
@@ -22,9 +24,10 @@ VIDEO = {".mp4", ".webm", ".ogv", ".mov", ".m4v"}
 FONT = {".ttf", ".otf", ".woff", ".woff2"}
 MEDIA = IMAGE | AUDIO | VIDEO | FONT
 MIN_FINGERPRINT_BYTES = 2048      # tiny icons and blank pixels are shared by honest games
-MAX_FILES = 3000                  # a validated game has far fewer; anything past this is not read
+MAX_FILES = EXTRACTED_GAME_MAX_FILES   # as many as an upload may hold; scan() says so when a game has more
 MAX_IMAGE_PIXELS = 8_000_000      # never decode a picture bigger than this (about 32 MB in memory)
 MIN_IMAGE_SIDE = 48               # small sprites are too generic for a near-match
+MAC_NOTE = b"\x00\x05\x16\x07"     # the first bytes of the note a Mac leaves beside a file (see _mac_note)
 DHASH_DISTANCE = 4                # bits that may differ for "the same picture, resized or re-saved"
 BAN_REASONS = ("copied_game", "pictures", "music", "fonts", "characters", "other")
 
@@ -35,21 +38,38 @@ def version_root(public_id, version_number):
     return root if root.is_dir() and not root.is_symlink() else None
 
 
-def iter_files(root):
-    """Every regular file of a stored version, as (relative path, absolute path, size). Never follows links."""
+def _mac_note(path):
+    """On a USB stick a Mac leaves a note beside each file (._cat.png beside cat.png), and it can get into an upload.
+    It holds the address the file came from or nothing, never the file, and unrelated files have the very same note:
+    read as a picture, it would tie honest games to a banned one."""
+    if not path.name.startswith("._"):
+        return False
+    with open(path, "rb") as handle:
+        return handle.read(len(MAC_NOTE)) == MAC_NOTE
+
+
+def iter_files(root, limit=None, notes=None):
+    """The regular files of a stored version, as (relative path, absolute path, size), MAX_FILES of them at most or
+    the limit given. Hidden ones too (a name that starts with a dot): the player hands them out like any other. Never
+    follows links."""
     if root is None:
         return
+    limit = MAX_FILES if limit is None else limit
     seen = 0
     for folder, dirs, files in os.walk(root, followlinks=False):
-        dirs[:] = sorted(d for d in dirs if not d.startswith(".") and not os.path.islink(os.path.join(folder, d)))
+        dirs[:] = sorted(d for d in dirs if not os.path.islink(os.path.join(folder, d)))
         for name in sorted(files):
-            if name.startswith(".") or (folder == str(root) and name == "source.zip"):
+            if folder == str(root) and name == "source.zip":
                 continue
             path = Path(folder) / name
             if path.is_symlink() or not path.is_file():
                 continue
+            if _mac_note(path):
+                if notes is not None:
+                    notes.append(name)
+                continue
             seen += 1
-            if seen > MAX_FILES:
+            if seen > limit:
                 return
             yield path.relative_to(root).as_posix(), path, path.stat().st_size
 
@@ -86,7 +106,9 @@ def dhash(path):
 
 
 def single_page(files):
-    """The one HTML file of a single-file game (the default "Paste HTML" kind), or None."""
+    """The one HTML file of a single-file game (the default "Paste HTML" kind), or None. Hidden files do not count: a
+    banned page that comes back with one beside it is still the same page."""
+    files = [item for item in files if not item[0].startswith(".") and "/." not in item[0]]
     if len(files) == 1 and files[0][1].suffix.lower() in (".html", ".htm") and files[0][2] >= 1024:
         return files[0]
     return None
@@ -95,13 +117,11 @@ def single_page(files):
 def media_fingerprints(root):
     """Fingerprints of a version's pictures, sounds, videos and fonts: [{kind, value, path}].
 
-    A single-file game has no separate media: its one page is fingerprinted instead, so the exact same page
-    is caught when it comes back. Pages of multi-file games are not: honest games share template pages."""
+    The one page of a single-file game is fingerprinted too, so the exact same page is caught when it comes back.
+    Pages of multi-file games are not: honest games share template pages."""
     files = list(iter_files(root))
     page = single_page(files)
-    if page:
-        return [{"kind": "sha256", "value": sha256_file(page[1]), "path": page[0]}]
-    result = []
+    result = [{"kind": "sha256", "value": sha256_file(page[1]), "path": page[0]}] if page else []
     for relative, path, size in files:
         extension = path.suffix.lower()
         if extension not in MEDIA or size < MIN_FINGERPRINT_BYTES:
@@ -128,7 +148,12 @@ def strikes(db, owner_id):
 def set_status(db, game_id, owner_id, status, now):
     """Staff decisions move a game here. A game of a suspended teacher never goes public: it waits in an
     owner hold and comes back with the account (owner_holds.restore_games)."""
-    from . import publication_queue
+    from . import link_review, publication_queue
+    # Clearing a copyright concern or lifting a ban never approves an external destination.
+    from . import paper
+    if status == "published" and (link_review.needs_review(db, game_id) or
+                                   (config.CLEAN_INSTANCE and paper.incomplete(db, game_id))):
+        status = "pending_review"
     if status == "published":
         owner = fetchone(db, "SELECT status FROM users WHERE id=?", (owner_id,))
         if not owner or owner["status"] != "active":
@@ -201,8 +226,143 @@ def ban_summary(db, game_id):
     return {"reason": standing["reason"], "note": standing["note"], "date": standing["banned_at"][:10]}
 
 
+# --- the list of findings, as the database keeps it -------------------------------------------------------------
+# copyright_checks.findings is a TEXT column: the server's database holds at most 65,535 bytes in one and refuses
+# more. The limit counts bytes, because a Mandarin letter takes three of them.
+FINDINGS_BYTES = 60_000
+MORE = "more_findings"
+
+
+def _dump(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def _digest(items):
+    keys = sorted(map(_finding_key, items))
+    return hashlib.sha256(_dump(keys).encode("utf-8")).hexdigest()[:16]
+
+
 def findings_json(findings):
-    return json.dumps(findings, ensure_ascii=False, separators=(",", ":"))[:32000]
+    """The findings as the database keeps them. When they do not all fit, keep any unreadable note
+    and give sure signs priority. The last finding counts omitted items and marks them with a digest, so a
+    difference among the missing findings counts too."""
+    stored = _dump(findings)
+    if len(stored.encode("utf-8")) <= FINDINGS_BYTES:
+        return stored
+    ranked = sorted(findings, key=lambda item: (item.get("sign") != "unreadable", item.get("strength") != "sure",
+                                                _finding_key(item)))
+    room = FINDINGS_BYTES - 240   # for the brackets and the last finding
+    fits = 0
+    for item in ranked:
+        room -= len(_dump(item).encode("utf-8")) + 1
+        if room < 0:
+            break
+        fits += 1
+    missing = ranked[fits:]
+    # A later comparison can replace every ban, even when the other checks time out.
+    # Keep a separate count and digest for the evidence that would still remain.
+    other = [item for item in missing if item["sign"] not in BAN_SIGNS]
+    strength = "sure" if _level(other) == "held" else "maybe"
+    summary = dict(_finding(MORE, strength, detail=len(missing)), left_out=_digest(missing))
+    if len(other) != len(missing):
+        summary["bans"] = _digest(item for item in findings if item["sign"] in BAN_SIGNS)
+        summary["other"] = [len(other), _digest(other)]
+    return _dump(ranked[:fits] + [summary])
+
+
+def read_findings(stored):
+    """The findings of a stored check. Until 12 Dec 2026 a long list was cut off in the middle: of such a row, the
+    whole findings before the cut are read, and a last one says that more are missing (how many is not known)."""
+    try:
+        items, whole = json.loads(stored), True
+    except (TypeError, ValueError):
+        items, whole = [], False
+        decoder, position = json.JSONDecoder(), 1     # after the opening bracket
+        while True:
+            try:
+                item, position = decoder.raw_decode(stored or "", position)
+            except ValueError:
+                break
+            items.append(item)
+            position += 1                             # the comma
+    if not isinstance(items, list):
+        items, whole = [], False
+    findings = [item for item in items if isinstance(item, dict) and isinstance(item.get("sign"), str)]
+    if not whole or len(findings) < len(items):
+        findings.append(_finding(MORE, "maybe"))
+    return findings
+
+
+def _finding_key(item):
+    """What a finding says. At which file the time ran out is chance, so that file's name does not count."""
+    file = "" if item.get("sign") == "unreadable" else item.get("file")
+    return [str(part or "") for part in (item.get("sign"), file, item.get("detail"), item.get("left_out"))]
+
+
+def _finding_keys(stored, basis=True):
+    # Staff may have reviewed a timeout under different rules or before another ban.
+    return sorted(_finding_key(item) + ([str(item.get("basis", ""))] if basis else []) for item in read_findings(stored))
+
+
+def same_findings(stored, findings, *, basis=True):
+    """True when a stored list says the same as these findings, in any order. They are compared as the database keeps
+    them, so a list that is too long still equals itself."""
+    return _finding_keys(stored, basis) == _finding_keys(findings_json(findings), basis)
+
+
+def nothing_new(stored, findings):
+    """True when a stored list says all that these findings say, or more."""
+    known = _finding_keys(stored)
+    return all(key in known for key in _finding_keys(findings_json(findings)))
+
+
+# An earlier release did not compare the same things. Advance this when the rules change.
+RULES_FROM = "2026-12-18T14:00:00Z"
+BAN_SIGNS = {"banned_file", "banned_picture"}
+
+
+def _covered(created_at, result):
+    """Only a timeout can borrow an earlier read. Equal timestamps can hide a ban in the same second."""
+    if not result.get("timeout"):
+        return False
+    then = parse_iso(created_at)
+    return then >= parse_iso(RULES_FROM) and (
+        result["bans_complete"] or all(parse_iso(stamp) < then for _, _, _, stamp in result["bans"]))
+
+
+def _added_to(known, findings, *, covered=True, bans_complete=False):
+    """Merge an incomplete read of immutable files. A finished comparison replaces old ban matches, even after
+    a ban is lifted. Otherwise keep them. A missing title name might also occur in a file. A change to the
+    teacher's name affects only notices, so keep the earlier ones until the next whole read.
+    A previous incomplete read still needs its note, even when the bans are now known.
+    A list too long for the database counts its ban matches in its last finding: a finished comparison that
+    finds the same matches changes nothing, and one that finds fewer keeps only the evidence besides them."""
+    summary = next((item for item in known if item["sign"] == MORE and "bans" in item), None)
+    if summary:
+        matches = (item for item in findings if item["sign"] in BAN_SIGNS)
+        if (bans_complete and _digest(matches) == summary["bans"]) or (not bans_complete and covered):
+            # These matches are already counted, including the ones outside the visible list.
+            bans_complete = False
+            findings = [item for item in findings if item["sign"] not in BAN_SIGNS]
+        elif bans_complete:
+            count, mark = summary["other"]
+            known = [item for item in known if item is not summary]
+            if count:
+                known.append(dict(_finding(MORE, summary["strength"], detail=count), left_out=mark))
+    keys = {tuple(_finding_key(item)) for item in findings}
+    gone = [item for item in known
+            if item["sign"] == "famous_name" and not item.get("file") and tuple(_finding_key(item)) not in keys]
+    # The new note replaces one that no longer covers the files. Otherwise the note staff saw stays as it was.
+    kept = [item for item in known if item not in gone and not (bans_complete and item["sign"] in BAN_SIGNS)
+            and (covered or item["sign"] != "unreadable")]
+    keys = {tuple(_finding_key(item)) for item in kept}
+    return kept + [item for item in findings
+                   if tuple(_finding_key(item)) not in keys and (not covered or gone or item["sign"] != "unreadable")]
+
+
+def _level(findings):
+    return ("held" if any(item.get("strength") == "sure" for item in findings)
+            else "quiet" if findings else "clear")
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -213,19 +373,48 @@ def findings_json(findings):
 #   nothing     -> "clear".
 # It flags for a person to check; it does not decide what is copied. Link-only games (the address of a game on
 # another site) cannot be read, so only their title and description are checked.
+# What it does not read, a person can see: files past MAX_FILES, what TIME_BUDGET cuts off and words past
+# NAME_SCAN_LIMIT leave the maybe sign "unreadable", unless earlier results cover the timeout (_covered).
 # ---------------------------------------------------------------------------------------------------------------
+import codecs
 import re
 import struct
 import time
 import zlib
 
-TEXT = {".html", ".htm", ".js", ".mjs", ".cjs", ".css", ".json", ".txt", ".svg", ".xml", ".csv", ".md"}
-TEXT_LIMIT = 2_000_000       # bytes read from one text file
-TEXT_BUDGET = 25_000_000     # bytes of text read in all
+TEXT = {".html", ".htm", ".js", ".mjs", ".cjs", ".css", ".json", ".txt", ".svg", ".xml", ".csv", ".md",
+        ".gltf", ".webmanifest", ".glsl", ".vert", ".frag", ".py"}
+# Source maps repeat library text and binary files can contain chance words. Look only for games-site code.
+PORTAL_ONLY = {".map", ".bin"}
+TEXT_WINDOW = 1 << 22        # a text file is read whole, in pieces of this many bytes
+TEXT_OVERLAP = 200           # letters that two pieces share: more than the longest marker or address has
+DATA_BLOCK = 4_096           # letters looked at together when the data inside a page is passed over
+UTF16_MARKS = (codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)
 HEAD = 262_144               # bytes read from the start (and the end, for MP4) of a picture or a sound
 TIME_BUDGET = 8.0            # seconds; what is not read in time becomes a "could not check" note
 MAX_COPYRIGHT_LINES = 3
-NAME_SCAN_LIMIT = 1_000_000  # names and notices are looked for only in the game's own, smaller files
+# Names and copyright lines are looked for in the words of a text file: what is left when the pictures, sounds, Scratch
+# projects and speech models packed inside it are taken out. The limit is in letters. None of 78 honest games had more
+# than 1.3 million. The player that TurboWarp puts into a Scratch game has 3.8 million, and may grow.
+NAME_SCAN_LIMIT = 6_000_000
+
+
+def _long_run(signs, before="", after=""):
+    """The whole run, half of one, and the letters just before a half run."""
+    return (re.compile(f"(?<!{signs}){before}{signs}{{1000,}}{after}"),
+            re.compile(f"{signs}{{500}}"), re.compile(f"{signs}*"))
+
+
+# Packed data is a long run without a blank. Base64 (pictures, sounds) holds letters, digits, + and / only; a run of
+# those without any digit is a list of words (apple/banana/cat). Base85 (Scratch projects) and base91 (speech models)
+# have 84 different signs or more in every 1,024 letters, where the code of those 78 games had 70 at most. Base85 ends
+# at a quote. Base91 uses the double quote itself and stands between single ones, or beside a GAP: where the file is
+# cut for reading, and where a stretch of it was taken for base85 (a model of some million letters has a few).
+BASE64 = _long_run("[A-Za-z0-9+/]", before="(?=[A-Za-z+/]*[0-9])")
+BASE85 = _long_run("[!#-&(-~]")
+BASE91 = _long_run("[!-&(-~]", before=r"(?<=['\0])", after=r"(?=['\0])")
+DENSE_BLOCK, DENSE_SIGNS = 1024, 80
+GAP = "\0"                   # stands where packed data was taken out
 # Well-known libraries carry their makers' names and notices; their words say nothing about the game.
 LIBRARY = re.compile(r"(?:^|/)(?:phaser|three|pixi|howler|jquery|babylon|kaboom|p5|matter|gsap|createjs|easeljs|"
                      r"tweenjs|soundjs|preloadjs|c2runtime|c3runtime|unityloader|lodash|underscore|react|vue|angular|"
@@ -233,6 +422,10 @@ LIBRARY = re.compile(r"(?:^|/)(?:phaser|three|pixi|howler|jquery|babylon|kaboom|
                      r"(?:[.-](?:v?\d|min|module|esm|umd|bundle|core|all|full|light|slim|browser|global)[^/]*)?"
                      r"\.(?:m?js|css)$"
                      r"|\.min\.(?:m?js|css)$|\.(?:loader|framework)\.js$", re.I)
+# The player that the TurboWarp Packager puts into a Scratch game is such a library too. It is one script of the page,
+# or script.js in a ZIP, and it can steer LEGO robots, so it names them in every game. All its versions open with this
+# line, and "</script" stands only at its end.
+PLAYER = re.compile(r"/\*!\s*Parts of this script are from the [^\n<>]{1,80} <[^\n<>]{1,200}>, licensed as follows:")
 
 # Every marker has a dot, dash, underscore or slash, or is long enough that base64 data inside a page (pictures,
 # sounds) cannot spell it by chance. A five-letter marker ("gdsdk") once matched inside the owner's Gold Gang.
@@ -321,7 +514,8 @@ AGENCIES = (
     ("Central News Agency (中央社)", ("central news agency", "中央通訊社", "中央社記者")),
 )
 # (where the picture comes from, as the teacher reads it; a piece of text every such address has; the address).
-# The short piece is looked for first, so the address patterns run only on the rare files that may hold one.
+# The short piece is looked for first, so the address patterns run only on the rare files that may hold one. Like the
+# markers above, a piece has a dot: base64 data inside a page cannot spell it by chance (and _without_data drops it).
 SEARCH_PICTURES = (
     ("Google Images", "gstatic.com", re.compile(r"encrypted-tbn\d\.gstatic\.com")),
     ("Pinterest", "pinimg.com", re.compile(r"i\.pinimg\.com")),
@@ -330,10 +524,10 @@ SEARCH_PICTURES = (
     # img.freepik.com) are never here.
     ("Bing Images", "bing.", re.compile(r"tse\d*\.mm\.bing\.net|\bth\.bing\.com/th")),
     ("Baidu Images", "baidu.com", re.compile(r"img\d*\.baidu\.com/it/|gimg2\.baidu\.com/image_search")),
-    ("Yandex Images", "yandex.net", re.compile(r"avatars\.mds\.yandex\.net/i\?id=|im\d*-tub-[\w-]+\.yandex\.net")),
+    ("Yandex Images", "yandex.net", re.compile(r"avatars\.mds\.yandex\.net/i\?id=|im\d*-tub-[\w-]{1,63}\.yandex\.net")),
     ("Naver", "pstatic.net", re.compile(r"search\.pstatic\.net/common")),
     ("Daum", "kakaocdn.net", re.compile(r"search\d*\.kakaocdn\.net/argon")),
-    ("YouTube", "/vi/", re.compile(r"(?:i\.ytimg\.com|img\.youtube\.com)/vi/")),
+    ("YouTube", ".com/vi/", re.compile(r"(?:i\.ytimg\.com|img\.youtube\.com)/vi/")),
     ("Getty Images", "gettyimages.com", re.compile(r"media\.gettyimages\.com")),
     ("iStock", "istockphoto.com", re.compile(r"media\.istockphoto\.com")),
     ("Shutterstock", "shutterstock.com", re.compile(r"image\.shutterstock\.com|www\.shutterstock\.com/image-")),
@@ -390,8 +584,18 @@ OPEN_CODE = ("mit license", "licensed under", "apache license", "bsd license", "
              "open font license", "sil ofl", "ofl-1.1", "ofl 1.1", "unlicense", "@license", "license: mit", "(mit)",
              "released under",
              "openstreetmap", "spdx-license-identifier")
-NOTICE = re.compile(r"(?:©|&copy;|\(c\)\s*(?=\d{4})|\bcopyright\b\s*(?:©|\(c\))?\s*(?=[\d©(]))"
-                    r"\s*(?:\d{4}(?:\s*[-–]\s*\d{2,4})?)?[\s,]*([^\n\r<>\"'*/{}\\]{2,60})", re.I)
+# Bind these licences to the notice in the same comment or object. A library pasted next to a game's
+# own notice must not clear that notice as well. In core-js the licence follows the reserved-rights line.
+JQUERY_LICENCE = re.compile(r"\bjquery foundation\b.*(?:\|\s*jquery\.org/license\b|;\s*licensed mit\b)")
+BSD_LICENCE = re.compile(r"\bredistribution and use in source and binary forms,? "
+                         r"with or without modification,? are permitted\b")
+CORE_JS_LICENCE = re.compile(
+    r"""all rights reserved\.["']\s*,\s*["']?license["']?\s*:\s*["']"""
+    r"""https://github\.com/zloirock/core-js/blob/[\w.-]+/license["']""")
+# In NOTICE no run of blanks may belong to two parts of the pattern: the search would try every way to share it out,
+# and 40,000 blanks after "copyright" took 7 seconds.
+NOTICE = re.compile(r"(?:©|&copy;|\(c\)\s*(?=\d{4})|\bcopyright\b\s*(?:(?:©|\(c\))\s*(?=[\d©(])|(?=[\d©(])))"
+                    r"(?:\s*\d{4}(?:\s*[-–]\s*\d{2,4})?)?[\s,]*([^\n\r<>\"'*/{}\\]{2,60})", re.I)
 RESERVED = re.compile(r"all rights reserved|版權所有|版权所有|著作權所有|無断転載|무단 전재|все права защищены", re.I)
 # A recording code (ISRC) alone is only a maybe sign: free music libraries give their tracks one too (D94 research).
 # In a WAV file the INFO "ISRC" field means "source", so only ID3 frames (TSRC, TRC) count there.
@@ -400,6 +604,16 @@ ISRC_WAV = re.compile(rb"(?:TSRC|TRC)[\s\S]{0,24}?([A-Z]{2}[A-Z0-9]{3}\d{7})")
 APPLE_ID = re.compile(rb"apID[\s\S]{4}data[\s\S]{8}([^\x00]{1,80}@[^\x00]{2,80})")
 STORE_TAGS = (b"amazon.com song id",)  # an Amazon MP3 says so in its comment tag
 META_LIMIT = 1 << 20                     # bytes of words read from one picture's metadata
+
+
+# These short licence names may also turn up inside a word, a version or a colour such as #cc0.
+LICENCE_WORDS = {word: re.compile(r"(?<![\w#])" + re.escape(word) + r"(?!\w)") for word in
+                 ("cc0", "ofl", "cc by", "bsd-2", "bsd-3", "sil ofl", "ofl-1.1", "ofl 1.1", "unlicense")}
+
+
+def _open_licence(text, markers):
+    return any(marker in text and (marker not in LICENCE_WORDS or LICENCE_WORDS[marker].search(text))
+               for marker in markers)
 
 
 def _word_finder(marker):
@@ -411,6 +625,22 @@ def _word_finder(marker):
 
 
 AGENCY_FINDERS = tuple((agency, tuple(_word_finder(marker) for marker in markers)) for agency, markers in AGENCIES)
+
+
+def _library_licence(match):
+    fragment = match.string[match.start():match.end() + 400].partition("*/")[0].partition("/*")[0].partition("<")[0]
+    # Start after "Copyright (c)" so its own (c) is not taken for a second notice.
+    body = match.start(1) - match.start() if match.re is NOTICE else len(match[0])
+    following = NOTICE.search(fragment, body)
+    if following:
+        fragment = fragment[:following.start()]
+    fragment = fragment.lower()
+    lines = fragment.splitlines()
+    if JQUERY_LICENCE.search(lines[0]) or CORE_JS_LICENCE.search(fragment):
+        return True
+    # BSD texts wrap at different columns, often with comment marks at each line.
+    words = " ".join(" ".join(line.lstrip(" \t*/#") for line in lines).split())
+    return BSD_LICENCE.search(words) is not None
 
 
 def _trie(words):
@@ -449,29 +679,43 @@ def _names():
             lowered.append(re.compile("(" + _trie(group) + ")"))
     return (tuple(lowered),
             re.compile(r"(?<![A-Za-z0-9])(" + _trie(exact) + r")(?![A-Za-z0-9])") if exact else None,
-            lookup)
+            lookup, max(map(len, lookup)))
 
 
 _NAME_PATTERNS = None
+NAME_SLICE = 1 << 18         # letters searched for names between two looks at the clock
+
+
+def _name_by_name(text, clock=lambda: None):
+    """Every famous name in a text, in pairs: the owner's name of the character or brand, and the word found. Half a
+    Japanese name, written over and over, keeps this search busy for seconds. So it goes slice by slice, and after each
+    one it calls clock(), which can end it."""
+    global _NAME_PATTERNS
+    if _NAME_PATTERNS is None:
+        _NAME_PATTERNS = _names()
+    patterns, exact, lookup, longest = _NAME_PATTERNS
+    lowered = text.lower()
+    same_length = len(lowered) == len(text)
+    for pattern, searched in [(pattern, lowered) for pattern in patterns] + ([(exact, text)] if exact else []):
+        start = 0
+        while start < len(searched):
+            edge = start + NAME_SLICE
+            # A name may stand across the edge, and the letter behind it says whether it is a word.
+            for match in pattern.finditer(searched, start, edge + longest):
+                if match.start() >= edge:
+                    break
+                start = match.end()
+                # Show the word as the teacher wrote it ("Pikachu", not "pikachu").
+                yield lookup[match.group(1)], text[match.start(1):match.end(1)] if same_length else match.group(1)
+            start = max(start, edge)
+            clock()
 
 
 def famous_names(text):
     """Famous names found in a text: {owner's name of the character or brand: the word found}."""
-    global _NAME_PATTERNS
-    if _NAME_PATTERNS is None:
-        _NAME_PATTERNS = _names()
-    patterns, exact, lookup = _NAME_PATTERNS
     found = {}
-    lowered = text.lower()
-    same_length = len(lowered) == len(text)
-    for pattern in patterns:
-        for match in pattern.finditer(lowered):
-            # Show the word as the teacher wrote it ("Pikachu", not "pikachu").
-            word = text[match.start(1):match.end(1)] if same_length else match.group(1)
-            found.setdefault(lookup[match.group(1)], word)
-    if exact:
-        for match in exact.finditer(text):
-            found.setdefault(lookup[match.group(1)], match.group(1))
+    for name, word in _name_by_name(text):
+        found.setdefault(name, word)
     return found
 
 
@@ -605,46 +849,193 @@ def _picture_text(path, size):
     return b"\n".join(parts) if kind else _head_and_tail(path, size)
 
 
-def scan(db, game, version_number, *, owner_names=()):
+def _pieces(path):
+    """A text file from start to end, TEXT_WINDOW bytes at a time: (text, whether the file goes on)."""
+    with open(path, "rb") as handle:
+        # Read the mark before cutting the text into pieces, even if a piece is only one byte.
+        mark = handle.peek(2)[:2]
+        encoding = "utf-16" if mark in UTF16_MARKS else "utf-8"
+        decoder = codecs.getincrementaldecoder(encoding)("replace")
+        while raw := handle.read(TEXT_WINDOW):
+            more = len(raw) == TEXT_WINDOW
+            yield decoder.decode(raw, not more), more
+
+
+def _text_windows(path):
+    """A text file from start to end, in pieces: (begin, text). Each piece opens with the last letters of the one
+    before, so that nothing is cut in two on an edge. An address is looked for from the letter begin on. That is the
+    second one when the file has text ahead of this piece: only with the letter before it can it be told whether an
+    address stands at the start of a word, and what begins at the first letter was seen whole in the piece before."""
+    begin, shared = 0, ""
+    for piece, _more in _pieces(path):
+        text = shared + piece
+        yield begin, text
+        if len(text) > TEXT_OVERLAP:
+            begin = 1
+        shared = text[-TEXT_OVERLAP:]
+
+
+def _marker_filters(markers):
+    """Try the punctuation first. One pass per kind of punctuation lets most large pages skip dozens of
+    searches. Each alternative tests the part after the sign first, then checks the full marker ending there."""
+    groups = {}
+    for marker in markers:
+        sign = next((s for s in ".-_" if s in marker), marker)
+        after = marker.partition(sign)[2]
+        groups.setdefault(sign, []).append(re.escape(after) + "(?<=" + re.escape(marker) + ")")
+    return tuple(re.compile(re.escape(sign) + "(?:" + "|".join(group) + ")") for sign, group in groups.items())
+
+
+_PORTAL_FILTERS = _marker_filters(m for _, markers in PORTALS for m in markers)
+_PICTURE_FILTERS = _marker_filters(piece for _, piece, _ in SEARCH_PICTURES)
+
+
+def _may_have_marker(text, filters):
+    # A page full of dots is cheaper to check directly.
+    return text.count(".") > len(text) // 16 or any(pattern.search(text) for pattern in filters)
+
+
+def _without_data(text):
+    """The text without the pictures and sounds that stand inside it as base64 data: in a one-page game they are
+    nearly all of it, and reading 50 MB for every marker takes seconds. That data has none of the signs below. Every
+    marker and every address has one, or stands in quotes (VKWebAppInit)."""
+    kept, end = [], 0
+    for start in range(0, len(text), DATA_BLOCK):
+        block = text[start:start + DATA_BLOCK]
+        if any(sign in block for sign in "._-$@'\""):
+            kept.append(text[max(end, start - TEXT_OVERLAP):start + DATA_BLOCK + TEXT_OVERLAP])
+            end = start + DATA_BLOCK + TEXT_OVERLAP
+    return "".join(kept)
+
+
+def _without_dense_blocks(run):
+    """Count different signs in each block of the run. All are printable ASCII. Mark the ones present with
+    zero in an identity table. Its first entry was already zero, so omit it from the count."""
+    text = run[0]
+    zeros = bytes(DENSE_BLOCK)
+    kept = []
+    for at in range(0, len(text), DENSE_BLOCK):
+        block = text[at:at + DENSE_BLOCK]
+        marks = bytes.maketrans(block.encode("ascii"), zeros[:len(block)])
+        kept.append(GAP if marks.count(0, 1) >= DENSE_SIGNS else block)
+    return "".join(kept)
+
+
+def _without_packed_data(text):
+    for kind in (BASE64, BASE85, BASE91):
+        long_run, half_run, prefix = kind
+        # A run of 1,000 fills at least one aligned block of 500. The first such block is preceded by at
+        # most 499 letters of the run. Find its start, then check the original pattern only there.
+        kept = []
+        end = 0
+        for at in range(0, len(text), 500):
+            if at < end or not half_run.match(text, at):
+                continue
+            before = text[max(0, at - 499):at]
+            start = at - prefix.match(before[::-1]).end()
+            match = long_run.match(text, start)
+            if match:
+                kept.append(text[end:start])
+                kept.append(GAP if kind is BASE64 else _without_dense_blocks(match))
+                end = match.end()
+        if end:
+            kept.append(text[end:])
+            text = "".join(kept)
+    return text
+
+
+def _words(path, clock=lambda: None):
+    """A text file without the data packed inside it, up to NAME_SCAN_LIMIT letters, and one more when there are more.
+    That data is long, and about once in five million letters it spells a short famous name by chance."""
+    kept, room, start = [], NAME_SCAN_LIMIT + 1, ""
+    for piece, more in _pieces(path):
+        clock()
+        end = GAP if more else ""   # marks a cut while data is looked for, and is taken away again
+        text = _without_packed_data(start + piece + end)
+        kept.append(text[len(start):len(text) - len(end)][:room])
+        start = end
+        room -= len(kept[-1])
+        if not room:
+            break
+    return "".join(kept)
+
+
+class _OutOfTime(Exception):
+    """TIME_BUDGET is used up."""
+
+
+def _without_player(text):
+    """The text without the TurboWarp player (see PLAYER). The game itself stands behind it, or in other files."""
+    player = PLAYER.search(text)
+    if not player:
+        return text
+    end = text.find("</script", player.end())
+    return text[:player.start()] + GAP + (text[end:] if end > 0 else "")
+
+
+def ban_snapshot(db, game_id):
+    """The active fingerprints of other games, read together."""
+    rows = fetchall(db, """SELECT kind, value, game_id, created_at FROM banned_fingerprints
+                            WHERE game_id<>? ORDER BY kind, value, game_id""", (game_id,))
+    return tuple((row["kind"], row["value"], row["game_id"], row["created_at"]) for row in rows)
+
+
+def scan(db, game, version_number, *, owner_names=(), bans=None, time_budget=None):
     """Read one stored version and the game's words; return {"level": clear|quiet|held, "findings": [...]}."""
     game = dict(game)
     started = time.monotonic()
+
+    budget = TIME_BUDGET if time_budget is None else time_budget
+
+    def clock():
+        if time.monotonic() - started > budget:
+            raise _OutOfTime
     findings = []
     own = {name.lower() for name in owner_names if name and len(name) >= 3}
     words = "\n".join(str(game.get(key) or "") for key in
                       ("title", "summary", "description", "learning_objective", "language_focus"))
     names = {name: ("", word) for name, word in famous_names(words).items()}
     root = version_root(game["public_id"], version_number)
-    banned_sha = {row["value"]: row["game_id"] for row in fetchall(
-        db, "SELECT value, game_id FROM banned_fingerprints WHERE kind='sha256' AND game_id<>?", (game["id"],))}
-    banned_dhash = [(int(row["value"], 16), row["game_id"]) for row in fetchall(
-        db, "SELECT value, game_id FROM banned_fingerprints WHERE kind='dhash' AND game_id<>?", (game["id"],))]
-    text_read = 0
+    if bans is None:
+        bans = ban_snapshot(db, game["id"])
+    banned_sha = {value for kind, value, _, _ in bans if kind == "sha256"}
+    banned_dhash = [int(value, 16) for kind, value, _, _ in bans if kind == "dhash"]
     portals, agencies, searches, notices, fonts = {}, {}, {}, [], {}
-    unreadable = None
-    files = list(iter_files(root))
-    page = single_page(files)
-    if page and sha256_file(page[1]) in banned_sha:
-        findings.append(_finding("banned_file", "sure", page[0]))
+    notes = []
+    files = list(iter_files(root, MAX_FILES + 1, notes))
+    files_seen = len(files) + len(notes)
+    unreadable = files.pop()[0] if len(files) > MAX_FILES else None
+    # A later timeout need not undo a finished comparison. Still read other marks in matched media,
+    # since a lifted ban must not hide a purchase or a stock photo.
+    permanent = unreadable is not None
+    bans_complete = not permanent
+    if bans:
+        page = single_page(files)
+        for relative, path, size in files:
+            extension = path.suffix.lower()
+            if (extension not in MEDIA or size < MIN_FINGERPRINT_BYTES) and not (page and path == page[1]):
+                continue
+            try:
+                clock()
+                if banned_sha and sha256_file(path) in banned_sha:
+                    findings.append(_finding("banned_file", "sure", relative))
+                elif extension in IMAGE and banned_dhash:
+                    value = dhash(path)
+                    if value and any((int(value, 16) ^ mark).bit_count() <= DHASH_DISTANCE for mark in banned_dhash):
+                        findings.append(_finding("banned_picture", "sure", relative))
+            except _OutOfTime:
+                unreadable = unreadable or relative
+                bans_complete = False
+                break
+            except Exception:
+                unreadable = unreadable or relative
+                permanent, bans_complete = True, False
     for relative, path, size in files:
-        if time.monotonic() - started > TIME_BUDGET:
-            unreadable = unreadable or relative
-            break
         extension = path.suffix.lower()
         try:
+            clock()
             for name, word in famous_names(relative.replace("_", " ").replace("-", " ")).items():
                 names.setdefault(name, (relative, word))
-            if extension in MEDIA and size >= MIN_FINGERPRINT_BYTES:
-                digest = sha256_file(path)
-                if digest in banned_sha:
-                    findings.append(_finding("banned_file", "sure", relative))
-                    continue
-                if extension in IMAGE and banned_dhash:
-                    value = dhash(path)
-                    if value and any(bin(int(value, 16) ^ mark).count("1") <= DHASH_DISTANCE
-                                     for mark, _game in banned_dhash):
-                        findings.append(_finding("banned_picture", "sure", relative))
-                        continue
             if extension in IMAGE or extension == ".svg":
                 sample = _picture_text(path, size).decode("utf-8", "replace").lower()
                 for agency, finders in AGENCY_FINDERS:
@@ -661,38 +1052,64 @@ def scan(db, game, version_number, *, owner_names=()):
                     findings.append(_finding("store_purchase", "sure", relative))
             if extension in FONT and extension != ".woff2":
                 described = _font_names(path)
-                if described and not any(marker in described for marker in OPEN_FONT + OPEN_FAMILIES):
+                if described and not _open_licence(described, OPEN_FONT + OPEN_FAMILIES):
                     for vendor, markers in FONT_VENDORS:
                         if any(marker in described for marker in markers):
                             fonts.setdefault(relative, vendor)
                             break
-            if extension in TEXT and text_read < TEXT_BUDGET:
-                with open(path, "rb") as handle:
-                    raw = handle.read(min(TEXT_LIMIT, TEXT_BUDGET - text_read))
-                text_read += len(raw)
-                text = raw.decode("utf-8", "replace")
-                lowered = text.lower()
-                for portal, markers in PORTALS:
-                    if any(marker in lowered for marker in markers):
-                        portals.setdefault(portal, relative)
-                for site, piece, pattern in SEARCH_PICTURES:
-                    if piece in lowered and pattern.search(lowered):
-                        searches.setdefault(site, relative)
-                if LIBRARY.search(relative) or size > NAME_SCAN_LIMIT:
-                    continue
-                for name, word in famous_names(text).items():
-                    names.setdefault(name, (relative, word))
-                for match in list(NOTICE.finditer(text)) + list(RESERVED.finditer(text)):
-                    if len(notices) >= MAX_COPYRIGHT_LINES:
-                        break
-                    window = lowered[max(0, match.start() - 400): match.end() + 400]
-                    line = " ".join(match.group(0).split())
-                    if any(marker in window for marker in OPEN_CODE) or any(name in line.lower() for name in own):
-                        continue
-                    if match.re is NOTICE and not re.search(r"[^\W\d_]", match.group(1)):
-                        continue
-                    notices.append((relative, line))
+            if extension not in TEXT and extension not in PORTAL_ONLY:
+                continue
+            for begin, text in _text_windows(path):
+                clock()
+                told = _without_data(text.lower())
+                if _may_have_marker(told, _PORTAL_FILTERS):
+                    for portal, markers in PORTALS:
+                        if any(marker in told for marker in markers):
+                            portals.setdefault(portal, relative)
+                if extension not in PORTAL_ONLY and _may_have_marker(told, _PICTURE_FILTERS):
+                    for site, piece, pattern in SEARCH_PICTURES:
+                        if piece in told and pattern.search(told, begin):
+                            searches.setdefault(site, relative)
+        except _OutOfTime:
+            unreadable = unreadable or relative
+            break
         except Exception:
+            permanent = True
+            unreadable = unreadable or relative
+    # Names and copyright lines are only maybe signs, and the search for them takes the most time: they come last.
+    for relative, path, _size in files:
+        if path.suffix.lower() not in TEXT or LIBRARY.search(relative):
+            continue
+        try:
+            clock()
+            text = _words(path, clock)
+            if len(text) > NAME_SCAN_LIMIT:
+                permanent = True
+                unreadable = unreadable or relative
+            text = _without_player(text)
+            for name, word in _name_by_name(text, clock):
+                names.setdefault(name, (relative, word))
+            # A licence on the other side of a picture belongs to something else, so each stretch stands alone.
+            stretches = text.split(GAP)
+            for match in (match for pattern in (NOTICE, RESERVED) for stretch in stretches
+                          for match in pattern.finditer(stretch)):
+                if len(notices) >= MAX_COPYRIGHT_LINES:
+                    break
+                clock()
+                window = match.string[max(0, match.start() - 400): match.end() + 400].lower()
+                line = " ".join(match.group(0).split())
+                if _open_licence(window, OPEN_CODE) or any(name in line.lower() for name in own):
+                    continue
+                if _library_licence(match):
+                    continue
+                if match.re is NOTICE and not re.search(r"[^\W\d_]", match.group(1)):
+                    continue
+                notices.append((relative, line))
+        except _OutOfTime:
+            unreadable = unreadable or relative
+            break
+        except Exception:
+            permanent = True
             unreadable = unreadable or relative
     for portal, relative in portals.items():
         findings.append(_finding("portal_code", "sure", relative, portal))
@@ -708,9 +1125,8 @@ def scan(db, game, version_number, *, owner_names=()):
         findings.append(_finding("copyright_line", "maybe", relative, line))
     if unreadable:
         findings.append(_finding("unreadable", "maybe", unreadable))
-    level = ("held" if any(item["strength"] == "sure" for item in findings)
-             else "quiet" if findings else "clear")
-    return {"level": level, "findings": findings}
+    return {"level": _level(findings), "findings": findings, "bans": bans, "bans_complete": bans_complete,
+            "files_seen": files_seen, "timeout": bool(unreadable) and not permanent}
 
 
 def latest_check(db, game_id, version_number=None):
@@ -725,51 +1141,90 @@ def open_check(db, game_id):
                     (game_id,))
 
 
-def _same_findings(left, right):
-    key = lambda item: (item.get("sign"), item.get("file"), item.get("detail"))
-    return sorted(map(key, left)) == sorted(map(key, right))
+def clock_note(findings):
+    """Only clock notes can be retried. This flag is separate from the signs staff see."""
+    return any(item["sign"] == "unreadable" and item.get("timeout") is True for item in findings)
 
 
 def check_version(db, game, version_number, *, wanted_status=""):
     """Run the check on one version and record it. Returns "clear", "quiet" or "held".
 
     When nothing changed since the last check of the same version, that check stays as it is (with the teacher's
-    answer and any staff decision). A version staff already let through with exactly the same findings stays let
-    through. Any failure of the check itself never stops the upload: the game is kept quiet with a "could not
-    check" note instead.
+    answer and any staff decision). A version staff already let through stays let through until something new is found
+    in it. On a timeout, reuse only what an earlier read of this version covers. A failure keeps the earlier
+    findings and leaves a note for staff.
     """
     game = dict(game)
     owner = fetchone(db, "SELECT username, display_name FROM users WHERE id=?", (game["owner_id"],))
+    now = iso()
     try:
         result = scan(db, game, version_number,
                       owner_names=(owner["username"], owner["display_name"]) if owner else ())
     except Exception:
-        result = {"level": "quiet", "findings": [_finding("unreadable", "maybe")]}
-    now = iso()
+        result = None
+    return record_check(db, game, version_number, result, now, wanted_status=wanted_status)
+
+
+def record_check(db, game, version_number, result, now, *, wanted_status=""):
+    """Apply a request or worker result in the caller's transaction. None means the reader failed."""
+    earlier = latest_check(db, game["id"], version_number)
+    known = read_findings(earlier["findings"]) if earlier else []
+    try:
+        findings = result["findings"] if result is not None else []
+        if result and (result.get("timeout") or not result.get("bans_complete", True)):
+            # The note says which rules and bans it was made under: only time was missing, or a comparison
+            # with the bans was not finished. A file that is too long to read is the same under any ban.
+            basis = hashlib.sha256(_dump([RULES_FROM, result["bans"]]).encode()).hexdigest()[:16]
+            mark = {"timeout": True, "basis": basis} if result.get("timeout") else {"basis": basis}
+            findings = [dict(item, **mark) if item["sign"] == "unreadable" else item for item in findings]
+        if earlier and any(item["sign"] == "unreadable" for item in findings):
+            # A permanent problem takes precedence over a timeout in either order.
+            if not result.get("timeout") and clock_note(known):
+                known = [item for item in known if item["sign"] != "unreadable"]
+            findings = _added_to(known, findings, covered=_covered(earlier["created_at"], result),
+                                 bans_complete=result.get("bans_complete", False))
+    except Exception:
+        result = None
+    if result is None:
+        findings = [item for item in known if item["sign"] != "unreadable"] + [_finding("unreadable", "maybe")]
+    found = level = _level(findings)
     latest = latest_check(db, game["id"])
+    same = latest and same_findings(latest["findings"], findings)
+    if (latest and not same and result and not result.get("timeout") and result.get("bans_complete")
+            and clock_note(read_findings(latest["findings"]))):
+        # Only the cause of the note changed: time ran out before, and now a whole read with every ban compared
+        # found a file too long to check. Staff and the teacher already answered that part of the game. An earlier
+        # staff decision on this version that covers the new list still comes first (see below).
+        same = same_findings(latest["findings"], findings, basis=False) and not (
+            latest["state"] == "open" and _decision_covers(db, game["id"], version_number, findings))
     if (latest and latest["version_number"] == version_number and latest["state"] in ("open", "cleared")
-            and _same_findings(json.loads(latest["findings"]), result["findings"])):
+            and same):
         # Nothing changed since the last check (a page save, a retry): keep that check as it is, with the
         # teacher's answer and any staff decision on it.
+        if clock_note(read_findings(latest["findings"])) != clock_note(findings):
+            execute(db, "UPDATE copyright_checks SET findings=? WHERE id=?", (findings_json(findings), latest["id"]))
         if wanted_status and latest["wanted_status"] != wanted_status:
             execute(db, "UPDATE copyright_checks SET wanted_status=? WHERE id=?", (wanted_status, latest["id"]))
         return "clear" if latest["state"] == "cleared" else latest["level"]
-    level = result["level"]
     state = "open"
     if level == "clear":
         state = "cleared"
     else:
-        cleared = fetchone(db, """SELECT findings FROM copyright_checks WHERE game_id=? AND version_number=?
-                                  AND state='cleared' AND decided_by IS NOT NULL ORDER BY id DESC LIMIT 1""",
-                           (game["id"], version_number))
-        if cleared and _same_findings(json.loads(cleared["findings"]), result["findings"]):
+        if _decision_covers(db, game["id"], version_number, findings):
             state, level = "cleared", "clear"
     execute(db, "UPDATE copyright_checks SET state='replaced' WHERE game_id=? AND state='open'", (game["id"],))
     execute(db, """INSERT INTO copyright_checks (game_id, version_number, level, findings, state, wanted_status,
                    created_at) VALUES (?,?,?,?,?,?,?)""",
-            (game["id"], version_number, result["level"], findings_json(result["findings"]), state,
-             wanted_status, now))
+            (game["id"], version_number, found, findings_json(findings), state, wanted_status, now))
     return level
+
+
+def _decision_covers(db, game_id, version_number, findings):
+    """True when staff let this version through with all these findings, or more, before them."""
+    cleared = fetchone(db, """SELECT findings FROM copyright_checks WHERE game_id=? AND version_number=?
+                              AND state='cleared' AND decided_by IS NOT NULL ORDER BY id DESC LIMIT 1""",
+                       (game_id, version_number))
+    return bool(cleared) and nothing_new(cleared["findings"], findings)
 
 
 def status_for(level, wanted):
@@ -787,15 +1242,18 @@ def hold(db, game_id):
     return bool(changed)
 
 
-def let_through(db, game, actor_id):
+def let_through(db, game, actor_id, check_id=None):
     """Staff found nothing wrong: the check is cleared and a held game goes live if its teacher asked for that
-    (unless the teacher is suspended: then it waits for the account, like the teacher's other games)."""
+    (unless the teacher is suspended: then it waits for the account, like the teacher's other games).
+    check_id is the check that the page showed. Staff decide only on what they saw, not on a newer one."""
     check = open_check(db, game["id"])
-    if not check:
+    if not check or (check_id is not None and check["id"] != check_id):
         return False
     now = iso()
-    execute(db, "UPDATE copyright_checks SET state='cleared', decided_by=?, decided_at=? WHERE id=?",
-            (actor_id, now, check["id"]))
+    # A worker may have replaced this check between the read and the write.
+    if not execute(db, """UPDATE copyright_checks SET state='cleared', decided_by=?, decided_at=?
+                          WHERE id=? AND state='open'""", (actor_id, now, check["id"])).rowcount:
+        return False
     if check["level"] == "held" and check["wanted_status"] == "published" and game["status"] == "pending_review":
         set_status(db, game["id"], game["owner_id"], "published", now)
     return True
@@ -817,9 +1275,8 @@ def teacher_note(db, game_id, note):
     check = open_check(db, game_id)
     if not check:
         return False
-    execute(db, "UPDATE copyright_checks SET teacher_note=?, teacher_note_at=? WHERE id=?",
-            ((note or "").strip()[:1000], iso(), check["id"]))
-    return True
+    return bool(execute(db, """UPDATE copyright_checks SET teacher_note=?, teacher_note_at=?
+                               WHERE id=? AND state='open'""", ((note or "").strip()[:1000], iso(), check["id"])).rowcount)
 
 
 def not_quiet_sql(alias):
@@ -837,5 +1294,5 @@ def notice(db, game_id):
     if not check:
         return None
     return {"state": "held" if check["level"] == "held" else "quiet", "level": check["level"],
-            "findings": json.loads(check["findings"]), "date": check["created_at"][:10],
+            "findings": read_findings(check["findings"]), "date": check["created_at"][:10],
             "note": check["teacher_note"], "note_date": (check["teacher_note_at"] or "")[:10]}

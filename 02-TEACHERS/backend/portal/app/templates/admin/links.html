@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% from "admin/_moderation.html" import decision, symbol, version_fields with context %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/moderation.css') }}">{% endblock %}
+{% block title %}{{ lt('Link review') }}{% endblock %}
+{% block content %}
+<div class="tg-admin">
+  <div class="tg-heading">
+    <h1>{{ lt('Link review') }} <span>({{ total }})</span></h1>
+    <a href="{{ url_for('admin.home') }}">{{ t('admin.homeLink') }}</a>
+  </div>
+  <nav class="tg-queues" aria-label="{{ t('admin.nav.games') }}">
+    <a href="{{ url_for('admin.games') }}">{{ symbol('games') }}{{ mt('Games and uploads') }}</a>
+    <a href="{{ url_for('admin.games', status='links') }}" aria-current="page">{{ symbol('link') }}{{ lt('Link review') }}</a>
+    <a href="{{ url_for('admin.games', status='quarantined') }}">{{ symbol('hold') }}{{ mt('Quarantine') }}</a>
+  </nav>
+  <form class="tg-search" method="get" action="{{ url_for('admin.games') }}" role="search">
+    <input type="hidden" name="lang" value="{{ locale }}">
+    <input type="hidden" name="status" value="links">
+    <input type="search" name="q" value="{{ term }}" maxlength="100" aria-label="{{ mt('Search by title or teacher') }}" placeholder="{{ mt('Search by title or teacher') }}">
+    <button class="mod-btn mod-primary" type="submit">{{ rt('Search') }}</button>
+    {% if term %}<a href="{{ url_for('admin.games', status='links') }}">{{ rt('Clear') }}</a>{% endif %}
+  </form>
+  <p class="tg-explain">{{ lt('New links stay private while they wait. Older links marked Already public are still live.') }}</p>
+  <div class="tg-list">
+    {% for link in links %}
+    <article class="tg-upload tg-site" id="upload-{{ link.game_id }}">
+      <div class="tg-description">
+        <div class="tg-meta">
+          <span class="tg-status {{ 'tg-quarantined' if link.status=='published' else '' }}">{{ lt('Already public' if link.status=='published' else 'New link') }}</span>
+          <span>#{{ link.game_id }} · {{ rt('Version') }} {{ link.current_version }}</span>
+        </div>
+        <h2><bdi>{{ link.title }}</bdi></h2>
+        <div class="tg-meta">@{{ link.username }} · {{ (link.updated_at|string)[:10] }}</div>
+        <div class="tg-destination">
+          <small>{{ lt('Destination') }}</small>
+          <strong dir="ltr">{{ link.host or '—' }}</strong>
+          <code dir="ltr">{{ link.external_url }}</code>
+        </div>
+      </div>
+      <div class="tg-tools">
+        {% if link.host and current_user.role=='admin' %}
+        <details class="tg-decision">
+          <summary class="mod-btn mod-approve">{{ lt('Approve link') }}</summary>
+          <form method="post" action="{{ url_for('admin.game_status', game_id=link.game_id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="moderation" value="approve_link">
+            {{ version_fields(link) }}
+            <strong><bdi>{{ link.host }}</bdi> · {{ rt('Version') }} {{ link.current_version }}</strong>
+            <p>{{ lt('Check the destination before approving. It should open a classroom activity directly.') }} {{ lt('This approval covers this version only.') }}</p>
+            <button class="mod-btn mod-approve" type="submit">{{ lt('Confirm approval') }}</button>
+          </form>
+        </details>
+        {% elif current_user.role!='admin' %}<small>{{ lt('Only an administrator can approve this link.') }}</small>{% endif %}
+        {{ decision(link, link.game_id, link.title) }}
+      </div>
+    </article>
+    {% else %}
+    <p class="tg-no-results">{{ mt('No matching uploads.') if term else lt('No links are waiting for review.') }}</p>
+    {% endfor %}
+  </div>
+  {% if pages>1 %}
+    <nav class="tg-pages" aria-label="{{ lt('Link review') }}">
+      {% if page>1 %}<a class="mod-btn" href="{{ url_for('admin.games', status='links', q=term or none, page=page-1) }}">{{ rt('Previous') }}</a>{% endif %}
+      <strong>{{ page }} / {{ pages }}</strong>
+      {% if page<pages %}<a class="mod-btn" href="{{ url_for('admin.games', status='links', q=term or none, page=page+1) }}">{{ rt('Next') }}</a>{% endif %}
+    </nav>
+  {% endif %}
+</div>
+{% endblock %}

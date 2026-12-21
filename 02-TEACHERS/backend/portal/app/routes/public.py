@@ -42,6 +42,21 @@ def _current_version(db, game):
     return version
 
 
+def _link_pending(db, game, version):
+    """Leave existing public links alone. A private preview must not launch an unreviewed URL."""
+    from ..services import link_review
+    return (game["status"] != "published" and version is not None
+            and link_review.needs_review(db, game["id"], version["version_number"]))
+
+
+def _preview_runtime(db, game, version):
+    pending = _link_pending(db, game, version)
+    runtime = external_runtime(version)
+    if pending and runtime:
+        runtime = dict(runtime, url="", origin="")
+    return runtime, pending
+
+
 def _visible_lineage(db, game_id, user):
     """Return parent/root display fields only if the viewer may see that game."""
     if not game_id:
@@ -173,6 +188,20 @@ def game_detail(slug):
             (game["id"],),
         )
         version = _current_version(db, game)
+        if config.CLEAN_INSTANCE:
+            from .identity import share_game
+            g.share_game = share_game(db, slug)
+        if config.CLEAN_INSTANCE and game["creation_type"] == "paper":
+            from ..services import paper
+            from ..services.publication.control import require_game
+            require_game(db, game_id=game["id"])
+            activity = paper.unpack(version)
+            if not activity:
+                abort(404)
+            g.paper_detail = True
+            return render_template("public/paper.html", game=game, activity=activity, categories=cats,
+                share_url=_published_game_share_url(slug) if game["status"] == "published" else None)
+        external, link_pending = _preview_runtime(db, game, version)
         locked = members_only.is_members_only(db, game["id"])
         copy_locked = members_only.in_carousel(db, game["id"])
         parent = _visible_lineage(db, game["parent_game_id"], g.user)
@@ -189,7 +218,7 @@ def game_detail(slug):
     return render_template(
         "public/game_detail.html",
         game=game, categories=cats, version=version, parent=parent, root=root, remixes=remixes,
-        external=external_runtime(version),
+        external=external, link_pending=link_pending,
         share_url=_published_game_share_url(game["slug"]) if game["status"] == "published" else None,
         members_only=locked,
         may_copy=not copy_locked or members_only.may_copy(g.user, game),
@@ -212,7 +241,14 @@ def game_play(slug):
             return make_response(render_template("public/play.html", game=game, external=None,
                                                  sign_in_to_play=True), 401)
         version = _current_version(db, game)
-    if game["status"] == "published":
+        if _link_pending(db, game, version):
+            abort(404)
+        preview = False
+        if config.CLEAN_INSTANCE:
+            from .identity import preview_read, share_game
+            g.share_game = share_game(db, slug)
+            preview = preview_read()
+    if game["status"] == "published" and not preview:
         # One open per browser per game per day. A refresh in that browser
         # must not walk the public "Most opened" sort. A new browser still counts.
         # The counter opens a connection of its own, so it is asked only once this request has handed its own back.
@@ -247,7 +283,7 @@ def game_source(slug):
                WHERE g.slug = ?""",
             (slug,),
         )
-        if not game:
+        if not can_preview_game(g.user, game):
             abort(404)
         # The owner's Game carousel games are never shown as code except to their owner and admins;
         # other games' code is for signed-in accounts (6 Nov 2026).
@@ -595,7 +631,7 @@ def health():
         "ok": True,
         "service": "classboard-games-creator-portal",
         "base": "/",
-        "version": "3.2",
+        "version": config.PORTAL_VERSION,
     }
 
 
@@ -630,6 +666,6 @@ def readiness():
     return {
         "ok": ready,
         "service": "classboard-games-creator-portal",
-        "version": "3.2",
+        "version": config.PORTAL_VERSION,
         "checks": checks,
     }, 200 if ready else 503

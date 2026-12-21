@@ -25,17 +25,23 @@ def hide_games(db, user_id):
 
 def restore_games(db, user_id):
     """Put back the games a suspension took down, unless staff changed them since. Returns how many came back."""
+    from . import link_review
     now = iso()
     restored = 0
-    for row in fetchall(db, """SELECT h.game_id, gm.status FROM game_owner_holds h
+    for row in fetchall(db, """SELECT h.game_id, gm.status, gm.current_version FROM game_owner_holds h
                                JOIN games gm ON gm.id=h.game_id AND gm.owner_id=h.user_id
                                WHERE h.user_id=?""", (user_id,)):
         if row["status"] == "unpublished":
-            execute(db, "UPDATE games SET status='published', updated_at=? WHERE id=? AND status='unpublished'",
-                    (now, row["game_id"]))
+            # Account reinstatement is not a review of the current destination.
+            pending = link_review.needs_review(db, row["game_id"], row["current_version"])
+            target = "pending_review" if pending else "published"
+            changed = execute(db, """UPDATE games SET status=?, updated_at=?
+                        WHERE id=? AND status='unpublished' AND current_version=?""",
+                    (target, now, row["game_id"], row["current_version"]))
             # Any board listing was withdrawn with the suspension; it is approved again only through review.
             publication_queue.withdraw(db, row["game_id"], "owner_status")
-            restored += 1
+            if not pending and changed.rowcount == 1:
+                restored += 1
     execute(db, "DELETE FROM game_owner_holds WHERE user_id=?", (user_id,))
     return restored
 

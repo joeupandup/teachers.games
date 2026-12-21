@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Website screenshot worker. Schedule every minute; no browser/agent needed.
+"""Website screenshot and copyright worker. Schedule every minute; no browser/agent needed.
 
 No create_app(): this process never migrates, seeds or resets the database.
 Every tick has a hard wall-clock limit, so a stuck tick cannot keep the worker
@@ -143,11 +143,9 @@ def main():
     from app.services.cloudflare_screenshots import hold_deadline
     from app.services.automatic_screenshots import (ScreenshotPreflightFailed, enabled, lock_holder,
                                                     note_unfinished_tick, run_batch)
-    if not args.check and not enabled():
-        print(json.dumps({"disabled": True}))
-        return 0
     # Only scheduler ticks leave a timeout trace; a manual --check does not.
-    _arm_deadline(max(60, min(args.max_seconds, 900)), hold=hold_deadline,
+    tick_seconds = max(60, min(args.max_seconds, 900))
+    _arm_deadline(tick_seconds, hold=hold_deadline,
                   on_expire=None if args.check else (lambda: note_unfinished_tick("timeout")))
     try:
         if args.check:
@@ -161,8 +159,9 @@ def main():
         try:
             # A Cloudflare render checks the actual connection and isolation itself.
             # Do not buy a second browser session for every batch's preflight.
-            check = preflight if backend() == "local" else None
-            print(json.dumps(run_batch(render, limit=max(1, min(args.limit, 5)), check=check)))
+            check = preflight if enabled() and backend() == "local" else None
+            print(json.dumps(run_batch(render, limit=max(1, min(args.limit, 5)), check=check,
+                                       tick_seconds=tick_seconds)))
         except BlockingIOError:
             # Whether the lock is really held now, and its recorded holder if any.
             print(json.dumps({"already_running": True, "lock": lock_holder()}))

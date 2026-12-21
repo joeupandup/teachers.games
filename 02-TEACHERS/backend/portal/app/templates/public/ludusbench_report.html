@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% from 'public/_ludusbench_art.html' import logo, arrow, symbol %}
+{% block title %}{{ lb.report }} · LudusBench{% endblock %}
+{% block meta_description %}{{ lb.submitIntro }}{% endblock %}
+{% block body_attributes %}class="lb-page"{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='revival/ludusbench.css') }}">{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='revival/ludusbench_submit.js') }}"></script>{% endblock %}
+{% block content %}
+<article class="lb-method lb-report">
+  {% set back = url_for('.submit', game=item.game_id if item.mine else none, lang=locale) %}
+  <a class="lb-link lb-return" href="{{ back }}">{{ arrow('back') }}{{ lb.submit }}</a>
+  <header class="lb-intro">
+    <div>
+      <p class="lb-kicker">{{ lb.report }} · {{ lb[item.mode] }}{% if item.automatic %} · {{ lb.auto }}{% endif %}</p>
+      <h1>{{ item.label or lb.offline }}</h1>
+      {% if item.goal %}<p>{{ item.goal }}</p>{% endif %}
+      {% if item.standard %}<p>{{ item.standard }}<small>{{ lb.standardHelp }}</small></p>{% endif %}
+    </div>
+    {{ logo() }}
+  </header>
+  {% if item.outdated %}<p class="lb-alert">{{ lb.older }}</p>{% endif %}
+  {% if item.state in ('queued','running') %}
+    <section class="lb-box lb-pending" data-status="{{ url_for('.result', token=item.token, lang=locale, status='1') }}">
+      <h2 role="status" data-running="{{ lb.running }}">{{ lb[item.state] }}</h2>
+      <p>{{ lb.waitHelp }}</p>
+      <a class="lb-link" href="{{ url_for('.result', token=item.token, lang=locale) }}">{{ lb.refresh }}{{ arrow() }}</a>
+    </section>
+  {% elif item.state != 'done' %}
+    <section class="lb-box"><h2>{{ lb[item.state] }}</h2>
+      <p>{{ lb.retry if item.state == 'failed' else lb.unavailableGame }}</p>
+      <a class="lb-button" href="{{ back }}">{{ lb.submit }}{{ arrow() }}</a>
+    </section>
+  {% else %}
+    {% set summary = item.result %}
+    <section class="lb-verdict">
+      <h2>{{ lb[summary.outcome] }}</h2>
+      <p>{{ lb.playLimit if item.mode == 'play' else lb.verdict }}</p>
+      {% if summary.coverage %}<p>{{ lb.coverage }} · <strong>{{ summary.coverage[0] }} / {{ summary.coverage[1] }}</strong></p>{% endif %}
+    </section>
+    <div class="lb-submit-grid">
+      <section class="lb-results">
+        <h2>{{ lb.checks }}</h2>
+        {% if item.mode == 'brief' %}<small>{{ lb.reportMore }}</small>{% endif %}
+        <dl>
+        {% for key, state, concern in summary.rows %}
+          <div{% if concern %} class="lb-concern"{% endif %}>
+            <dt>{{ labels[key] }}</dt>
+            <dd>{{ lb.states[state] }}</dd>
+          </div>
+        {% endfor %}
+        </dl>
+      </section>
+      <aside class="lb-side">
+        <section class="lb-reminder">
+          <h2>{{ lb.nextStep }}</h2>
+          {% for hint in hints %}<p>{{ hint }}</p>{% endfor %}
+          <a class="lb-link" href="{{ url_for('.home', lang=locale, _anchor='self-check') }}">{{ lb.start }}{{ arrow() }}</a>
+        </section>
+        <section>
+          <p>{{ lb.provisional }}</p>
+          <a class="lb-link" href="{{ url_for('.method', lang=locale) }}">{{ lb.method }}{{ arrow() }}</a>
+        </section>
+      </aside>
+    </div>
+    <small>{{ lb.versions }}<br>{{ summary.versions }}</small>
+    {% if item.reuse_until %}<small>{{ lb.saved }}</small>{% endif %}
+  {% endif %}
+  <div class="lb-actions">
+    <a class="lb-link" href="{{ back }}">{{ lb.recent }}{{ arrow() }}</a>
+    <form method="post" action="{{ url_for('.remove', token=item.token, lang=locale) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="lb-link lb-clear" type="submit">{{ lb.delete }}</button>
+    </form>
+  </div>
+</article>
+{% endblock %}

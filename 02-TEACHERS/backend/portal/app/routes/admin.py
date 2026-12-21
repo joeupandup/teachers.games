@@ -1,4 +1,9 @@
+import json
+
 from .. import config
+from ..services.moderation_copy import mt
+from ..services import link_review
+from ..services.link_labels import lt
 from ..i18n import t
 from flask import Blueprint, render_template, request, redirect, url_for, flash, g, abort, current_app
 from ..db import get_db, fetchall, fetchone, execute
@@ -22,12 +27,14 @@ def home():
     with get_db() as db:
         stats = {
             "users": fetchone(db, "SELECT COUNT(*) AS c FROM users")["c"],
+            "links": len(link_review.waiting(db)),
+            "uploads": fetchone(db, "SELECT COUNT(*) AS c FROM games WHERE status <> 'quarantined'")["c"],
             "published": fetchone(db, "SELECT COUNT(*) AS c FROM games WHERE status='published'")["c"],
             "pending": fetchone(db, "SELECT COUNT(*) AS c FROM games WHERE status='pending_review'")["c"],
             "reports": fetchone(db, "SELECT COUNT(*) AS c FROM reports WHERE status='open'")["c"],
             "quarantined": fetchone(db, "SELECT COUNT(*) AS c FROM games WHERE status='quarantined'")["c"],
             "copyright": fetchone(db, """SELECT COUNT(*) AS c FROM copyright_checks c JOIN games gm ON gm.id=c.game_id
-                                         WHERE c.state='open'""")["c"],
+                                         WHERE c.state='open' AND (?=0 OR gm.status<>'quarantined')""", (int(config.CLEAN_INSTANCE),))["c"],
         }
         recent = fetchall(
             db,
@@ -91,7 +98,40 @@ def user_status(user_id):
 @admin_required
 def games():
     from ..services import game_lesson_ready
+    held = config.CLEAN_INSTANCE and request.args.get("status") == "quarantined"
+    term = request.args.get("q", "").strip()[:100] if config.CLEAN_INSTANCE else ""
+    page = max(1, request.args.get("page", 1, type=int))
     with get_db() as db:
+        waiting = link_review.waiting(db)
+        if config.CLEAN_INSTANCE and request.args.get("status") == "links":
+            query = term.casefold()
+            items = [item for item in waiting.values() if not query
+                     or query == "#" + str(item["game_id"])
+                     or any(query in value.casefold() for value in
+                            (item["title"], "@" + item["username"], item["host"]))]
+            pages = max(1, (len(items) + 29) // 30)
+            page = min(page, pages)
+            return render_template("admin/links.html", links=items[30*(page-1):30*page],
+                                   total=len(items), term=term, page=page, pages=pages)
+        # Search both queues with the same literal query. Keep the old board's controls separate.
+        where, bindings = "", ()
+        counts = {"uploads": 0, "held": 0}
+        pages, limit, offset = 1, 200, 0
+        if config.CLEAN_INSTANCE:
+            if term.startswith("#") and term[1:].isascii() and term[1:].isdigit() and len(term) <= 19:
+                where, bindings = " WHERE g.id=?", (int(term[1:]),)
+            elif term:
+                where = " WHERE (instr(lower(g.title),lower(?))>0 OR instr(lower(u.username),lower(?))>0)"
+                bindings = (term, term.removeprefix("@") or term)
+            for row in fetchall(db, """SELECT g.status,COUNT(*) AS n FROM games g
+                    JOIN users u ON u.id=g.owner_id""" + where + " GROUP BY g.status", bindings):
+                counts["held" if row["status"] == "quarantined" else "uploads"] += row["n"]
+            where += " AND " if where else " WHERE "
+            where += "g.status='quarantined'" if held else "g.status<>'quarantined'"
+            limit = 30
+            pages = max(1, (counts["held" if held else "uploads"] + limit - 1) // limit)
+            page = min(page, pages)
+            offset = (page - 1) * limit
         rows = fetchall(
             db,
             """SELECT g.*, u.username,
@@ -100,9 +140,18 @@ def games():
                       lt.game_version_id IS NOT NULL AS lesson_trusted
                FROM games g JOIN users u ON u.id = g.owner_id
                LEFT JOIN game_versions v ON v.game_id=g.id AND v.version_number=g.current_version
-               LEFT JOIN lesson_trust lt ON lt.game_version_id=v.id
-               ORDER BY g.updated_at DESC LIMIT 200""",
-        )
+               LEFT JOIN lesson_trust lt ON lt.game_version_id=v.id""" + where +
+            " ORDER BY g.updated_at DESC, g.id DESC LIMIT ? OFFSET ?", (*bindings, limit, offset))
+        records = {}
+        if held and rows:
+            ids = [str(game["id"]) for game in rows]
+            placeholders = ",".join("?" for _ in ids)
+            for event in fetchall(db, f"""SELECT a.entity_id, a.created_at, a.meta_json, u.username
+                    FROM audit_events a LEFT JOIN users u ON u.id=a.actor_id
+                    WHERE a.id IN (SELECT MAX(id) FROM audit_events
+                        WHERE action='admin.quarantine' AND entity_type='game'
+                        AND entity_id IN ({placeholders}) GROUP BY entity_id)""", tuple(ids)):
+                records[int(event["entity_id"])] = dict(event, details=json.loads(event["meta_json"]))
         # D94: a ban that stands, and how many of the owner's games are banned (three strikes).
         banned = {row["game_id"] for row in fetchall(db, "SELECT game_id FROM game_bans WHERE lifted_at IS NULL")}
         strikes = {row["owner_id"]: row["c"] for row in fetchall(
@@ -110,7 +159,9 @@ def games():
         rows = [dict(row, banned=row["id"] in banned, owner_strikes=strikes.get(row["owner_id"], 0)) for row in rows]
         rows = [dict(row, lesson_declaration=game_lesson_ready.declaration(
             {"validation_json": row["lesson_validation"]})) for row in rows]
-    return render_template("admin/games.html", games=rows, ban_reasons=BAN_REASON_LABELS)
+    return render_template("admin/games.html", games=rows, ban_reasons=BAN_REASON_LABELS,
+                           held=held, records=records, counts=counts, term=term, page=page, pages=pages,
+                           waiting_links=set(waiting))
 
 
 # D94: why a game was banned, as staff choose it and as its teacher reads it.
@@ -144,6 +195,10 @@ def game_ban(game_id):
             " FOR UPDATE" if getattr(db, "dialect_name", "sqlite") == "mysql" else ""), (game_id,))
         if not game:
             abort(404)
+        if config.CLEAN_INSTANCE and (game["status"] == "quarantined"
+                                      or ("serial" in request.form and not _same_upload(game))):
+            flash(mt("This upload has changed. Refresh and try again."), "error")
+            return redirect(url_for("admin.games"))
         if copyright_check.ban(db, game, g.user["id"], reason, note):
             audit(db, g.user["id"], "admin.game_ban", "game", str(game_id), {"reason": reason})
     flash(rt("The game is banned. Its teacher sees why."), "success")
@@ -154,18 +209,18 @@ def game_ban(game_id):
 @admin_required
 def copyright():
     """D94: every game the copyright check flagged, held ones first, with what it found and the teacher's answer."""
-    import json
     with get_db() as db:
-        rows = fetchall(db, """SELECT c.*, gm.title, gm.slug, gm.status AS game_status, gm.owner_id,
+        rows = fetchall(db, """SELECT c.*, gm.title, gm.slug, gm.status AS game_status, gm.owner_id, gm.status_serial, gm.current_version,
                                       u.username, u.display_name
                                FROM copyright_checks c JOIN games gm ON gm.id=c.game_id
                                JOIN users u ON u.id=gm.owner_id
-                               WHERE c.state='open'
-                               ORDER BY CASE c.level WHEN 'held' THEN 0 ELSE 1 END, c.id DESC LIMIT 200""")
+                               WHERE c.state='open' AND (?=0 OR gm.status<>'quarantined')
+                               ORDER BY CASE c.level WHEN 'held' THEN 0 ELSE 1 END, c.id DESC LIMIT 200""",
+                         (int(config.CLEAN_INSTANCE),))
         strikes = {row["owner_id"]: row["c"] for row in fetchall(
             db, "SELECT owner_id, COUNT(*) AS c FROM game_bans WHERE lifted_at IS NULL GROUP BY owner_id")}
-        checks = [dict(row, findings=json.loads(row["findings"]), strikes=strikes.get(row["owner_id"], 0))
-                  for row in rows]
+        checks = [dict(row, findings=copyright_check.read_findings(row["findings"]),
+                       strikes=strikes.get(row["owner_id"], 0)) for row in rows]
     return render_template("admin/copyright.html", checks=checks, ban_reasons=BAN_REASON_LABELS,
                            sign_labels=SIGN_LABELS)
 
@@ -183,6 +238,7 @@ SIGN_LABELS = {
     "search_picture": "Picture loaded from search results",
     "copyright_line": "Someone else's copyright line",
     "unreadable": "Part of the game could not be checked",
+    "more_findings": "More findings, left out of this list",
 }
 
 
@@ -190,11 +246,17 @@ SIGN_LABELS = {
 @admin_required
 def copyright_through(game_id):
     with get_db() as db:
-        game = fetchone(db, "SELECT * FROM games WHERE id = ?", (game_id,))
+        game = fetchone(db, "SELECT * FROM games WHERE id = ?" + publication_queue.write_lock(db), (game_id,))
         if not game:
             abort(404)
-        if copyright_check.let_through(db, game, g.user["id"]):
+        if config.CLEAN_INSTANCE and game["status"] == "quarantined":
+            abort(409)
+        if copyright_check.let_through(db, game, g.user["id"], request.form.get("check", type=int)):
             audit(db, g.user["id"], "admin.copyright_through", "game", str(game_id))
+        elif copyright_check.open_check(db, game_id):
+            # A save or the second look found something else while this page was open: show staff that first.
+            flash(rt("This changed while you were reviewing"), "error")
+            return redirect(url_for("admin.copyright"))
     flash(rt("Let through. The game is no longer flagged."), "success")
     return redirect(url_for("admin.copyright"))
 
@@ -203,18 +265,90 @@ def copyright_through(game_id):
 @admin_required
 def game_unban(game_id):
     with get_db() as db:
-        game = fetchone(db, "SELECT * FROM games WHERE id = ?", (game_id,))
+        game = fetchone(db, "SELECT * FROM games WHERE id = ?" + publication_queue.write_lock(db), (game_id,))
         if not game:
             abort(404)
         if copyright_check.lift_ban(db, game, g.user["id"]):
             audit(db, g.user["id"], "admin.game_unban", "game", str(game_id))
-    flash(rt("The ban is lifted and the game is public again."), "success")
+    flash(t("flash.adminGameUpdated"), "success")
     return _back_to(request.form.get("next"))
+
+
+def _same_upload(game):
+    return (request.form.get("serial", type=int) == game["status_serial"]
+            and request.form.get("version", type=int) == game["current_version"])
+
+
+def _quarantine_decision(game_id):
+    """Isolate every version in place. Keep the decision and its audit event in one transaction."""
+    action = request.form.get("moderation")
+    note = request.form.get("note", "").strip()
+    if (action not in ("quarantine", "release") or len(note) > 500
+            or any(key in request.form for key in ("status", "featured", "carousel"))):
+        abort(400)
+    release = action == "release"
+    if release and g.user["role"] != "admin":
+        abort(403)
+    with get_db() as db:
+        game = fetchone(db, "SELECT * FROM games WHERE id=?" + publication_queue.write_lock(db), (game_id,))
+        if not game:
+            abort(404)
+        if (not _same_upload(game) or (game["status"] == "quarantined") != release
+                or copyright_check.active_ban(db, game_id)):
+            flash(mt("This upload has changed. Refresh and try again."), "error")
+            return redirect(url_for("admin.games", status="quarantined" if release else None))
+        target = "unpublished" if release else "quarantined"
+        execute(db, "UPDATE games SET status=?, featured=0, updated_at=? WHERE id=?", (target, iso(), game_id))
+        execute(db, "DELETE FROM game_carousel WHERE game_id=?", (game_id,))
+        # An account reinstatement must never republish a game on behalf of a reviewer.
+        owner_holds.forget_game(db, game_id)
+        publication_queue.withdraw(db, game_id, "game_status")
+        audit(db, g.user["id"], "admin." + action, "game", str(game_id), {
+            "previous": game["status"], "status": target, "version": game["current_version"], "note": note,
+        })
+    flash(mt("Released as unpublished." if release else "Moved to quarantine."), "success")
+    return redirect(url_for("admin.games", status=None if release else "quarantined"))
+
+
+def _approve_link(game_id):
+    """Authorise this exact link only. Copyright, bans and suspensions remain independent."""
+    if g.user["role"] != "admin":
+        abort(403)
+    if any(name in request.form for name in ("status", "featured", "carousel")):
+        abort(400)
+    back = url_for("admin.games", status="links")
+    with get_db() as db:
+        game = fetchone(db, "SELECT * FROM games WHERE id=?" + publication_queue.write_lock(db), (game_id,))
+        if not game:
+            abort(404)
+        if (not _same_upload(game) or game["status"] not in ("pending_review", "published")
+                or copyright_check.active_ban(db, game_id) or not link_review.needs_review(db, game_id)
+                or (game["status"] == "pending_review" and not game["ownership_attested"])):
+            flash(mt("This upload has changed. Refresh and try again."), "error")
+            return redirect(back)
+        copyright = copyright_check.open_check(db, game_id)
+        if copyright and copyright["level"] == "held":
+            flash(lt("Resolve the copyright hold first."), "error")
+            return redirect(back)
+        if not link_review.approve(db, game_id):
+            abort(400)
+        status = game["status"]
+        if status == "pending_review":
+            ensure_current_index(db, game_id)
+            status = copyright_check.set_status(db, game_id, game["owner_id"], "published", iso())
+        audit(db, g.user["id"], "admin.approve_link", "game", str(game_id),
+              {"version": game["current_version"], "previous": game["status"], "status": status})
+    flash(lt("Link approved."), "success")
+    return redirect(back)
 
 
 @bp.post("/admin/games/<int:game_id>/status")
 @admin_required
 def game_status(game_id):
+    if config.CLEAN_INSTANCE and "moderation" in request.form:
+        if request.form["moderation"] == "approve_link":
+            return _approve_link(game_id)
+        return _quarantine_decision(game_id)
     status = request.form.get("status")
     featured = request.form.get("featured")
     # The Game carousel: the owner's selection of games for the Class Cup (6 Nov 2026).
@@ -232,9 +366,22 @@ def game_status(game_id):
         lock = " FOR UPDATE" if getattr(db, "dialect_name", "sqlite") == "mysql" else ""
         if not lock:
             db.execute("BEGIN IMMEDIATE")
-        before = fetchone(db, "SELECT id,status,owner_id FROM games WHERE id = ?" + lock, (game_id,))
+        before = fetchone(db, "SELECT id,status,owner_id,status_serial,current_version FROM games WHERE id = ?" + lock, (game_id,))
         if not before:
             abort(404)
+        if config.CLEAN_INSTANCE and (
+            before["status"] == "quarantined" or status == "quarantined"
+            or ("serial" in request.form and not _same_upload(before))
+        ):
+            flash(mt("This upload has changed. Refresh and try again."), "error")
+            return redirect(url_for("admin.games"))
+        if config.CLEAN_INSTANCE and status == "published":
+            from ..services import paper
+            if paper.incomplete(db, game_id):
+                abort(409)
+        if status == "published" and link_review.needs_review(db, game_id):
+            flash(lt("Approve this link in Link review first."), "error")
+            return redirect(url_for("admin.games", status="links"))
         if status is not None and status != before["status"] and copyright_check.active_ban(db, game_id):
             # D94: a banned game changes only through "Lift the ban", which is for admins.
             flash(rt("This game is banned. Lift the ban first."), "error")
@@ -330,7 +477,8 @@ def reports():
     with get_db() as db:
         rows = fetchall(
             db,
-            """SELECT r.*, g.slug AS game_slug, g.title AS game_title,
+            """SELECT r.*, g.slug AS game_slug, g.title AS game_title, g.status AS game_status,
+                      g.status_serial, g.current_version,
                       reporter.username AS reporter_username,
                       resolver.username AS resolver_username
                FROM reports r
@@ -341,7 +489,6 @@ def reports():
                         r.id DESC LIMIT 200""",
         )
         from .publication import preview_capability
-        import json
 
         rows = [dict(row) for row in rows]
         for report in rows:
@@ -461,4 +608,7 @@ def audit_log():
                LEFT JOIN users u ON u.id = a.actor_id
                ORDER BY a.id DESC LIMIT 200""",
         )
-    return render_template("admin/audit.html", events=rows)
+    decisions = {row["id"]: json.loads(row["meta_json"]) for row in rows
+                 if config.CLEAN_INSTANCE and row["action"] in ("admin.quarantine", "admin.release")
+                 and row["entity_type"] == "game"}
+    return render_template("admin/audit.html", events=rows, decisions=decisions)

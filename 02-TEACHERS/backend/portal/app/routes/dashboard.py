@@ -13,8 +13,8 @@ from flask import (
 
 from .. import config
 from ..db import get_db, fetchall, fetchone, execute
-from ..services import copyright_check, publication_queue
-from ..services.auth_service import login_required, audit, change_password
+from ..services import copyright_check, publication_queue, link_review
+from ..services.auth_service import login_required, audit, change_password, owner_access_frozen
 from ..services.creations import (public_creation_url, EXTERNAL_RUNTIMES,
                                   validate_creation_fields, legacy_ingest_path)
 from ..services.csrf import rotate_csrf_token
@@ -475,6 +475,9 @@ def _insert_version_row(db, game_id, vnum, changelog, html_path, source_zip_path
             validation.get("runtime_type", "hosted"), validation.get("external_url", ""),
         ),
     )
+    if config.CLEAN_INSTANCE and html_path and version["runtime_type"] == "hosted":
+        from ..services.bench_jobs import note_version
+        note_version(user_id, game_id, vnum)
 
 
 def _read_thumbnail(files, errors):
@@ -622,7 +625,7 @@ def _clear_game_screenshot_state(public_id):
         return
     for path in state_dir.iterdir():
         if path.name.startswith(f"{public_id}-v") and path.name.endswith(".json"):
-            version = path.name[len(public_id) + 2:-5]
+            version = path.name[len(public_id) + 2:-5].removesuffix(".copyright")
             if version.isascii() and version.isdecimal() and int(version) >= 1:
                 if path.is_symlink() or not path.is_file():
                     raise StoragePathError("Screenshot state is unsafe to remove.")
@@ -688,6 +691,18 @@ def _finish_pending_game_deletion(db, public_id):
         WHERE public_id = ? AND storage_cleanup = 'pending'""", (iso(), public_id))
 
 
+def _limit_external_changes():
+    # Count before taking the game's write lock, since rate limiting has its own transaction.
+    if (config.CLEAN_INSTANCE and request.method == "POST" and request.form.get("ingest_path") == "external"
+            and (request.endpoint == "dashboard.games_new" or request.form.get("action") == "replace_code")):
+        from ..services.rate_limit import check_rate_limit
+        accepted, retry = check_rate_limit("external_creation", key=str(g.user["id"]),
+                                          key_limit=10, limit=100, window_seconds=600)
+        if not accepted:
+            from werkzeug.exceptions import TooManyRequests
+            raise TooManyRequests(retry_after=retry)
+
+
 def _status_after_code_change(game):
     # Approval applies to the reviewed bytes. Replacing or rolling back those
     # bytes must cross the review gate again. Quarantine remains staff-owned.
@@ -715,6 +730,36 @@ def _unique_slug(db, base_slug):
 
 # --- dashboard pages --------------------------------------------------------
 
+def _require_editable_game(game):
+    """Apply the same hold to every owner action, including previous versions."""
+    if not game or game["owner_id"] != g.user["id"]:
+        abort(404)
+    if owner_access_frozen(game):
+        abort(403 if request.method == "POST" else 404)
+
+
+def _dashboard_row(db, game):
+    if owner_access_frozen(game):
+        return quarantine_row(db, game)
+    from ..services import case_review
+    if case_review.current(db, game):
+        return dict(game, case_review_url=url_for("dashboard.case_study", game_id=game["id"]))
+    if game["status"] != "published" and link_review.needs_review(db, game["id"]):
+        return dict(game, link_pending=True)
+    return game
+
+
+def quarantine_row(db, game):
+    """The owner sees the status and any ban notice, never a staff review note."""
+    notice = copyright_check.ban_summary(db, game["id"])
+    if notice:
+        from .admin import BAN_REASON_LABELS
+        label = dict(BAN_REASON_LABELS).get(notice["reason"], "Other copyright reason")
+        notice = dict(notice, state="banned", label=label)
+    return {"id": game["id"], "title": game["title"], "status": game["status"], "copyright": notice,
+            "creation_type": game["creation_type"]}
+
+
 @bp.get("/dashboard")
 @login_required
 def home():
@@ -731,6 +776,8 @@ def home():
             "drafts": sum(1 for x in games if x["status"] == "draft"),
             "plays": plays,
         }
+        if config.CLEAN_INSTANCE:
+            games = [_dashboard_row(db, row) for row in games[:10]]
     return render_template("dashboard/home.html", games=games, stats=stats)
 
 
@@ -754,12 +801,15 @@ def games_list():
                WHERE g.owner_id = ? ORDER BY g.updated_at DESC""",
             (g.user["id"],),
         )
+        if config.CLEAN_INSTANCE:
+            games = [_dashboard_row(db, row) for row in games]
     return render_template("dashboard/games.html", games=games)
 
 
 @bp.route("/dashboard/games/new", methods=["GET", "POST"])
 @login_required
 def games_new():
+    _limit_external_changes()
     with get_db() as db:
         licences = fetchall(db, "SELECT * FROM licences WHERE is_active = 1")
         categories = fetchall(db, "SELECT * FROM categories WHERE is_active = 1 ORDER BY sort_order")
@@ -825,7 +875,9 @@ def games_new():
                 status = "draft"
                 published_at = None
                 if action == "publish":
-                    if config.PUBLISH_MODE == "review":
+                    if (config.PUBLISH_MODE == "review" or
+                            (config.CLEAN_INSTANCE and form["ingest_path"] == "external"
+                             and not link_review.published_project(form["external_url"]))):
                         status = "pending_review"
                     else:
                         status = "published"
@@ -922,9 +974,9 @@ def copyright_note(game_id):
     if not 3 <= len(note) <= 1000:
         abort(400)
     with get_db() as db:
-        game = fetchone(db, "SELECT id, owner_id FROM games WHERE id = ?", (game_id,))
-        if not game or game["owner_id"] != g.user["id"]:
-            abort(404)
+        game = (_lock_game_for_version(db, game_id) if config.CLEAN_INSTANCE else
+                fetchone(db, "SELECT id, owner_id FROM games WHERE id = ?", (game_id,)))
+        _require_editable_game(game)
         if not copyright_check.teacher_note(db, game_id, note):
             abort(409)
         audit(db, g.user["id"], "game.copyright_note", "game", str(game_id))
@@ -936,6 +988,7 @@ def copyright_note(game_id):
 @bp.route("/dashboard/games/<int:game_id>/edit", methods=["GET", "POST"])
 @login_required
 def game_edit(game_id):
+    _limit_external_changes()
     errors = []
     warnings = []
     completed_version = None
@@ -946,8 +999,11 @@ def game_edit(game_id):
             if request.method == "POST"
             else fetchone(db, "SELECT * FROM games WHERE id = ?", (game_id,))
         )
-        if not game or game["owner_id"] != g.user["id"]:
-            abort(404)
+        _require_editable_game(game)
+        if config.CLEAN_INSTANCE and game["creation_type"] == "paper":
+            if request.method == "POST":
+                abort(400)
+            return redirect(url_for("dashboard.paper_edit", game_id=game_id))
         licences = fetchall(db, "SELECT * FROM licences WHERE is_active = 1")
         categories = fetchall(db, "SELECT * FROM categories WHERE is_active = 1 ORDER BY sort_order")
         selected = {r["category_id"] for r in fetchall(db, "SELECT category_id FROM game_categories WHERE game_id = ?", (game_id,))}
@@ -958,6 +1014,7 @@ def game_edit(game_id):
         )
         version = versions[0] if versions else None
         current = next((v for v in versions if v["version_number"] == game["current_version"]), version)
+        link_pending = game["status"] != "published" and link_review.needs_review(db, game_id)
         details = {**dict(game), **age_fields(game["age_band"])}
         details["moments"] = lesson_moments.for_game(db, game_id)
         if current and current["runtime_type"] in EXTERNAL_RUNTIMES:
@@ -1018,6 +1075,8 @@ def game_edit(game_id):
                                 playable_entry, file_count, byte_size, validation, g.user["id"],
                             )
                             next_status = _status_after_code_change(game)
+                            if next_status == "published" and link_review.needs_review(db, game_id, next_v):
+                                next_status = "pending_review"
                             execute(
                                 db,
                                 "UPDATE games SET current_version = ?, ingest_path = ?, status = ?, updated_at = ? WHERE id = ?",
@@ -1078,6 +1137,8 @@ def game_edit(game_id):
                             status = "pending_review"
                         elif was_held and config.PUBLISH_MODE != "review":
                             status = "published"
+                    if status == "published" and link_review.needs_review(db, game_id, row["version_number"]):
+                        status = "pending_review"
                     execute(
                         db,
                         "UPDATE games SET current_version = ?, ingest_path = ?, status = ?, updated_at = ? WHERE id = ?",
@@ -1152,8 +1213,9 @@ def game_edit(game_id):
                         "language_focus": (request.form.get("language_focus") or "").strip()[:180],
                         "learning_objective": learning_objective,
                     }, game["current_version"], wanted_status="published")
-                    if level == "held":
+                    if level == "held" or link_review.needs_review(db, game_id):
                         status = "pending_review"
+                        published_at = game["published_at"]
                 if not errors:
                     if action == "publish":
                         game_search_content.ensure_current_index(db, game_id)
@@ -1199,9 +1261,11 @@ def game_edit(game_id):
         _clear_pending_marker(public_id, completed_vnum, fingerprint)
         for warning in warnings:
             flash(warning, "warn")
+        with get_db() as db:
+            updated = fetchone(db, "SELECT status FROM games WHERE id=?", (game_id,))
         flash(
             t('flash.versionSaved', version=(completed_vnum))
-            + (" Awaiting moderator review." if _status_after_code_change(game) == "pending_review" else ""),
+            + (" " + t('flash.gamePending') if updated and updated["status"] == "pending_review" else ""),
             "success",
         )
         return redirect(url_for("dashboard.game_edit", game_id=game_id))
@@ -1209,7 +1273,7 @@ def game_edit(game_id):
     html_not_kept = _forget_submitted_html(replace_form)
     return render_template(
         "dashboard/game_edit.html",
-        game=game, licences=licences, categories=categories, selected=selected,
+        game=game, link_pending=link_pending, licences=licences, categories=categories, selected=selected,
         version=version, versions=versions, errors=errors, warnings=warnings,
         replace_form=replace_form, current=current, details=details, classroom_modes=CLASSROOM_MODES,
         html_not_kept=html_not_kept,
@@ -1229,8 +1293,7 @@ def game_delete(game_id):
     if request.method == "GET":
         with get_db() as db:
             game = fetchone(db, "SELECT * FROM games WHERE id = ?", (game_id,))
-            if not game or game["owner_id"] != g.user["id"]:
-                abort(404)
+            _require_editable_game(game)
             blocked_reason = _deletion_blocked_reason(db, game)
         return render_template("dashboard/game_delete.html", game=game, blocked_reason=blocked_reason)
 
@@ -1242,8 +1305,7 @@ def game_delete(game_id):
         with worker_lock():
             with get_db() as db:
                 game = _lock_game_for_version(db, game_id)
-                if not game or game["owner_id"] != g.user["id"]:
-                    abort(404)
+                _require_editable_game(game)
                 if request.form.get("confirm_title", "") != game["title"]:
                     flash(t('flash.deleteTitleMismatch'), "error")
                     return redirect(url_for("dashboard.game_delete", game_id=game_id))
@@ -1309,8 +1371,7 @@ def game_delete(game_id):
     except BlockingIOError:
         with get_db() as db:
             game = fetchone(db, "SELECT * FROM games WHERE id = ?", (game_id,))
-            if not game or game["owner_id"] != g.user["id"]:
-                abort(404)
+            _require_editable_game(game)
         flash(t('flash.deleteBlocked'), "error")
         response = render_template("dashboard/game_delete.html", game=game, blocked_reason="busy")
         return response, 409, {"Retry-After": "5"}
@@ -1326,7 +1387,8 @@ def automatic_screenshot(game_id):
     from ..services import automatic_screenshots as screenshots
     with get_db() as db:
         game = fetchone(db, "SELECT * FROM games WHERE id = ?", (game_id,))
-    if not game or game["owner_id"] != g.user["id"]:
+    _require_editable_game(game)
+    if config.CLEAN_INSTANCE and game["creation_type"] == "paper":
         abort(404)
     if request.method == "POST":
         from ..services.rate_limit import check_rate_limit
@@ -1357,7 +1419,7 @@ def remix_create(game_id):
                WHERE g.id = ? AND g.status = 'published'""",
             (game_id,),
         )
-        if not parent or not parent["allows_remix"]:
+        if not parent or not parent["allows_remix"] or parent["creation_type"] == "paper":
             abort(404)
         if members_only.in_carousel(db, game_id) and not members_only.may_copy(g.user, parent):
             abort(404)

@@ -23,7 +23,9 @@
     </p>
 
     <div class="pill-row" style="margin:1.2rem 0">
-      {% if members_only and not current_user %}
+      {% if link_pending %}
+      <p class="notice" role="status">{{ mt('This link is awaiting review. The game stays private until an administrator approves it.') if game.status == 'pending_review' else mt('If we don’t recognize a link, an administrator checks it before the game goes public.') }}</p>
+      {% elif members_only and not current_user %}
       <a class="btn btn-primary btn-lg" href="{{ url_for('auth.login', next=url_for('public.game_play', slug=game.slug)) }}">{{ t('play.signInTitle') }}</a>
       {% else %}
       <a class="btn btn-primary btn-lg" href="{{ url_for('public.game_play', slug=game.slug) }}">{{ t('game.playNow') }}</a>
@@ -52,7 +54,7 @@
       {% endif %}
     </div>
 
-    {% if share_url %}
+    {% if share_url and not link_pending %}
     <div class="game-share">
       <label for="game-share-url">{{ t('game.shareLink') }}</label>
       <div class="game-share-controls">

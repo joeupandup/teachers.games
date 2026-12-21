@@ -10,7 +10,7 @@
   <meta name="description" content="{{ page_description }}">
   <link rel="canonical" href="{{ canonical }}">
   <title>{{ page_title }}{% if page_title != 'Teachers.games' %} · Teachers.games{% endif %}</title>
-  {% if robots == 'index,follow' %}
+  {% if not clean_instance and robots == 'index,follow' %}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Teachers.games">
   <meta property="og:title" content="{{ page_title }}">
@@ -27,10 +27,13 @@
   <link rel="stylesheet" href="{{ url_for('static',filename='revival/assets/fonts/fonts.css') }}">
   <link rel="stylesheet" href="{{ url_for('static',filename='revival/styles.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='revival/teachers-look.css') }}">
+  {% if clean_instance %}
+  <link rel="stylesheet" href="{{ url_for('static',filename='revival/paper-browse.css') }}">
+  {% endif %}
   <link rel="stylesheet" href="{{ url_for('static',filename='revival/lesson-preview.css') }}">
   <link rel="stylesheet" href="{{ url_for('static',filename='revival/lesson-transfer.css') }}">
   <script src="{{ url_for('static',filename='revival/i18n.js') }}" defer></script>
-  <script src="{{ url_for('static',filename='revival/i18n-complete.js') }}" defer></script>
+  {% include 'revival/_catalog.html' %}
   <script src="{{ url_for('static',filename='revival/qrcode.js') }}" defer></script>
   <script src="{{ url_for('static',filename='js/locales/' + locale + '.js') }}" defer></script>
   <script src="{{ url_for('static',filename='js/localization.js') }}" defer></script>
@@ -56,11 +59,28 @@
   <div id="cbg-config" hidden data-clean-instance="{{ 1 if clean_instance else 0 }}" data-signup="{{ 'closed' if signup_closed else 'open' }}" data-lessons="{{ 1 if lessons_open else 0 }}" data-game-party="{{ 1 if game_party_open else 0 }}" data-surface="{{ 'main' if short_profile_surface else 'portal' }}" data-portal="{{ PUBLIC_BASE_URL }}" data-base="{{ '' if short_profile_surface else BASE_PATH }}" data-auto-screenshots-enabled="{{ '1' if automatic_screenshots_enabled else '0' }}"{% if profile and public_profile_url is defined %} data-profile-url="{{ profile.public_profile_url or public_profile_url(profile.username) }}"{% endif %} {% if make_game_guide %}data-make-game-tools="{{ make_game_json }}" {% endif %}{% if cartridge_prompts_json %}data-cartridge-prompts="{{ cartridge_prompts_json }}" {% endif %}data-lesson-library="{{ 1 if lesson_library_open else 0 }}" data-view="{{ initial.view }}" data-language="{{ initial.language }}" data-id="{{ initial.get('id', '') }}" data-creator="{{ initial.get('creator', '') }}" data-category="{{ initial.get('category', '') }}"></div>
   <a class="skip" href="#main" data-t="Skip to content">{{ t('common.skipToContent') }}</a>
   {% include 'revival/_native_header.html' %}
+  {% if clean_instance and not short_profile_surface %}
+    <template id="lb-creator" data-check="{{ bench_words().submit }}">
+      {% if bench_active %}{% include "public/_ludusbench_publish.html" %}{% endif %}
+    </template>
+  {% endif %}
+  {% if clean_instance and current_user and (initial.view in ('dashboard', 'publish', 'success') or (game and game.link_pending)) %}
+  <div hidden id="link-review-copy"
+    {% for code in language_names %}
+    {% if automatic_screenshots_enabled %}data-capture-{{ code|lower }}="{{ mt('If you don’t add a screenshot, Teachers.games tries to start your hosted game in an isolated browser and take a picture during play. If that fails, you can upload your own screenshot.', lang=code) }}"{% endif %}
+    data-hint-{{ code|lower }}="{{ mt('If we don’t recognize a link, an administrator checks it before the game goes public.', lang=code) }}"
+    data-pending-{{ code|lower }}="{{ mt('This link is awaiting review. The game stays private until an administrator approves it.', lang=code) }}"
+    {% endfor %}></div>
+  {% endif %}
   <main id="main" tabindex="-1">
     {% if classroom_setup %}{% include 'revival/_school_it.html' %}{% elif make_game_guide %}{% include 'revival/_make_game.html' %}{% elif legacy_content %}{{ legacy_content }}{% else %}
     <section class="section"><div class="wrap">
       <h1>{{ page_title }}</h1><p>{{ page_description }}</p>
-      {% if game %}<p><a href="{{ public_profile_url(game.username) if public_profile_url is defined else url_for('public.teacher_profile',username=game.username) }}">{{ game.display_name or game.username }}</a></p><div class="authored-description">{{ game.description }}</div><a href="{{ url_for('public.game_play',slug=game.slug) }}">{{ t('game.playNow') }}</a>{% endif %}
+      {% if game %}<p><a href="{{ public_profile_url(game.username) if public_profile_url is defined else url_for('public.teacher_profile',username=game.username) }}">{{ game.display_name or game.username }}</a></p><div class="authored-description">{{ game.description }}</div>
+        {% if game.link_pending %}
+          <p>{{ mt('This link is awaiting review. The game stays private until an administrator approves it.') if game.status == 'pending_review' else mt('If we don’t recognize a link, an administrator checks it before the game goes public.') }}</p>
+        {% else %}<a href="{{ url_for('public.game_play',slug=game.slug) }}">{{ t('game.playNow') }}</a>{% endif %}
+      {% endif %}
       {% if recipe and initial.view == 'recipe' %}<pre>{{ recipe.prompt }}</pre>{% endif %}
       {% if curriculum %}
       <p><a href="{{ public_profile_url(curriculum.creator.username) }}">{{ curriculum.creator.display_name or curriculum.creator.username }}</a></p>

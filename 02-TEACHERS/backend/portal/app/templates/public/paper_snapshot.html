@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="{{ html_lang }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ activity.title }}</title>
+<style>
+*{box-sizing:border-box} body{max-width:860px;margin:auto;padding:4%;color:#172942;background:#fffef9;font:18px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2{line-height:1.15;break-after:avoid}h1{margin:.3em 0;font-size:2em}h2{font-size:1.2em;margin-bottom:.3em}p{margin:.25em 0;white-space:pre-wrap}li{margin-bottom:.5em}li::marker,small{font-weight:bold;color:#2353ac}
+section{border:2px solid #344965;border-radius:10px;padding:0 1em 1em;margin-top:1.3em}section p{font-size:1.15em}footer{margin-top:2em;font-size:.9em}
+</style></head>
+<body>
+<small>{{ at(paper_formats[activity.activity_format]) }} · Teachers.games</small>
+<h1 dir="auto">{{ activity.title }}</h1>
+{% if activity.summary %}<p dir="auto">{{ activity.summary }}</p>{% endif %}
+<p>{{ at('Students') }} · {{ activity.students }} &nbsp; {{ at('Prep time') }} · {{ activity.prep_minutes }} {{ at('min') }} &nbsp; {{ at('Duration') }} · {{ activity.duration_minutes }} {{ at('min') }}</p>
+<h2>{{ at('Learning objective') }}</h2><p dir="auto">{{ activity.learning_objective }}</p>
+<h2>{{ at('Materials') }}</h2><p dir="auto">{{ activity.materials }}</p>
+<h2>{{ at('How to play') }}</h2>
+<ol>{% for line in activity.steps.splitlines() if line.strip() %}<li dir="auto">{{ line }}</li>{% endfor %}</ol>
+<section><h2>{{ at('Questions or board text') }}</h2><p dir="auto">{{ activity.prompts }}</p></section>
+<h2>{{ at('Answers and scoring') }}</h2><p dir="auto">{{ activity.scoring }}</p>
+<footer>{{ teacher }} · Teachers.games</footer>
+</body></html>

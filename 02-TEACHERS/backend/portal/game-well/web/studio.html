@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="referrer" content="no-referrer">
+ <title>History studio · Game Well</title>
+ <link rel="icon" href="assets/brand/teachers-games-book.svg">
+ <link rel="stylesheet" href="css/studio.css">
+ <script type="module" src="js/packed/studio-RYPEI5DJ.js"></script>
+</head>
+<body>
+<header>
+ <img width="54" height="46" src="assets/brand/teachers-games-book.svg" alt="">
+ <h1 data-i18n="studio.name">History studio</h1>
+ <a target="_blank" rel="noopener" href="./?history" data-i18n="history.title">History archive</a>
+ <select id="language"></select>
+</header>
+<main>
+ <section class="toolbox">
+  <div class="row">
+    <select id="collection"></select>
+    <button id="new" data-i18n="studio.new"></button>
+  </div>
+  <label><span data-i18n="studio.title"></span><input type="text" maxlength="96" id="title" required></label>
+  <label><span data-i18n="studio.site"></span><input type="text" maxlength="110" id="site"></label>
+  <div class="row date">
+    <label><span data-i18n="studio.year"></span><input type="number" required min="-9999" max="9999" id="year"></label>
+    <label><span data-i18n="studio.month"></span><input type="number" min="1" max="12" id="month"></label>
+    <label><span data-i18n="studio.day"></span><input type="number" min="1" max="31" id="day"></label>
+  </div>
+  <label class="approx"><input type="checkbox" id="circa"><span data-i18n="studio.circa"></span></label>
+  <label><span data-i18n="studio.note"></span><textarea id="note" maxlength="720" required rows="4"></textarea></label>
+  <label><span data-i18n="history.source"></span><input type="text" id="source" maxlength="360"></label>
+  <fieldset>
+   <legend data-i18n="studio.connect"></legend><div id="links"></div>
+  </fieldset>
+  <div class="row"><button id="save" class="action" data-i18n="studio.save"></button>
+   <a id="visit" target="_blank" rel="noopener" data-i18n="studio.visit" hidden></a>
+  </div>
+  <output id="message" role="status"></output>
+  <div class="row">
+    <button id="import" data-i18n="studio.load"></button><input type="file" id="file" accept="application/json,.json" hidden>
+    <button id="export" data-i18n="studio.download"></button>
+   <button id="discard" data-i18n="studio.delete" hidden></button>
+  </div>
+ </section>
+ <section class="workbench">
+  <div class="row">
+   <label><span data-i18n="studio.setting"></span><select id="scene"></select></label>
+   <label><span data-i18n="studio.moment"></span><select id="action"></select></label>
+  </div>
+  <div id="preview">
+    <canvas id="stage"></canvas>
+    <button id="view" data-i18n="studio.view"></button>
+  </div>
+  <div id="path" class="row">
+   <label id="motion-row"><input type="checkbox" id="animate"><span data-i18n="studio.move"></span></label>
+   <div id="poses" class="row" hidden>
+    <button id="from" data-i18n="studio.start" aria-pressed="true"></button>
+    <button id="to" data-i18n="studio.end" aria-pressed="false"></button>
+   </div>
+   <button id="watch" data-i18n="history.watch" hidden></button>
+  </div>
+  <div class="row edits">
+   <p data-i18n="studio.tip"></p>
+   <button id="undo" data-i18n="studio.undo" disabled></button>
+   <button id="redo" data-i18n="studio.redo" disabled></button>
+  </div>
+  <div id="tools" class="row">
+   <select id="models"></select>
+   <label>X<input id="x" type="number" min="-10" max="10" step=".1"></label>
+   <label>Z<input id="z" type="number" min="-10" max="10" step=".1"></label>
+   <label><span data-i18n="studio.lift"></span><input id="lift" type="number" min="0" max="8" step=".1"></label>
+   <label><span data-i18n="studio.size"></span><input id="scale" type="number" min=".25" max="2.5" step=".05"></label>
+   <label><span data-i18n="studio.angle"></span><input id="yaw" type="number" min="-360" max="360" step="5"></label>
+   <button id="remove" data-i18n="studio.remove"></button>
+  </div>
+  <div id="pieces"></div>
+ </section>
+</main>
+</body>
+</html>

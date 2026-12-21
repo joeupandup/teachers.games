@@ -6,7 +6,7 @@ const { chromium } = require(process.env.CBG_PLAYWRIGHT_MODULE || '../tests/brow
 const base = process.env.CBG_BROWSER_BASE;
 assert.equal(new URL(base).hostname,'127.0.0.1');
 const screenshots=process.env.CBG_COVER_SCREENSHOTS;
-const browser=await chromium.launch({headless:true,channel:process.env.CBG_BROWSER_CHANNEL || (process.platform === 'darwin' ? 'chrome' : undefined)});
+const browser=await chromium.launch({chromiumSandbox:true,headless:true,channel:process.env.CBG_BROWSER_CHANNEL || (process.platform === 'darwin' ? 'chrome' : undefined)});
 const checks={};
 try {
   const context=await browser.newContext({viewport:{width:1280,height:900}});

@@ -10,6 +10,7 @@ window.CBGLessons = function (ui) {
   const SUBJECTS = ['', 'English / ESL', 'Mathematics', 'Phonics', 'Vocabulary', 'Mandarin'];
   const MODES = [['games', 'board', 'Games', 'Browse by picture'], ['collections', 'book', 'Full curricula', 'Complete teaching programmes'],
     ['lessons', 'bag', 'Build a playlist', 'Collect games and play them in order']];
+  if (ui.cleanInstance) MODES.splice(1, 0, ['paper', 'paper', 'Paper & Whiteboard Activities', 'Browse activities']);
   const result = {title: '', page, modeSwitch};
   const clean = (value, limit = 80) => String(value ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, limit);
   let bag = load(), found = {games: [], total: 0, page: 1, pages: 1}, criteria = {}, searchTimer = 0, searchVersion = 0;
@@ -48,9 +49,9 @@ window.CBGLessons = function (ui) {
   const lessonTitle = () => bag.title || text('My playlist');
   const lessonArgs = (games, title) => ({games: games.map(game => game.slug).join(','), title});
 
-  // The same three ways to find, in the same place on Games, Full curricula and Build a lesson.
+  // Keep the same navigation on all catalogue views.
   function modeSwitch(active) {
-    return `<nav class="search-modes" ${A('Ways to find')}>${MODES.map(([id, glyph, label, hint]) => `<a data-nav class="search-mode" href="${esc(url(id))}"${id === active ? ' aria-current="page"' : ''}>${icon(glyph)}<span><b>${T(label)}</b><small>${T(hint)}</small></span></a>`).join('')}</nav>`;
+    return `<nav class="search-modes${ui.cleanInstance ? ' with-paper' : ''}" ${A('Ways to find')}>${MODES.map(([id, glyph, label, hint]) => `<a data-nav class="search-mode" href="${esc(url(id))}"${id === active ? ' aria-current="page"' : ''}>${icon(glyph)}<span><b>${T(label)}</b><small>${T(hint)}</small></span></a>`).join('')}</nav>`;
   }
 
   async function page(name, params) {

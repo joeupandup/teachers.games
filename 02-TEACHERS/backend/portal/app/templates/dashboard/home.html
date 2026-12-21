@@ -29,13 +29,25 @@
       {% for g in games[:10] %}
       <tr>
         <td style="color:var(--white);font-weight:700">{{ g.title }}</td>
-        <td><span class="status-pill status-{{ g.status }}">{{ g.status|replace('_',' ') }}</span></td>
+        {% if clean_instance and g.status == 'quarantined' %}
+        <td colspan="4">
+          <span class="status-pill status-quarantined">{{ t('status.quarantined') }}</span>
+          {% if g.copyright %}
+          {{ rt('A moderator removed it on {date}. Reason: {reason}.', date=g.copyright.date, reason=rt(g.copyright.label)) }}
+          {% if g.copyright.note %}{{ rt('The moderator’s note: “{note}”', note=g.copyright.note) }}{% endif %}
+          {% else %}{{ t('edit.notice.quarantined.body') }}{% endif %}
+        </td>
+        {% else %}
+        <td><span class="status-pill status-{{ g.status }}">{{ status_label(g.status) }}</span>
+          {% if g.link_pending and g.status == 'pending_review' %}<p class="hint">{{ mt('This link is awaiting review. The game stays private until an administrator approves it.') }}</p>{% endif %}
+        </td>
         <td>{{ g.play_count }}</td>
         <td>{{ g.updated_at[:10] if g.updated_at else '' }}</td>
         <td>
           <a href="{{ url_for('dashboard.game_edit', game_id=g.id) }}">{{ t('dash.action.edit') }}</a>
-          · <a href="{{ url_for('public.game_play', slug=g.slug) }}">{{ t('dash.action.play') }}</a>
+          {% if not g.link_pending %}· <a href="{{ url_for('public.game_play', slug=g.slug) }}">{{ t('dash.action.play') }}</a>{% endif %}
         </td>
+        {% endif %}
       </tr>
       {% endfor %}
     </tbody>

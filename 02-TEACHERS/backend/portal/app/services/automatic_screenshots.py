@@ -5,6 +5,7 @@ renders outside web requests, then compares the version and previous thumbnail
 before committing. Creator-selected images always win. No source is rewritten.
 """
 import fcntl
+import hashlib
 import io
 import json
 import math
@@ -43,11 +44,32 @@ HISTORY_LENGTH = 6
 # without finishing (hung, killed or crashing), the worker is not ready.
 INCOMPLETE_TICK_LIMIT = 600
 UNFINISHED_TICK_FILE = "unfinished-tick.json"
-QUEUE_SQL = """SELECT g.* FROM games g JOIN users u ON u.id = g.owner_id
+QUEUE_SQL = """SELECT g.*, v.runtime_type AS capture_runtime FROM games g JOIN users u ON u.id = g.owner_id
+    LEFT JOIN game_versions v ON v.game_id=g.id AND v.version_number=g.current_version
     WHERE g.status IN ('draft','pending_review','published')
       AND u.status = 'active' AND u.email_verified_at IS NOT NULL
       AND (g.thumbnail_path IS NULL OR g.thumbnail_path = ''
            OR g.thumbnail_path LIKE ?) ORDER BY g.id"""
+
+
+def _queue_games(db):
+    """Exclude unreviewed links before preflight, image reuse or browser work."""
+    from . import link_review
+    games = fetchall(db, QUEUE_SQL, ("%/thumb-auto-v%",))
+    if not config.CLEAN_INSTANCE:
+        return games
+    # Paper cards use a format illustration. Never render an activity or its answer key for a thumbnail.
+    return [game for game in games if game["creation_type"] != "paper"
+            and (game["capture_runtime"] == "hosted"
+                 or not link_review.needs_review(db, game["id"], game["current_version"]))]
+
+
+def _link_pending(game):
+    if not config.CLEAN_INSTANCE:
+        return False
+    from . import link_review
+    with _read_only_db() as db:
+        return link_review.needs_review(db, game["id"], game["current_version"])
 
 
 class ScreenshotPreflightFailed(RuntimeError):
@@ -145,7 +167,10 @@ def _capture(record):
         return None
     if not AUTO_NAME.fullmatch(record["file"]):
         return None
-    return {"file": record["file"], "offline": record.get("offline") is True}
+    result = {"file": record["file"], "offline": record.get("offline") is True}
+    if record.get("gameplay") is True and isinstance(record.get("sha256"), str):
+        result.update(gameplay=True, sha256=record["sha256"])
+    return result
 
 
 def _job_state(previous, state, attempts, *, outcome, **fields):
@@ -347,7 +372,7 @@ def status(game):
     """Owner-facing status; never include URLs, errors, paths or credentials."""
     if game["thumbnail_path"] and not needs_image(game):
         return {"state": "ready", "automatic": auto_version(game["thumbnail_path"]) is not None}
-    if game["status"] not in ELIGIBLE:
+    if game["status"] not in ELIGIBLE or _link_pending(game):
         return {"state": "paused"}
     if not enabled() or not worker_ready():
         return {"state": "unavailable"}
@@ -355,7 +380,7 @@ def status(game):
 
 
 def retry(game):
-    if not enabled() or not needs_image(game):
+    if not enabled() or not needs_image(game) or _link_pending(game):
         return False
     with worker_lock():
         path = _state_path(game)
@@ -461,6 +486,9 @@ def _commit(game, key, *, reused=False):
     # If commit becomes ambiguous, keep the image object. Never delete a
     # potentially referenced object or any earlier thumbnail on rollback.
     with get_db() as db:
+        from . import link_review
+        if link_review.needs_review(db, game["id"], game["current_version"]):
+            return False
         result = execute(db, """UPDATE games SET thumbnail_path = ?
             WHERE id = ? AND public_id = ? AND owner_id = ? AND current_version = ?
               AND COALESCE(thumbnail_path, '') = ?
@@ -519,6 +547,28 @@ def existing_image(game, state):
     return path
 
 
+def verified_gameplay(game):
+    """Check a published game's actual latest cover against the local worker receipt.
+
+    The caller must independently apply catalogue visibility and hosted-game rules.
+    Never accept old, unmarked screenshots or a replacement file using the same name.
+    """
+    try:
+        version = int(game["current_version"])
+        if game["status"] != "published" or auto_version(game["thumbnail_path"]) != version:
+            return False
+        state = _read_or_empty(_state_path(game))
+        capture = _capture(state.get("capture"))
+        if (not capture or not capture.get("gameplay")
+                or capture["file"] != Path(game["thumbnail_path"]).name):
+            return False
+        path = existing_image(game, state)
+        return bool(path and path_for_database(path, preserve_legacy_absolute=False) == game["thumbnail_path"]
+                    and hashlib.sha256(path.read_bytes()).hexdigest() == capture["sha256"])
+    except (KeyError, IndexError, OSError, TypeError, ValueError):
+        return False
+
+
 def _reuse(game, state_path, state, attempts):
     """Point the game at its recorded image without a browser.
 
@@ -551,14 +601,26 @@ def _reuse(game, state_path, state, attempts):
     return "superseded"
 
 
-def run_batch(render, *, limit=3, max_seconds=50, check=None):
-    """One bounded scheduler tick; never acquire a browser for an idle queue."""
-    if not enabled():
-        return {"disabled": True}
-    result = {"saved": 0, "failed": 0, "superseded": 0}
+def run_batch(render, *, limit=3, max_seconds=50, check=None, tick_seconds=240):
+    """One bounded scheduler tick. The second look has its own time before pictures."""
+    from . import copyright_second_look
+    pictures = enabled()
+    result = {"saved": 0, "failed": 0, "superseded": 0} if pictures else {"disabled": True}
     with worker_lock():
         start = time.monotonic()
-        heartbeat(tick_started=True)
+        if pictures:
+            heartbeat(tick_started=True)
+        try:
+            seconds = min(copyright_second_look.TIME_BUDGET, tick_seconds - 20)
+            outcome = copyright_second_look.run_one(seconds=seconds)
+        except Exception:
+            # A broken check leaves its note in place. Never print private error text or stop the pictures.
+            outcome = "failed"
+        if outcome:
+            result["copyright"] = outcome
+        if not pictures:
+            return result
+        picture_start = time.monotonic()
         directory = _state_dir()
         provider = _read(directory / "worker.json")
         if float(provider.get("provider_backoff_until", 0)) > time.time():
@@ -566,7 +628,7 @@ def run_batch(render, *, limit=3, max_seconds=50, check=None):
             _note_tick(result, start)
             return result
         with get_db() as db:
-            games = fetchall(db, QUEUE_SQL, ("%/thumb-auto-v%",))
+            games = _queue_games(db)
         # Missing images come first. Refreshing a published game's draft-era
         # image only uses what is left of the tick, so it never starves new
         # uploads. Neither probe touches a per-game folder.
@@ -576,7 +638,7 @@ def run_batch(render, *, limit=3, max_seconds=50, check=None):
         attempted = 0
         checked = False
         for game in missing + refreshable:
-            if attempted >= limit or time.monotonic() - start >= max_seconds:
+            if attempted >= limit or time.monotonic() - picture_start >= max_seconds:
                 break
             needed = needs_image(game)
             state_path = _state_path(game, directory)
@@ -621,10 +683,14 @@ def run_batch(render, *, limit=3, max_seconds=50, check=None):
             try:
                 if not version:
                     raise ValueError("Game version is unavailable.")
-                path = _store_image(game, render(game, version))
+                from .screenshot_renderer import GameplayCapture
+                pixels = render(game, version)
+                path = _store_image(game, pixels)
                 # Recorded before the commit, so a retained image is reused
                 # later only when this worker knows how it was rendered.
                 state["capture"] = {"file": path.name, "offline": offline}
+                if version["runtime_type"] == "hosted" and isinstance(pixels, GameplayCapture):
+                    state["capture"].update(gameplay=True, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
                 saved = _commit(game, path_for_database(path, preserve_legacy_absolute=False))
                 result["saved" if saved else "superseded"] += 1
                 _write(state_path, _job_state(state, "ready" if saved else "superseded", 0,
@@ -840,7 +906,7 @@ def queue_summary(*, ready=False):
     directory = _state_dir(create=False)
     ready = enabled() and ready is True
     with _read_only_db() as db:
-        games = fetchall(db, QUEUE_SQL, ("%/thumb-auto-v%",))
+        games = _queue_games(db)
     queue = {"waiting": 0, "processing": 0, "failed": 0}
     problems = []
     for game in games:

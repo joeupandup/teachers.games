@@ -8,7 +8,7 @@ from .. import config
 from ..db import get_db, fetchall, fetchone
 from ..i18n import LOCALES
 from ..services.public_profile_urls import public_profile_url
-from .community import PUBLIC as PUBLIC_RECIPE
+from .community import LISTED as LISTED_RECIPE
 
 bp = Blueprint("discovery", __name__)
 NAMESPACE = "http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -29,7 +29,7 @@ COLLECTIONS = {
                     WHERE gc.category_id = c.id AND g.status = 'published')""",
                    "public.category_page", "slug"),
     "recipes": ("r.id", "FROM community_recipes r JOIN users u ON u.id=r.owner_id "
-                "LEFT JOIN games gm ON gm.id=r.game_id AND gm.slug=r.source_game_slug WHERE " + PUBLIC_RECIPE,
+                "LEFT JOIN games gm ON gm.id=r.game_id AND gm.slug=r.source_game_slug WHERE " + LISTED_RECIPE,
                 "revival.recipe", "recipe_id"),
 }
 
@@ -58,9 +58,11 @@ def xml_response(urls, *, index=False):
 
 @bp.get("/robots.txt")
 def robots_txt():
-    if (config.CBG_ENVIRONMENT == "demo" or current_app.config.get("DEMO_SIGNUP_CLOSED")
-            or config.CLEAN_INSTANCE and not config.CLEAN_SEARCH_INDEX):
+    if config.CBG_ENVIRONMENT == "demo" or current_app.config.get("DEMO_SIGNUP_CLOSED"):
         return Response("User-agent: *\nDisallow: /\n", content_type="text/plain; charset=utf-8")
+    if config.CLEAN_INSTANCE and not config.CLEAN_SEARCH_INDEX:
+        from .identity import preview_robots
+        return Response(preview_robots(), content_type="text/plain; charset=utf-8")
     return Response("User-agent: *\nAllow: /\n\nSitemap: "
                     + public_url("discovery.sitemap_index") + "\n",
                     content_type="text/plain; charset=utf-8")
