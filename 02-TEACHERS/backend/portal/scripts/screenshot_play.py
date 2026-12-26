@@ -340,7 +340,9 @@ INPUTS_JS = r"""() => {
 VISIBLE_TEXT_JS = r"""() => {
   // Large text in the middle of the screen only: an end screen says so there, while the same words on a
   // small control or in the top bar ("Who is the winner?") belong to the game in play.
+  // asks: a question in large text anywhere on the screen. Many quizzes put it at the very top.
   const width = innerWidth, height = innerHeight, parts = [], big = [];
+  let asks = false;
   const walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
   let node, count = 0;
   while ((node = walker.nextNode()) && count < 3000) {
@@ -350,13 +352,14 @@ VISIBLE_TEXT_JS = r"""() => {
     const el = node.parentElement, style = getComputedStyle(el), box = el.getBoundingClientRect();
     if (style.visibility === 'hidden' || style.display === 'none' || parseFloat(style.opacity || '1') < 0.05) continue;
     if (box.right <= 0 || box.bottom <= 0 || box.left >= width || box.top >= height || box.width < 2) continue;
+    if (parseFloat(style.fontSize) >= 18 && /[?？]/.test(text)) asks = true;
     const x = box.left + box.width / 2, y = box.top + box.height / 2;
     if (parseFloat(style.fontSize) < 18 || x < 0.1 * width || x > 0.9 * width || y < 0.12 * height ||
         y > 0.92 * height) continue;
     parts.push(text);
     if (parseFloat(style.fontSize) >= 64 && x > 0.3 * width && x < 0.7 * width && text.length <= 4) big.push(text);
   }
-  return {text: parts.join(' \n ').slice(0, 20000), big: big.slice(0, 8)};
+  return {text: parts.join(' \n ').slice(0, 20000), big: big.slice(0, 8), asks};
 }"""
 
 CANVAS_JS = r"""() => {
@@ -694,7 +697,8 @@ def verified_play(player):
         if screen["blocked"] or over(text["text"]):
             return None
         screen["countdown"] = countdown(text["text"], text["big"])
-        screen["question"] = bool(re.search(r"[?？]", text["text"]))
+        # Once a start button was pressed, a question at the top edge counts as well.
+        screen["question"] = bool(re.search(r"[?？]", text["text"]) or (pressed and text.get("asks")))
         return screen
 
     before = player.shoot()

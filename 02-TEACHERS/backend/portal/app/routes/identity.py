@@ -316,7 +316,8 @@ def _well_lesson(titles, query):
     if not place:
         return None
     query["at"] = stop
-    room = {"place:sunflowers": "farm", "place:beehive": "hive"}.get(stop)
+    # The films and games of a room. GameWell/tooling/rooms.mjs writes their names into the same file.
+    room = _well_titles().get("rooms", {}).get(stop.removeprefix("place:"))
     activity = request.args.get("activity", "")
     if room and room + "." + activity in titles:
         query["activity"] = activity

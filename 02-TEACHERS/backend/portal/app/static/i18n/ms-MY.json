@@ -1334,7 +1334,7 @@
     },
     "legal.privacy.children.body": {
       "kind": "text",
-      "value": "Akaun pencipta adalah untuk pendidik, bukan murid. Permainan tidak boleh meminta murid memasukkan nama, alamat e-mel, gambar, rakaman suara, lokasi tepat, maklumat log masuk akaun atau maklumat pengenalan yang lain. Guru perlu melaporkan mana-mana permainan yang berbuat demikian."
+      "value": "Akaun pencipta adalah untuk pendidik, bukan murid. Permainan tidak boleh meminta murid memasukkan nama, alamat e-mel, gambar, rakaman suara, lokasi tepat, maklumat log masuk akaun atau maklumat pengenalan yang lain. Guru perlu melaporkan mana-mana permainan yang berbuat demikian. Dalam Telaga Permainan, guru boleh menaip nama untuk sebuah kelas supaya murid bermain mengikut giliran. Nama-nama ini kekal dalam tab pelayar. Nama ini tidak pernah dihantar kepada kami atau kepada mana-mana permainan, dan biasanya dipadamkan oleh pelayar apabila tab ditutup."
     },
     "legal.privacy.retention.heading": {
       "kind": "text",

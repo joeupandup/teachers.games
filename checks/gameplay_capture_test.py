@@ -48,13 +48,13 @@ class CaptureTest(unittest.TestCase):
         level = dict(menu, controls=[dict(start, text="Easy")])
         game = dict(menu, controls=[], game=True)
 
-        def run(screens):
+        def run(screens, asks=False):
             page = MagicMock()
             page.url = "https://game.invalid/index.html"
 
             def inspect(code):
                 if code == play.VISIBLE_TEXT_JS:
-                    return dict(text="Match the pairs", big=[])
+                    return dict(text="Match the pairs", big=[], asks=asks)
                 self.assertEqual(code, play.GUARDED_SCREEN)
                 return screens[min(page.mouse.click.call_count, len(screens) - 1)].copy()
 
@@ -77,6 +77,14 @@ class CaptureTest(unittest.TestCase):
         self.assertIsNone(frame)
         page.mouse.click.assert_called_once()
         self.assertIsNone(run([menu, dict(game, game=False)])[0])
+        # A quiz with its question at the very top of the screen, and answers to choose from.
+        answers = [dict(start, text=word) for word in ("Jupiter", "Mars")]
+        quiz = dict(game, game=False, controls=answers)
+        self.assertEqual(run([menu, quiz], asks=True)[0], board)
+        self.assertIsNone(run([menu, quiz])[0])
+        self.assertIsNone(run([menu, dict(quiz, controls=answers[:1])], asks=True)[0])
+        # Without a start button the question must stand in the middle, as before.
+        self.assertIsNone(run([quiz], asks=True)[0])
 
     def test_legacy_child_cannot_claim_verification(self):
         from app.services import screenshot_renderer as renderer

@@ -221,7 +221,7 @@ class TopBarBagTests(unittest.TestCase):
     def test_every_page_carries_the_bag(self):
         self.assertIn("initTopBar();renderBag();", APP_JS)
         self.assertIn("window.addEventListener('cbg:lesson-bag',()=>{renderBag();refreshReady();});", APP_JS)
-        self.assertIn("${preview?'':playButton(g,'card-play')+(onMain||(g.status&&g.status!=='published')?'':bagButton(g))}", function_source("card"),
+        self.assertIn("${preview?'':playButton(g,'card-play')+(onMain||(g.status&&g.status!=='published')?'':bagButton(g))+(wellUI?.cardLink(g)||'')}", function_source("card"),
                       "no ＋ on the main site (its own storage) or on a draft")
         self.assertIn("card(g,'preview')", function_source("updateLiveCard"),
                       "the publish form's sample card has nothing to press")

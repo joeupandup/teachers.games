@@ -1334,7 +1334,7 @@
     },
     "legal.privacy.children.body": {
       "kind": "text",
-      "value": "Las cuentas de creador son para educadores, no para el alumnado. Los juegos no deben pedir a quienes aprenden nombres, correos, fotografías, grabaciones de voz, ubicaciones precisas, credenciales de cuenta u otra información identificativa. El profesorado debe informar de cualquier juego que lo haga."
+      "value": "Las cuentas de creador son para educadores, no para el alumnado. Los juegos no deben pedir a quienes aprenden nombres, correos, fotografías, grabaciones de voz, ubicaciones precisas, credenciales de cuenta u otra información identificativa. El profesorado debe informar de cualquier juego que lo haga. En el Pozo de Juegos, el profesorado puede escribir nombres para una clase, para que el alumnado juegue por turnos. Esos nombres se quedan en la pestaña del navegador. Nunca se nos envían ni se envían a un juego, y el navegador normalmente los borra al cerrar la pestaña."
     },
     "legal.privacy.retention.heading": {
       "kind": "text",

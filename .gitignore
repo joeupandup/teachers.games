@@ -6,3 +6,10 @@ __pycache__/
 *.py[cod]
 ._*
 .DS_Store
+node_modules/
+
+# The recorded voices of the Game Well are in GitHub Releases, never in this repository.
+/02-TEACHERS/backend/portal/game-well/web/assets/voices/
+/GameWell/world/assets/voices/
+/voices-*/
+voices-*.zip

@@ -1334,7 +1334,7 @@
     },
     "legal.privacy.children.body": {
       "kind": "text",
-      "value": "Creator accounts are for educators, not students. Games must not ask learners to enter names, email addresses, photographs, voice recordings, precise locations, account credentials, or other identifying information. Teachers should report any game that does so."
+      "value": "Creator accounts are for educators, not students. Games must not ask learners to enter names, email addresses, photographs, voice recordings, precise locations, account credentials, or other identifying information. Teachers should report any game that does so. In the Game Well, a teacher can type names for a class, so that students take turns. These names stay in the browser tab. They are never sent to us or to a game, and the browser normally deletes them when the tab is closed."
     },
     "legal.privacy.retention.heading": {
       "kind": "text",

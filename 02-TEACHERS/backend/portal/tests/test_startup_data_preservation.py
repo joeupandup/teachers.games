@@ -35,6 +35,8 @@ LESSON_CLASS_TABLES = {"lesson_use_receipts", "lesson_merits", "lesson_saves", "
                        "lesson_collection_items", "teacher_classes"}
 # Migration 28 (D94): owner holds, bans, banned fingerprints and copyright checks, all empty at startup.
 COPYRIGHT_TABLES = {"game_owner_holds", "game_bans", "banned_fingerprints", "copyright_checks"}
+# Migration 29 (3.4): the home room of each game in the Game Well, empty at startup.
+ROOM_TABLES = {"game_rooms"}
 LESSON_VOICE_TABLES = {"lesson_voice_jobs", "lesson_voice_clips", "lesson_voice_packs",
                        "lesson_voice_pack_lines", "lesson_voice_grants"}
 SEEDED_SEARCH_TABLES = {"taxonomy_values", "taxonomy_terms", "lesson_search_epoch"}
@@ -137,7 +139,7 @@ class StartupDataPreservationTests(unittest.TestCase):
         self.assertTrue(any(row["code"] == "weather" and row["facet"] == "topic"
                             for row in rows["taxonomy_values"]))
         self.assertTrue(any(row["term_norm"] == "weather" for row in rows["taxonomy_terms"]))
-        for table in (LESSON_DELIVERY_TABLES | LESSON_SEARCH_TABLES | LESSON_LIBRARY_TABLES | LESSON_CLASS_TABLES | LESSON_VOICE_TABLES | PUBLICATION_TABLES | COPYRIGHT_TABLES) - SEEDED_SEARCH_TABLES:
+        for table in (LESSON_DELIVERY_TABLES | LESSON_SEARCH_TABLES | LESSON_LIBRARY_TABLES | LESSON_CLASS_TABLES | LESSON_VOICE_TABLES | PUBLICATION_TABLES | COPYRIGHT_TABLES | ROOM_TABLES) - SEEDED_SEARCH_TABLES:
             self.assertEqual(rows[table], [], table)
 
     def check_every_environment(self):
@@ -184,7 +186,7 @@ class StartupDataPreservationTests(unittest.TestCase):
                           "game_stars", "game_star_totals", "game_comments", "game_comment_reports",
                           "game_carousel", "game_moments", "game_cartridges", "game_cartridge_versions",
                           "lesson_name_confirmations", "lesson_revocations"} |
-                         LESSON_DELIVERY_TABLES | LESSON_SEARCH_TABLES | LESSON_LIBRARY_TABLES | LESSON_CLASS_TABLES | LESSON_VOICE_TABLES | PUBLICATION_TABLES | COPYRIGHT_TABLES)
+                         LESSON_DELIVERY_TABLES | LESSON_SEARCH_TABLES | LESSON_LIBRARY_TABLES | LESSON_CLASS_TABLES | LESSON_VOICE_TABLES | PUBLICATION_TABLES | COPYRIGHT_TABLES | ROOM_TABLES)
         self.assertEqual(after_rows["community_recipes"], [])
         for table in ("game_stars", "game_star_totals", "game_comments", "game_comment_reports", "game_carousel",
                       "game_moments", "game_cartridges", "game_cartridge_versions"):
@@ -306,7 +308,7 @@ class StartupDataPreservationTests(unittest.TestCase):
                           "game_stars", "game_star_totals", "game_comments", "game_comment_reports",
                           "game_carousel", "game_moments", "game_cartridges", "game_cartridge_versions",
                           "lesson_name_confirmations", "lesson_revocations"} | LESSON_DELIVERY_TABLES
-            rating_tables |= LESSON_SEARCH_TABLES | LESSON_LIBRARY_TABLES | LESSON_CLASS_TABLES | LESSON_VOICE_TABLES | PUBLICATION_TABLES | COPYRIGHT_TABLES
+            rating_tables |= LESSON_SEARCH_TABLES | LESSON_LIBRARY_TABLES | LESSON_CLASS_TABLES | LESSON_VOICE_TABLES | PUBLICATION_TABLES | COPYRIGHT_TABLES | ROOM_TABLES
             self.assertEqual(set(after_rows) - set(before_rows), rating_tables)
             self.assertEqual(after_files, before_files)
             for table, rows in before_rows.items():
@@ -320,9 +322,9 @@ class StartupDataPreservationTests(unittest.TestCase):
             for table in rating_tables - SEEDED_SEARCH_TABLES:
                 self.assertEqual(after_rows[table], [], table)
             self.assert_lessons_seed(after_rows)
-            self.assertEqual([row["version"] for row in after_rows["schema_migrations"]], list(range(1, 29)))
+            self.assertEqual([row["version"] for row in after_rows["schema_migrations"]], list(range(1, 30)))
             self.assertEqual([row["name"] for row in after_rows["schema_migrations"][-2:]],
-                             ["lesson_voice", "copyright"])
+                             ["copyright", "game_rooms"])
             expected = self.inventory()
             self.run_isolated()
             self.assertEqual(self.inventory(), expected)

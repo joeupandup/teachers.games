@@ -1,0 +1,1 @@
+function D(u,t,a,f){let n=null,c=1.75**2;for(let{door:o,surface:e}of u.values()){if(e?.userData?.raised||e?.userData?.vacant)continue;let s=o.approach[0]-t,r=o.approach[1]-a,i=s*s+r*r;if(i>=c)continue;let p=Math.atan2(t-o.pos[0],a-o.pos[1]);Math.cos(p-f)<=Math.cos(.9)||(n=o,c=i)}return n}export{D as a};

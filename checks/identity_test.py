@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 from urllib.parse import urlsplit
 
+from flask import Response
 from PIL import Image
 if __package__:
     from . import quarantine_test, paper_test
@@ -70,7 +71,7 @@ class IdentityTest(unittest.TestCase):
             with self.get(path) as result:
                 self.assertEqual(result.status_code, 200)
                 self.assertTrue(result.json["ok"])
-                self.assertEqual(result.json["version"], "3.3")
+                self.assertEqual(result.json["version"], "3.5.2")
 
     def test_tab_bookmark_icons_and_manifest(self):
         visitor = self.fx.admin
@@ -128,6 +129,25 @@ class IdentityTest(unittest.TestCase):
                 self.assertEqual(tags["og:image:secure_url"], tags["og:image"])
                 self.assertTrue(tags["og:image"].startswith("https://teachersgames.org/"))
                 self.assertNotIn("PRIVATE", str(tags))
+
+    def test_a_shared_activity_in_the_well_has_its_own_title(self):
+        # This app has no compiled world, so only the head of its page is made here.
+        titles = self.identity._well_titles()["titles"]
+        for place, activity in (("sunflowers", "farm.food"), ("beehive", "hive.honey"),
+                                ("mathmarket", "maths.scale"), ("mathmarket", "maths.stall"),
+                                ("alexandria", "write.desk"), ("nightmarket", "market.fair"),
+                                ("nightmarket", "market.stories"), ("lab", "lab.tests"), ("lab", "lab.cook"),
+                                ("giza", "giza.build"), ("moon", "moon.rover")):
+            name = activity.partition(".")[2]
+            for lang, words in titles.items():
+                with self.subTest(activity=activity, locale=lang):
+                    path = f"/game-well/?lang={lang}&at=place:{place}&activity={name}&token=PRIVATE"
+                    with self.fx.app.test_request_context(path, base_url=ORIGIN):
+                        page = Response(self.identity.well_head("index.html", b"<title></title></head>"))
+                    tags = Head(page).tags
+                    self.assertTrue(tags["og:title"].startswith(words[activity] + " · "), tags["og:title"])
+                    self.assertTrue(tags["og:url"].endswith("&activity=" + name), tags["og:url"])
+                    self.assertNotIn("PRIVATE", str(tags))
 
     def test_public_paper_has_no_external_image(self):
         paper = paper_test.PaperTest()

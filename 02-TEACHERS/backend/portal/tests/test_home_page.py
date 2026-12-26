@@ -267,9 +267,9 @@ class HomeMarkupTests(unittest.TestCase):
 
     def test_cards_offer_one_tap_play_beside_the_picture_link(self):
         card = function_source("card")
-        # The ▶ sits beside the picture link; a members-only game's "Free for teachers" badge follows it
-        # inside the same picture box (tests/test_members_only.py runs both).
-        self.assertIn("</a>${preview?'':playButton(g,'card-play')+(onMain||(g.status&&g.status!=='published')?'':bagButton(g))}${g.members_only&&!state.user?", card)
+        # The ▶ and the link to the game's window in the Game Well (3.5) sit beside the picture link. A members-only
+        # game's "Free for teachers" badge follows them inside the same picture box (tests/test_members_only.py runs both).
+        self.assertIn("</a>${preview?'':playButton(g,'card-play')+(onMain||(g.status&&g.status!=='published')?'':bagButton(g))+(wellUI?.cardLink(g)||'')}${g.members_only&&!state.user?", card)
         self.assertIn("${T('Free for teachers')}</span>`:''}</div><div class=\"card-body\">", card)
         self.assertNotIn('<span class="card-play">', card)
 

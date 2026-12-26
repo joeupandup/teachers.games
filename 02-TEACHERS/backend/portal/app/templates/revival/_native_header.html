@@ -130,3 +130,5 @@
   <div class="team-strip" data-team-strip></div>
   <p class="sr-only" role="status" data-team-said></p>
 </header>
+{# The small well that opens over the Game Well link, and the way down (GameWell/world/js/portal). #}
+{% if clean_instance %}<script src="{{ url_for('static', filename='revival/well-portal.js') }}" defer></script>{% endif %}

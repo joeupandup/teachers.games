@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="{{ url_for('static',filename='revival/paper-browse.css') }}">
   {% endif %}
   <link rel="stylesheet" href="{{ url_for('static',filename='revival/lesson-preview.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static',filename='revival/well-home.css') }}">
   <link rel="stylesheet" href="{{ url_for('static',filename='revival/lesson-transfer.css') }}">
   <script src="{{ url_for('static',filename='revival/i18n.js') }}" defer></script>
   {% include 'revival/_catalog.html' %}
@@ -45,6 +46,8 @@
   <script src="{{ url_for('static',filename='revival/lessons.js') }}" defer></script>
   <script src="{{ url_for('static',filename='revival/carousel.js') }}" defer></script>
   <script src="{{ url_for('static',filename='revival/cartridges.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='revival/well-window.js') }}" defer></script>
+  <script src="{{ url_for('static',filename='revival/well-home.js') }}" defer></script>
   {% if request.endpoint != 'revival.make_lesson' %}
   <script src="{{ url_for('static',filename='revival/lesson-text.js') }}" defer></script>
   {% endif %}

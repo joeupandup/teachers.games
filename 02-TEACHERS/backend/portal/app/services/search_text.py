@@ -157,8 +157,9 @@ def _string_value(value):
 
 
 def _load_label_index():
+    # macOS keeps "._name" files beside the real ones on an external drive. They are not text.
     by_english = {}
-    for path in sorted(_LOCALES.glob("*.json")):
+    for path in sorted(_LOCALES.glob("[!.]*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(data, dict):
             continue
@@ -168,7 +169,7 @@ def _load_label_index():
                 by_english.setdefault(key, set()).add(key)
                 by_english[key].add(text)
     by_i18n = {}
-    for path in sorted(_I18N.glob("*.json")):
+    for path in sorted(_I18N.glob("[!.]*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(data, dict):
             continue

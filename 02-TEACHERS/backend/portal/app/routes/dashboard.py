@@ -20,7 +20,7 @@ from ..services.creations import (public_creation_url, EXTERNAL_RUNTIMES,
 from ..services.csrf import rotate_csrf_token
 from ..services.folder_upload import package_folder
 from ..services.creation_metadata import age_fields, read_age_band, CLASSROOM_MODES
-from ..services import comments, game_search_content, stars, members_only, lesson_moments
+from ..services import comments, game_search_content, stars, members_only, lesson_moments, well_rooms
 from ..services.security import iso, slugify
 from ..services.game_validate import (
     extract_zip_to,
@@ -451,6 +451,11 @@ def _validated_category_ids(raw_values, categories, errors):
     return selected
 
 
+def _category_slugs(categories, ids):
+    ids = {int(i) for i in ids}
+    return [row["slug"] for row in categories if int(row["id"]) in ids]
+
+
 def _insert_version_row(db, game_id, vnum, changelog, html_path, source_zip_path,
                         playable_entry, file_count, byte_size, validation, user_id):
     game = fetchone(db, "SELECT public_id FROM games WHERE id=?", (game_id,))
@@ -477,6 +482,7 @@ def _insert_version_row(db, game_id, vnum, changelog, html_path, source_zip_path
     )
     from ..services import game_revisions
     game_revisions.mark(db, game_id, user_id, vnum)
+    well_rooms.look_inside(db, game_id)
 
 
 def _read_thumbnail(files, errors):
@@ -823,7 +829,7 @@ def games_new():
         "age_band": "", "language_focus": "", "classroom_mode": "", "made_with": "",
         "categories": [], "creation_type": "game", "learning_objective": "", "moments": [],
         "external_url": "", "runtime_type": "external_launch",
-        "folder_paths": "", "age_min": "", "age_max": "", "legacy_age_band": "",
+        "folder_paths": "", "age_min": "", "age_max": "", "legacy_age_band": "", "well_place": "",
     }
 
     if request.method == "POST":
@@ -835,6 +841,7 @@ def games_new():
         form["creation_type"] = request.form.get("creation_type", "game")
         form["learning_objective"] = (request.form.get("learning_objective") or "").strip()
         form["moments"] = lesson_moments.read(request.form)
+        form["well_place"] = well_rooms.read(request.form)
         validate_creation_fields(form, errors)
         form["external_url"] = request.form.get("external_url") or ""
         form["runtime_type"] = request.form.get("runtime_type") or ""
@@ -907,6 +914,7 @@ def games_new():
                 for cid in category_ids:
                     execute(db, "INSERT OR IGNORE INTO game_categories(game_id,category_id) VALUES (?,?)", (game_id, cid))
                 lesson_moments.save(db, game_id, form["moments"])
+                well_rooms.save(db, game_id, form, _category_slugs(categories, category_ids), form["well_place"])
 
                 stored_version = False
                 commit_started = False
@@ -1017,6 +1025,8 @@ def game_edit(game_id):
         link_pending = game["status"] != "published" and link_review.needs_review(db, game_id)
         details = {**dict(game), **age_fields(game["age_band"])}
         details["moments"] = lesson_moments.for_game(db, game_id)
+        well_home = well_rooms.home(db, game_id)
+        details["well_place"] = well_home["room"] if well_home and well_home["chosen"] else ""
         if current and current["runtime_type"] in EXTERNAL_RUNTIMES:
             replace_form.update(ingest_path="external", external_url=current["external_url"], runtime_type=current["runtime_type"])
 
@@ -1171,6 +1181,8 @@ def game_edit(game_id):
                 # Forms that show the moments say so; other clients never erase them by leaving them out.
                 if request.form.get("moments_present"):
                     details["moments"] = lesson_moments.read(request.form)
+                if request.form.get("well_place_present"):
+                    details["well_place"] = well_rooms.read(request.form)
                 validate_creation_fields({"creation_type": creation_type, "learning_objective": learning_objective}, errors)
                 if creation_type != "game" and members_only.in_carousel(db, game_id):
                     errors.append(t("edit.carouselHostedOnly"))
@@ -1243,6 +1255,10 @@ def game_edit(game_id):
                         execute(db, "INSERT OR IGNORE INTO game_categories(game_id,category_id) VALUES (?,?)", (game_id, cid))
                     if request.form.get("moments_present"):
                         lesson_moments.save(db, game_id, details["moments"])
+                    # An automatic home follows the new words. A room the teacher picked stays.
+                    well_rooms.save(db, game_id, {**details, "title": title, "learning_objective": learning_objective},
+                                    _category_slugs(categories, category_ids),
+                                    details["well_place"] if request.form.get("well_place_present") else None)
                     if action == "publish":
                         _record_rights_attestation(db, game_id, g.user["id"], now)
                     if status != game["status"]:
@@ -1343,6 +1359,7 @@ def game_delete(game_id):
                 execute(db, "UPDATE copyright_checks SET state='replaced' WHERE game_id=? AND state='open'",
                         (game_id,))
                 lesson_moments.delete_for_game(db, game_id)
+                well_rooms.delete_for_game(db, game_id)
                 comments.delete_for_game(db, game_id)
                 publication_queue.withdraw(db, game_id, "game_deleted")
                 execute(db, "DELETE FROM catalogue_listings WHERE game_id=?", (game_id,))
@@ -1386,6 +1403,44 @@ def game_delete(game_id):
     flash(t('flash.gameDeleteCleanupPending') if cleanup_failed else t('flash.gameDeleted'),
           "warn" if cleanup_failed else "success")
     return redirect(url_for("dashboard.games_list"))
+
+
+@bp.post("/dashboard/well-room")
+@login_required
+def well_room():
+    """The room that fits the words of a game that is still being written. Nothing is stored."""
+    from ..services.rate_limit import check_rate_limit
+    allowed, _ = check_rate_limit("well_room", key=str(g.user["id"]), limit=6000, key_limit=600, window_seconds=900)
+    if not allowed:
+        abort(429)
+    words = {key: (request.form.get(key) or "")[:600] for key in
+             ("title", "summary", "learning_objective", "language_focus")}
+    ids = {int(i) for i in request.form.getlist("categories")[:40] if i.isascii() and i.isdigit()}
+    game_id = request.form.get("game_id", 0, type=int)
+    with get_db() as db:
+        slugs = _category_slugs(fetchall(db, "SELECT id, slug FROM categories WHERE is_active = 1"), ids)
+        home = ""
+        if game_id:
+            _require_editable_game(fetchone(db, "SELECT * FROM games WHERE id = ?", (game_id,)))
+            saved = well_rooms.home(db, game_id)
+            home = saved["room"] if saved and not saved["chosen"] else ""
+        result = well_rooms.suggest(words, slugs, well_rooms.living(db, game_id), home)
+    response = jsonify(result)
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
+
+
+@bp.get("/dashboard/games/<int:game_id>/well")
+@login_required
+def well_status(game_id):
+    """How far this game is on its way into the 3D world, for its own teacher."""
+    from .game_well import arrival
+    with get_db() as db:
+        game = fetchone(db, "SELECT * FROM games WHERE id = ?", (game_id,))
+        _require_editable_game(game)
+    response = jsonify(arrival(game))
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
 
 
 @bp.route("/dashboard/games/<int:game_id>/screenshot", methods=["GET", "POST"])
@@ -1496,6 +1551,8 @@ def remix_create(game_id):
         execute(db, "UPDATE games SET creation_type=?, learning_objective=? WHERE id=?",
                 (parent["creation_type"], parent["learning_objective"], new_id))
         lesson_moments.save(db, new_id, lesson_moments.for_game(db, game_id))
+        # A remix starts in the room its words point to. Its own teacher can choose another one.
+        well_rooms.save(db, new_id, dict(parent), well_rooms.categories_of(db, [game_id]).get(game_id, []), picked="")
         stored_version = False
         remix_form = {"html": "", "html_bytes": source, "ingest_path": remix_ingest_path}
         fingerprint = _version_fingerprint(remix_form, zip_data)

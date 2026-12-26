@@ -1,0 +1,63 @@
+/* A game's home in the 3D Game Well: the room step of the publish form and the picture of its window. */
+.well-home{border:1px solid var(--line);border-radius:11px;margin:20px 0;padding:15px}
+.well-home legend{font-size:14px;font-weight:800;padding:0 5px}
+.well-home p{margin:0 0 12px}
+.well-auto{display:flex;gap:11px;align-items:flex-start;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--well);cursor:pointer}
+.well-auto input{width:18px;height:18px;margin:2px 0 0;flex:none}
+.well-auto b{display:block;font-size:14px}
+.well-auto small{display:block;font-size:12px;line-height:1.5;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.well-auto:has(input:checked){border-color:var(--blue);background:var(--softblue)}
+.well-auto:has(input:checked) small{color:var(--secondary)}
+.well-pick{margin-top:11px}
+.well-pick>summary{cursor:pointer;font-size:14px;font-weight:800;color:var(--link);padding:8px 3px;border-radius:8px}
+.well-corridor{margin:10px 0 18px}
+.well-corridor h3{display:flex;align-items:center;gap:8px;font-size:13px;margin:0 0 8px}
+.well-corridor h3::before{content:"";width:11px;height:14px;border-radius:6px 6px 2px 2px;background:var(--corridor,var(--blue));flex:none}
+.well-rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.well-room{position:relative;display:block;border-radius:13px;overflow:hidden;border:2px solid var(--line);background:var(--surface);cursor:pointer;transition:transform .16s,border-color .16s}
+.well-room input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.well-room img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.well-room>span{display:block;padding:7px 9px 8px;font-size:12px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.well-room:hover{transform:translateY(-2px);border-color:var(--border)}
+.well-room:has(input:checked){border-color:var(--corridor,var(--blue));box-shadow:0 0 0 2px var(--corridor,var(--blue))}
+.well-room:has(input:checked)>span::after{content:" ✓"}
+.well-room:has(input:focus-visible),.well-auto:has(input:focus-visible),.well-pick>summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.well-preview{margin:30px 0 26px;max-width:380px}
+.well-preview .kicker{margin-bottom:12px}
+.well-stage{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:17px;border:1px solid var(--line);background:#4b3f86;box-shadow:var(--shadow);direction:ltr}
+.well-scene{position:absolute;top:0;height:100%}
+.well-scene canvas{position:absolute;left:0;top:0;transform-origin:0 0;border-radius:50% 50% 0 0/35.714% 35.714% 0 0}
+.well-scene img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.well-place{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;margin:11px 2px 3px;font-size:13px;color:var(--muted)}
+.well-place b{font-size:16px;color:var(--ink)}
+.well-preview>.small{margin:0 2px 12px}
+.well-steps{list-style:none;margin:14px 0;padding:0;display:grid;gap:13px}
+.panel .well-steps{padding:0}
+.well-steps li{display:flex;gap:11px;align-items:flex-start;margin:0;padding:0;font-size:14px;font-weight:700;color:var(--muted)}
+.well-steps i{flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;border:2.5px solid var(--border);box-sizing:border-box;display:grid;place-items:center}
+.well-steps small{display:block;font-size:12.5px;font-weight:400;line-height:1.5;color:var(--muted)}
+.well-steps .btn{margin-top:8px}
+.well-steps [data-now=true]{color:var(--ink)}
+.well-steps [data-now=true] i{border-color:var(--gold);box-shadow:0 0 0 4px var(--softgold)}
+.well-steps [data-done=true]{color:var(--secondary)}
+.well-steps [data-done=true] i{border-color:var(--green);background:var(--green)}
+.well-steps [data-done=true] i::after{content:"";width:8px;height:4px;border:solid #fff;border-width:0 0 2.4px 2.4px;transform:translateY(-1px) rotate(-45deg)}
+:root[data-theme=dark] .well-steps [data-done=true] i::after{border-color:#07142b}
+.well-journey{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:center;max-width:800px;margin:30px auto}
+.well-journey h2{margin:0 0 4px}
+.well-journey .btn{width:100%;justify-content:center}
+.well-journey .well-steps .btn{width:auto}
+[data-well-journey][hidden],.well-journey[hidden],.well-preview[hidden],.well-auto[hidden],.well-pick[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.well-steps [data-now=true] i{animation:well-wait 1.6s ease-in-out infinite}}
+@keyframes well-wait{50%{box-shadow:0 0 0 8px transparent}}
+@media (max-width:720px){.well-preview{max-width:none}.well-journey{grid-template-columns:1fr;gap:18px}.well-rooms{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.well-room>span{padding:6px 7px 7px;font-size:11.5px}}
+/* A small well wakes up in the corner of a card whose game has a window in the Game Well. */
+.thumb-wrap>.card-well{position:absolute;left:9px;bottom:8px;z-index:2;width:54px;height:54px;border-radius:50%;opacity:0;transform:translateY(16px) scale(.35) rotate(-14deg);transition:opacity .14s,transform .34s cubic-bezier(.3,1.7,.5,1)}
+.card-well img{display:block;width:100%;height:100%;filter:drop-shadow(0 4px 5px #10203c4d)}
+.gcard:is(:hover,:focus-within) .card-well{opacity:1;transform:none}
+.thumb-wrap>.card-well:is(:hover,:focus-visible){transform:scale(1.14)}
+.card-well:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.gcard.compact .thumb-wrap>.card-well{width:44px;height:44px;left:6px;bottom:6px}
+@media (hover:none){.thumb-wrap>.card-well{opacity:1;transform:none}}
+[data-board-view] .card-well{display:none}
+@media (prefers-reduced-motion:reduce){.thumb-wrap>.card-well{transition:none}}

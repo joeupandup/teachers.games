@@ -17,6 +17,7 @@
 <body class="is-loading">
   <canvas id="world" aria-hidden="true"></canvas>
   <div id="loading" class="loading" role="status" aria-live="polite">
+    <i class="loading-dusk" aria-hidden="true"></i>
     <div class="loading-card">
       <div class="loading-brand">
         <img src="assets/brand/teachers-games-logo-below-dark.svg" alt="teachers.games" width="1234" height="1209" fetchpriority="high">
@@ -31,6 +32,8 @@
       </div>
     </div>
   </div>
+  <!-- The way down while the world loads. It may fail without harm. -->
+  <script async type="module" src="js/packed/fall-Q4GAADAE.js"></script>
   <div id="hud" class="hud" hidden></div>
   <div id="panel-layer" class="panel-layer"></div>
   <div id="game-layer" class="game-layer" hidden></div>
@@ -41,6 +44,6 @@
   </noscript>
   <!-- Keep this after the interface and independent of startup.js. In
        WebKit a pending deferred module can hold up unrelated scripts. -->
-  <script async type="module" id="game-entry" src="js/packed/index-RCMBQ5YW.js" data-recovery="js/packed/recovery-MVCVJQG6.js"></script>
+  <script async type="module" id="game-entry" src="js/packed/index-DSURUMGR.js" data-recovery="js/packed/recovery-5652QNFY.js"></script>
 </body>
 </html>

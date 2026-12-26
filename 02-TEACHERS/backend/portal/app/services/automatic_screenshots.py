@@ -437,6 +437,12 @@ def status(game):
     return {"state": _queue_label(game, _read(_state_path(game)))}
 
 
+def trying_again(game):
+    """A picture did not work, and another try is planned later."""
+    state = _read_or_empty(_state_path(game))
+    return state.get("state") == "failed" and 0 < state.get("attempts", 0) < MAX_ATTEMPTS
+
+
 def retry(game):
     game = _with_revision(game)
     if not enabled() or not needs_image(game) or _link_pending(game):

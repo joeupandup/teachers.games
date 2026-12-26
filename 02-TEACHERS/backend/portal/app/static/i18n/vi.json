@@ -1334,7 +1334,7 @@
     },
     "legal.privacy.children.body": {
       "kind": "text",
-      "value": "Tài khoản người tạo dành cho nhà giáo, không dành cho học sinh. Trò chơi không được yêu cầu người học nhập tên, địa chỉ email, ảnh, bản ghi giọng nói, vị trí chính xác, thông tin đăng nhập tài khoản hoặc thông tin nhận dạng khác. Giáo viên nên báo cáo mọi trò chơi làm vậy."
+      "value": "Tài khoản người tạo dành cho nhà giáo, không dành cho học sinh. Trò chơi không được yêu cầu người học nhập tên, địa chỉ email, ảnh, bản ghi giọng nói, vị trí chính xác, thông tin đăng nhập tài khoản hoặc thông tin nhận dạng khác. Giáo viên nên báo cáo mọi trò chơi làm vậy. Trong Giếng Trò Chơi, giáo viên có thể nhập tên cho một lớp để học sinh chơi lần lượt. Những tên này chỉ nằm trong thẻ trình duyệt. Chúng không bao giờ được gửi cho chúng tôi hay cho trò chơi nào, và trình duyệt thường xóa chúng khi đóng thẻ."
     },
     "legal.privacy.retention.heading": {
       "kind": "text",

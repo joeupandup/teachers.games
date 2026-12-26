@@ -6,15 +6,19 @@ from io import BytesIO
 import os
 from pathlib import Path
 import re
+import time
 
-from flask import Blueprint, Response, abort, current_app, jsonify, redirect, request, send_file
+from datetime import timedelta
+
+from flask import Blueprint, Response, abort, current_app, g, jsonify, redirect, request, send_file
 from PIL import Image, ImageOps
 
 from ..i18n import LOCALES
 from ..db import fetchall, fetchone, get_db
-from ..services import automatic_screenshots, catalogue, creations, game_revisions, link_review, stars
+from ..services import automatic_screenshots, avatars, catalogue, creations, game_revisions, link_review, stars, well_rooms
 from ..services.csrf import ensure_csrf_token
 from ..services.rate_limit import check_rate_limit
+from ..services.security import iso, utcnow
 from ..storage_paths import resolve_under_game, StoragePathError
 
 bp = Blueprint("game_well", __name__, url_prefix="/game-well")
@@ -23,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[2] / "game-well"
 WEB = Path(os.environ.get("TEACHERS_GAME_WELL_WEB", ROOT / "web")).resolve()
 EXTRA = Path(os.environ.get("TEACHERS_GAME_WELL_EXTRA", ROOT)).resolve()
 SLUG = re.compile(r"[a-zA-Z0-9_-]{1,160}")
+NEW_FOR = timedelta(days=7)  # A game wears its "new" sticker this long after it was first published.
 POLICY = ("default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; "
           "img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' blob:; "
           "frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; "
@@ -176,9 +181,9 @@ def eligible(slug=None):
     with get_db() as db:
         rows = fetchall(db, """SELECT g.id, g.slug, g.public_id, g.status, g.title, g.summary, g.age_band,
             g.current_version, g.play_count, g.language_focus, g.learning_objective, u.display_name,
-            u.username, g.owner_id, g.creation_type, g.thumbnail_path, v.runtime_type, v.external_url,
+            u.username, g.owner_id, g.creation_type, g.published_at, g.thumbnail_path, v.runtime_type, v.external_url,
             v.id AS version_id """ + where + " ORDER BY g.play_count DESC, g.published_at DESC, g.id DESC", args)
-        games = game_revisions.attach(db, rows)
+        games = well_rooms.attach(db, game_revisions.attach(db, rows))
         pending = link_review.pending_game_ids(db, games)
         approvals = {}
         for start in range(0, len(games), 300):
@@ -200,6 +205,28 @@ def eligible(slug=None):
             yield dict(game, picture=picture)
 
 
+_WINDOWS = {"until": 0.0, "slugs": frozenset()}
+
+
+def windows():
+    """Slugs of the games that have a window in the Well.
+
+    The cards of every list ask for it. The answer is kept for a few seconds, and longer when a large library
+    makes it slow to find, so that it never takes more than a small part of the server's time. A problem here
+    must not take a list of games down with it: the cards then simply have no way into the Well.
+    """
+    now = time.monotonic()
+    if now >= _WINDOWS["until"]:
+        _WINDOWS["until"] = now + 60  # Meanwhile the others keep the previous answer.
+        try:
+            _WINDOWS["slugs"] = frozenset(game["slug"] for game in eligible())
+            done = time.monotonic()
+            _WINDOWS["until"] = done + min(60, max(3, 40 * (done - now)))
+        except Exception:
+            current_app.logger.exception("The windows of the Game Well could not be looked up")
+    return _WINDOWS["slugs"]
+
+
 def _item(slug):
     if not SLUG.fullmatch(slug):
         abort(404)
@@ -216,6 +243,10 @@ def _public_card(row):
     card.update(play_count=max(0, int(row.get("play_count") or 0)), current_version=row["current_version"],
                 url="/games/" + row["slug"], thumbnail=root, thumbnail_small=root+"?size=small",
                 external=bool(row.get("external")), members_only=False, creation_type=row.get("creation_type", "game"))
+    # The room the game calls home, other rooms whose topic it shares, and the subjects its teacher ticked.
+    card.update(place=row["place"], visits=row["visits"], categories=row["categories"])
+    if _is_new(row):
+        card["new"] = True
     image = row["picture"]
     card["image_key"] = (hashlib.sha256(image).hexdigest() if isinstance(image, bytes)
                          else _sha(_fingerprint(image)))[:16]
@@ -223,6 +254,40 @@ def _public_card(row):
         card["provider"] = row["external"]["provider"]
         card["well_launch"] = "/game-well/launch/{}/{}".format(row["slug"], row["current_version"])
     return card
+
+
+def _is_new(game):
+    return (game["published_at"] or "") > iso(utcnow() - NEW_FOR)
+
+
+def arrival(game):
+    """How far one game is on its way into the Well, for its own teacher.
+
+    "here": it is in its window now. "picture": only the picture of play is missing ("picture" says how that
+    is going). "review": staff look at it first. "private": it is not published. "elsewhere": this kind of
+    creation has no window.
+    """
+    here = game["status"] == "published" and bool(next(iter(eligible(game["slug"])), None))
+    with get_db() as db:
+        home = well_rooms.home(db, game["id"]) or {
+            "room": well_rooms.attach(db, [dict(game)])[0]["place"], "chosen": False}
+        result = {**home, "url": "/game-well/?at=door:" + game["slug"]}
+        if here:
+            return {**result, "step": "here", "new": _is_new(game), "picture_url":
+                    "/game-well/picture/{}/{}".format(game["slug"], game["current_version"])}
+        if game["creation_type"] not in ("game", "quiz") or fetchone(
+                db, "SELECT game_id FROM game_carousel WHERE game_id=?", (game["id"],)):
+            return {**result, "step": "elsewhere"}
+        if game["status"] in ("draft", "unpublished", "archived"):
+            return {**result, "step": "private"}
+        if game["status"] != "published" or link_review.needs_review(db, game["id"]):
+            return {**result, "step": "review"}
+    state = automatic_screenshots.status(game)["state"]
+    if state in ("ready", "paused"):
+        state = "check"  # A saved picture that the Well does not show yet needs a look by staff.
+    elif state == "queued" and automatic_screenshots.trying_again(game):
+        state = "again"
+    return {**result, "step": "picture", "picture": state}
 
 
 @bp.get("/catalogue")
@@ -318,6 +383,27 @@ def open_token():
     if request.headers.get("X-Game-Well") != "1":
         abort(400)
     res = jsonify(csrf=ensure_csrf_token())
+    res.headers["Cache-Control"] = "private, no-store"
+    return res
+
+
+@opens.get("/teacher")
+def signed_in_teacher():
+    """For the GameBot of whoever is signed in: their name and the picture their profile shows, and nothing else.
+
+    A game cannot ask. Its frame has an origin of its own, and no other origin may send this header. A visitor
+    without an account is given no session for asking (load_user_and_csrf in factory.py).
+    """
+    if request.headers.get("X-Game-Well") != "1":
+        abort(400)
+    teacher = None
+    if g.user:
+        teacher = {"name": g.user.get("display_name") or g.user["username"]}
+        if avatars.PHOTO_NAME.fullmatch(g.user.get("avatar_path") or ""):
+            teacher["picture"] = avatars.avatar_url(g.user)
+        else:
+            teacher["character"] = avatars.selected_avatar(g.user)
+    res = jsonify(teacher=teacher)
     res.headers["Cache-Control"] = "private, no-store"
     return res
 

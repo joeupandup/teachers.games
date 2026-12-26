@@ -1,4 +1,4 @@
-# Teachers.games 3.3
+# Teachers.games 3.5.2
 
 The place for classroom games made by teachers: a Flask site in Python 3.12, with MariaDB in production.
 
@@ -8,23 +8,50 @@ The place for classroom games made by teachers: a Flask site in Python 3.12, wit
 - **Installing it:** see `02-TEACHERS/documentation/INSTALL-TEACHERS-GAMES.md`. To install it on a VPS of its own, see
   `02-TEACHERS/backend/portal/deploy/vps/INSTALL-ON-A-VPS.md`.
 
-## What's in 3.3
+## The recorded voices are not in this repository
 
-- Game Well includes a classroom gallery, 16 built-in games, a meadow, a working hive and a farm. The gallery uses published teacher games with verified gameplay images.
-- Paper & Whiteboard Activities have a separate creation form and library filter. Administrators can review links and quarantine submissions.
-- The public LudusBench guide and submission interface are included. The site accepts checks only when an isolated worker is configured.
-- Browser icons and preview images cover the main site, Game Well, classroom activities and LudusBench.
+The Game Well has 4,440 short recordings in ten languages. They are in the release
+[voices-3.5.2](https://github.com/joeupandup/teachers.games/releases/tag/voices-3.5.2), one zip file for each language.
+Put them back from the top folder of a clone:
+
+```sh
+gh release download voices-3.5.2 --repo joeupandup/teachers.games --dir voices-3.5.2
+(cd voices-3.5.2 && shasum -a 256 -c SHA256SUMS.txt)
+web=02-TEACHERS/backend/portal/game-well/web/assets
+for zip in voices-3.5.2/*.zip; do unzip -q -n "$zip" -d "$web"; done
+(cd "$web" && shasum -a 256 -c --quiet) < voices-3.5.2/voices-3.5.2-files.sha256
+```
+
+Git ignores that folder. Never add the recordings here. Without them the Game Well still works: texts that speak
+by themselves stay silent, and a Listen button uses the voice of the device.
+
+## What's in 3.5.2
+
+- The Game Well is drawn like a cartoon now. It has five corridors with 16 rooms, among them Healthy Food, a balance scale
+  and a market stall for calculating, a writing desk, films about how the pyramids were built, a moon rover to drive, a night
+  market with three selections of foods, and a chemistry lab.
+- A teacher's game gets a window in the room that fits its topic. The website opens the Game Well through a well you can see.
+- Fixed texts have recorded voices in ten languages. A computer made the voices. No real person was copied.
+- Children can play alone or as a class with turns and one clock.
 
 ## Running the release
 
-The portal serves Game Well directly from `02-TEACHERS/backend/portal/game-well`. The release includes compiled code and artwork. No Node build is needed for the website. The source integrations in `GameWell/` and `Brand/` use separate authoring inputs when rebuilding the artwork and games.
+The portal serves the Game Well directly from `02-TEACHERS/backend/portal/game-well`. The compiled code and the artwork are
+included. No Node build is needed for the website.
 
-With the portal's Python dependencies and Node available, run the 3.3 regression checks from the repository root.
+From the top folder, with the portal's Python dependencies and Node:
 
 ```sh
-python -B -m unittest discover -s checks -p '*_test.py' -v
+for test in checks/*_test.py; do
+    [ "$test" = checks/game_well_test.py ] || python -B "$test"
+done
 ```
 
-These tests use temporary accounts and synthetic uploads. Keep site settings, data storage, teacher submissions and backups outside this repository. Teacher submissions are loaded from each installation's own database and storage.
+`checks/game_well_test.py` builds the Game Well again from its original artwork. Some of that artwork is not in this
+repository, so this test runs only on the full copy.
 
-Noto Sans and Nunito use the SIL Open Font License. The licence files are alongside the fonts.
+These tests use temporary accounts and made-up uploads. Keep site settings, data storage, teacher submissions and backups
+outside this repository. Teacher submissions are loaded from each installation's own database and storage.
+
+Noto Sans and Nunito use the SIL Open Font License. The strokes at the writing desk come from Make Me a Hanzi (Arphic Public
+License) and KanjiVG (CC BY-SA 3.0). The licence files are next to the fonts and the strokes.

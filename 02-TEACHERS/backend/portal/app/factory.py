@@ -281,6 +281,8 @@ def create_app():
     app.jinja_env.globals["creation_types"] = CREATION_TYPES
     from .services.lesson_moments import MOMENTS as LESSON_MOMENTS
     app.jinja_env.globals["lesson_moments"] = LESSON_MOMENTS
+    from .services.well_rooms import choices as well_rooms
+    app.jinja_env.globals["well_rooms"] = well_rooms
     app.jinja_env.globals["avatar_url"] = avatar_url
     app.jinja_env.autoescape = True
 
@@ -346,6 +348,9 @@ def create_app():
             "play_api.game_asset",
             "play_api.game_asset_preview_session",
         }:
+            return
+        # The Game Well asks who is signed in. A child in class has no account, and gets no session for this either.
+        if request.endpoint == "game_well_opens.signed_in_teacher" and not session.get("uid"):
             return
         ensure_csrf_token()
         if request.method in ("POST", "PUT", "PATCH", "DELETE"):

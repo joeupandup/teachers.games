@@ -106,6 +106,6 @@ class PublicationMigrationTests(unittest.TestCase):
             self.assertEqual({table: db.execute(f"SELECT {cols} FROM {table} ORDER BY id").fetchall()
                               for table, cols in selected.items()}, before)
             self.assertEqual(db.execute("SELECT version FROM schema_migrations WHERE version>=22").fetchall(),
-                             [(23,), (24,), (25,), (26,), (27,), (28,)])
+                             [(23,), (24,), (25,), (26,), (27,), (28,), (29,)])
             self.assertNotIn("status_serial", [row[1] for row in db.execute("PRAGMA table_info(games)")])
             self.assertEqual(self.migrations.run_migrations(db), [22])

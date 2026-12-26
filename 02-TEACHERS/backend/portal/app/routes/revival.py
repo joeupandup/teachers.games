@@ -25,7 +25,7 @@ from ..services.public_profile_urls import (public_profile_url,
 from ..services.recognition import LAUREL_LEVELS, creator_recognition, public_laurel_pairs
 from . import community
 from ..services import game_activity, related_games
-from ..services import comments, stars, members_only, lesson_moments
+from ..services import comments, stars, members_only, lesson_moments, well_rooms
 from ..services import starter_quizzes
 from .public import _current_version, _preview_runtime
 
@@ -65,6 +65,10 @@ def with_card_stars(db, rows, *, laurels=False):
     star_cards = stars.card_info(db, ids)
     locked = members_only.members_only_ids(db, ids)
     external = external_card_ids(db, ids)
+    in_well = ()
+    if config.CLEAN_INSTANCE:
+        from .game_well import windows
+        in_well = windows()
     pairs = public_laurel_pairs(db, {row["owner_id"] for row in rows if row["status"] == "published"}) if laurels else {}
     games = []
     for row in rows:
@@ -73,6 +77,8 @@ def with_card_stars(db, rows, *, laurels=False):
             data.update(facts[row["id"]])
         if row["id"] in external and row["id"] not in locked:
             data["external"] = True
+        if row["slug"] in in_well:
+            data["in_well"] = True
         if row["status"] == "published" and row["owner_id"] in pairs:
             data["laurel_pairs"] = pairs[row["owner_id"]]
         if row["id"] in star_cards:
@@ -139,6 +145,10 @@ def game_data(slug, *, public_only=False):
             data["copyright"] = copyright_check.notice(db, row["id"])
         data["members_only"] = members_only.is_members_only(db, row["id"])
         data["moments"] = lesson_moments.for_game(db, row["id"])
+        if row["creation_type"] in ("game", "quiz"):
+            home = well_rooms.home(db, row["id"]) or {
+                "room": well_rooms.attach(db, [dict(row)])[0]["place"], "chosen": False}
+            data["well"] = home if data["owned"] else {"room": home["room"]}
         if data["owned"] or (g.user and g.user["role"] == "admin"):
             # Game cartridges (7 Nov 2026): what this version's classboard-cartridge line says, for its owner only.
             from ..services import cartridge_ready, cartridge_store
@@ -159,6 +169,12 @@ def game_data(slug, *, public_only=False):
         same, related = related_games.suggestions(db, row, GAME_SELECT)
         data["more_from_creator"] = with_card_stars(db, same, laurels=True)
         data["related_games"] = with_card_stars(db, related, laurels=True)
+    if "well" in data and row["status"] == "published":
+        # Only a game with a window of its own gets a link to it.
+        from .game_well import eligible
+        data["well"]["here"] = bool(next(iter(eligible(row["slug"])), None))
+        if data["well"]["here"]:
+            data["well"]["picture_url"] = f"/game-well/picture/{row['slug']}/{row['current_version']}"
     return data
 
 

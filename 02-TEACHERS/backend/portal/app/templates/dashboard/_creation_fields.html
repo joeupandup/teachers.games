@@ -4,6 +4,15 @@
     {% for key, label in creation_types.items() if key != "paper" %}<option value="{{ key }}" {% if metadata.creation_type == key %}selected{% endif %}>{{ system_text(label) }}</option>{% endfor %}
   </select>
 </div>
+<div class="form-row">
+  <label for="well-place">{{ rt('Where children will find it') }}</label>
+  <input type="hidden" name="well_place_present" value="1">
+  <select id="well-place" name="well_place">
+    <option value="">{{ rt('Let the Game Well choose') }}</option>
+    {% for room, name in well_rooms(locale) %}<option value="{{ room }}" {% if metadata.well_place == room %}selected{% endif %}>{{ name }}</option>{% endfor %}
+  </select>
+  <p class="hint">{{ rt('Children walk through the Game Well, our 3D world, and find your game in a window. Choose the room that suits it.') }}</p>
+</div>
 <fieldset class="category-options moment-options"><legend>{{ t('creator.field.moments') }}</legend>
   <input type="hidden" name="moments_present" value="1">
   <p class="hint">{{ t('creator.moments.hint') }}</p>

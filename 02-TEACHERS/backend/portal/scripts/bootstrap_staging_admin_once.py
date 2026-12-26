@@ -29,8 +29,8 @@ CREDENTIAL_NAMES = (
     "ADMIN_BOOTSTRAP_EMAIL",
     "ADMIN_BOOTSTRAP_PASSWORD",
 )
-# Migration 22 is reserved for integration. Keep the exact expected ledger (28: D94 copyright, 26 Nov 2026).
-REQUIRED_MIGRATION_VERSIONS = tuple(range(1, 29))
+# Migration 22 is reserved for integration. Keep the exact expected ledger (29: the home room of each game, 22 Dec 2026).
+REQUIRED_MIGRATION_VERSIONS = tuple(range(1, 30))
 REQUIRED_CLEANUP_MARKER = "legacy_demo_fixture_cleanup_v32"
 RESERVED_LEGACY_USERNAMES = frozenset({"demo_teacher"})
 AUDIT_ACTION = "admin.bootstrap_staging_once"

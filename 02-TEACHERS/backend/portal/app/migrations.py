@@ -943,6 +943,30 @@ def _m028_copyright(db):
 COPYRIGHT_TABLES = ("game_owner_holds", "game_bans", "banned_fingerprints", "copyright_checks")
 
 
+def _m029_game_rooms(db):
+    """The home room of each game in the Game Well (version 3.4, 22 Dec 2026).
+
+    Purely additive: one new, empty table, one row per game, written when a teacher publishes or edits it.
+    chosen is 1 when the teacher picked the room and 0 when the site matched the game's words. Like migration
+    20 it uses no foreign keys; game deletion removes the row in application code. Games without a row still
+    get a room when the Well asks for them (services/well_rooms.py). scripts/rollback_rooms_table.py reverses
+    this migration by dropping exactly this table and ledger row 29.
+    """
+    mysql = _dialect(db) == "mysql"
+    ident = "BIGINT UNSIGNED" if mysql else "INTEGER"
+    tail = " ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci" if mysql else ""
+    db.execute(f"""CREATE TABLE IF NOT EXISTS game_rooms (
+        game_id {ident} NOT NULL PRIMARY KEY,
+        room VARCHAR(40) NOT NULL,
+        chosen {"TINYINT" if mysql else "INTEGER"} NOT NULL DEFAULT 0
+    ){tail}""")
+    _ensure_index(db, "game_rooms", "idx_game_rooms_room", "room,game_id")
+
+
+# Reversal contract for migration 29, used by scripts/rollback_rooms_table.py.
+ROOM_TABLES = ("game_rooms",)
+
+
 MIGRATIONS = [
     (1, "users_auth_version", _m001_auth_version),
     (2, "licence_default_flag", _m002_licence_default_flag),
@@ -972,6 +996,7 @@ MIGRATIONS = [
     (26, "lesson_classes", _m026_lesson_classes),
     (27, "lesson_voice", _m027_lesson_voice),
     (28, "copyright", _m028_copyright),
+    (29, "game_rooms", _m029_game_rooms),
 ]
 
 
