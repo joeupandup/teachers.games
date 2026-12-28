@@ -20,13 +20,13 @@
     <button class="mod-btn mod-primary" type="submit">{{ rt('Search') }}</button>
     {% if term %}<a href="{{ url_for('admin.games', status='links') }}">{{ rt('Clear') }}</a>{% endif %}
   </form>
-  <p class="tg-explain">{{ lt('New links stay private while they wait. Older links marked Already public are still live.') }}</p>
+  <p class="tg-explain">{{ lt('A game with a link stays private until you approve the link.') }}</p>
   <div class="tg-list">
     {% for link in links %}
     <article class="tg-upload tg-site" id="upload-{{ link.game_id }}">
       <div class="tg-description">
         <div class="tg-meta">
-          <span class="tg-status {{ 'tg-quarantined' if link.status=='published' else '' }}">{{ lt('Already public' if link.status=='published' else 'New link') }}</span>
+          <span class="tg-status {{ 'tg-quarantined' if link.status=='published' else '' }}">{{ lt('Already public' if link.status=='published' else 'Was public before' if link.published_at else 'New link') }}</span>
           <span>#{{ link.game_id }} · {{ rt('Version') }} {{ link.current_version }}</span>
         </div>
         <h2><bdi>{{ link.title }}</bdi></h2>

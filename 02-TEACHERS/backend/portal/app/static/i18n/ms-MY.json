@@ -2406,7 +2406,7 @@
     },
     "creator.ingest.external.platforms": {
       "kind": "text",
-      "value": "Bawa pautan awam daripada ChatGPT Sites, Claude Artifacts, Gemini Canvas, Canva Code, Lovable, Base44, Replit, v0 atau laman web anda sendiri."
+      "value": "Bawa pautan awam daripada Lovable, Base44, Bolt, Replit, Google AI Studio, YouWare, Websim, Netlify, Cloudflare, tiiny.host, GitHub Pages, EdgeOne Pages, Vercel, v0, ChatGPT Sites, Claude Artifacts, Gemini Canvas, Canva Code atau laman web anda sendiri."
     },
     "creator.field.gameHtml": {
       "kind": "text",

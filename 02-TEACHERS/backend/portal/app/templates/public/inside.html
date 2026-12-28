@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="{{ locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/inside.css') }}">
+</head>
+{# A game that lives on another website, for the game window of the website, the play page and the Game Well. This page
+   holds nothing but that website's own frame: it cannot leave its frame, open other windows or read ours, and it may
+   show only the one website the teacher gave (the response's own rule, public.py inside_page). #}
+<body><iframe title="{{ title }}" src="{{ url }}" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock" allow="autoplay; fullscreen; gamepad" referrerpolicy="no-referrer"></iframe></body>
+</html>

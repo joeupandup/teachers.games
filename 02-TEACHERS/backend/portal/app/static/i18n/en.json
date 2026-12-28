@@ -2406,7 +2406,7 @@
     },
     "creator.ingest.external.platforms": {
       "kind": "text",
-      "value": "Bring a public link from ChatGPT Sites, Claude Artifacts, Gemini Canvas, Canva Code, Lovable, Base44, Replit, v0 or your own website."
+      "value": "Bring a public link from Lovable, Base44, Bolt, Replit, Google AI Studio, YouWare, Websim, Netlify, Cloudflare, tiiny.host, GitHub Pages, EdgeOne Pages, Vercel, v0, ChatGPT Sites, Claude Artifacts, Gemini Canvas, Canva Code or your own website."
     },
     "creator.field.gameHtml": {
       "kind": "text",

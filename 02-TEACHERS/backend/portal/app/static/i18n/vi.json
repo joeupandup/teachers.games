@@ -2406,7 +2406,7 @@
     },
     "creator.ingest.external.platforms": {
       "kind": "text",
-      "value": "Mang một liên kết công khai từ ChatGPT Sites, Claude Artifacts, Gemini Canvas, Canva Code, Lovable, Base44, Replit, v0 hoặc trang web của bạn."
+      "value": "Mang một liên kết công khai từ Lovable, Base44, Bolt, Replit, Google AI Studio, YouWare, Websim, Netlify, Cloudflare, tiiny.host, GitHub Pages, EdgeOne Pages, Vercel, v0, ChatGPT Sites, Claude Artifacts, Gemini Canvas, Canva Code hoặc trang web của bạn."
     },
     "creator.field.gameHtml": {
       "kind": "text",

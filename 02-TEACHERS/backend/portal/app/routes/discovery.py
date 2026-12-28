@@ -7,6 +7,7 @@ from flask import current_app, Blueprint, Response, abort, url_for
 from .. import config
 from ..db import get_db, fetchall, fetchone
 from ..i18n import LOCALES
+from ..services import well_address
 from ..services.public_profile_urls import public_profile_url
 from .community import LISTED as LISTED_RECIPE
 
@@ -60,6 +61,9 @@ def xml_response(urls, *, index=False):
 def robots_txt():
     if config.CBG_ENVIRONMENT == "demo" or current_app.config.get("DEMO_SIGNUP_CLOSED"):
         return Response("User-agent: *\nDisallow: /\n", content_type="text/plain; charset=utf-8")
+    if config.CLEAN_INSTANCE and well_address.at_the_well():
+        from .identity import FILES, PREVIEW_AGENTS
+        return Response(well_address.robots(PREVIEW_AGENTS, FILES), content_type="text/plain; charset=utf-8")
     if config.CLEAN_INSTANCE and not config.CLEAN_SEARCH_INDEX:
         from .identity import preview_robots
         return Response(preview_robots(), content_type="text/plain; charset=utf-8")

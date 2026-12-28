@@ -71,7 +71,7 @@ class IdentityTest(unittest.TestCase):
             with self.get(path) as result:
                 self.assertEqual(result.status_code, 200)
                 self.assertTrue(result.json["ok"])
-                self.assertEqual(result.json["version"], "3.5.2")
+                self.assertEqual(result.json["version"], "3.5.4")
 
     def test_tab_bookmark_icons_and_manifest(self):
         visitor = self.fx.admin

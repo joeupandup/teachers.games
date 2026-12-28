@@ -281,7 +281,7 @@ from . import clean_instance
 
 CBG_ENVIRONMENT = os.environ.get("CBG_ENVIRONMENT", "production")
 CLEAN_INSTANCE = CBG_ENVIRONMENT in clean_instance.PROFILES
-PORTAL_VERSION = "3.5.2" if CLEAN_INSTANCE else "3.2"
+PORTAL_VERSION = "3.5.4" if CLEAN_INSTANCE else "3.2"
 if not CLEAN_INSTANCE and CBG_ENVIRONMENT not in ("production", "staging", "demo"):
     _fatal("CBG_ENVIRONMENT must be exactly production, staging, demo, clean or clean-local.")
 CLEAN_SIGNUP_OPEN = _strict_bool("TEACHERS_SIGNUP_OPEN", "0") if CLEAN_INSTANCE else False
@@ -293,6 +293,13 @@ CLEAN_SEARCH_INDEX = _strict_bool("TEACHERS_SEARCH_INDEX", "0") if CLEAN_INSTANC
 CLEAN_LESSONS_OPEN = _strict_bool("TEACHERS_LESSONS_OPEN", "1") if CLEAN_INSTANCE else True
 CLEAN_LESSON_LIBRARY_OPEN = (_strict_bool("TEACHERS_LESSON_LIBRARY_OPEN", "0") and CLEAN_LESSONS_OPEN) if CLEAN_INSTANCE else True
 CLEAN_GAME_PARTY_OPEN = _strict_bool("TEACHERS_GAME_PARTY_OPEN", "0") if CLEAN_INSTANCE else True
+# The Game Well's own address (the owner, 28 Dec 2026). Empty: the Well stays at /game-well/ of the website. A server
+# sets the exact address in clean_instance.WELL_ORIGIN, once its name, its certificate and its nginx file are in
+# place (deploy/vps/GAME-WELL-ADDRESS.md). From then on /game-well/ of the website leads there.
+GAME_WELL_ORIGIN = os.environ.get("GAME_WELL_ORIGIN", "").strip() if CLEAN_INSTANCE else ""
+# The connector (the owner, 28 Dec 2026): the tool a teacher makes games with can post them here in the teacher's name.
+# "0": none of its addresses exists, and no page speaks of it (routes/connector.py, docs/CONNECTOR.md).
+CLEAN_CONNECTOR_OPEN = _strict_bool("TEACHERS_CONNECTOR_OPEN", "0") if CLEAN_INSTANCE else False
 if CBG_ENVIRONMENT == "staging" and IS_DEV:
     _fatal("Staging cannot run with CBG_DEV or FLASK_ENV=development enabled.")
 
@@ -385,6 +392,10 @@ if PUBLISH_MODE == "instant":
     PUBLISH_MODE = "immediate"
 if PUBLISH_MODE not in ("immediate", "review"):
     _fatal("PUBLISH_MODE must be immediate (or instant) or review.")
+
+# The owner, 28 Dec 2026: a game that waits for a decision is nowhere on the website. "0" goes back to the older
+# rule for a possible copyright sign: the game plays from its link and stands on its teacher's page.
+HOLD_FLAGGED_GAMES = _strict_bool("HOLD_FLAGGED_GAMES", "1") if CLEAN_INSTANCE else False
 # Game comments are checked by a moderator before they appear ("pre"). The
 # optional "trusted" mode lets accounts with three approved comments and no
 # hidden ones skip the queue; contact details and links are refused in both.
@@ -491,6 +502,9 @@ if CLEAN_INSTANCE:
     if (not wanted or _raw_public_base_url != wanted or _raw_portal_origin != wanted
             or hosted == IS_DEV or hosted != SESSION_COOKIE_SECURE or hosted != bool(DATABASE_URL)):
         _fatal("Use the exact Teachers.games HTTPS origin, or the clean-local loopback profile for rehearsal.")
+    if GAME_WELL_ORIGIN and (GAME_WELL_ORIGIN == wanted or GAME_WELL_ORIGIN != (
+            clean_instance.WELL_ORIGIN if hosted else _canonical_loopback_origin(GAME_WELL_ORIGIN))):
+        _fatal("GAME_WELL_ORIGIN must be the exact address of the Game Well, or empty.")
     incompatible = ("CBG_PUBLICATION_SETTINGS", "PUBLICATION_CONTROL_ROOT", "ADMIN_BOOTSTRAP_EMAIL",
                     "ADMIN_BOOTSTRAP_USERNAME", "ADMIN_BOOTSTRAP_PASSWORD", "LESSON_BOARD_LINK_ORIGIN",
                     "PLAYER_FRAME_ANCESTORS", "AUTO_SCREENSHOT_CF_ACCOUNT_ID", "AUTO_SCREENSHOT_CF_API_TOKEN")

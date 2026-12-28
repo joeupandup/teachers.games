@@ -15,7 +15,8 @@ from PIL import Image, ImageOps
 
 from ..i18n import LOCALES
 from ..db import fetchall, fetchone, get_db
-from ..services import automatic_screenshots, avatars, catalogue, creations, game_revisions, link_review, stars, well_rooms
+from ..services import (automatic_screenshots, avatars, catalogue, creations, game_revisions, link_review, stars,
+                        well_address, well_rooms)
 from ..services.csrf import ensure_csrf_token
 from ..services.rate_limit import check_rate_limit
 from ..services.security import iso, utcnow
@@ -32,14 +33,11 @@ POLICY = ("default-src 'self'; script-src 'self'; style-src 'self'; font-src 'se
           "img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' blob:; "
           "frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; "
           "form-action 'none'; frame-ancestors 'none'")
-# Only the reviewed, self-contained owner games may run under this policy.
-# Both the enclosing page and its srcdoc board have opaque sandbox origins.
-PLACEHOLDERS = frozenset("placeholders/" + slug + ".html" for slug in """
-    feed-the-monster volcano-rumble rocket-rally
-    dino-egg-hatch garden-grower train-builder hot-air-balloon ice-cream-wobble
-    penguin-slide falling-stars shark-alarm colour-cauldron
-    robot-says flashlight-hide-and-seek vet-clinic laundry-day
-""".split())
+# The temporary games are pages of our own build (GameWell/tooling/placeholders): the
+# boards, the small games of the rooms and games that were sent for a window. Each is
+# complete in itself. The page and a board in it have opaque sandbox origins: they
+# reach no account, no cookie and no other address.
+TEMPORARY = re.compile(r"placeholders/[a-z0-9][a-z0-9-]{0,80}\.html")
 BOARD_POLICY = ("sandbox allow-scripts allow-forms; default-src 'none'; script-src 'unsafe-inline'; "
                 "style-src 'unsafe-inline'; font-src data:; img-src data: blob:; media-src data: blob:; "
                 "connect-src 'none'; frame-src about:; object-src 'none'; base-uri 'none'; "
@@ -242,7 +240,7 @@ def _public_card(row):
     root = "/game-well/picture/{}/{}".format(row["slug"], row["current_version"])
     card.update(play_count=max(0, int(row.get("play_count") or 0)), current_version=row["current_version"],
                 url="/games/" + row["slug"], thumbnail=root, thumbnail_small=root+"?size=small",
-                external=bool(row.get("external")), members_only=False, creation_type=row.get("creation_type", "game"))
+                external=_away(row), members_only=False, creation_type=row.get("creation_type", "game"))
     # The room the game calls home, other rooms whose topic it shares, and the subjects its teacher ticked.
     card.update(place=row["place"], visits=row["visits"], categories=row["categories"])
     if _is_new(row):
@@ -252,8 +250,16 @@ def _public_card(row):
                          else _sha(_fingerprint(image)))[:16]
     if row.get("external"):
         card["provider"] = row["external"]["provider"]
-        card["well_launch"] = "/game-well/launch/{}/{}".format(row["slug"], row["current_version"])
+        if card["external"]:
+            card["well_launch"] = "/game-well/launch/{}/{}".format(row["slug"], row["current_version"])
+        else:
+            card["inside"] = True
     return card
+
+
+def _away(row):
+    """A game of another website that opens in a new tab. One that plays inside opens in the Well's own game window."""
+    return bool(row.get("external")) and not row["external"].get("inside")
 
 
 def _is_new(game):
@@ -354,9 +360,9 @@ def picture(slug, version):
 def launch(slug):
     # Recheck on click, including quarantine or an edit since the room loaded.
     row = _item(slug)
-    if row.get("external"):
+    if _away(row):
         abort(404)
-    response = redirect("/play-frame/" + row["slug"], 302)
+    response = redirect(("/games/{}/inside" if row.get("external") else "/play-frame/{}").format(row["slug"]), 302)
     response.headers["Cache-Control"] = "no-store"
     return response
 
@@ -396,16 +402,19 @@ def signed_in_teacher():
     """
     if request.headers.get("X-Game-Well") != "1":
         abort(400)
+    # At the Well's own address nobody is signed in. A pass from the website says whose GameBot it is.
+    apart = well_address.at_the_well()
+    user, cookie = well_address.visitor() if apart else (g.user, None)
     teacher = None
-    if g.user:
-        teacher = {"name": g.user.get("display_name") or g.user["username"]}
-        if avatars.PHOTO_NAME.fullmatch(g.user.get("avatar_path") or ""):
-            teacher["picture"] = avatars.avatar_url(g.user)
+    if user:
+        teacher = {"name": user.get("display_name") or user["username"]}
+        if avatars.PHOTO_NAME.fullmatch(user.get("avatar_path") or ""):
+            teacher["picture"] = avatars.avatar_url(user)
         else:
-            teacher["character"] = avatars.selected_avatar(g.user)
+            teacher["character"] = avatars.selected_avatar(user)
     res = jsonify(teacher=teacher)
     res.headers["Cache-Control"] = "private, no-store"
-    return res
+    return well_address.remember(res, user, cookie) if apart else res
 
 
 @opens.post("/open/<slug>")
@@ -474,11 +483,22 @@ def home():
     return resource("index.html")
 
 
+@bp.get("/here")
+def here():
+    """Can this address be reached? The website and the Well ask each other before they send a visitor over."""
+    if not well_address.other_side():
+        abort(404)
+    return Response(status=204, headers={"Access-Control-Allow-Origin": well_address.other_side()})
+
+
 @bp.get("/<path:name>")
 def resource(name):
     # No dev tools, private captures, original archives, fixture catalogues or sample games.
-    pages = {"index.html", "studio.html", "reward.html"} | PLACEHOLDERS
-    if name not in pages | {"music.js"} and not re.fullmatch(
+    pages = {"index.html", "studio.html", "reward.html"}
+    if name in pages and well_address.is_door(request):
+        return well_address.door(*current_app.extensions["teachers_well_card"](name))
+    temporary = bool(TEMPORARY.fullmatch(name))
+    if name not in pages | {"music.js"} and not temporary and not re.fullmatch(
             r"(assets|js|css|vendor)/[a-zA-Z0-9_-][a-zA-Z0-9_./-]*", name):
         abort(404)
     if any(not part or part.startswith(".") for part in name.split("/")):
@@ -487,7 +507,7 @@ def resource(name):
     kind = TYPES.get(suffix)
     if name == "vendor/three/LICENSE":
         kind = "text/plain"
-    if not kind or (suffix == ".html" and name not in pages):
+    if not kind or (suffix == ".html" and name not in pages and not temporary):
         abort(404)
     try:
         if name in MARKS:
@@ -532,7 +552,7 @@ def resource(name):
             res = send_file(file, mimetype=kind, conditional=True)
     except (ValueError, RuntimeError, OSError):
         abort(404)
-    res.headers["Content-Security-Policy"] = BOARD_POLICY if name in PLACEHOLDERS else POLICY
+    res.headers["Content-Security-Policy"] = BOARD_POLICY if temporary else well_address.policy(POLICY)
     if name.startswith("js/packed/"):
         res.headers["Cache-Control"] = "public, max-age=31536000, immutable"
     elif name.startswith("assets/"):

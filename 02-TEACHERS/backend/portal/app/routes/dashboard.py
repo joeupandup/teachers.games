@@ -13,7 +13,7 @@ from flask import (
 
 from .. import config
 from ..db import get_db, fetchall, fetchone, execute
-from ..services import copyright_check, publication_queue, link_review
+from ..services import copyright_check, link_services, publication_queue, link_review
 from ..services.auth_service import login_required, audit, change_password, owner_access_frozen
 from ..services.creations import (public_creation_url, EXTERNAL_RUNTIMES,
                                   validate_creation_fields, legacy_ingest_path)
@@ -21,6 +21,7 @@ from ..services.csrf import rotate_csrf_token
 from ..services.folder_upload import package_folder
 from ..services.creation_metadata import age_fields, read_age_band, CLASSROOM_MODES
 from ..services import comments, game_search_content, stars, members_only, lesson_moments, well_rooms
+from ..services.revival_copy import rt
 from ..services.security import iso, slugify
 from ..services.game_validate import (
     extract_zip_to,
@@ -82,6 +83,14 @@ def _run_ingest_validation(form, files, errors):
             errors.append(t('val.chooseHowOpen'))
         try:
             form["external_url"] = public_creation_url(form.get("external_url"))
+            if config.CLEAN_INSTANCE:
+                maker = link_services.workshop(form["external_url"])
+                if maker:
+                    # The page where the teacher makes the game: nobody else can play there.
+                    errors.append(rt(link_services.WORKSHOP_NOTE, service=maker.name, example=maker.example))
+                form["external_url"] = link_services.playable(form["external_url"])
+                if runtime == "external_embed" and not link_services.may_play_inside(form["external_url"]):
+                    form["runtime_type"] = runtime = "external_launch"
         except ValueError as exc:
             errors.append(str(exc))
         validation.update(runtime_type=runtime, external_url=form.get("external_url", ""))
@@ -701,12 +710,16 @@ def _limit_external_changes():
     # Count before taking the game's write lock, since rate limiting has its own transaction.
     if (config.CLEAN_INSTANCE and request.method == "POST" and request.form.get("ingest_path") == "external"
             and (request.endpoint == "dashboard.games_new" or request.form.get("action") == "replace_code")):
-        from ..services.rate_limit import check_rate_limit
-        accepted, retry = check_rate_limit("external_creation", key=str(g.user["id"]),
-                                          key_limit=10, limit=100, window_seconds=600)
-        if not accepted:
-            from werkzeug.exceptions import TooManyRequests
-            raise TooManyRequests(retry_after=retry)
+        _count_external_change()
+
+
+def _count_external_change():
+    from ..services.rate_limit import check_rate_limit
+    accepted, retry = check_rate_limit("external_creation", key=str(g.user["id"]),
+                                      key_limit=10, limit=100, window_seconds=600)
+    if not accepted:
+        from werkzeug.exceptions import TooManyRequests
+        raise TooManyRequests(retry_after=retry)
 
 
 def _status_after_code_change(game):
@@ -732,6 +745,230 @@ def _unique_slug(db, base_slug):
         slug = f"{base_slug}-{i}"
         i += 1
     return slug
+
+
+def _read_new_game(form, sent, files, licences, categories, errors):
+    """Check what a new game was sent with, and fill form with it. Nothing is written yet.
+
+    sent and files are the submitted form and its files. routes/connector_tools.py makes the same from what a
+    teacher's tool sends, so a game goes through the same checks whichever way it comes.
+    """
+    form["title"] = (sent.get("title") or "").strip()
+    if len(form["title"]) > 120:
+        errors.append(t('val.titleMax120'))
+    form["summary"] = (sent.get("summary") or "").strip()[:220]
+    form["description"] = (sent.get("description") or "").strip()[:5000]
+    form["creation_type"] = sent.get("creation_type", "game")
+    form["learning_objective"] = (sent.get("learning_objective") or "").strip()
+    form["moments"] = lesson_moments.read(sent)
+    form["well_place"] = well_rooms.read(sent)
+    validate_creation_fields(form, errors)
+    form["external_url"] = sent.get("external_url") or ""
+    form["runtime_type"] = sent.get("runtime_type") or ""
+    form["ingest_path"] = sent.get("ingest_path") or "paste"
+    form["html"] = sent.get("html") or ""
+    form["folder_paths"] = sent.get("folder_paths") or ""
+    form["licence_id"] = sent.get("licence_id") or ""
+    form["age_band"] = read_age_band(sent, errors)
+    form.update(age_fields(form["age_band"]))
+    for key in ("age_min", "age_max"):
+        if key in sent:
+            form[key] = sent.get(key, "")
+    form["language_focus"] = (sent.get("language_focus") or "").strip()[:180]
+    form["classroom_mode"] = (sent.get("classroom_mode") or "").strip()[:180]
+    form["made_with"] = (sent.get("made_with") or "").strip()[:60]
+    form["categories"] = sent.getlist("categories")
+    action = sent.get("action") or "draft"
+    attested = bool(sent.get("ownership_attested"))
+
+    if len(form["title"]) < 3:
+        errors.append(t('val.titleMin3'))
+    if not attested and action == "publish":
+        errors.append(t('val.confirmRights'))
+
+    licence_id = _validated_licence_id(form["licence_id"], licences, errors)
+    category_ids = _validated_category_ids(form["categories"], categories, errors)
+
+    validation, zip_data = _run_ingest_validation(form, files, errors)
+    return {"publish": action == "publish", "attested": attested, "licence_id": licence_id,
+            "category_ids": category_ids, "validation": validation, "zip_data": zip_data,
+            "thumbnail": _read_thumbnail(files, errors)}
+
+
+def _store_new_game(form, checked, categories, origin=None):
+    """Write a checked game for the signed-in teacher: its id and the status it got.
+
+    origin goes into the audit row when the game did not come from the form.
+    """
+    publishing, category_ids, validation, zip_data = (
+        checked[key] for key in ("publish", "category_ids", "validation", "zip_data"))
+    thumb_data, thumb_ext = checked["thumbnail"]
+    fingerprint = _version_fingerprint(form, zip_data)
+    with get_db() as db:
+        public_id = _new_game_public_id(db)
+        slug = _unique_slug(db, slugify(form["title"]))
+
+        status = "draft"
+        published_at = None
+        if publishing:
+            if (config.PUBLISH_MODE == "review" or
+                    (config.CLEAN_INSTANCE and form["ingest_path"] == "external"
+                     and not link_review.published_project(form["external_url"]))):
+                status = "pending_review"
+            else:
+                status = "published"
+                published_at = iso()
+
+        thumb_path = _store_thumbnail(public_id, thumb_data, thumb_ext) if thumb_data else None
+
+        now = iso()
+        cur = execute(
+            db,
+            """INSERT INTO games(public_id,slug,owner_id,title,summary,description,status,licence_id,
+               ingest_path,age_band,language_focus,classroom_mode,made_with,thumbnail_path,
+               current_version,ownership_attested,published_at,created_at,updated_at,creation_type,learning_objective)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+            (
+                public_id, slug, g.user["id"], form["title"], form["summary"], form["description"],
+                status, checked["licence_id"], legacy_ingest_path(form), form["age_band"],
+                form["language_focus"], form["classroom_mode"], form["made_with"], thumb_path,
+                1, 1 if publishing and checked["attested"] else 0, published_at, now, now,
+                form["creation_type"], form["learning_objective"],
+            ),
+        )
+        game_id = cur.lastrowid
+        from ..services.publication import register
+
+        register.reserve(register.app_paths(), "game", game_id, slug)
+        for cid in category_ids:
+            execute(db, "INSERT OR IGNORE INTO game_categories(game_id,category_id) VALUES (?,?)", (game_id, cid))
+        lesson_moments.save(db, game_id, form["moments"])
+        well_rooms.save(db, game_id, form, _category_slugs(categories, category_ids), form["well_place"])
+
+        stored_version = False
+        commit_started = False
+        try:
+            html_path, source_zip_path, playable_entry, file_count, byte_size = \
+                _store_version_files(public_id, 1, form, zip_data, validation)
+            stored_version = True
+            _insert_version_row(
+                db, game_id, 1, "Initial version", html_path, source_zip_path,
+                playable_entry, file_count, byte_size, validation, g.user["id"],
+            )
+            # D94: the copyright check reads the stored files and the game's words. What it flags
+            # waits for staff (copyright_check.holds).
+            if publishing:
+                level = copyright_check.check_version(
+                    db, fetchone(db, "SELECT * FROM games WHERE id = ?", (game_id,)), 1,
+                    wanted_status="published")
+                if status == "published" and copyright_check.holds(level):
+                    copyright_check.hold(db, game_id)
+                    status = "pending_review"
+            if publishing:
+                _record_rights_attestation(db, game_id, g.user["id"], now)
+            audit(db, g.user["id"], "game.create", "game", str(game_id), {"status": status, **(origin or {})})
+            from ..services.game_activity import record_publication
+            record_publication(db, game_id)
+            # Catch ordinary commit failures while compensating the
+            # filesystem write. The context manager's later commit is
+            # then an empty transaction.
+            commit_started = True
+            db.commit()
+        except Exception:
+            # Once COMMIT begins its outcome can be ambiguous if the
+            # database persists it but the acknowledgement is lost.
+            # Keep marked bytes in that case; an exact retry safely
+            # reconciles them. Only a known pre-commit failure cleans.
+            if stored_version and not commit_started:
+                _remove_uncommitted_version(public_id, 1, fingerprint)
+            raise
+
+    _clear_pending_marker(public_id, 1, fingerprint)
+    return game_id, status
+
+
+def _add_version(db, game, sent, files, errors, warnings, origin=None):
+    """Make a new immutable version of a game: old bytes stay on disk, the pointer moves.
+
+    The caller holds the game's lock (_lock_game_for_version). Returns the fields as they were sent, and the public
+    id, number and fingerprint of the version the game now has, or None when errors say why nothing was stored.
+    """
+    form = {
+        "ingest_path": sent.get("ingest_path") or "paste",
+        "html": sent.get("html") or "",
+        "external_url": sent.get("external_url") or "",
+        "runtime_type": sent.get("runtime_type") or "",
+        "folder_paths": sent.get("folder_paths") or "",
+    }
+    entered = form.copy()
+    if form["ingest_path"] == "external" and members_only.in_carousel(db, game["id"]):
+        errors.append(t("edit.carouselHostedOnly"))
+    replacing_public_code = game["status"] in ("published", "pending_review")
+    attested = bool(sent.get("ownership_attested"))
+    if replacing_public_code and not attested:
+        errors.append(
+            "Confirm you have the right to publish this new game version."
+        )
+    changelog = (sent.get("changelog") or "").strip()[:200] or "Updated game code"
+    validation, zip_data = _run_ingest_validation(form, files, errors)
+    if form.get("html_bytes") is not None:
+        entered["html_bytes"] = form["html_bytes"]
+    warnings.extend(validation.get("warnings") or [])
+    if errors:
+        return entered, None
+    fingerprint = _version_fingerprint(form, zip_data)
+    latest = fetchone(
+        db,
+        "SELECT * FROM game_versions WHERE game_id = ? ORDER BY version_number DESC LIMIT 1",
+        (game["id"],),
+    )
+    if _committed_retry_matches(game, latest, fingerprint):
+        return entered, (game["public_id"], latest["version_number"], fingerprint)
+    next_v = (latest["version_number"] + 1) if latest else 1
+    stored_version = False
+    commit_started = False
+    now = iso()
+    try:
+        html_path, source_zip_path, playable_entry, file_count, byte_size = \
+            _store_version_files(game["public_id"], next_v, form, zip_data, validation)
+        stored_version = True
+        _insert_version_row(
+            db, game["id"], next_v, changelog, html_path, source_zip_path,
+            playable_entry, file_count, byte_size, validation, g.user["id"],
+        )
+        next_status = _status_after_code_change(game)
+        if next_status == "published" and link_review.needs_review(db, game["id"], next_v):
+            next_status = "pending_review"
+        execute(
+            db,
+            "UPDATE games SET current_version = ?, ingest_path = ?, status = ?, updated_at = ? WHERE id = ?",
+            (next_v, legacy_ingest_path(form), next_status, now, game["id"]),
+        )
+        if next_status != game["status"]:
+            publication_queue.withdraw(db, game["id"], "game_status")
+        # D94: every new version is checked. A game that is held disappears from the site until staff decide.
+        if game["status"] in ("published", "pending_review"):
+            was_held = copyright_check.held_for_publishing(db, game["id"])
+            level = copyright_check.check_version(
+                db, fetchone(db, "SELECT * FROM games WHERE id = ?", (game["id"],)), next_v,
+                wanted_status="published")
+            if copyright_check.holds(level):
+                copyright_check.hold(db, game["id"])
+            elif was_held and config.PUBLISH_MODE != "review":
+                # The teacher replaced what was held: the clean version goes live as asked.
+                copyright_check.release(db, game["id"], game["owner_id"])
+        if replacing_public_code:
+            _record_rights_attestation(db, game["id"], g.user["id"], now)
+        audit(db, g.user["id"], "game.new_version", "game", str(game["id"]), {"version": next_v, **(origin or {})})
+        commit_started = True
+        db.commit()
+    except Exception:
+        if stored_version and not commit_started:
+            _remove_uncommitted_version(
+                game["public_id"], next_v, fingerprint
+            )
+        raise
+    return entered, (game["public_id"], next_v, fingerprint)
 
 
 # --- dashboard pages --------------------------------------------------------
@@ -833,128 +1070,11 @@ def games_new():
     }
 
     if request.method == "POST":
-        form["title"] = (request.form.get("title") or "").strip()
-        if len(form["title"]) > 120:
-            errors.append(t('val.titleMax120'))
-        form["summary"] = (request.form.get("summary") or "").strip()[:220]
-        form["description"] = (request.form.get("description") or "").strip()[:5000]
-        form["creation_type"] = request.form.get("creation_type", "game")
-        form["learning_objective"] = (request.form.get("learning_objective") or "").strip()
-        form["moments"] = lesson_moments.read(request.form)
-        form["well_place"] = well_rooms.read(request.form)
-        validate_creation_fields(form, errors)
-        form["external_url"] = request.form.get("external_url") or ""
-        form["runtime_type"] = request.form.get("runtime_type") or ""
-        form["ingest_path"] = request.form.get("ingest_path") or "paste"
-        form["html"] = request.form.get("html") or ""
-        form["folder_paths"] = request.form.get("folder_paths") or ""
-        form["licence_id"] = request.form.get("licence_id") or ""
-        form["age_band"] = read_age_band(request.form, errors)
-        form.update(age_fields(form["age_band"]))
-        for key in ("age_min", "age_max"):
-            if key in request.form:
-                form[key] = request.form.get(key, "")
-        form["language_focus"] = (request.form.get("language_focus") or "").strip()[:180]
-        form["classroom_mode"] = (request.form.get("classroom_mode") or "").strip()[:180]
-        form["made_with"] = (request.form.get("made_with") or "").strip()[:60]
-        form["categories"] = request.form.getlist("categories")
-        action = request.form.get("action") or "draft"
-        attested = bool(request.form.get("ownership_attested"))
-
-        if len(form["title"]) < 3:
-            errors.append(t('val.titleMin3'))
-        if not attested and action == "publish":
-            errors.append(t('val.confirmRights'))
-
-        licence_id = _validated_licence_id(form["licence_id"], licences, errors)
-        category_ids = _validated_category_ids(form["categories"], categories, errors)
-
-        validation, zip_data = _run_ingest_validation(form, request.files, errors)
-        warnings.extend(validation.get("warnings") or [])
-        thumb_data, thumb_ext = _read_thumbnail(request.files, errors)
+        checked = _read_new_game(form, request.form, request.files, licences, categories, errors)
+        warnings.extend(checked["validation"].get("warnings") or [])
 
         if not errors:
-            fingerprint = _version_fingerprint(form, zip_data)
-            with get_db() as db:
-                public_id = _new_game_public_id(db)
-                slug = _unique_slug(db, slugify(form["title"]))
-
-                status = "draft"
-                published_at = None
-                if action == "publish":
-                    if (config.PUBLISH_MODE == "review" or
-                            (config.CLEAN_INSTANCE and form["ingest_path"] == "external"
-                             and not link_review.published_project(form["external_url"]))):
-                        status = "pending_review"
-                    else:
-                        status = "published"
-                        published_at = iso()
-
-                thumb_path = _store_thumbnail(public_id, thumb_data, thumb_ext) if thumb_data else None
-
-                now = iso()
-                cur = execute(
-                    db,
-                    """INSERT INTO games(public_id,slug,owner_id,title,summary,description,status,licence_id,
-                       ingest_path,age_band,language_focus,classroom_mode,made_with,thumbnail_path,
-                       current_version,ownership_attested,published_at,created_at,updated_at,creation_type,learning_objective)
-                       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                    (
-                        public_id, slug, g.user["id"], form["title"], form["summary"], form["description"],
-                        status, licence_id, legacy_ingest_path(form), form["age_band"],
-                        form["language_focus"], form["classroom_mode"], form["made_with"], thumb_path,
-                        1, 1 if action == "publish" and attested else 0, published_at, now, now,
-                        form["creation_type"], form["learning_objective"],
-                    ),
-                )
-                game_id = cur.lastrowid
-                from ..services.publication import register
-
-                register.reserve(register.app_paths(), "game", game_id, slug)
-                for cid in category_ids:
-                    execute(db, "INSERT OR IGNORE INTO game_categories(game_id,category_id) VALUES (?,?)", (game_id, cid))
-                lesson_moments.save(db, game_id, form["moments"])
-                well_rooms.save(db, game_id, form, _category_slugs(categories, category_ids), form["well_place"])
-
-                stored_version = False
-                commit_started = False
-                try:
-                    html_path, source_zip_path, playable_entry, file_count, byte_size = \
-                        _store_version_files(public_id, 1, form, zip_data, validation)
-                    stored_version = True
-                    _insert_version_row(
-                        db, game_id, 1, "Initial version", html_path, source_zip_path,
-                        playable_entry, file_count, byte_size, validation, g.user["id"],
-                    )
-                    # D94: the copyright check reads the stored files and the game's words. A sure sign
-                    # holds the game for staff; a maybe sign keeps it out of search and the home page.
-                    if action == "publish":
-                        level = copyright_check.check_version(
-                            db, fetchone(db, "SELECT * FROM games WHERE id = ?", (game_id,)), 1,
-                            wanted_status="published")
-                        if status == "published" and level == "held":
-                            copyright_check.hold(db, game_id)
-                            status = "pending_review"
-                    if action == "publish":
-                        _record_rights_attestation(db, game_id, g.user["id"], now)
-                    audit(db, g.user["id"], "game.create", "game", str(game_id), {"status": status})
-                    from ..services.game_activity import record_publication
-                    record_publication(db, game_id)
-                    # Catch ordinary commit failures while compensating the
-                    # filesystem write. The context manager's later commit is
-                    # then an empty transaction.
-                    commit_started = True
-                    db.commit()
-                except Exception:
-                    # Once COMMIT begins its outcome can be ambiguous if the
-                    # database persists it but the acknowledgement is lost.
-                    # Keep marked bytes in that case; an exact retry safely
-                    # reconciles them. Only a known pre-commit failure cleans.
-                    if stored_version and not commit_started:
-                        _remove_uncommitted_version(public_id, 1, fingerprint)
-                    raise
-
-            _clear_pending_marker(public_id, 1, fingerprint)
+            game_id, status = _store_new_game(form, checked, categories)
             for warning in warnings:
                 flash(warning, "warn")
             flash({
@@ -1039,86 +1159,7 @@ def game_edit(game_id):
                 abort(403)
 
             if action == "replace_code":
-                # New immutable version: old bytes stay on disk, pointer moves.
-                form = {
-                    "ingest_path": request.form.get("ingest_path") or "paste",
-                    "html": request.form.get("html") or "",
-                    "external_url": request.form.get("external_url") or "",
-                    "runtime_type": request.form.get("runtime_type") or "",
-                    "folder_paths": request.form.get("folder_paths") or "",
-                }
-                replace_form = form.copy()
-                if form["ingest_path"] == "external" and members_only.in_carousel(db, game_id):
-                    errors.append(t("edit.carouselHostedOnly"))
-                replacing_public_code = game["status"] in ("published", "pending_review")
-                attested = bool(request.form.get("ownership_attested"))
-                if replacing_public_code and not attested:
-                    errors.append(
-                        "Confirm you have the right to publish this new game version."
-                    )
-                changelog = (request.form.get("changelog") or "").strip()[:200] or "Updated game code"
-                validation, zip_data = _run_ingest_validation(form, request.files, errors)
-                if form.get("html_bytes") is not None:
-                    replace_form["html_bytes"] = form["html_bytes"]
-                warnings.extend(validation.get("warnings") or [])
-                if not errors:
-                    fingerprint = _version_fingerprint(form, zip_data)
-                    latest = fetchone(
-                        db,
-                        "SELECT * FROM game_versions WHERE game_id = ? ORDER BY version_number DESC LIMIT 1",
-                        (game_id,),
-                    )
-                    if _committed_retry_matches(game, latest, fingerprint):
-                        completed_version = (
-                            game["public_id"], latest["version_number"], fingerprint,
-                        )
-                    else:
-                        next_v = (latest["version_number"] + 1) if latest else 1
-                        stored_version = False
-                        commit_started = False
-                        try:
-                            html_path, source_zip_path, playable_entry, file_count, byte_size = \
-                                _store_version_files(game["public_id"], next_v, form, zip_data, validation)
-                            stored_version = True
-                            _insert_version_row(
-                                db, game_id, next_v, changelog, html_path, source_zip_path,
-                                playable_entry, file_count, byte_size, validation, g.user["id"],
-                            )
-                            next_status = _status_after_code_change(game)
-                            if next_status == "published" and link_review.needs_review(db, game_id, next_v):
-                                next_status = "pending_review"
-                            execute(
-                                db,
-                                "UPDATE games SET current_version = ?, ingest_path = ?, status = ?, updated_at = ? WHERE id = ?",
-                                (next_v, legacy_ingest_path(form), next_status, now, game_id),
-                            )
-                            if next_status != game["status"]:
-                                publication_queue.withdraw(db, game_id, "game_status")
-                            # D94: every new version is checked; a sure sign takes a public game down for staff.
-                            if game["status"] in ("published", "pending_review"):
-                                was_held = copyright_check.held_for_publishing(db, game_id)
-                                level = copyright_check.check_version(
-                                    db, fetchone(db, "SELECT * FROM games WHERE id = ?", (game_id,)), next_v,
-                                    wanted_status="published")
-                                if level == "held":
-                                    copyright_check.hold(db, game_id)
-                                elif was_held and config.PUBLISH_MODE != "review":
-                                    # The teacher replaced what was held: the clean version goes live as asked.
-                                    copyright_check.release(db, game_id, game["owner_id"])
-                            if replacing_public_code:
-                                _record_rights_attestation(db, game_id, g.user["id"], now)
-                            audit(db, g.user["id"], "game.new_version", "game", str(game_id), {"version": next_v})
-                            commit_started = True
-                            db.commit()
-                        except Exception:
-                            if stored_version and not commit_started:
-                                _remove_uncommitted_version(
-                                    game["public_id"], next_v, fingerprint
-                                )
-                            raise
-                        completed_version = (
-                            game["public_id"], next_v, fingerprint,
-                        )
+                replace_form, completed_version = _add_version(db, game, request.form, request.files, errors, warnings)
 
             elif action == "rollback":
                 target = request.form.get("version_number") or ""
@@ -1143,7 +1184,7 @@ def game_edit(game_id):
                         was_held = copyright_check.held_for_publishing(db, game_id)
                         level = copyright_check.check_version(db, game, row["version_number"],
                                                               wanted_status="published")
-                        if level == "held":
+                        if copyright_check.holds(level):
                             status = "pending_review"
                         elif was_held and config.PUBLISH_MODE != "review":
                             status = "published"
@@ -1227,7 +1268,7 @@ def game_edit(game_id):
                         "language_focus": (request.form.get("language_focus") or "").strip()[:180],
                         "learning_objective": learning_objective,
                     }, game["current_version"], wanted_status="published")
-                    if level == "held" or link_review.needs_review(db, game_id):
+                    if copyright_check.holds(level) or link_review.needs_review(db, game_id):
                         status = "pending_review"
                         published_at = game["published_at"]
                 if not errors:

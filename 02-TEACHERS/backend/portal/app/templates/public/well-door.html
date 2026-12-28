@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="{{ card.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ card.title }}</title>
+  <link rel="canonical" href="{{ card.url }}">
+  {# The colour of the cloud in which the dive from the website ends and the fall into the Well begins. #}
+  <style nonce="{{ nonce }}">html{background:#e7ecff;color:#38335f;font:700 20px/1.4 system-ui,sans-serif}p{margin:0;height:80vh;display:grid;place-items:center;animation:late .6s 4s both}a{color:inherit}@keyframes late{from{opacity:0}}</style>
+  <noscript><meta http-equiv="refresh" content="0; url='{{ door.to }}'"></noscript>
+{% include "revival/_identity.html" %}
+</head>
+<body>
+  <p><a id="door" href="{{ door.to }}" data-to="{{ door.to }}" data-here="{{ door.here }}" data-stay="{{ door.stay }}"
+    data-pack="{{ door.pack }}" data-pass="{{ door.ticket }}">{{ name }}</a></p>
+  <script nonce="{{ nonce }}">{{ script }}</script>
+</body>
+</html>

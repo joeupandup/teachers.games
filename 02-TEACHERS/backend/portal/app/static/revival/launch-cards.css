@@ -1,0 +1,150 @@
+/* Game cards as the owner wants them (28 Dec 2026), in the colours of Teachers.games.
+   The whole card is one press: the title's link is stretched over it, and the few other things on a card (add to
+   playlist, More, Details, the creator) lie above that link. Only cards with the class launch-card are touched, so the
+   switch launchCards in app.js brings the older cards back. Board view keeps its big pictures with the title on them. */
+.launch-card {
+  --tone: #3f6fe8; --tone-ink: #1d47c9; --tone-soft: #e6edff;
+  position: relative; overflow: visible; padding: 6px;
+  border: 2px solid color-mix(in srgb, var(--tone) 48%, var(--surface)); border-radius: 20px;
+  background: var(--surface); box-shadow: 0 0 0 4px var(--tone-soft);
+}
+.launch-card[data-tone=gold] { --tone: #dd8a06; --tone-ink: #8a4b00; --tone-soft: #fff0d3; }
+.launch-card[data-tone=purple] { --tone: #6b36d8; --tone-ink: #5a28bd; --tone-soft: #efe8ff; }
+.launch-card[data-tone=green] { --tone: #5b9a2f; --tone-ink: #35681a; --tone-soft: #e7f5da; }
+.launch-card[data-tone=teal] { --tone: #0d8f77; --tone-ink: #086b54; --tone-soft: #dcf5ee; }
+.launch-card[data-tone=coral] { --tone: #dd5b3c; --tone-ink: #a5361c; --tone-soft: #ffe9e2; }
+.launch-card[data-tone=rose] { --tone: #cf3f7f; --tone-ink: #a1275c; --tone-soft: #ffe6f0; }
+:root[data-theme=dark] .launch-card { --tone: #7d9dff; --tone-ink: #b6c8ff; --tone-soft: #17305f; }
+:root[data-theme=dark] .launch-card[data-tone=gold] { --tone: #f0ab3a; --tone-ink: #ffd185; --tone-soft: #3a2c10; }
+:root[data-theme=dark] .launch-card[data-tone=purple] { --tone: #ab8bff; --tone-ink: #d2c0ff; --tone-soft: #2c2560; }
+:root[data-theme=dark] .launch-card[data-tone=green] { --tone: #8ccb5b; --tone-ink: #bfe89e; --tone-soft: #1f3a20; }
+:root[data-theme=dark] .launch-card[data-tone=teal] { --tone: #3fd1ad; --tone-ink: #93ecd4; --tone-soft: #0f3a3a; }
+:root[data-theme=dark] .launch-card[data-tone=coral] { --tone: #ff8f70; --tone-ink: #ffc0ae; --tone-soft: #47241f; }
+:root[data-theme=dark] .launch-card[data-tone=rose] { --tone: #ff86b7; --tone-ink: #ffbcd7; --tone-soft: #452039; }
+.launch-card:hover, .launch-card:focus-within, .launch-card.is-open { border-color: var(--tone); }
+.launch-card:hover { transform: translateY(-3px); box-shadow: 0 0 0 4px var(--tone-soft), 0 12px 26px #10203c24; }
+.launch-card.is-open { z-index: 6; transform: none; }
+
+/* The picture, with the subject on a pill in its corner. */
+.launch-card .thumb-wrap { z-index: 1; }
+.launch-card .thumb-wrap > .thumb { border-radius: 13px; }
+.launch-card .lc-subject {
+  position: absolute; left: 8px; top: 8px; z-index: 1; max-width: calc(100% - 62px); padding: 4px 11px;
+  border-radius: 50px; background: var(--surface); color: var(--tone-ink); box-shadow: 0 2px 8px #10203c2e;
+  font-size: 12px; font-weight: 900; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  pointer-events: none;
+}
+.launch-card .lc-subject::first-letter { text-transform: uppercase; }
+.launch-card .empty-cover { background: var(--tone-soft); }
+.launch-card .empty-cover .ico { color: var(--tone); }
+.launch-card .thumb-wrap > .card-add { right: 7px; top: 7px; }
+.launch-card .thumb-wrap > .card-free { left: 8px; top: auto; bottom: 8px; }
+
+.launch-card .card-body { padding: 10px 8px 5px; }
+.launch-card .card-body h3 { margin: 0 0 7px; font-size: 18px; line-height: 1.22; }
+.launch-card .card-body h3 a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; min-height: 0; }
+.launch-card .lc-title::after { content: ''; position: absolute; inset: 0; border-radius: 18px; }
+.launch-card :is(.lc-more, .lc-launch, .lc-details, .creator-line) { position: relative; z-index: 1; }
+.launch-card .card-meta { gap: 5px; margin-bottom: 8px; }
+.launch-card .tag { padding: 4px 10px; border-radius: 50px; }
+
+/* Two lines of text. The second one fades out under the More button. */
+.launch-card .lc-text { position: relative; margin-bottom: 10px; }
+.launch-card .card-desc {
+  display: block; height: 2.9em; margin: 0; overflow: hidden; font-size: 13px; line-height: 1.45; color: var(--secondary);
+  -webkit-mask: linear-gradient(#000, #000) 0 0 / 100% 50% no-repeat, linear-gradient(90deg, #000 calc(100% - 104px), transparent calc(100% - 64px)) 0 100% / 100% 50% no-repeat;
+  mask: linear-gradient(#000, #000) 0 0 / 100% 50% no-repeat, linear-gradient(90deg, #000 calc(100% - 104px), transparent calc(100% - 64px)) 0 100% / 100% 50% no-repeat;
+}
+.launch-card .lc-more {
+  position: absolute; right: 0; bottom: -2px; display: inline-flex; align-items: center; gap: 3px; min-height: 23px; padding: 2px 9px 2px 11px;
+  border: 0; border-radius: 50px; background: var(--tone-soft); color: var(--tone-ink);
+  font: inherit; font-size: 12px; font-weight: 900; line-height: 1.2; cursor: pointer;
+}
+.launch-card .lc-more::before { content: ''; position: absolute; inset: -9px -8px -11px; }
+.launch-card .lc-more .ico { width: 12px; height: 12px; stroke-width: 3; transition: transform .15s; }
+.launch-card .lc-more:is(:hover, [aria-expanded=true]) { background: var(--tone-ink); color: var(--surface); }
+.launch-card .lc-more[aria-expanded=true] .ico { transform: rotate(180deg); }
+
+.launch-card .lc-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px; margin-top: auto; }
+.launch-card .lc-launch {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 7px 14px; border-radius: 50px;
+  background: linear-gradient(#1d3866, #10203f); color: #fff; box-shadow: 0 4px 10px #10203c33; font-size: 14.5px; font-weight: 900; line-height: 1.15; text-decoration: none; cursor: pointer;
+}
+.launch-card .lc-launch .ico { width: 16px; height: 16px; stroke-width: 3; color: #ffc85a; }
+.launch-card .lc-launch:hover { background: linear-gradient(#28508f, #17305c); }
+:root[data-theme=dark] .launch-card .lc-launch { background: linear-gradient(#a9bfff, #86a5ff); color: #07142b; }
+:root[data-theme=dark] .launch-card .lc-launch .ico { color: #07142b; }
+.launch-card .lc-details {
+  padding: 10px 2px; color: var(--link); font-size: 13.5px; font-weight: 800; line-height: 1.2;
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+}
+.launch-card .lc-details:hover { color: var(--ink); }
+
+/* The creator and the points: they stay, much smaller. */
+.launch-card .card-foot { margin-top: 7px; padding: 0 1px; border: 0; gap: 8px; }
+.launch-card .card-foot .creator-line { flex: 0 1 auto; gap: 5px; min-height: 24px; font-size: 11.5px; line-height: 1.2; text-decoration: none; }
+.launch-card .creator-line:hover .card-maker-name { text-decoration: underline; }
+.launch-card .creator-line .avatar, .launch-card .card-laurels .avatar { width: 18px; height: 18px; }
+.launch-card .card-laurels { margin-inline: 5px 4px; }
+.launch-card .card-maker-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.launch-card .card-stars { gap: 4px; font-size: 12px; }
+.launch-card .card-stars .star-cap { font-size: 11px; }
+
+/* More: a box under the card with the whole text. */
+.lc-box {
+  position: absolute; top: calc(100% + 14px); z-index: 7; padding: 16px 18px 17px; border: 2px solid var(--tone); border-radius: 20px;
+  background: var(--surface); color: var(--ink); box-shadow: 0 0 0 4px var(--tone-soft), 0 18px 40px #10203c40; cursor: auto; scroll-margin: 20px;
+}
+.lc-box::before {
+  content: ''; position: absolute; left: var(--at, 34px); top: -9px; width: 15px; height: 15px; margin-left: -7px; transform: rotate(45deg);
+  border: solid var(--tone); border-width: 2px 0 0 2px; background: var(--surface);
+}
+.lc-box-head { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 3px 12px; padding-right: 44px; }
+.lc-box-head b { color: var(--tone-ink); font-size: 12px; font-weight: 900; letter-spacing: .08em; line-height: 24px; text-transform: uppercase; }
+.lc-box-head h4 { margin: 0; font-size: 18px; font-weight: 900; line-height: 24px; overflow-wrap: anywhere; }
+.lc-box-close { position: absolute; right: 10px; top: 10px; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--tone-soft); color: var(--tone-ink); cursor: pointer; }
+.lc-box-close .ico { width: 18px; height: 18px; stroke-width: 3; }
+.lc-box-text { max-height: 46vh; margin-top: 7px; overflow: auto; font-size: 14.5px; line-height: 1.55; color: var(--secondary); white-space: pre-line; overflow-wrap: anywhere; }
+.lc-box-skills { margin: 10px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--secondary); overflow-wrap: anywhere; }
+.lc-box-skills b { margin-right: 6px; color: var(--ink); font-weight: 900; }
+
+/* Paper activities keep the cover of an exercise book in the colour of their format. */
+.paper-card.launch-card { --tone: var(--cover-ink); --tone-ink: var(--cover-ink); --tone-soft: var(--cover-paper); }
+.paper-card.launch-card .thumb { overflow: hidden; }
+
+/* On a teacher's own page the cards wear the colours that this teacher chose. */
+:root .creator-corner .launch-card[data-tone] {
+  --tone: var(--corner-accent); --tone-ink: var(--corner-accent); --tone-soft: color-mix(in srgb, var(--corner-accent) 15%, var(--corner-card));
+}
+:root .creator-corner .launch-card[data-tone] .lc-launch { background: var(--corner-accent); color: var(--corner-card); }
+:root .creator-corner .launch-card[data-tone] .lc-launch .ico { color: inherit; }
+
+/* The short cards on the page of a game. */
+.launch-card.compact { padding: 5px; border-radius: 16px; box-shadow: 0 0 0 3px var(--tone-soft); }
+.launch-card.compact .thumb-wrap > .thumb { border-radius: 10px; }
+.launch-card.compact .lc-subject { left: 5px; top: 5px; max-width: calc(100% - 46px); padding: 3px 8px; font-size: 10.5px; }
+.launch-card.compact .thumb-wrap > .card-add { right: 5px; top: 5px; }
+.launch-card.compact .card-body { padding: 7px 5px 3px; }
+.launch-card.compact .card-body h3 { margin: 0; font-size: 14px; }
+.launch-card.compact .card-foot { margin-top: 5px; padding-top: 0; gap: 4px; }
+
+/* Board view: the picture fills the tile and the title lies on it, as before. */
+[data-board-view] .launch-card { padding: 0; overflow: hidden; }
+[data-board-view] .launch-card .thumb-wrap { z-index: auto; }
+[data-board-view] .launch-card .thumb-wrap > .thumb { border-radius: 0; }
+[data-board-view] .launch-card .lc-subject { left: 14px; top: 14px; padding: 6px 15px; font-size: 16px; max-width: calc(100% - 90px); }
+[data-board-view] .launch-card .lc-title::after { border-radius: 0; }
+
+/* A finger needs more room than a mouse. */
+@media (pointer: coarse) {
+  .launch-card .lc-launch { min-height: 46px; }
+  .launch-card .lc-details { padding-block: 13px; }
+  .launch-card .card-foot .creator-line { min-height: 32px; }
+}
+@media (min-width: 1800px) {
+  .launch-card .card-body h3 { font-size: 19px; }
+  .launch-card .card-desc { font-size: 14px; }
+  .launch-card .lc-launch { padding-inline: 18px; font-size: 15.5px; }
+  .launch-card .lc-details { font-size: 14.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .launch-card, .launch-card .lc-more .ico { transition: none; } .launch-card:hover { transform: none; } }

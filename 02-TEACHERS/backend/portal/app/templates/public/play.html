@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% block title %}{{ t('play.metaTitle', title=game.title) }}{% endblock %}
 {% block content %}
+{# On Teachers.games a game of another website plays inside when its teacher saw it work there and its service allows it. #}
+{% set embedded = external and external.url and (external.inside if clean_instance else external.type == 'external_embed') %}
 <div hidden data-game-activity="{{ url_for('public.record_game_activity',slug=game.slug) if game.status == 'published' and not sign_in_to_play else '' }}" data-csrf="{{ csrf_token }}"></div>
 <script src="{{ url_for('static',filename='js/game-activity.js') }}" defer></script>
 <div class="section-head">
@@ -23,16 +25,17 @@
 {% elif external %}
 <section class="panel external-launch" aria-labelledby="external-launch-title">
   {% if external.url %}
-  <div><h2 id="external-launch-title">{{ t('play.embedFallbackTitle') if external.type == 'external_embed' else t('play.readyTitle') }}</h2>
+  <div><h2 id="external-launch-title">{{ t('play.embedFallbackTitle') if embedded else t('play.readyTitle') }}</h2>
     <p>{{ t('play.opensOn' ,host=(external.host)) }}</p></div>
-  <a class="btn btn-primary btn-lg" data-external-start href="{{ external.url }}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">{{ t('play.openOriginal') if external.type == 'external_embed' else t('play.playOnOriginal') }}</a>
+  <a class="btn btn-primary btn-lg" data-external-start href="{{ external.url }}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">{{ t('play.openOriginal') if embedded else t('play.playOnOriginal') }}</a>
   {% else %}<h2 id="external-launch-title">{{ t('play.linkUnavailable.title') }}</h2><p>{{ t('play.linkUnavailable.body') }}</p>{% endif %}
 </section>
-{% if external.type == 'external_embed' and external.url %}
+{% if embedded %}
 <button class="btn btn-primary btn-lg" type="button" data-start-hosted>{{ t('game.playNow') }}</button>
 <div class="player-shell mt-2" id="player-wrap" hidden>
   <div class="player-bar"><span class="title">{{ t('play.bar.external') }}</span><button class="btn btn-secondary btn-sm" type="button" id="btn-fullscreen" aria-controls="player-wrap" aria-pressed="false" data-enter-label="{{ t('play.fullscreen') }}" data-exit-label="{{ t('play.exitFullscreen') }}">{{ t('play.fullscreen') }}</button></div>
-  <iframe title="{{ t('play.iframeTitle', title=(game.title)) }}" data-src="{{ external.url }}" sandbox="allow-scripts allow-pointer-lock" referrerpolicy="no-referrer"></iframe>
+  {% if clean_instance %}<iframe title="{{ t('play.iframeTitle', title=(game.title)) }}" data-inside data-src="{{ url_for('public.game_inside', slug=game.slug) }}" allow="autoplay; fullscreen; gamepad" referrerpolicy="no-referrer"></iframe>
+  {% else %}<iframe title="{{ t('play.iframeTitle', title=(game.title)) }}" data-src="{{ external.url }}" sandbox="allow-scripts allow-pointer-lock" referrerpolicy="no-referrer"></iframe>{% endif %}
 </div>
 <p class="hint mt-1">{{ t('play.embedHint') }}</p>
 {% endif %}
@@ -58,9 +61,9 @@
 <p class="hint mt-1">{{ t('play.soundHint') }}</p>
 <p class="hint mt-1">{{ t('play.sandboxHint') }}</p>
 {% endif %}
-{% if not sign_in_to_play and (not external or (external.type == 'external_embed' and external.url)) %}
+{% if not sign_in_to_play and (not external or embedded) %}
 <noscript><style>[data-start-hosted]{display:none!important}</style>
-  <div class="player-shell"><iframe title="{{ t('play.iframeTitle', title=game.title) }}" src="{{ external.url if external else frame_url }}" sandbox="{{ 'allow-scripts allow-pointer-lock' if external else 'allow-scripts allow-pointer-lock allow-forms' }}" referrerpolicy="no-referrer"></iframe></div>
+  <div class="player-shell">{% if embedded and clean_instance %}<iframe title="{{ t('play.iframeTitle', title=game.title) }}" src="{{ url_for('public.game_inside', slug=game.slug) }}" allow="autoplay; fullscreen; gamepad" referrerpolicy="no-referrer"></iframe>{% else %}<iframe title="{{ t('play.iframeTitle', title=game.title) }}" src="{{ external.url if external else frame_url }}" sandbox="{{ 'allow-scripts allow-pointer-lock' if external else 'allow-scripts allow-pointer-lock allow-forms' }}" referrerpolicy="no-referrer"></iframe>{% endif %}</div>
 </noscript>
 {% endif %}
 {% endblock %}

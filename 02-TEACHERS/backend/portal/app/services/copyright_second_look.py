@@ -64,9 +64,9 @@ def _finish(job, original, result, started):
         if row["teacher_note"] and row["id"] != saved["id"]:
             execute(db, "UPDATE copyright_checks SET teacher_note=?, teacher_note_at=? WHERE id=?",
                     (row["teacher_note"], row["teacher_note_at"], saved["id"]))
-        if level == "held":
+        if checks.holds(level):
             checks.hold(db, game["id"])
-        elif (row["level"] == "held" and row["wanted_status"] == "published"
+        elif (checks.holds(row["level"]) and row["wanted_status"] == "published"
               and game["status"] == "pending_review" and config.PUBLISH_MODE != "review"):
             checks.release(db, game["id"], game["owner_id"])
         retry = saved["state"] == "open" and checks.clock_note(checks.read_findings(saved["findings"]))

@@ -14,7 +14,7 @@ from PIL import Image, ImageOps
 from .. import config
 from ..db import fetchone, get_db
 from ..i18n import current_locale, normalize_locale
-from ..services import copyright_check
+from ..services import copyright_check, well_address
 from ..services.publication.control import public_game_conditions
 from ..services.revival_copy import rt
 from ..storage_paths import resolve_under_game, StoragePathError
@@ -286,8 +286,7 @@ def _felt_card(data):
 @bp.get("/share/well/<slug>.jpg")
 def well_image(slug):
     from . import game_well
-    if ("placeholders/" + slug + ".html" not in game_well.PLACEHOLDERS
-            or slug not in _well_titles()["games"]):
+    if slug not in _well_titles()["games"]:
         abort(404)
     name = "assets/placeholders/" + slug + ".webp"
     try:
@@ -333,7 +332,8 @@ def inline_icon():
     return "data:image/png;base64," + b64encode((ROOT / "favicon-32.png").read_bytes()).decode("ascii")
 
 
-def well_head(name, raw):
+def well_card(name):
+    """The card of one of the Well's pages, and what the Well is called in the language of the address."""
     sandbox = name.startswith("placeholders/")
     lang = normalize_locale(request.args.get("lang"))
     locale = lang or "en"
@@ -341,7 +341,7 @@ def well_head(name, raw):
     titles = catalog["titles"][locale]
     label, detail = titles["app.name"], WELL_TEXT[locale]
     base = config.PUBLIC_BASE_URL.rstrip("/")
-    canonical = base + "/game-well/" + ("" if name == "index.html" else name)
+    canonical = well_address.home() + ("" if name == "index.html" else name)
     query = {"lang": lang} if lang else {}
     image = _asset("game-well" + ("" if locale == "en" else "-" + locale) + ".jpg")
     subject = None
@@ -356,14 +356,24 @@ def well_head(name, raw):
         if slug in catalog["games"]:
             subject, detail = catalog["games"][slug]
             image = base + "/share/well/" + slug + ".jpg"
+        else:  # the three small games of a room share one page
+            subject = titles.get("place." + slug.removeprefix("room-") + ".name")
     title = subject + " · " + label if subject else label
     if query:
         canonical += "?" + urlencode(query, safe=":")
     card = _card(title + " · Teachers.games", detail, canonical, locale, image=image,
                  alt=(subject if sandbox and subject else label) + " · Teachers.games")
+    return dict(card, lang=locale), label
+
+
+def well_head(name, raw):
+    card, _ = well_card(name)
     # Render without Flask context processors so the public shell stays session-free.
     template = current_app.jinja_env.get_template("revival/_identity.html")
-    head = template.render(card=card, inline_icon=inline_icon() if sandbox else "").encode()
+    # The website's app manifest starts the website. The Well at its own address is not a part of it.
+    head = template.render(card=card, inline_icon=inline_icon() if name.startswith("placeholders/") else "",
+                           omit_manifest=well_address.at_the_well()).encode()
+    head = well_address.website_line().encode() + head
     old_icon = b'<link rel="icon" href="assets/brand/teachers-games-book.svg">'
     if old_icon in raw[:2048]:
         return raw.replace(old_icon, head, 1)
@@ -384,4 +394,5 @@ def install(app, prefix):
     app.register_blueprint(bp, name_prefix="discovery", url_prefix=prefix)
     app.jinja_env.globals["page_card"] = page_card
     app.extensions["teachers_well_head"] = well_head
+    app.extensions["teachers_well_card"] = well_card
     app.extensions["teachers_starter_head"] = starter_head

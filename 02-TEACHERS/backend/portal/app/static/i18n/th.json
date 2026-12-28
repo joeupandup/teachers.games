@@ -2406,7 +2406,7 @@
     },
     "creator.ingest.external.platforms": {
       "kind": "text",
-      "value": "นำลิงก์สาธารณะจาก ChatGPT Sites, Claude Artifacts, Gemini Canvas, Canva Code, Lovable, Base44, Replit, v0 หรือเว็บไซต์ของคุณ"
+      "value": "นำลิงก์สาธารณะจาก Lovable, Base44, Bolt, Replit, Google AI Studio, YouWare, Websim, Netlify, Cloudflare, tiiny.host, GitHub Pages, EdgeOne Pages, Vercel, v0, ChatGPT Sites, Claude Artifacts, Gemini Canvas, Canva Code หรือเว็บไซต์ของคุณ"
     },
     "creator.field.gameHtml": {
       "kind": "text",

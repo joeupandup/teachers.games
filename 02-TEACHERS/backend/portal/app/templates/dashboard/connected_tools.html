@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ rt('Connected tools') }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='revival/connected-tools.css') }}">{% endblock %}
+{% macro mark(logo) -%}
+  {%- if logo %}<img src="{{ url_for('static', filename='revival/assets/tool-logos/' ~ logo ~ '.png') }}" width="44" height="44" alt="">{% else %}<span class="tool-unknown" aria-hidden="true">?</span>{% endif -%}
+{%- endmacro %}
+{% block content %}
+<div class="tools-page">
+  <h1>{{ rt('Connected tools') }}</h1>
+  <p class="tools-lede">{{ rt('Let the tool you make games with post them here for you. You connect it once, and after that it only takes one sentence.') }}</p>
+
+  {% if tools %}
+  <section class="panel" aria-labelledby="tools-mine">
+    <h2 id="tools-mine">{{ rt('Your connected tools') }}</h2>
+    <ul class="tools-mine">
+      {% for tool in tools %}
+      <li>
+        {{ mark(tool.logo) }}
+        <div>
+          <b>{{ tool.tool }}</b> <span class="hint">{{ tool.returns_to }}</span>
+          <p>{{ rt('Puts games online at once') if tool.may_publish else rt('Sends drafts only') }}</p>
+          <p class="hint">{{ rt('Connected on {date}', date=tool.created_at[:10]) }} · {{ rt('Last used on {date}', date=tool.used_at[:10]) }}</p>
+        </div>
+        <form method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="connection" value="{{ tool.id }}">
+          <button class="btn btn-outline" type="submit" aria-label="{{ rt('Disconnect {tool}', tool=tool.tool) }}">{{ rt('Disconnect') }}</button>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="hint">{{ rt('When you change your password, you connect your tools again.') }}</p>
+  </section>
+  {% endif %}
+
+  <section class="panel" aria-labelledby="tools-how">
+    <h2 id="tools-how">{{ rt('How to connect a tool') }}</h2>
+    <label class="tools-address-label" for="tools-address">{{ rt('The address for your tool') }}</label>
+    <div class="tools-address">
+      <input id="tools-address" type="text" value="{{ address }}" readonly data-select-on-focus translate="no">
+      <button class="btn btn-primary" type="button" data-copy-target="tools-address">{{ rt('Copy') }}</button>
+    </div>
+    <ol class="tools-steps">
+      <li>{{ rt('Open the place for connectors in your tool. The list below shows where it is.') }}</li>
+      <li>{{ rt('Add your own connector there. Call it Teachers.games and paste the address.') }}</li>
+      <li>{{ rt('Sign in here when your tool asks for it, and press “Allow”.') }}</li>
+      <li>{{ rt('Is your game finished? Then tell your tool: “Post this game on Teachers.games.”') }}</li>
+    </ol>
+  </section>
+
+  <section class="panel" aria-labelledby="tools-where">
+    <h2 id="tools-where">{{ rt('Where it is in your tool') }}</h2>
+    <ul class="tools-where">
+      {% for place in places %}
+      <li>
+        {{ mark(place.logo) }}
+        <div>
+          <b>{{ place.name }}</b>
+          <p class="tools-menus" lang="en" translate="no">{% for step in place.menus %}<span>{{ step }}</span>{% endfor %}</p>
+          {% if place.plans %}<p class="hint">{{ rt(place.plans) }}</p>{% endif %}
+        </div>
+        <a class="btn btn-outline" href="{{ place.opens }}" target="_blank" rel="noopener noreferrer">{{ rt('Open {tool}', tool=place.name) }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="hint">{{ rt('We read this in the help pages of the tools on {date}. They can move a menu or change a plan.', date=read_on) }}</p>
+    <p>{{ rt('Your tool is not in the list? Look for the word MCP in its settings. Without it you publish your game here as before, with a link or a file.') }}{{ sentence_gap() }}<a href="{{ url_for('dashboard.games_new', lang=locale) }}">{{ rt('Post your game') }}</a></p>
+  </section>
+</div>
+{% endblock %}

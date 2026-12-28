@@ -2406,7 +2406,7 @@
     },
     "creator.ingest.external.platforms": {
       "kind": "text",
-      "value": "从 ChatGPT Sites、Claude Artifacts、Gemini Canvas、Canva Code、Lovable、Base44、Replit、v0 或你自己的网站带来公开链接。"
+      "value": "从 Lovable、Base44、Bolt、Replit、Google AI Studio、YouWare、Websim、Netlify、Cloudflare、tiiny.host、GitHub Pages、EdgeOne Pages、Vercel、v0、ChatGPT Sites、Claude Artifacts、Gemini Canvas、Canva Code 或你自己的网站带来公开链接。"
     },
     "creator.field.gameHtml": {
       "kind": "text",

@@ -7,6 +7,14 @@ const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 // keeps the stricter box. The play page's frame decides; only these two boxes exist.
 const HOSTED_BOX='allow-scripts allow-pointer-lock allow-forms',OTHER_SITE_BOX='allow-scripts allow-pointer-lock';
 const gameBox=source=>source.getAttribute('sandbox')===HOSTED_BOX?HOSTED_BOX:OTHER_SITE_BOX;
+// The frame a game plays in. A game of another website that plays inside comes in a page of ours that holds nothing but
+// that website's own closed frame (/games/<slug>/inside), so the frame around it needs no box.
+function gameFrame(source,title){
+ const frame=document.createElement('iframe'),inside=source.hasAttribute('data-inside');
+ frame.title=title;frame.allow=inside?'autoplay; fullscreen; gamepad':'fullscreen';frame.referrerPolicy='no-referrer';
+ if(!inside)frame.sandbox=gameBox(source);
+ return frame;
+}
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const configElement=document.getElementById('cbg-config');
 const cfg={...(configElement?.dataset||{})};
@@ -17,6 +25,8 @@ const cleanInstance=cfg.cleanInstance==='1';
 const signupClosed=cfg.signup==='closed';
 // D87: on Teachers.games the Lessons (Knowledge Chips) and the Game Party belong to ClassboardGames.com.
 const lessonsOpen=cfg.lessons!=='0',gameParty=cfg.gameParty!=='0';
+// A tool can post a teacher's games by itself (3.5.4): /settings/connections says how. Off unless the server says so.
+const connectorOpen=cfg.connector==='1';
 const onMain=cfg.surface==='main';
 const portal=cfg.portal||location.origin;
 const initial=cfg.initial||{};
@@ -62,7 +72,7 @@ const paths = {
  chat:'<path d="M4 5h16v11H10l-5 4v-4H4Z"/><path d="M8 9.5h8M8 12.5h5"/>',
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>',
  moon:'<path d="M20 14a8.5 8.5 0 0 1-10-10 8.5 8.5 0 1 0 10 10Z"/>',
- menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',chevron:'<path d="m6 9 6 6 6-6"/>',
+ menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',launch:'<path d="M7 17 17 7M8.5 7H17v8.5"/>',chevron:'<path d="m6 9 6 6 6-6"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="m5 12 4 4L19 6"/>',
  code:'<path d="m8 5-6 7 6 7m8-14 6 7-6 7M14 3l-4 18"/>',link:'<path d="m10 13 4-4M8 16l-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 10a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-2 2" transform="translate(1 0) scale(.9)"/>',
  file:'<path d="M14 2H5v20h14V7Z M14 2v6h5M8 13h8m-8 4h8"/>',folder:'<path d="M3 20V4h7l2 3h9v13Z"/>',
@@ -226,7 +236,7 @@ function shell(){
  const gameWell=cleanInstance&&!onMain?`<a class="game-well-link" href="${mark.href}" title="${esc(mark.name)}"><img src="${mark.src}" width="115" height="32" alt="${esc(mark.name)}"></a>`:'';
  const doors=groups.map(([title,items],n)=>`<details class="door${n?'':' door-browse'}"><summary${n?'':' '+A(title)}>${n?T(title):''}${icon('chevron')}</summary><div class="door-panel door-list">${items}</div></details>${n?'':gameWell}`).join('');
  const search=`<form class="top-search" data-form="search" role="search">${icon('search')}<input type="search" name="q" autocomplete="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-haspopup="dialog" aria-expanded="false" aria-controls="top-suggest" data-a="Find a game about…" aria-label="${esc(text('Find a game about…'))}" data-p="Find a game about…" placeholder="${esc(text('Find a game about…'))}"><button class="btn btn-blue" type="submit" ${A('Find games')}>${icon('search')}${T('Find games')}</button><button class="top-search-close" type="button" data-action="close-search" ${A('Close search')}>${icon('close')}</button><div class="top-suggest" id="top-suggest" role="dialog" data-a="Find games" aria-label="${esc(text('Find games'))}" hidden></div></form>`;
- const accountItems=signedIn?`<div class="ap-head">${creatorAvatar(state.user)}<span><b>${esc(state.user.display_name||state.user.username)}</b><small>@${esc(state.user.username)}</small></span></div>${link('profile','View my portfolio','',{creator:state.user.username})}${link('dashboard','My creations')}${link('folders','My folders')}${lessonsOpen?link('my-lessons','My lessons'):''}${link('lessons','Build a playlist')}${link('profile-edit','Personalise my portfolio')}<a href="${esc(portal+'/settings/security?lang='+language)}">${T('Account security')}</a>`:`<a class="btn btn-blue" href="${esc(portal+'/login?lang='+language)}">${T('Sign in')}</a>${signupClosed?'':`<a href="${esc(portal+'/register?lang='+language)}">${T('Create account')}</a>`}`;
+ const accountItems=signedIn?`<div class="ap-head">${creatorAvatar(state.user)}<span><b>${esc(state.user.display_name||state.user.username)}</b><small>@${esc(state.user.username)}</small></span></div>${link('profile','View my portfolio','',{creator:state.user.username})}${link('dashboard','My creations')}${link('folders','My folders')}${lessonsOpen?link('my-lessons','My lessons'):''}${link('lessons','Build a playlist')}${link('profile-edit','Personalise my portfolio')}${connectorOpen?`<a href="${esc(portal+'/settings/connections?lang='+language)}">${T('Connected tools')}</a>`:''}<a href="${esc(portal+'/settings/security?lang='+language)}">${T('Account security')}</a>`:`<a class="btn btn-blue" href="${esc(portal+'/login?lang='+language)}">${T('Sign in')}</a>${signupClosed?'':`<a href="${esc(portal+'/register?lang='+language)}">${T('Create account')}</a>`}`;
  // Signed out it says "Sign in"; signed in it is the teacher's own picture with a green tick.
  const accountMenu=`<details class="account-menu${signedIn?' is-signed-in':''}"><summary data-a="${signedIn?'Account':'Sign in'}" aria-label="${esc(text(signedIn?'Account':'Sign in'))}">${signedIn?creatorAvatar(state.user)+'<i class="account-tick" aria-hidden="true"></i>':icon('user')+`<span class="account-word">${T('Sign in')}</span>`}</summary><div class="account-panel">${accountItems}<div class="ap-theme" role="radiogroup" data-a="Appearance" aria-label="${esc(text('Appearance'))}"><small>${T('Appearance')}</small><div>${themeButtons()}</div></div>${signedIn?`<button type="button" class="ap-signout" data-action="logout">${icon('logout')}${T('Sign out')}</button>`:''}</div></details>`;
  const mobileMenu=`<details class="mobile-menu"><summary aria-label="${esc(text('Menu'))}" data-a="Menu">${icon('menu')}</summary><nav class="dropdown">${groups.map(([title,items])=>`<div class="mm-group"><details><summary>${T(title)}${icon('chevron')}</summary><div>${items}</div></details></div>`).join('')}<div class="mm-group mm-classboard"><details><summary>ClassBoard Games${icon('chevron')}</summary><div>${classboardLinks()}</div></details></div></nav></details>`;
@@ -614,7 +624,7 @@ function suggestThumb(game){
  if(cleanInstance&&game.creation_type==='paper')return `<span class="sg-cover">${icon(paperFormat(game)[2])}</span>`;
  return gameCover(game,'sg-cover','loading="lazy"');
 }
-function chartRows(games){return games.map((g,n)=>`<li><a data-nav href="${esc(url('game',{id:g.slug}))}"><em>${n+1}</em>${suggestThumb(g)}<span><b>${esc(g.title)}</b><small>${T('{count} play starts',{count:g.recent_starts||0})}</small></span></a></li>`).join('');}
+function chartRows(games){return games.map((g,n)=>`<li><a ${launchCards?pressing(g):`data-nav href="${esc(url('game',{id:g.slug}))}"`}><em>${n+1}</em>${suggestThumb(g)}<span><b>${esc(g.title)}</b><small>${T('{count} play starts',{count:g.recent_starts||0})}</small></span></a></li>`).join('');}
 function closeSuggest(){
  clearTimeout(suggestTimer);suggestRun++;suggestAbort?.abort();
  const panel=$('#top-suggest'),input=$('.top-search input'),header=$('#header'),opener=$('[data-action="open-search"]');
@@ -634,7 +644,7 @@ async function renderSuggest(){
   const [games]=await Promise.all([popularGames(),fillKnownGames(slugs)]);
   const played=slugs.map(slug=>knownGames.get(slug)).filter(Boolean),popular=games.slice(0,5);
   if(stale())return;
-  const mine=played.length||recent.length?`<div>${played.length?`<h2>${icon('board')}${T('Played on this board')}<button type="button" class="sg-clear" data-action="clear-played">${T('Clear')}</button></h2><ul class="sg-list">${played.map(g=>`<li><a data-nav href="${esc(url('game',{id:g.slug}))}">${suggestThumb(g)}<span><b>${esc(g.title)}</b><small>${esc(g.display_name||g.username||'')}</small></span></a>${playButton(g,'sg-play')}</li>`).join('')}</ul>`:''}${recent.length?`<h2>${icon('search')}${T('Recent searches')}<button type="button" class="sg-clear" data-action="clear-recent">${T('Clear')}</button></h2><div class="sg-recent">${recent.map(r=>`<a data-nav class="chip" href="${esc(url('games',{q:r}))}">${esc(r)}</a>`).join('')}</div>`:''}</div>`:'';
+  const mine=played.length||recent.length?`<div>${played.length?`<h2>${icon('board')}${T('Played on this board')}<button type="button" class="sg-clear" data-action="clear-played">${T('Clear')}</button></h2><ul class="sg-list">${played.map(g=>`<li><a ${launchCards?pressing(g):`data-nav href="${esc(url('game',{id:g.slug}))}"`}>${suggestThumb(g)}<span><b>${esc(g.title)}</b><small>${esc(g.display_name||g.username||'')}</small></span></a>${playButton(g,'sg-play')}</li>`).join('')}</ul>`:''}${recent.length?`<h2>${icon('search')}${T('Recent searches')}<button type="button" class="sg-clear" data-action="clear-recent">${T('Clear')}</button></h2><div class="sg-recent">${recent.map(r=>`<a data-nav class="chip" href="${esc(url('games',{q:r}))}">${esc(r)}</a>`).join('')}</div>`:''}</div>`:'';
   panel.innerHTML=`<div class="sg-grid${mine?'':' one'}">${mine}${popular.length?`<div><h2>${icon('trophy')}${T('Popular now')}</h2><ol class="sg-chart">${chartRows(popular)}</ol></div>`:''}</div><div class="sg-subjects"><small>${T('Subject')}</small>${TOP_SUBJECTS.map(s=>`<a data-nav class="chip" href="${esc(url('games',{subject:s}))}">${T(s)}</a>`).join('')}</div>${agentSearchSoon()}`;
  }else{
   let data=suggestCache.get(q);
@@ -645,7 +655,7 @@ async function renderSuggest(){
   if(stale())return;
   // A board code's game comes first, as its own row: "K7M3 → Moon Phonics ▶".
   const coded=data.code?`<li class="sg-code"><a data-nav href="${esc(url('game',{id:data.code.slug}))}"><span class="sg-code-chip">${esc(data.code.board_code)}</span><span><small>${T('Board code')}</small><b>${esc(data.code.title)}</b></span></a>${playButton(data.code,'sg-play')}</li>`:'';
-  panel.innerHTML=data.games.length||coded?`<p class="sr-only" role="status">${T('{count} games',{count:data.total+(coded?1:0)})}</p><ul class="sg-results">${coded}${data.games.map(g=>`<li><a data-nav href="${esc(url('game',{id:g.slug}))}">${suggestThumb(g)}<span><small>${cleanInstance&&g.creation_type==='paper'?T(paperFormat(g)[1]):g.language_focus?esc(g.language_focus):T('Classroom game')}</small><b>${esc(g.title)}</b><em>${esc(g.display_name||g.username||'')}${g.stars?.count?`<i>${starCap(g.stars.count)}${esc(g.stars.count)}</i>`:''}</em></span></a>${playButton(g,'sg-play')}</li>`).join('')}</ul><button type="submit" class="sg-all">${T('See all games for “{query}”',{query:q})}${icon('arrow')}</button>`:`<p class="sg-empty" role="status">${T('No games found')}</p><button type="submit" class="sg-all">${T('See all games for “{query}”',{query:q})}${icon('arrow')}</button>`;
+  panel.innerHTML=data.games.length||coded?`<p class="sr-only" role="status">${T('{count} games',{count:data.total+(coded?1:0)})}</p><ul class="sg-results">${coded}${data.games.map(g=>`<li><a ${launchCards?pressing(g):`data-nav href="${esc(url('game',{id:g.slug}))}"`}>${suggestThumb(g)}<span><small>${cleanInstance&&g.creation_type==='paper'?T(paperFormat(g)[1]):g.language_focus?esc(g.language_focus):T('Classroom game')}</small><b>${esc(g.title)}</b><em>${esc(g.display_name||g.username||'')}${g.stars?.count?`<i>${starCap(g.stars.count)}${esc(g.stars.count)}</i>`:''}</em></span></a>${playButton(g,'sg-play')}</li>`).join('')}</ul><button type="submit" class="sg-all">${T('See all games for “{query}”',{query:q})}${icon('arrow')}</button>`:`<p class="sg-empty" role="status">${T('No games found')}</p><button type="submit" class="sg-all">${T('See all games for “{query}”',{query:q})}${icon('arrow')}</button>`;
  }
  panel.hidden=false;input.setAttribute('aria-expanded','true');
 }
@@ -869,10 +879,92 @@ function paperCard(g,variant){
   </div>
  </article>`;
 }
+// Game cards as the owner wants them (28 Dec 2026): pressing a game opens it at once, here on the website.
+// "Details" leads to its page, "More" shows what is inside, and the creator and the points stay, but small. The Game Well has
+// its own door in the top bar; no card leads there any more. To bring the older cards back, set launchCards to false.
+const launchCards=cleanInstance;
+const playAddress=slug=>(onMain?portal:base)+'/games/'+encodeURIComponent(slug)+'/play?lang='+language+'&go=1';
+// Its own website, in a new tab: go=out leads there also for a game that plays inside our page.
+const ownSiteAddress=slug=>playAddress(slug).replace(/1$/,'out');
+// True for a game that can only be played on its own website, false for one that plays here.
+const playsElsewhere=g=>Boolean(g.external)&&!(g.inside||g.external.inside);
+// What a press on a game does. A game that plays here opens over the page and keeps its own address in the address bar.
+// A game that only plays on another website opens there, in a new tab. A paper activity is read on its own page.
+function pressing(g){
+ if(g.creation_type==='paper'||g.link_pending)return `data-nav href="${esc(url('game',{id:g.slug}))}" aria-label="${esc(g.title)}"`;
+ const said=`data-a="Play {title}" data-ap="${esc(JSON.stringify({title:g.title}))}" aria-label="${esc(text('Play {title}',{title:g.title}))}"`;
+ return `href="${esc(playAddress(g.slug))}" ${said} `+(playsElsewhere(g)?'target="_blank" rel="noopener noreferrer"':onMain?'':`data-action="quickplay" data-slug="${esc(g.slug)}"${g.members_only?' data-locked="1"':''}`);
+}
+// The colour of a card comes from its subject, so that a class finds "the green ones" again.
+// The colour of a card comes from its subject: the subject that is named first decides ("Animals, numbers" is about animals).
+const CARD_TONES=[
+ ['gold',/\b(?:maths?|mathem|number|counting|counts?\b|addition|subtract|multipl|divi[sd]|fraction|times tables?|geometr|shapes?\b|matem)|[數数算]|матем|числ|toán|คณิต|수학|숫자/i],
+ ['blue',/\b(?:phonic|spell|letters?\b|sounds?\b|alphabet|fon[ée]t)|拼|字母|發音|发音|фонет|발음|つづり/i],
+ ['purple',/\b(?:grammar|sentence|verbs?\b|tenses?\b|gram[áa]t)|文法|语法|語法|грамм|ngữ pháp|ไวยากรณ์|문법/i],
+ ['green',/\b(?:vocab|words?\b|palabra)|單字|[词詞]|字彙|слов|từ vựng|คำศัพท์|어휘|単語/i],
+ ['teal',/\b(?:scien|nature|animal|plants?\b|physic|biolog|chemi|space\b|weather|ciencia)|自然|科學|科学|動物|动物|наук|khoa học|วิทย|과학|理科/i],
+ ['coral',/\b(?:geogra|histor|world\b|cultur|social|countr(?:y|ies)\b)|地理|歷史|历史|歴史|文化|геогр|истор|địa lý|ภูมิ|지리|역사|社会|社會/i],
+ ['rose',/\b(?:speak|talk|conversation|music|songs?\b|arts?\b|drama|colou?rs?\b|habl|música)|口說|口说|會話|会话|会話|音樂|音乐|音楽|美術|美术|музык|nói|พูด|말하기|음악/i]
+];
+function cardTone(g){
+ let first=Infinity,tone='blue';
+ for(const [name,words] of CARD_TONES){const at=String(g.language_focus||'').search(words);if(at>=0&&at<first){first=at;tone=name;}}
+ return tone;
+}
+function launchCard(g,variant){
+ const compact=variant==='compact'||variant==='compact-by',preview=variant==='preview',paper=g.creation_type==='paper',press=preview?'':pressing(g);
+ const [format,label,glyph]=paperFormat(g),about=g.summary||(paper?g.learning_objective:''),minutes=Number(g.duration_minutes);
+ const picture=paper?`<span class="paper-cover">${icon(glyph)}<b>${T(label)}</b></span>`:gameCover(g,'empty-cover','loading="lazy" width="960" height="540"');
+ const facts=paper?`${minutes>0?`<span class="tag">${T('{count} min',{count:minutes})}</span>`:''}${g.students?`<span class="tag blue">${esc(g.students)}</span>`:''}`
+  :`${g.age_band?`<span class="tag">${ageLabel(g.age_band)}</span>`:''}${g.classroom_mode?`<span class="tag blue">${T(g.classroom_mode)}</span>`:''}`;
+ const subject=g.language_focus?esc(g.language_focus):T(paper?'No devices required':'Classroom game');
+ const bag=preview||paper||onMain||(g.status&&g.status!=='published')?'':bagButton(g);
+ const more=about&&!preview?`<button type="button" class="lc-more" data-action="card-more" data-slug="${esc(g.slug)}" aria-expanded="false">${T('More')}${icon('chevron')}<span class="sr-only">: ${esc(g.title)}</span></button>`:'';
+ const launch=T(paper?'Open activity':'Launch')+icon('launch'),details=url('game',{id:g.slug});
+ return `<article class="gcard launch-card${compact?' compact':''}${paper?' paper-card':''}" data-game-id="${esc(g.id)}" data-tone="${cardTone(g)}"${paper?` data-paper-kind="${format}"`:''}>
+  <div class="thumb-wrap"><a class="thumb" ${press}>${picture}</a><span class="lc-subject">${subject}</span>${bag}${g.members_only&&!state.user?`<span class="card-free">${icon('trophy')}${T('Free for teachers')}</span>`:''}</div>
+  <div class="card-body"><h3><a class="lc-title" title="${esc(g.title)}" ${press} tabindex="-1">${esc(g.title)}</a></h3>
+   ${!compact&&facts?`<div class="card-meta">${facts}</div>`:''}
+   ${!compact&&about?`<div class="lc-text"><p class="card-desc">${esc(about)}</p>${more}</div>`:''}
+   ${compact?'':`<div class="lc-actions"><a class="lc-launch" ${press}>${launch}</a>${paper?'':preview?`<span class="lc-details">${T('Details')}</span>`:`<a data-nav class="lc-details" href="${esc(details)}">${T('Details')}<span class="sr-only">: ${esc(g.title)}</span></a>`}</div>`}
+   <div class="card-foot">${creatorLine(g)}${starBadge(g)}</div>
+  </div></article>`;
+}
+// "More" opens a box under the card with the whole text of the game. One box is open at a time.
+function closeInside(focus=false){
+ const box=$('.lc-box');if(!box)return;
+ const card=box.closest('.launch-card'),button=$('.lc-more',card);
+ box.remove();card.classList.remove('is-open');button?.setAttribute('aria-expanded','false');if(focus)button?.focus();
+}
+function placeInside(card,box){
+ const grid=card.parentElement.getBoundingClientRect(),own=card.getBoundingClientRect(),edge=document.documentElement.clientWidth-8;
+ const width=Math.min(Math.max(own.width*2+21,320),grid.width,edge-8),left=Math.max(8,Math.min(own.left,Math.min(grid.right,edge)-width));
+ box.style.width=width+'px';box.style.left=left-own.left-card.clientLeft+'px';
+ box.style.setProperty('--at',Math.max(24,own.left-left+34)+'px');
+}
+async function openInside(button){
+ const card=button.closest('.launch-card'),mine=Boolean($('.lc-box',card));closeInside();if(mine)return;
+ const box=document.createElement('section'),title=$('.lc-title',card).textContent;
+ box.className='lc-box';box.id='lc-box';box.setAttribute('aria-label',title);
+ box.innerHTML=`<div class="lc-box-head"><b>${T('What’s inside')}</b><h4>${esc(title)}</h4><button type="button" class="lc-box-close" data-action="card-less" ${A('Close')}>${icon('close')}</button></div><div class="lc-box-text authored-description">${esc($('.card-desc',card).textContent)}</div><p class="lc-box-skills" hidden></p>`;
+ card.append(box);card.classList.add('is-open');button.setAttribute('aria-expanded','true');button.setAttribute('aria-controls','lc-box');placeInside(card,box);
+ const show=()=>box.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});show();
+ let g;try{g=await api('game/'+encodeURIComponent(button.dataset.slug));}catch{return;}
+ if(!box.isConnected)return;
+ const summary=(g.summary||'').trim(),description=(g.description||'').trim();
+ $('.lc-box-text',box).textContent=!description?summary||(g.learning_objective||''):!summary||description.includes(summary.replace(/[….]+$/,''))?description:summary+'\n\n'+description;
+ const skills=(g.learning_objective||'').trim(),line=$('.lc-box-skills',box);
+ if(skills&&(summary||description)){line.innerHTML=`<b>${T('Skills')}</b> ${esc(skills)}`;line.hidden=false;}
+ show();
+}
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('.lc-box')&&!$('.quickplay')){event.preventDefault();closeInside(true);}});
+document.addEventListener('click',event=>{const box=$('.lc-box');if(box&&!event.target.closest('.lc-box,.lc-more'))closeInside();},true);
+window.addEventListener('resize',()=>{const box=$('.lc-box');if(box)placeInside(box.closest('.launch-card'),box);});
 // Game cards are short (owner, 6 Nov 2026): the picture keeps its full size, the text below is tight,
 // and the creator and the merit cap share the bottom line. 'compact' cards (the creator's own shelf)
 // leave out the summary, tags and creator; 'compact-by' cards (related games) keep the creator.
 function card(g,variant){
+ if(launchCards)return launchCard(g,variant);
  if(cleanInstance&&g.creation_type==='paper')return paperCard(g,variant);
  // 'preview' is the publish form's sample card: it shows the game as teachers will see it, with nothing to press.
  const compact=variant==='compact'||variant==='compact-by',preview=variant==='preview',badge=starBadge(g),href=esc(url('game',{id:g.slug}));
@@ -912,7 +1004,7 @@ function todaysGame(games){
 }
 function boardCover(g){return gameCover(g,'empty-cover','width="960" height="540"');}
 function todayCaption(g){
- return `<div class="tc-text"><small>${g.language_focus?esc(g.language_focus):T('Classroom game')}</small><a data-nav href="${esc(url('game',{id:g.slug}))}">${esc(g.title)}</a><span class="tc-by">${cardMaker(g)}<span>${esc(g.display_name||g.username)}</span>${starBadge(g)}</span></div>${playButton(g,'btn btn-primary',T('Play now'))}`;
+ return `<div class="tc-text"><small>${g.language_focus?esc(g.language_focus):T('Classroom game')}</small><a ${launchCards?pressing(g):`data-nav href="${esc(url('game',{id:g.slug}))}"`}>${esc(g.title)}</a><span class="tc-by">${cardMaker(g)}<span>${esc(g.display_name||g.username)}</span>${starBadge(g)}</span></div>${playButton(g,'btn btn-primary',T('Play now'))}`;
 }
 function todayBoard(g,readyByDefault=true){
  const ready=readyContent(),hasReady=ready.lesson.length>0||ready.played.length>0||Boolean(ready.next);
@@ -1228,14 +1320,15 @@ async function gamePage(params){
   return `<section class="page-top"><div class="wrap">${crumb('Games')}${queue}${g.owned?copyrightNotice(g,'game'):''}</div></section><section class="section game-section"><div class="wrap wrap-form stack">${intro}${linkReviewStatus(g)}${edit}</div></section>`;
  }
  const actions=held?'':`<div class="row player-actions">${g.board_code?`<div class="board-code"><span>${T('Board code')}</span><b>${esc(g.board_code)}</b><button type="button" class="btn btn-ghost btn-small" data-action="copy-board-code" data-code="${esc(g.board_code)}" ${A('Copy board code')}>${icon('copy')}</button></div>`:''}<span class="star-slot" id="star-slot">${starButton()}</span>${g.status==='published'?bagButton(g,'btn btn-outline bag-add-page'):''}${state.user?`<button class="btn btn-outline" data-action="save-folder">${icon('folder')}${T('Add to folder')}</button>`:''}${wellUI?.findLink(g)||''}<button class="btn btn-outline" data-action="share">${icon('share')}${T('Share')}</button><button class="btn btn-ghost" data-action="copy-game">${icon('copy')}${T('Copy link')}</button>${g.owned?link('publish','Edit','btn btn-ghost',{id:g.slug}):''}</div>`;
- const player=`<div class="game-main"><div class="player-shell" id="player-shell"><div class="player-screen" id="player-screen">${g.thumbnail?gameCover(g,'empty-cover','',g.title):''}${lockedForVisitor(g)?playGate(g,'cover'):`<button class="btn btn-primary" data-action="play">${icon('play')}${T('Play game')}</button>`}</div><div class="player-toolbar"><span>Teachers.games</span><div class="player-teams" data-team-chips></div><p class="sr-only" role="status" data-team-said></p><button data-action="fullscreen">${icon('expand')}${T('Fullscreen')}</button></div></div>${g.status==='published'&&!lockedForVisitor(g)?`<p class="player-access small muted">${g.members_only?T('This game is free for teachers with a Teachers.games account.'):T('Play without signing in')}</p>`:''}${actions}</div>`;
+ const player=`<div class="game-main"><div class="player-shell" id="player-shell"><div class="player-screen" id="player-screen">${g.thumbnail?gameCover(g,'empty-cover','',g.title):''}${lockedForVisitor(g)?playGate(g,'cover'):launchCards&&playsElsewhere(g)?`<a class="btn btn-primary" ${pressing(g)}>${icon('play')}${T('Play game')}</a>`:`<button class="btn btn-primary" data-action="play">${icon('play')}${T('Play game')}</button>`}</div><div class="player-toolbar"><span>Teachers.games</span><div class="player-teams" data-team-chips></div><p class="sr-only" role="status" data-team-said></p>${g.external&&!playsElsewhere(g)&&!lockedForVisitor(g)?`<a class="player-out" href="${esc(ownSiteAddress(g.slug))}" target="_blank" rel="noopener noreferrer">${icon('launch')}${T('Open in a new tab')}</a>`:''}<button data-action="fullscreen">${icon('expand')}${T('Fullscreen')}</button></div></div>${g.status==='published'&&!lockedForVisitor(g)?`<p class="player-access small muted">${g.members_only?T('This game is free for teachers with a Teachers.games account.'):T('Play without signing in')}</p>`:''}${actions}</div>`;
  const sharing=held?`<aside class="panel game-share tg-review"><span class="tag">${T('Staff preview')}</span><h2>${T('Quarantined')}</h2>${queue}</aside>`:`<div class="panel game-share"><h2>${T("Made to be shared")}</h2><p>${T("Your name. Your creation.")}</p><div class="stack">${!g.external&&(g.allows_copy||g.owned)?(state.user?`<a class="btn btn-outline" href="${base}/download/${encodeURIComponent(g.slug)}.${g.package?'zip':'html'}">${icon('download')}${T('Download source')}</a><a href="${base}/games/${encodeURIComponent(g.slug)}/source?lang=${language}">${T('View & copy code')}</a>`:`<a class="btn btn-outline" href="${esc(signInHref(g))}">${icon('download')}${T('Sign in to download')}</a>`):''}${link('profile','Portfolio','btn btn-ghost',{creator:g.username})}${g.shared_recipe?link('recipe','See the creator’s prompt','btn btn-blue',{id:g.shared_recipe.id}):''}</div>${g.status==='published'?`<button type="button" class="report-link" data-action="report">${T("Report a concern about this game")}</button>`:''}</div>`;
  const about=`<div class="game-detail-lower"><div class="panel"><div class="mobile-facts">${facts(g)}</div><h2>${T('About this game')}</h2><div class="authored-description">${esc(g.description)}</div></div></div>`;
  return `<section class="page-top"><div class="wrap">${crumb('Games')}${held?'':queue}${g.owned?copyrightNotice(g,'game'):''}</div></section><section class="section game-section"><div class="wrap"><div class="game-layout chosen-game-layout">${intro}${player}${held?'':gameCommunity(g)}${sharing}${about}</div></div></section>`;
 }
 function inputField(name,label,value='',opts={}){return `<div class="field"><label for="${name}">${T(label)}</label><input id="${name}" name="${name}" value="${esc(value)}" ${opts.required?'required':''} ${opts.max?`maxlength="${opts.max}"`:''} type="${opts.type||'text'}" ${opts.min!==undefined?`min="${opts.min}"`:''}></div>`;}
+const linkOpensOutside='<input type="hidden" name="runtime_type" value="external_launch">';
 function formMethod(method){
- return `<div class="methods">${[['external','link','Public link'],['paste','code','Paste HTML'],['html','file','HTML file'],['static_zip','folder','Folder / ZIP']].map(([id,i,k])=>`<button type="button" class="method" data-method="${id}" aria-pressed="${method===id}">${icon(i)}${T(k)}</button>`).join('')}</div><input type="hidden" name="ingest_path" value="${method==='html'?'paste':method}"><div data-method-panel="external" ${method!=='external'?'hidden':''}>${inputField('external_url','Public link','',{type:'url'})}<p class="small muted">${T("A publicly accessible HTTPS creation link. Check that a signed-out visitor can open it.")}</p>${cleanInstance?`<p class="notice">${linkReviewNote('hint')}</p>`:''}<input type="hidden" name="runtime_type" value="external_launch"></div><div data-method-panel="paste" ${method!=='paste'?'hidden':''}><div class="field"><label for="html">${T('Paste HTML')}</label><textarea class="code" id="html" name="html" rows="7" placeholder="&lt;!doctype html&gt;…"></textarea><small>${T("Paste the complete HTML for your game. We check the files for unsafe content without running the game.")}</small></div></div><div data-method-panel="html" ${method!=='html'?'hidden':''}><label class="dropzone">${T("Choose a single HTML game file")}<input type="file" name="html_upload" accept=".html,.htm"></label><p class="small muted">${T("Use a self-contained .html or .htm game. For separate images, sounds or scripts, choose Folder / ZIP.")}</p></div><div data-method-panel="static_zip" ${method!=='static_zip'?'hidden':''}><fieldset class="package-choices"><legend>${T("Upload a folder or a zipped folder")}</legend><div class="package-options"><div class="package-option"><input data-a="Choose folder" aria-label="${esc(text("Choose folder"))}" aria-describedby="folder-help" type="file" name="project_files" webkitdirectory multiple><p id="folder-help">${T("Select the folder containing your game, pictures, sounds and other files. You do not need to compress it.")}</p></div><div class="package-option"><input data-a="Choose zipped folder (.zip)" aria-label="${esc(text("Choose zipped folder (.zip)"))}" data-file-label="Choose zipped folder (.zip)" aria-describedby="zip-help" type="file" name="package" accept=".zip,application/zip"><p id="zip-help">${T("A zipped folder is a folder compressed into one file ending in .zip. Choose it here if your game is already in a ZIP file.")}</p></div></div></fieldset><p class="small muted" data-folder-hint hidden>${T("This browser can't choose folders (for example on iPhone and iPad). Upload a ZIP instead.")}</p></div>`;
+ return `<div class="methods">${[['external','link','Public link'],['paste','code','Paste HTML'],['html','file','HTML file'],['static_zip','folder','Folder / ZIP']].map(([id,i,k])=>`<button type="button" class="method" data-method="${id}" aria-pressed="${method===id}">${icon(i)}${T(k)}</button>`).join('')}</div><input type="hidden" name="ingest_path" value="${method==='html'?'paste':method}"><div data-method-panel="external" ${method!=='external'?'hidden':''}>${inputField('external_url','Public link','',{type:'url'})}<p class="small muted">${T("A publicly accessible HTTPS creation link. Check that a signed-out visitor can open it.")}</p>${cfg.linkServices?`<p class="link-names"><b>${T('Works with')}</b>${cfg.linkServices.split('|').map(name=>`<span>${esc(name)}</span>`).join('')}</p>`:''}${cleanInstance?`<p class="notice">${linkReviewNote('hint')}</p>`:''}<div class="link-state" data-link-state aria-live="polite">${linkOpensOutside}</div></div><div data-method-panel="paste" ${method!=='paste'?'hidden':''}><div class="field"><label for="html">${T('Paste HTML')}</label><textarea class="code" id="html" name="html" rows="7" placeholder="&lt;!doctype html&gt;…"></textarea><small>${T("Paste the complete HTML for your game. We check the files for unsafe content without running the game.")}</small></div></div><div data-method-panel="html" ${method!=='html'?'hidden':''}><label class="dropzone">${T("Choose a single HTML game file")}<input type="file" name="html_upload" accept=".html,.htm"></label><p class="small muted">${T("Use a self-contained .html or .htm game. For separate images, sounds or scripts, choose Folder / ZIP.")}</p></div><div data-method-panel="static_zip" ${method!=='static_zip'?'hidden':''}><fieldset class="package-choices"><legend>${T("Upload a folder or a zipped folder")}</legend><div class="package-options"><div class="package-option"><input data-a="Choose folder" aria-label="${esc(text("Choose folder"))}" aria-describedby="folder-help" type="file" name="project_files" webkitdirectory multiple><p id="folder-help">${T("Select the folder containing your game, pictures, sounds and other files. You do not need to compress it.")}</p></div><div class="package-option"><input data-a="Choose zipped folder (.zip)" aria-label="${esc(text("Choose zipped folder (.zip)"))}" data-file-label="Choose zipped folder (.zip)" aria-describedby="zip-help" type="file" name="package" accept=".zip,application/zip"><p id="zip-help">${T("A zipped folder is a folder compressed into one file ending in .zip. Choose it here if your game is already in a ZIP file.")}</p></div></div></fieldset><p class="small muted" data-folder-hint hidden>${T("This browser can't choose folders (for example on iPhone and iPad). Upload a ZIP instead.")}</p></div>`;
 }
 function coverImageField(game){
  const saved=!!game.id;
@@ -1264,8 +1357,10 @@ window.addEventListener('pagehide',()=>screenshotController?.stop());
 let uploadInProgress=false;
 window.addEventListener('beforeunload',event=>{if(!uploadInProgress)return;event.preventDefault();event.returnValue=text('Your upload is still in progress.');});
 window.addEventListener('pageshow',event=>{if(event.persisted)screenshotController?.resume();});
-// Copyright notices (D94, 26 Nov 2026): only a game's own teacher sees them. Held: nobody else can see the game;
-// flagged (quiet): live by its link and on the teacher's page, out of search and the home page; removed: banned.
+// Copyright notices (D94, 26 Nov 2026): only a game's own teacher sees them. Held (a sure sign) and waiting (a possible
+// one): nobody else can see the game; reading: the check needs a little longer and nothing was found so far; quiet: live
+// by its link (only where HOLD_FLAGGED_GAMES is 0); banned: removed.
+const heldBack=c=>c.state==='held'||c.state==='waiting';
 const copyrightSigns={banned_file:'{file} is the same file as one in a game removed for copyright.',banned_picture:'The picture {file} looks the same as one in a game removed for copyright.',portal_code:'{file} contains code from the games website {detail}. This looks like a game copied from that website.',music_code:'The sound {file} carries a recording code ({detail}). Songs that are sold have one, and so does some free music.',store_purchase:'{file} was bought from an online store. Bought music and films are for your own use, not for posting.',stock_photo:'The picture {file} is tagged by the stock photo agency {detail}.',font_vendor:'The font {file} is made by {detail} and is not free to share.',search_picture:'{file} loads a picture straight from {detail}.',copyright_line:'{file} says “{detail}”.',unreadable:'Part of the game could not be checked ({file}).'};
 const copyrightReasons={copied_game:'Copied game',pictures:"Other people's pictures",music:"Other people's music or sounds",fonts:'Unlicensed fonts',characters:'Famous characters or brands',other:'Other copyright reason'};
 function copyrightFinding(f){
@@ -1274,22 +1369,52 @@ function copyrightFinding(f){
  if(f.sign==='more_findings')return f.detail?T('We found more than this list can show. Left out: {count}.',{count:f.detail}):T('We found more than this list can show.');
  return copyrightSigns[f.sign]?T(copyrightSigns[f.sign],{file:f.file,detail:f.detail}):esc(f.sign);
 }
-function copyrightTag(c){if(!c)return '';return `<span class="tag copyright-tag copyright-tag-${c.state}">${T(c.state==='banned'?'Removed for copyright':c.state==='held'?'Held: possible copyright breach':'Flagged: possible copyright breach')}</span>`;}
+function copyrightTag(c){if(!c)return '';const look=c.state==='banned'?'banned':heldBack(c)?'held':'quiet';return `<span class="tag copyright-tag copyright-tag-${look}">${T({banned:'Removed for copyright',held:'Held: possible copyright breach',quiet:c.state==='reading'?'Still being checked':'Flagged: possible copyright breach'}[look])}</span>`;}
 function copyrightNotice(g,where=''){
  const c=g&&g.copyright;if(!c)return '';
  if(c.state==='banned')return `<div class="copyright-notice copyright-notice-banned" role="alert">${icon('shield')}<div><h2>${T('This game was removed for copyright.')}</h2><p>${T('A moderator removed it on {date}. Reason: {reason}.',{date:c.date,reason:text(copyrightReasons[c.reason]||'Other copyright reason')})}</p>${c.note?`<p>${T('The moderator’s note: “{note}”',{note:c.note})}</p>`:''}<p>${T('Nobody else can see it, and it cannot be put back on Teachers.games. Removals for copyright are recorded on your account.')}</p></div></div>`;
- const held=c.state==='held';
+ if(c.state==='reading')return `<div class="copyright-notice copyright-notice-quiet" role="status">${icon('shield')}<div><h2>${T('We are still checking your game.')}</h2><p>${T('It is a big game, so this takes a little longer. When the check finds nothing, the game goes live by itself.')}</p></div></div>`;
+ const held=heldBack(c);
  const editLink=where!=='edit'&&g.slug?`<p>${link('publish','See what we found and what you can do','btn btn-primary',{id:g.slug})}</p>`:'';
  const answer=where==='edit'?(c.note?`<p class="copyright-answer">${T('You told the moderator on {date}: “{note}”',{date:c.note_date,note:c.note})}</p>`:`<form data-form="copyright-note" class="copyright-answer"><label for="copyright-note">${T('If you made it or have permission to use it, tell the moderator:')}</label><textarea id="copyright-note" name="note" rows="3" minlength="3" maxlength="1000" required></textarea><div id="copyright-note-error" class="error" role="alert" hidden></div><button class="btn btn-outline" type="submit">${T('Send to the moderator')}</button></form>`):'';
- return `<div class="copyright-notice copyright-notice-${held?'held':'quiet'}" role="alert">${icon('shield')}<div><h2>${T(held?'Your game is held: it may break copyright.':'Your game is flagged: it may break copyright.')}</h2><p>${T(held?'Our check found something in this game that looks like someone else’s work, so we treat it as a possible copyright breach. Nobody else can see the game until a moderator looks at it.':'Our check found something that may belong to someone else, so we treat it as a possible copyright breach. The game plays from its link and shows on your page, but it stays out of search and the home page until a moderator looks at it.')}</p>${where==='game'?'':`<h3>${T('What we found')}</h3><ul>${(c.findings||[]).map(f=>`<li>${copyrightFinding(f)}</li>`).join('')}</ul><h3>${T('What you can do')}</h3><p>${T('Replace anything that is not yours and upload a new version. The new version is checked again.')}</p>${answer}`}${editLink}</div></div>`;
+ return `<div class="copyright-notice copyright-notice-${held?'held':'quiet'}" role="alert">${icon('shield')}<div><h2>${T(held?'Your game is held: it may break copyright.':'Your game is flagged: it may break copyright.')}</h2><p>${T(c.state==='held'?'Our check found something in this game that looks like someone else’s work, so we treat it as a possible copyright breach. Nobody else can see the game until a moderator looks at it.':held?'Our check found something that may belong to someone else, so we treat it as a possible copyright breach. Nobody else can see the game until a moderator looks at it.':'Our check found something that may belong to someone else, so we treat it as a possible copyright breach. The game plays from its link and shows on your page, but it stays out of search and the home page until a moderator looks at it.')}</p>${where==='game'?'':`<h3>${T('What we found')}</h3><ul>${(c.findings||[]).map(f=>`<li>${copyrightFinding(f)}</li>`).join('')}</ul><h3>${T('What you can do')}</h3><p>${T('Replace anything that is not yours and upload a new version. The new version is checked again.')}</p>${answer}`}${editLink}</div></div>`;
 }
 // Copyright on Teachers.games (D94, 26 Nov 2026): the rule, said plainly where teachers post and make games.
-function copyrightRule(where){const body=where==='make'?T('Ask the chat assistant for your own characters, pictures and music. Games with famous characters, songs, logos or fonts are held or removed.'):`${T('No characters, pictures, music, sounds or fonts from films, TV, games, books or brands unless you made them or have permission. Using them in your own class is not the same as posting them on a public site.')}${gap()}${T('We check every game. Anything that looks copied is held or kept out of search until we look, and you will see why.')}`;return `<div class="copyright-rule" role="note">${icon('shield')}<p><strong>${T('Only post what is yours to share.')}</strong>${gap()}${body}${gap()}<a href="${portal}/community-guidelines?lang=${language}">${T('Read the rules')}</a></p></div>`;}
+function copyrightRule(where){const body=where==='make'?T('Ask the chat assistant for your own characters, pictures and music. Games with famous characters, songs, logos or fonts are held or removed.'):`${T('No characters, pictures, music, sounds or fonts from films, TV, games, books or brands unless you made them or have permission. Using them in your own class is not the same as posting them on a public site.')}${gap()}${T(cfg.holdFlagged==='1'?'We check every game. Anything that looks copied is held until we look, and you will see why.':'We check every game. Anything that looks copied is held or kept out of search until we look, and you will see why.')}`;return `<div class="copyright-rule" role="note">${icon('shield')}<p><strong>${T('Only post what is yours to share.')}</strong>${gap()}${body}${gap()}<a href="${portal}/community-guidelines?lang=${language}">${T('Read the rules')}</a></p></div>`;}
 function syncLinkPreview(form){
  if(!cleanInstance)return;
  const waiting=currentGame?.link_pending||(!form.dataset.gameId&&form.dataset.method==='external');
  $('[data-thumbnail-status]',form).hidden=Boolean(waiting&&!form.elements.thumbnail.files.length);
  $('.preview-sticky .check-list').hidden=Boolean(waiting);
+}
+// What a pasted link is. The server compares it with the services it knows (link_services.py) and never opens it. A
+// game that can play inside our page is shown right here, and its teacher says where it should open.
+function linkState(link){
+ if(link?.workshop)return linkOpensOutside+`<p class="link-warning" role="alert">${T('This link opens the place where you make your game, so nobody else can play there. Publish the game in {service}, then paste the address it gives you. It looks like this: {example}',{service:link.service,example:link.example})}</p>`;
+ if(!link?.known)return linkOpensOutside;
+ const service=`<span class="link-service">${esc(link.service)}</span>`;
+ if(!link.inside)return `${linkOpensOutside}${service}<p>${T('{service} does not let other websites show its games, so your game opens in a new tab.',{service:link.service})}</p>`;
+ const look='How your game looks inside Teachers.games';
+ return `${service}<h3>${T(look)}</h3><iframe class="link-look" title="${esc(text(look))}" src="${esc(base+'/dashboard/link-preview?url='+encodeURIComponent(link.address))}" allow="autoplay; fullscreen; gamepad" referrerpolicy="no-referrer"></iframe><fieldset class="link-choice"><legend>${T('Where should your game open?')}</legend><label><input type="radio" name="runtime_type" value="external_embed" checked><span>${T('Inside Teachers.games')}</span></label><label><input type="radio" name="runtime_type" value="external_launch"><span>${T('In a new tab. Choose this if the window above stays empty or shows an error.')}</span></label></fieldset>${link.claim?`<p class="small muted">${T('Did you drop your files there without signing in? Claim the site at {service} first, or it disappears after a short time.',{service:link.service})}</p>`:''}`;
+}
+function bindLinkCheck(form){
+ const field=form.elements.external_url,box=$('[data-link-state]',form);
+ if(!cleanInstance||!field||!box||box.dataset.bound)return;
+ box.dataset.bound='1';
+ let timer=0,seen='',left='',problem='';
+ // A half-typed address is no mistake yet: what is wrong with it is said when the teacher leaves the field.
+ const complain=()=>{if(problem&&left===seen)box.innerHTML=linkOpensOutside+`<p class="link-warning" role="alert">${esc(problem)}</p>`;};
+ const check=async()=>{
+  clearTimeout(timer);
+  const address=field.value.trim();if(address===seen)return;
+  seen=address;problem='';
+  const link=/^[a-z]+:\/\/[^/]+\.[^/]/i.test(address)?await api('link?url='+encodeURIComponent(address)).catch(()=>null):null;
+  if(address!==seen||!box.isConnected)return;
+  problem=link?.problem||'';box.innerHTML=linkState(link);complain();
+ };
+ field.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(check,450);});
+ field.addEventListener('change',()=>{left=field.value.trim();void check();complain();});
+ if(field.value)void check();
 }
 function linkEditor(g){
  if(!g.link_pending||!g.owned)return '';
@@ -1322,7 +1447,7 @@ async function publishPage(params){
  if(!state.user)return loginPanel();
  const g=game||{}, age=g.age_band?.match(/^(\d+)–(\d+)/)||[];
  const method=['external','paste','html','static_zip'].includes(params.get('method'))?params.get('method'):'paste';
- return `${pageTop(game?'Edit':cleanInstance?'Publish a game':'Bring your game to the board.',game?'Update the page around your creation.':'From your idea to a place in the library.')}<section class="section form-section">${game&&game.copyright?`<div class="wrap">${copyrightNotice(game,'edit')}</div>`:''}<div class="wrap form-layout"><form data-form="publish" data-game-id="${g.id||''}" data-slug="${esc(g.slug||'')}" data-method="${method}" enctype="multipart/form-data"><div id="form-error" class="error" role="alert" hidden></div>${copyrightRule()}${linkEditor(g)}${!game?`<div class="panel form-panel"><div class="section-title"><span class="step-number">1</span><h2>${T('Add your game')}</h2></div>${formMethod(method)}</div>`:''}<div class="panel form-panel"><div class="section-title"><span class="step-number">${game?'1':'2'}</span><h2>${T('Game details')}</h2></div>${inputField('title','Game title',g.title||'',{required:true,max:120})}${inputField('summary','Short description',g.summary||'',{max:220})}<div class="field"><label for="description">${T('Description')}</label><textarea id="description" name="description" rows="5" maxlength="5000">${esc(g.description||'')}</textarea><small>${T("Explain how to play, the skills practised and the time needed. Your words stay yours.")}</small></div><div class="field-row">${inputField('age_min','Minimum age',age[1]||'',{type:'number',min:0})}${inputField('age_max','Maximum age',age[2]||'',{type:'number',min:0})}</div><div class="field-row">${inputField('language_focus','Subject',g.language_focus||'')}<div class="field"><label for="classroom_mode">${T('Classroom mode')}</label><select id="classroom_mode" name="classroom_mode">${[...new Set([g.classroom_mode||'', 'Teams','Whole Class (One Player)','Hybrid Movement'])].map(mode=>`<option ${g.classroom_mode===mode?'selected':''} value="${esc(mode)}" data-t="${esc(mode)}">${esc(text(mode||'Not specified'))}</option>`).join('')}</select></div></div>${momentField(g)}${inputField('learning_objective','Learning objective',g.learning_objective||'',{max:600})}${inputField('made_with','Made with',g.made_with||'',{max:60})}${coverImageField(g)}<div class="field"><label for="licence_id">${T("Licence")}</label><select id="licence_id" name="licence_id">${state.licences.map(l=>['MIT Licence','View & Play Only'].includes(l.name)?option(l.id,l.name,g.licence_id===l.id||(!game&&l.is_default)):`<option value="${l.id}" ${g.licence_id===l.id||(!game&&l.is_default)?'selected':''}>${esc(l.name)}</option>`).join('')}</select></div><label class="field">${T("Creation type")}<select name="creation_type">${Object.entries(state.creation_types||{game:"Game"}).map(([value,label])=>option(value,label,value===(g.creation_type||"game"))).join('')}</select></label><fieldset class="category-choices"><legend>${T("Categories")}</legend><input type="hidden" name="categories_present" value="1">${state.categories.map(cat=>`<label><input type="checkbox" name="categories" value="${cat.id}" ${(g.categories||[]).includes(cat.id)?'checked':''}><span>${T(cat.name)}</span></label>`).join('')}</fieldset>${wellUI?.fields(g)||''}<label class="rights"><input type="checkbox" name="ownership_attested" value="1" ${game?'checked':''}><span>${T("I have the rights to publish this game under the selected licence.")}</span></label>${game?`<p><a href="${base}/dashboard/games/${g.id}/edit?classic=1&lang=${language}">${T('Version history')}</a></p>`:''}${gamePromptFields(g)}${game?benchLink(g):benchFields()}<div class="upload-progress" data-upload-progress hidden><p class="upload-stage" data-upload-stage>${T('Checking.')}</p><div class="upload-bar" data-upload-bar role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" ${A('Upload progress')}><i data-upload-fill></i></div><p class="upload-detail" data-upload-detail></p><p class="sr-only" aria-live="polite" data-upload-announce></p><div class="row"><button type="button" class="btn btn-outline btn-small" data-upload-cancel hidden>${T('Cancel')}</button><button type="button" class="btn btn-outline btn-small" data-upload-retry hidden>${T('Try again')}</button></div></div><div class="form-actions"><button class="btn btn-primary" name="action" value="${game?'save':'publish'}">${icon(game?'check':'plus')}${T(game?'Save changes':'Publish a game')}</button>${!game?`<button class="btn btn-outline" name="action" value="draft">${T('Save draft')}</button>`:`${g.link_pending&&g.status==='pending_review'?'':`<button class="btn btn-outline" name="action" value="${g.status==='published'?'unpublish':'publish'}">${T(g.status==='published'?'Unpublish':'Publish')}</button>`}<button class="btn btn-ghost" name="action" value="archive">${T('Archive')}</button>`}</div></div>${game?`<div class="panel danger-zone"><h3>${T('Delete game permanently')}</h3><p>${T("This action cannot be undone.")}</p><button type="button" class="btn btn-danger" data-action="delete">${icon('trash')}${T('Delete game permanently')}</button></div>`:''}</form><aside class="preview-sticky"><div class="kicker">${T("Your game in the library")}</div><div id="live-card">${card({...g,title:g.title||text('Your next great classroom game'),summary:g.summary||text('A short description will help teachers find their next lesson.'),display_name:state.user.display_name,username:state.user.username,avatar_url:state.user.avatar_url,slug:g.slug||'preview',thumbnail:g.thumbnail||'',language_focus:g.language_focus||text('Your subject')},'preview')}</div>${wellUI?.preview(g)||''}<ul class="check-list"><li>${icon('check')}${T('Published under your creator name')}</li><li>${icon('check')}${T('Listed as soon as publishing succeeds')}</li><li>${icon('check')}${T('Shareable game page and source access')}</li></ul><div class="sample-note">${T("The card reflects your title, description, subject and selected cover. Changing appearance or language preserves your form.")}</div></aside></div></section>`;
+ return `${pageTop(game?'Edit':cleanInstance?'Publish a game':'Bring your game to the board.',game?'Update the page around your creation.':'From your idea to a place in the library.')}<section class="section form-section">${game&&game.copyright?`<div class="wrap">${copyrightNotice(game,'edit')}</div>`:''}<div class="wrap form-layout"><form data-form="publish" data-game-id="${g.id||''}" data-slug="${esc(g.slug||'')}" data-method="${method}" enctype="multipart/form-data"><div id="form-error" class="error" role="alert" hidden></div>${copyrightRule()}${linkEditor(g)}${!game?`<div class="panel form-panel"><div class="section-title"><span class="step-number">1</span><h2>${T('Add your game')}</h2></div>${formMethod(method)}${connectorOpen?`<div class="tool-hint"><p class="small"><b>${T('Or let your tool do it.')}</b>${gap()}${T('Claude, ChatGPT, Lovable and other tools can post a finished game here by themselves.')}</p><a class="btn btn-outline btn-small" href="${esc(portal+'/settings/connections?lang='+language)}">${T('Connect a tool')}</a></div>`:''}</div>`:''}<div class="panel form-panel"><div class="section-title"><span class="step-number">${game?'1':'2'}</span><h2>${T('Game details')}</h2></div>${inputField('title','Game title',g.title||'',{required:true,max:120})}${inputField('summary','Short description',g.summary||'',{max:220})}<div class="field"><label for="description">${T('Description')}</label><textarea id="description" name="description" rows="5" maxlength="5000">${esc(g.description||'')}</textarea><small>${T("Explain how to play, the skills practised and the time needed. Your words stay yours.")}</small></div><div class="field-row">${inputField('age_min','Minimum age',age[1]||'',{type:'number',min:0})}${inputField('age_max','Maximum age',age[2]||'',{type:'number',min:0})}</div><div class="field-row">${inputField('language_focus','Subject',g.language_focus||'')}<div class="field"><label for="classroom_mode">${T('Classroom mode')}</label><select id="classroom_mode" name="classroom_mode">${[...new Set([g.classroom_mode||'', 'Teams','Whole Class (One Player)','Hybrid Movement'])].map(mode=>`<option ${g.classroom_mode===mode?'selected':''} value="${esc(mode)}" data-t="${esc(mode)}">${esc(text(mode||'Not specified'))}</option>`).join('')}</select></div></div>${momentField(g)}${inputField('learning_objective','Learning objective',g.learning_objective||'',{max:600})}${inputField('made_with','Made with',g.made_with||'',{max:60})}${coverImageField(g)}<div class="field"><label for="licence_id">${T("Licence")}</label><select id="licence_id" name="licence_id">${state.licences.map(l=>['MIT Licence','View & Play Only'].includes(l.name)?option(l.id,l.name,g.licence_id===l.id||(!game&&l.is_default)):`<option value="${l.id}" ${g.licence_id===l.id||(!game&&l.is_default)?'selected':''}>${esc(l.name)}</option>`).join('')}</select></div><label class="field">${T("Creation type")}<select name="creation_type">${Object.entries(state.creation_types||{game:"Game"}).map(([value,label])=>option(value,label,value===(g.creation_type||"game"))).join('')}</select></label><fieldset class="category-choices"><legend>${T("Categories")}</legend><input type="hidden" name="categories_present" value="1">${state.categories.map(cat=>`<label><input type="checkbox" name="categories" value="${cat.id}" ${(g.categories||[]).includes(cat.id)?'checked':''}><span>${T(cat.name)}</span></label>`).join('')}</fieldset>${wellUI?.fields(g)||''}<label class="rights"><input type="checkbox" name="ownership_attested" value="1" ${game?'checked':''}><span>${T("I have the rights to publish this game under the selected licence.")}</span></label>${game?`<p><a href="${base}/dashboard/games/${g.id}/edit?classic=1&lang=${language}">${T('Version history')}</a></p>`:''}${gamePromptFields(g)}${game?benchLink(g):benchFields()}<div class="upload-progress" data-upload-progress hidden><p class="upload-stage" data-upload-stage>${T('Checking.')}</p><div class="upload-bar" data-upload-bar role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" ${A('Upload progress')}><i data-upload-fill></i></div><p class="upload-detail" data-upload-detail></p><p class="sr-only" aria-live="polite" data-upload-announce></p><div class="row"><button type="button" class="btn btn-outline btn-small" data-upload-cancel hidden>${T('Cancel')}</button><button type="button" class="btn btn-outline btn-small" data-upload-retry hidden>${T('Try again')}</button></div></div><div class="form-actions"><button class="btn btn-primary" name="action" value="${game?'save':'publish'}">${icon(game?'check':'plus')}${T(game?'Save changes':'Publish a game')}</button>${!game?`<button class="btn btn-outline" name="action" value="draft">${T('Save draft')}</button>`:`${g.link_pending&&g.status==='pending_review'?'':`<button class="btn btn-outline" name="action" value="${g.status==='published'?'unpublish':'publish'}">${T(g.status==='published'?'Unpublish':'Publish')}</button>`}<button class="btn btn-ghost" name="action" value="archive">${T('Archive')}</button>`}</div></div>${game?`<div class="panel danger-zone"><h3>${T('Delete game permanently')}</h3><p>${T("This action cannot be undone.")}</p><button type="button" class="btn btn-danger" data-action="delete">${icon('trash')}${T('Delete game permanently')}</button></div>`:''}</form><aside class="preview-sticky"><div class="kicker">${T("Your game in the library")}</div><div id="live-card">${card({...g,title:g.title||text('Your next great classroom game'),summary:g.summary||text('A short description will help teachers find their next lesson.'),display_name:state.user.display_name,username:state.user.username,avatar_url:state.user.avatar_url,slug:g.slug||'preview',thumbnail:g.thumbnail||'',language_focus:g.language_focus||text('Your subject')},'preview')}</div>${wellUI?.preview(g)||''}<ul class="check-list"><li>${icon('check')}${T('Published under your creator name')}</li><li>${icon('check')}${T('Listed as soon as publishing succeeds')}</li><li>${icon('check')}${T('Shareable game page and source access')}</li></ul><div class="sample-note">${T("The card reflects your title, description, subject and selected cover. Changing appearance or language preserves your form.")}</div></aside></div></section>`;
 }
 function dashboardGameRow(g){
  if(cleanInstance&&g.status==='quarantined'){
@@ -1593,7 +1718,7 @@ async function render(){
   switch(view){case 'folders':case 'collections':case 'collection':content=await folderUI.page(view,params);break;case 'lessons':case 'lesson-play':content=await lessonUI.page(view,params);break;case 'class-cup':content=cupUI?await cupUI.page(params):'';break;case 'games':content=await cataloguePage(params);break;case 'game':content=await gamePage(params);break;case 'publish':content=await publishPage(params);break;case 'dashboard':content=await dashboardPage();break;case 'success':content=await successPage(params);break;case 'recipes':content=await recipesPage(params);break;case 'recipe':content=await recipePage(params);break;case 'share-recipe':content=await recipeEditor(params);break;case 'make-game':content=makeGamePage();break;case 'make-lesson':content=cartUI?await cartUI.page(params):'';break;case 'my-lessons':content=cartUI?await cartUI.listPage(params):'';break;case 'creators':content=creatorsPage();break;case 'how':content=howPage();break;case 'school-it':content=await schoolItPage();break;case 'profile':content=await profilePage(params);break;case 'profile-edit':content=await profileEditor();break;default:content=await home();}
   if(version!==pageVersion)return;const flashes=$('.flash-stack');if(flashes){flashes.classList.add('wrap');$('#main').before(flashes);}$('#main').innerHTML=content;
   if(view==='my-lessons')window.CBGLessonOwnerSearch?.($('#main'));
-  rememberPortfolioIntroduction();$('link[data-classic-style]')?.remove();document.body.removeAttribute('data-classboard-native');document.body.classList.remove('creator-page');if(['publish','profile-edit','dashboard','folders','share-recipe','success'].includes(view))$$('#main .wrap,#main .wide').forEach(frame=>frame.classList.add('wrap-form'));applyLanguage();fitPageRows();wellUI?.attach();if($('[data-form="publish"]')){updateLiveCard();bindAutomaticScreenshot();bindPublishUpload($('[data-form="publish"]'));}
+  rememberPortfolioIntroduction();$('link[data-classic-style]')?.remove();document.body.removeAttribute('data-classboard-native');document.body.classList.remove('creator-page');if(['publish','profile-edit','dashboard','folders','share-recipe','success'].includes(view))$$('#main .wrap,#main .wide').forEach(frame=>frame.classList.add('wrap-form'));applyLanguage();fitPageRows();wellUI?.attach();if($('[data-form="publish"]')){updateLiveCard();bindAutomaticScreenshot();bindPublishUpload($('[data-form="publish"]'));bindLinkCheck($('[data-form="publish"]'));}
   $$('#header .top-doors a,#header .mobile-menu a').forEach(a=>{const addr=new URL(a.href);if(addr.pathname===new URL(url(view),location.origin).pathname&&(!cleanInstance||view!=='games'||(addr.searchParams.get('type')==='paper')===(params.get('type')==='paper')))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   if(!cfg.shellOnly)document.title=(cleanInstance&&initial.view==='games'&&pageParams().get('type')==='paper'?text('Paper & Whiteboard Activities'):currentGame?.title||currentRecipe?.title||currentProfile?.display_name||(['folders','collections','collection'].includes(initial.view)?folderUI.title:'')||(['lessons','lesson-play'].includes(initial.view)?lessonUI.title:'')||(initial.view==='class-cup'?text('Game Party'):'')||text(({home:'Whole-class games for your board.',games:'Games',recipes:'Game recipes',creators:'For creators','make-game':'Make a game','make-lesson':'Make a lesson','my-lessons':'My lessons','school-it':'School IT and classroom setup',how:'How it works',dashboard:'My creations',publish:'Publish a game',"share-recipe":'Share a prompt',"profile-edit":'Personalise my portfolio'})[initial.view]||'Teachers.games'))+' · Teachers.games';
   siteShareReady=true;initSiteShare();syncSiteShare();
@@ -1611,12 +1736,12 @@ function popularChart(chart,compact=false){
  const empty=`<p class="chart-empty">${T(chart?'The chart will appear as teachers start playing.':'The chart is temporarily unavailable.')}</p>`;
  if(compact){
   const tiles=games.slice(0,6).map((g,n)=>{
-   const href=esc(url('game',{id:g.slug}));
-   return `<li class="pop-tile"><div class="pop-shot"><a data-nav href="${href}" aria-label="${esc(g.title)}">${gameCover(g,'pop-cover','loading="lazy" width="960" height="540"')}</a><span class="pop-rank" aria-hidden="true">${n+1}</span>${playButton(g,'pop-play')}</div><div class="pop-text"><a data-nav class="pop-title" href="${href}">${esc(g.title)}</a>${g.summary?`<p class="pop-about">${esc(g.summary)}</p>`:''}<small class="pop-starts">${T('{count} play starts',{count:g.recent_starts})}</small></div></li>`;
+   const press=launchCards?pressing(g):`data-nav href="${esc(url('game',{id:g.slug}))}" aria-label="${esc(g.title)}"`;
+   return `<li class="pop-tile"><div class="pop-shot"><a ${press}>${gameCover(g,'pop-cover','loading="lazy" width="960" height="540"')}</a><span class="pop-rank" aria-hidden="true">${n+1}</span>${playButton(g,'pop-play')}</div><div class="pop-text"><a class="pop-title" ${press}>${esc(g.title)}</a>${g.summary?`<p class="pop-about">${esc(g.summary)}</p>`:''}<small class="pop-starts">${T('{count} play starts',{count:g.recent_starts})}</small></div></li>`;
   }).join('');
   return `<aside class="popular-chart chart-band chart-tiles" aria-labelledby="popular-title"><div class="chart-heading"><span class="chart-symbol">${icon('trophy')}</span><h2 id="popular-title">${T('Popular now')}</h2><a class="kicker" data-nav href="${esc(url('games',{sort:'popular'})+'#popular-title')}">${T('Top 10 · last 7 days')}${icon('arrow')}</a></div>${tiles?`<ol class="pop-grid" data-fit-rows="3" ${A('Popular games ranking')}>${tiles}</ol>`:empty}</aside>`;
  }
- const rows=games.map((g,n)=>`<li><a data-nav href="${esc(url('game',{id:g.slug}))}"><span class="chart-rank">${n+1}</span>${gameCover(g,'chart-cover','loading="lazy"')}<span class="chart-info"><b>${esc(g.title)}</b><small>${esc(g.display_name||g.username)}</small><span>${T('{count} play starts',{count:g.recent_starts})}</span></span></a></li>`).join('');
+ const rows=games.map((g,n)=>`<li><a ${launchCards?pressing(g):`data-nav href="${esc(url('game',{id:g.slug}))}"`}><span class="chart-rank">${n+1}</span>${gameCover(g,'chart-cover','loading="lazy"')}<span class="chart-info"><b>${esc(g.title)}</b><small>${esc(g.display_name||g.username)}</small><span>${T('{count} play starts',{count:g.recent_starts})}</span></span></a></li>`).join('');
  const about=`<details class="chart-about"><summary>${T('How the chart works')}</summary><p>${T('Recorded play starts over seven UTC calendar days. One start per game, browser or signed-in account each day, capped at ten per network per game each day. Creator self-plays are excluded when signed in. These are not classroom sessions or verified people.')}</p></details>`;
  return `<aside class="popular-chart" aria-labelledby="popular-title"><div class="chart-heading"><span class="chart-symbol">${icon('trophy')}</span><div><span class="kicker">${T('Top 10 · last 7 days')}</span><h2 id="popular-title">${T('Popular now')}</h2></div></div>${rows?`<ol class="chart-list" tabindex="0" ${A('Popular games ranking')}>${rows}</ol>`:empty}${about}</aside>`;
 }
@@ -1762,7 +1887,8 @@ function playButton(g,cls,label=''){
  if(cleanInstance&&g.creation_type==='paper')return `<a data-nav class="${cls}" href="${esc(url('game',{id:g.slug}))}" aria-label="${esc(g.title)}">${icon('paper')}</a>`;
  const aria=esc(text('Play {title}',{title:g.title}));
  if(onMain&&!label)return `<span class="${cls} is-static" aria-hidden="true">${icon('play')}</span>`;
- if(g.external||onMain)return `<a data-nav class="${cls}" href="${esc(url('game',{id:g.slug}))}" aria-label="${aria}">${icon('play')}${label}</a>`;
+ if(launchCards&&(playsElsewhere(g)||onMain))return `<a class="${cls}" ${pressing(g)}>${icon('play')}${label}</a>`;
+ if(playsElsewhere(g)||onMain)return `<a data-nav class="${cls}" href="${esc(url('game',{id:g.slug}))}" aria-label="${aria}">${icon('play')}${label}</a>`;
  return `<button type="button" class="${cls}" data-action="quickplay" data-slug="${esc(g.slug)}"${g.members_only?' data-locked="1"':''} data-a="Play {title}" data-ap="${esc(JSON.stringify({title:g.title}))}" aria-label="${aria}">${icon('play')}${label}</button>`;
 }
 // The owner's Game carousel games are free for signed-in teachers (6 Nov 2026). Visitors see this card
@@ -1797,6 +1923,19 @@ function showQuickGate(sheet,g){
  $('.play-gate .btn-primary',sheet)?.focus();
 }
 let quickReturn=null,quickInert=[],quickLink=null,pageLink=null;
+// While a game is open over the page, the address bar shows the game's own address: it can be copied and reloaded, and the
+// Back button of the browser closes the game and returns to the games.
+let quickAddress=null;
+function showAddress(slug,title){
+ if(!cleanInstance||onMain)return;
+ if(!quickAddress){quickAddress={title:document.title};history.pushState({cbgPlay:slug},'',playAddress(slug));}
+ if(title)document.title=title+' · Teachers.games';
+}
+window.addEventListener('popstate',()=>{
+ if(quickAddress){document.title=quickAddress.title;quickAddress=null;closeQuickPlay();}
+ // Forward again, to a game that was closed: its own page starts it.
+ else if(history.state?.cbgPlay&&!$('.quickplay'))location.reload();
+});
 // Board messages (7 Nov 2026): a game frame that says hello gets the cartridge chosen in Insert into, or
 // "none" so a cartridge-ready game starts at once with its own words. Today's games never say hello.
 function boardLink(frame,chosen,mode){
@@ -1851,8 +1990,8 @@ async function quickPlay(trigger){
   // counted) only once, by the teacher.
   const game=await api('game/'+encodeURIComponent(slug));
   if(!sheet.isConnected)return;
-  if(game.external){closeQuickPlay();location.assign(url('game',{id:game.slug}));return;}
-  sheet.setAttribute('aria-label',game.title);$('.qp-title',sheet).textContent=game.title;
+  if(playsElsewhere(game)){closeQuickPlay();location.assign(launchCards?playAddress(game.slug):url('game',{id:game.slug}));return;}
+  sheet.setAttribute('aria-label',game.title);$('.qp-title',sheet).textContent=game.title;showAddress(game.slug,game.title);
   if(lockedForVisitor(game)){showQuickGate(sheet,game);return;}
   // A chosen cartridge is read for this game before its play page opens, so a refused one never counts an open.
   // One that can't be read (archived in another tab, or the game no longer takes it) never starts the game with
@@ -1878,7 +2017,9 @@ async function quickPlay(trigger){
   const source=new DOMParser().parseFromString(await response.text(),'text/html').querySelector('#player-wrap iframe');
   if(!source)throw new Error('The game could not be opened.');
   if(!sheet.isConnected)return;
-  const frame=document.createElement('iframe');frame.title=game.title;frame.sandbox=gameBox(source);frame.allow='fullscreen';frame.referrerPolicy='no-referrer';
+  const frame=gameFrame(source,game.title);
+  // A game of another website: that website may ask for something a frame cannot give, so its own page is one press away.
+  if(game.external)$('.qp-full',sheet).insertAdjacentHTML('beforebegin',`<a class="qp-out" href="${esc(ownSiteAddress(slug))}" target="_blank" rel="noopener noreferrer">${icon('launch')}${T('Open in a new tab')}</a>`);
   if(chosen)$('.qp-title',sheet).insertAdjacentHTML('afterend',`<span class="qp-cartridge"><span class="sr-only">${T('Lesson: {title}',{title:chosen.title})}</span><span aria-hidden="true">${icon('file')}${esc(chosen.title)}</span></span>`);
   quickLink?.detach();quickLink=boardLink(frame,chosen,'sheet');
   const address=source.getAttribute('data-src')||source.getAttribute('src');
@@ -1906,6 +2047,7 @@ function closeQuickPlay(){
   else $('#header .top-search-open')?.focus();
  }
  quickReturn=null;
+ if(quickAddress){document.title=quickAddress.title;quickAddress=null;history.back();}
 }
 // The server answered "sign in" (a sign-in that ended, or a game that joined the carousel after this page
 // was drawn): the card replaces Play over the picture, the line under the player goes, and focus moves to
@@ -1918,7 +2060,7 @@ function showPageGate(game){
 }
 async function startGame(){
  const game=currentGame;if(!game)return;
- if(game.external){location.assign(base+'/games/'+encodeURIComponent(game.slug)+'/play?lang='+language);return;}
+ if(playsElsewhere(game)){location.assign(base+'/games/'+encodeURIComponent(game.slug)+'/play?lang='+language);return;}
  // The trusted play page chooses the configured hosted/private player and
  // applies its existing counter and sandbox policy.
  if(lockedForVisitor(game)){showPageGate(game);return;}
@@ -1927,7 +2069,7 @@ async function startGame(){
  if(!response.ok)throw new Error('The game could not be opened.');
  const doc=new DOMParser().parseFromString(await response.text(),'text/html');
  const source=doc.querySelector('#player-wrap iframe');if(!source)throw new Error('The game could not be opened.');
- const frame=document.createElement('iframe');frame.title=game.title;frame.sandbox=gameBox(source);frame.allow='fullscreen';frame.referrerPolicy='no-referrer';pageLink?.detach();pageLink=boardLink(frame,null,'page');frame.src=source.getAttribute('data-src')||source.getAttribute('src');$('#player-screen').replaceChildren(frame);void recordActivity(game,'play_start');rememberPlayed(game);
+ const frame=gameFrame(source,game.title);pageLink?.detach();pageLink=boardLink(frame,null,'page');frame.src=source.getAttribute('data-src')||source.getAttribute('src');$('#player-screen').replaceChildren(frame);void recordActivity(game,'play_start');rememberPlayed(game);
  const [updated,ratings]=await Promise.all([api('game/'+encodeURIComponent(game.slug)),api('game/'+encodeURIComponent(game.slug)+'/ratings').catch(()=>null)]);
  if(currentGame!==game)return;
  if($('[data-opens]'))$('[data-opens]').textContent=text('{count} play-page opens',{count:updated.play_count});
@@ -2069,6 +2211,8 @@ document.addEventListener('click',async event=>{
  if(target.dataset.method){changeMethod(target.dataset.method);return;}
  if(target.hasAttribute('data-subject')){const p=pageParams();p.set('subject',target.dataset.subject);p.delete('page');await navigate(url('games',Object.fromEntries(p)));return;}
  const action=target.dataset.action;if(!action)return;
+ // A game's link opens the game over this page. With a key held down it is an ordinary link to the game's own address.
+ if(target.matches('a[href]')&&action==='quickplay'){if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();}
  try{switch(action){
   case 'copy-game-prompt':await copyValue($('[data-game-prompt]').textContent);break;
   case 'login':location.assign(portal+'/login?lang='+language);break;
@@ -2093,6 +2237,8 @@ document.addEventListener('click',async event=>{
   case 'class-remove':{saveClasses(readClasses().filter(c=>c.id!==target.dataset.class));target.closest('dialog')?.close();toast('Class removed.');if(document.body.dataset.view==='home')render().then(()=>($('.next-class .nc-edit')||$('.today-board .board-switch')||$('#main'))?.focus());break;}
   case 'team-point':case 'team-minus':case 'teams-count':case 'teams-round':case 'teams-hidden':case 'teams-off':teamAction(target,target.dataset.action);break;
   case 'bag-remove':{const index=$$('.bag-menu .bag-remove').indexOf(target);const game=lessonUI?.bag?.remove(target.dataset.slug);const said=$('[data-bag-said]');if(game&&said)said.textContent=text('Removed “{title}”.',{title:game.title});const left=$$('.bag-menu .bag-remove');(left[Math.min(index,left.length-1)]||$('.bag-menu>summary'))?.focus();break;}
+  case 'card-more':await openInside(target);break;
+  case 'card-less':closeInside(true);break;
   case 'quickplay':closeSuggest();$$('header details[open]').forEach(d=>d.open=false);await quickPlay(target);break;
   case 'quickplay-close':closeQuickPlay();break;
   case 'quickplay-full':{const sheet=$('.quickplay');if(document.fullscreenElement)await document.exitFullscreen();else await sheet?.requestFullscreen();break;}
@@ -2181,7 +2327,7 @@ document.addEventListener('click',event=>{if(event.target.closest('[data-share-c
 // The app never routes by the # part, so a fragment link (Skip to content) or Back between fragments keeps
 // the page as it is, with a class's Spin pick and a half-filled form, instead of drawing it again.
 let renderedAt='';
-if(!cfg.nativeHeader)window.addEventListener('popstate',()=>{if(location.pathname+location.search!==renderedAt)render();});
+if(!cfg.nativeHeader)window.addEventListener('popstate',()=>{if(!history.state?.cbgPlay&&location.pathname+location.search!==renderedAt)render();});
 // A window that crosses 1024 px with board view on gets the home page that fits it.
 matchMedia('(min-width:1024px)').addEventListener?.('change',()=>{if(boardView&&document.body.dataset.view==='home')render();});
 // Board view: arrow keys and presentation clickers (Page Up / Page Down) walk the game tiles with a thick

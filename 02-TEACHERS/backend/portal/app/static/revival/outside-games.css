@@ -1,0 +1,25 @@
+/* Games that live on another website: the link in the publish form, and the way to the game's own website while it
+   plays in our window (28 Dec 2026). Only Teachers.games loads this file. */
+.link-names { display: flex; flex-wrap: wrap; gap: 5px 6px; align-items: center; margin: 10px 0; color: var(--muted); font-size: 13px; }
+.link-names b { color: var(--ink); margin-right: 3px; }
+.link-names > span { padding: 3px 9px; border-radius: 99px; background: var(--softblue); color: var(--link); font-weight: 800; white-space: nowrap; }
+.link-state { margin: 14px 0 4px; }
+.link-state p { margin: 0 0 10px; }
+.link-state .link-warning { padding: 12px 14px; border: 2px solid var(--gold); border-radius: 14px; font-weight: 700; }
+.link-service { display: inline-block; margin-bottom: 8px; padding: 4px 11px; border-radius: 99px; background: var(--blue); color: #fff; font-size: 13px; font-weight: 900; }
+.link-state h3 { margin: 0 0 8px; font-size: 17px; }
+.link-look { display: block; width: 100%; aspect-ratio: 16 / 10; border: 2px solid var(--line); border-radius: 16px; background: #fff; }
+.link-choice { margin: 14px 0 10px; padding: 0; border: 0; }
+.link-choice legend { margin-bottom: 8px; padding: 0; font-weight: 900; }
+.link-choice label { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; margin: 0 0 8px; padding: 11px 13px; border: 2px solid var(--line); border-radius: 14px; font-weight: 700; cursor: pointer; }
+.link-choice label:has(:checked) { border-color: var(--blue); background: var(--softblue); }
+.link-choice input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--blue); }
+
+.qp-out { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 44px; margin-left: auto; padding: 8px 14px; border: 1px solid #ffffff33; border-radius: 12px; background: #ffffff14; color: #fff; font-size: 15px; font-weight: 800; text-decoration: none; }
+.qp-out:hover { background: #ffffff26; color: #fff; }
+.qp-out .ico { width: 18px; height: 18px; }
+.qp-out + .qp-full { margin-left: 0; }
+.player-toolbar .player-out { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; color: inherit; font-weight: 800; text-decoration: none; }
+.player-toolbar .player-out:hover { text-decoration: underline; }
+.player-toolbar .player-out .ico { width: 16px; height: 16px; }
+@media (max-width: 560px) { .qp-out { padding: 8px 12px; font-size: 0; gap: 0; } .qp-out .ico { width: 20px; height: 20px; } }

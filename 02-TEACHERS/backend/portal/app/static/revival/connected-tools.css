@@ -1,0 +1,44 @@
+/* The page with the Allow button, and the list of connected tools (3.5.4). A tool chooses its own name and address: no
+   word of either is ever too long for the page. */
+.tool-ask{max-width:680px;margin-inline:auto}
+.tool-ask h1{font-size:clamp(1.45rem,4vw,1.95rem);line-height:1.2;text-align:center;overflow-wrap:anywhere;margin:0 0 .4rem}
+.tool-ask fieldset{border:0;margin:0;padding:0;min-width:0}
+.tool-ask legend{font-weight:800;padding:0;margin-bottom:.7rem}
+.tool-marks{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:18px}
+.tool-marks img,.tool-unknown{width:60px;height:60px;border-radius:16px;object-fit:contain}
+.tool-marks svg{fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tool-unknown{display:grid;place-items:center;background:var(--softgold);color:var(--ink);font-size:30px;font-weight:800;flex:none}
+.tool-who{text-align:center;color:var(--secondary);margin:0 0 1.2rem}
+.tool-can{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:1.2rem 0 1.5rem}
+.tool-can>div{background:var(--softgreen);border-radius:14px;padding:14px 18px}
+.tool-can>.tool-never{background:var(--well)}
+.tool-can h2{font-size:1rem;margin:0 0 .4rem}
+.tool-can ul{margin:0;padding-inline-start:1.1rem;font-size:.95rem}
+.tool-can li+li{margin-top:.25rem}
+.tool-choice{display:flex;align-items:flex-start;gap:13px;border:2px solid var(--line);border-radius:14px;background:var(--surface);padding:15px 17px;cursor:pointer;margin-bottom:11px;font-weight:400}
+.tool-choice:has(input:checked){border-color:var(--blue);background:var(--softblue)}
+.tool-choice input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue)}
+.tool-choice b{display:block}
+.tool-back{color:var(--secondary);overflow-wrap:anywhere;margin:1.1rem 0}
+.tool-answer{display:flex;flex-wrap:wrap;gap:12px}
+.tool-answer .btn{flex:1 1 190px;min-height:52px;max-width:100%}
+.tool-answer .btn,.tools-page li>div,.flash-stack .flash{overflow-wrap:anywhere}
+.tools-page{max-width:880px;margin-inline:auto}
+.tools-page h1{margin:0 0 .35rem}
+.tools-lede{font-size:1.08rem;color:var(--secondary);margin:0 0 1.4rem;max-width:62ch}
+.tools-mine,.tools-where{list-style:none;margin:0;padding:0}
+.tools-mine li,.tools-where li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.tools-mine li:first-child,.tools-where li:first-child{border-top:0;padding-top:0}
+.tools-page li img,.tools-page li .tool-unknown{width:44px;height:44px;border-radius:12px;object-fit:contain;font-size:22px}
+.tools-page li p{margin:.15rem 0 0}
+.tools-address-label{display:block;font-weight:800;margin-bottom:.4rem}
+.tools-address{display:flex;gap:10px;margin-bottom:1.3rem}
+.tools-address input{flex:1;min-width:0;min-height:52px;border:2px solid var(--blue);border-radius:12px;background:var(--surface);color:var(--ink);padding:10px 15px;font-size:1.05rem;font-weight:700}
+.tools-steps{margin:0;padding-inline-start:1.5rem}
+.tools-steps li+li{margin-top:.55rem}
+.tools-steps li::marker{font-weight:800;color:var(--link)}
+.tools-menus{display:flex;flex-wrap:wrap;gap:4px 0;font-size:.93rem;color:var(--secondary)}
+.tools-menus span+span::before{content:"›";margin-inline:8px;color:var(--muted)}
+.tool-hint{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;border-top:1px solid var(--line);margin-top:18px;padding-top:15px}
+.tool-hint p{flex:1 1 260px;margin:0}
+@media(max-width:560px){.tools-mine li,.tools-where li{grid-template-columns:44px minmax(0,1fr)}.tools-mine li>form,.tools-where li>.btn{grid-column:2;justify-self:start}.tools-address{flex-direction:column}}

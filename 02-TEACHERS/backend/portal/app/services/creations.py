@@ -5,6 +5,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 from .. import config
 from ..db import fetchall
+from . import link_services
 
 CREATION_TYPES = {
     "game": "Game", "storybook": "Storybook", "question_set": "Question set",
@@ -31,6 +32,10 @@ PROVIDERS = {
     "canva.com": "Canva", "lovable.app": "Lovable", "lovable.dev": "Lovable",
     "base44.app": "Base44", "vercel.app": "Vercel", "chatgpt.site": "ChatGPT",
     "v0.app": "v0", "v0.dev": "v0", "replit.app": "Replit", "replit.com": "Replit",
+    "bolt.host": "Bolt", "ai.studio": "Google AI Studio", "run.app": "Google Cloud Run", "youware.app": "YouWare",
+    "websim.com": "Websim", "netlify.app": "Netlify", "pages.dev": "Cloudflare", "workers.dev": "Cloudflare",
+    "tiiny.site": "tiiny.host", "github.io": "GitHub Pages", "edgeone.app": "EdgeOne Pages",
+    "edgeone.dev": "EdgeOne Pages",
 }
 
 
@@ -59,6 +64,8 @@ def public_creation_url(raw):
         if len(host) > 253:
             raise ValueError
         own_hosts = {"classboardgames.com"}
+        if config.CLEAN_INSTANCE:
+            own_hosts.add("teachers.games")  # leads to this site, and the Game Well may live under it
         for setting in (config.PUBLIC_BASE_URL, config.PLAYER_BASE_URL):
             if setting:
                 own_hosts.add(urlsplit(setting).hostname or "")
@@ -70,17 +77,17 @@ def public_creation_url(raw):
 
 
 def external_card_ids(db, game_ids):
-    """Identify click-through cards without returning provider addresses."""
+    """The cards of games on other websites, without their addresses: id -> True where the game plays inside our page."""
     if not game_ids:
-        return set()
+        return {}
     marks = ",".join("?" for _ in game_ids)
-    rows = fetchall(db, f"""SELECT g.id FROM games g
+    rows = fetchall(db, f"""SELECT g.id, v.runtime_type, v.external_url FROM games g
         LEFT JOIN game_versions v ON v.game_id=g.id AND v.version_number=g.current_version
         WHERE g.id IN ({marks}) AND COALESCE(v.runtime_type, (
             SELECT latest.runtime_type FROM game_versions latest
             WHERE latest.game_id=g.id ORDER BY latest.version_number DESC LIMIT 1
         )) IN ('external_launch','external_embed')""", game_ids)
-    return {row["id"] for row in rows}
+    return {row["id"]: bool((external_runtime(row) or {}).get("inside")) for row in rows}
 
 
 def external_runtime(version):
@@ -91,12 +98,16 @@ def external_runtime(version):
     try:
         url = public_creation_url(version.get("external_url"))
     except ValueError:
-        return {"type": version["runtime_type"], "url": "", "host": "", "provider": "", "origin": ""}
+        return {"type": version["runtime_type"], "url": "", "host": "", "provider": "", "origin": "", "inside": False}
     host = urlsplit(url).hostname
     provider = next((name for domain, name in PROVIDERS.items()
                      if host == domain or host.endswith("." + domain)), host)
-    return {"type": version["runtime_type"], "url": url, "host": host,
-            "provider": provider, "origin": "https://" + host}
+    runtime = {"type": version["runtime_type"], "url": url, "host": host,
+               "provider": provider, "origin": "https://" + host}
+    # On Teachers.games the game plays inside our page when its teacher saw it work there and its service allows it.
+    runtime["inside"] = (config.CLEAN_INSTANCE and version["runtime_type"] == "external_embed"
+                         and link_services.may_play_inside(url))
+    return runtime
 
 
 def validate_creation_fields(form, errors):

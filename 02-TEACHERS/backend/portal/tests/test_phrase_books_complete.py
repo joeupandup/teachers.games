@@ -114,7 +114,7 @@ class SentenceGapTests(unittest.TestCase):
         app = (APP / "static" / "revival" / "app.js").read_text(encoding="utf-8")
         self.assertIn("${T('Whole-class games for your board.')}${gap()}${T('Made by teachers.')}", app)
         self.assertIn("text('Whole-class games for your board.')+sentenceGap()+text('Made by teachers.')", app)
-        self.assertIn("on a public site.')}${gap()}${T('We check every game.", app)
+        self.assertIn("on a public site.')}${gap()}${T(cfg.holdFlagged==='1'?'We check every game.", app)
         self.assertIn("<strong>${T('Only post what is yours to share.')}</strong>${gap()}${body}${gap()}<a ", app)
         self.assertEqual([], re.findall(r"""[.!?]'\)\} \$\{T\(""", app), "no two sentences joined by a bare space")
         self.assertNotIn("</strong> ${", app)

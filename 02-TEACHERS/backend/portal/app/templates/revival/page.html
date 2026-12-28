@@ -24,11 +24,17 @@
   {% include 'revival/_brand_head.html' %}
   <link rel="stylesheet" data-classic-style href="{{ url_for('static',filename='css/portal.css') }}">
   <script src="{{ url_for('static',filename='revival/boot.js') }}" data-board></script>
+  {% if clean_instance and request.blueprint not in ['dashboard', 'admin'] %}
+  <script src="{{ url_for('static',filename='js/no-menu.js') }}"></script>
+  {% endif %}
   <link rel="stylesheet" href="{{ url_for('static',filename='revival/assets/fonts/fonts.css') }}">
   <link rel="stylesheet" href="{{ url_for('static',filename='revival/styles.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='revival/teachers-look.css') }}">
   {% if clean_instance %}
   <link rel="stylesheet" href="{{ url_for('static',filename='revival/paper-browse.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static',filename='revival/launch-cards.css') }}">
+  {% if connector_open %}<link rel="stylesheet" href="{{ url_for('static',filename='revival/connected-tools.css') }}">{% endif %}
+  <link rel="stylesheet" href="{{ url_for('static',filename='revival/outside-games.css') }}">
   {% endif %}
   <link rel="stylesheet" href="{{ url_for('static',filename='revival/lesson-preview.css') }}">
   <link rel="stylesheet" href="{{ url_for('static',filename='revival/well-home.css') }}">
@@ -59,7 +65,7 @@
   <script src="{{ url_for('static',filename='revival/app.js') }}" defer></script>
 </head>
 <body data-classboard-native{% if profile_style %} class="creator-page" style="{{ profile_style }}"{% endif %}>
-  <div id="cbg-config" hidden data-clean-instance="{{ 1 if clean_instance else 0 }}" data-signup="{{ 'closed' if signup_closed else 'open' }}" data-lessons="{{ 1 if lessons_open else 0 }}" data-game-party="{{ 1 if game_party_open else 0 }}" data-surface="{{ 'main' if short_profile_surface else 'portal' }}" data-portal="{{ PUBLIC_BASE_URL }}" data-base="{{ '' if short_profile_surface else BASE_PATH }}" data-auto-screenshots-enabled="{{ '1' if automatic_screenshots_enabled else '0' }}"{% if profile and public_profile_url is defined %} data-profile-url="{{ profile.public_profile_url or public_profile_url(profile.username) }}"{% endif %} {% if make_game_guide %}data-make-game-tools="{{ make_game_json }}" {% endif %}{% if cartridge_prompts_json %}data-cartridge-prompts="{{ cartridge_prompts_json }}" {% endif %}data-lesson-library="{{ 1 if lesson_library_open else 0 }}" data-view="{{ initial.view }}" data-language="{{ initial.language }}" data-id="{{ initial.get('id', '') }}" data-creator="{{ initial.get('creator', '') }}" data-category="{{ initial.get('category', '') }}"></div>
+  <div id="cbg-config" hidden data-clean-instance="{{ 1 if clean_instance else 0 }}" data-signup="{{ 'closed' if signup_closed else 'open' }}" data-lessons="{{ 1 if lessons_open else 0 }}" data-game-party="{{ 1 if game_party_open else 0 }}"{% if connector_open %} data-connector="1"{% endif %} data-surface="{{ 'main' if short_profile_surface else 'portal' }}" data-portal="{{ PUBLIC_BASE_URL }}" data-base="{{ '' if short_profile_surface else BASE_PATH }}" data-auto-screenshots-enabled="{{ '1' if automatic_screenshots_enabled else '0' }}" data-hold-flagged="{{ '1' if hold_flagged_games else '0' }}"{% if link_services %} data-link-services="{{ link_services|join('|') }}"{% endif %}{% if profile and public_profile_url is defined %} data-profile-url="{{ profile.public_profile_url or public_profile_url(profile.username) }}"{% endif %} {% if make_game_guide %}data-make-game-tools="{{ make_game_json }}" {% endif %}{% if cartridge_prompts_json %}data-cartridge-prompts="{{ cartridge_prompts_json }}" {% endif %}data-lesson-library="{{ 1 if lesson_library_open else 0 }}" data-view="{{ initial.view }}" data-language="{{ initial.language }}" data-id="{{ initial.get('id', '') }}" data-creator="{{ initial.get('creator', '') }}" data-category="{{ initial.get('category', '') }}"></div>
   <a class="skip" href="#main" data-t="Skip to content">{{ t('common.skipToContent') }}</a>
   {% include 'revival/_native_header.html' %}
   {% if clean_instance and not short_profile_surface %}

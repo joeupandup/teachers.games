@@ -40,6 +40,9 @@ worker_class = "sync"
 timeout = 180
 graceful_timeout = 30
 keepalive = 2
+# A tool that connects (docs/CONNECTOR.md) asks its question in the address, and the question goes through the sign-in
+# page once more. gunicorn's own limit of 4094 characters could cut one off. nginx passes on up to 8 KB as installed.
+limit_request_line = 8190
 
 # Only nginx on this machine may say that a request came over HTTPS (X-Forwarded-Proto). The portal's own
 # rate limits read the visitor's address from X-Forwarded-For through TRUST_PROXY and TRUSTED_PROXY_IPS,

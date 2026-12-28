@@ -183,10 +183,15 @@ def category_text(category, field="name"):
 
 
 def init_i18n(app):
+    from . import config
     from .routes.api_play import player_session_blocked, portal_local_path
 
     def interface_request():
         endpoint = request.endpoint or ""
+        if config.CLEAN_CONNECTOR_OPEN:
+            from .routes.connector import asked_by_a_program
+            if asked_by_a_program():
+                return False
         return (not player_session_blocked(request.path, endpoint)
                 and endpoint != "static" and not endpoint.startswith(("play_api.", "discovery.", "game_well."))
                 and endpoint not in {"terminal_integration.staging_identity", "public.profile_photo", "public.profile_cover", "public.health", "public.readiness"}

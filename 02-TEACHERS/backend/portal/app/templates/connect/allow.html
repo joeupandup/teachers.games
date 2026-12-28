@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ rt('Connect a tool') }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='revival/connected-tools.css') }}">{% endblock %}
+{% block content %}
+<section class="panel tool-ask" aria-labelledby="tool-ask-title">
+  <div class="tool-marks" aria-hidden="true">
+    {% if logo %}<img src="{{ url_for('static', filename='revival/assets/tool-logos/' ~ logo ~ '.png') }}" width="60" height="60" alt="">{% else %}<span class="tool-unknown">?</span>{% endif %}
+    <svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+    <img src="{{ url_for('static', filename='revival/assets/teachers-games-book.svg') }}" width="60" height="60" alt="">
+  </div>
+  <h1 id="tool-ask-title">{% if maker.known %}{{ rt('{tool} wants to post games for you', tool=maker.name) }}{% else %}{{ rt('A tool that calls itself “{tool}” wants to post games for you', tool=maker.name) }}{% endif %}</h1>
+  <p class="tool-who">{{ rt('You are signed in as {name}.', name=current_user.display_name or current_user.username) }}{% if maker.known %}{{ sentence_gap() }}{{ rt('Allow it only if you started this yourself just now.') }}{% endif %}</p>
+  {% if error %}<p class="flash error" role="alert">{{ error }}</p>{% endif %}
+  {% if maker.local %}
+  <p class="flash warn">{{ rt('This is a program on your own computer. Allow it only if you started it yourself just now.') }}</p>
+  {% elif not maker.known %}
+  <p class="flash warn">{{ rt('We do not know this tool. Allow it only if you started this yourself just now and trust it.') }}</p>
+  {% endif %}
+  <div class="tool-can">
+    <div>
+      <h2>{{ rt('It can') }}</h2>
+      <ul>
+        <li>{{ rt('post games here in your name') }}</li>
+        <li>{{ rt('send a new version of your own games; the older ones are kept') }}</li>
+        <li>{{ rt('see the list of your games, also your drafts') }}</li>
+      </ul>
+    </div>
+    <div class="tool-never">
+      <h2>{{ rt('It can never') }}</h2>
+      <ul>
+        <li>{{ rt('delete or rename a game') }}</li>
+        <li>{{ rt('see your password or your email address') }}</li>
+        <li>{{ rt('change your account or the games of other teachers') }}</li>
+      </ul>
+    </div>
+  </div>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <fieldset>
+      <legend>{{ rt('What happens with the games it sends?') }}</legend>
+      <label class="tool-choice"><input type="radio" name="games" value="online" required{% if chosen == 'online' %} checked{% endif %}>
+        <span><b>{{ rt('Put them online at once') }}</b> {{ rt('They are my own games, or I may share them. Others may copy and change them when they name me (CC BY 4.0).') }}</span></label>
+      <label class="tool-choice"><input type="radio" name="games" value="drafts" required{% if chosen == 'drafts' %} checked{% endif %}>
+        <span><b>{{ rt('Keep them as drafts') }}</b> {{ rt('I look at every game first and publish it myself.') }}</span></label>
+    </fieldset>
+    {% if not maker.known %}
+    <label class="tool-choice"><input type="checkbox" name="mine" value="1" required>
+      <span>{{ rt('I started this myself just now, and I trust this tool.') }}</span></label>
+    {% endif %}
+    <p class="tool-back">{{ rt('After this you go back to this address:') }} <b>{{ maker.host }}</b></p>
+    <div class="tool-answer">
+      <button class="btn btn-primary btn-lg" type="submit" name="answer" value="allow">{{ rt('Allow') }}</button>
+      <button class="btn btn-outline btn-lg" type="submit" name="answer" value="no" formnovalidate>{{ rt('Not now') }}</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

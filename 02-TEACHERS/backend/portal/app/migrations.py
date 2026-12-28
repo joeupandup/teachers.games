@@ -967,6 +967,51 @@ def _m029_game_rooms(db):
 ROOM_TABLES = ("game_rooms",)
 
 
+def _m030_connector(db):
+    """The tools that may post games for a teacher (version 3.5.4, 28 Dec 2026).
+
+    Purely additive: two new, empty tables. A grant is one tool that one teacher allowed, with the teacher's
+    auth_version of that moment: a changed password ends it. Its tokens are kept as SHA-256 only. Like migration 20
+    they use no foreign keys. services/connections.py is the only code that reads or writes them;
+    scripts/rollback_connector_tables.py reverses this migration by dropping exactly these tables and ledger row 30.
+    """
+    mysql = _dialect(db) == "mysql"
+    pk = "BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT" if mysql else "INTEGER PRIMARY KEY AUTOINCREMENT"
+    ident = "BIGINT UNSIGNED" if mysql else "INTEGER"
+    at = "VARCHAR(40)" if mysql else "TEXT"
+    tail = " ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci" if mysql else ""
+    db.execute(f"""CREATE TABLE IF NOT EXISTS connector_grants (
+        id {pk},
+        user_id {ident} NOT NULL,
+        client_sha256 CHAR(64) NOT NULL,
+        tool VARCHAR(80) NOT NULL,
+        returns_to VARCHAR(255) NOT NULL,
+        may_publish {"TINYINT" if mysql else "INTEGER"} NOT NULL DEFAULT 0,
+        resource VARCHAR(255) NOT NULL,
+        auth_version INTEGER NOT NULL,
+        created_at {at} NOT NULL,
+        used_at {at} NULL,
+        ended_at {at} NULL,
+        ended_why VARCHAR(20) NULL
+    ){tail}""")
+    _ensure_index(db, "connector_grants", "idx_connector_grants_user", "user_id,id")
+    db.execute(f"""CREATE TABLE IF NOT EXISTS connector_tokens (
+        token_sha256 CHAR(64) NOT NULL PRIMARY KEY,
+        grant_id {ident} NOT NULL,
+        kind VARCHAR(8) NOT NULL,
+        challenge VARCHAR(64) NULL,
+        redirect_uri TEXT NULL,
+        expires_at {at} NOT NULL,
+        used_at {at} NULL
+    ){tail}""")
+    _ensure_index(db, "connector_tokens", "idx_connector_tokens_grant", "grant_id,kind")
+    _ensure_index(db, "connector_tokens", "idx_connector_tokens_expiry", "expires_at")
+
+
+# Reversal contract for migration 30, used by scripts/rollback_connector_tables.py.
+CONNECTOR_TABLES = ("connector_grants", "connector_tokens")
+
+
 MIGRATIONS = [
     (1, "users_auth_version", _m001_auth_version),
     (2, "licence_default_flag", _m002_licence_default_flag),
@@ -997,6 +1042,7 @@ MIGRATIONS = [
     (27, "lesson_voice", _m027_lesson_voice),
     (28, "copyright", _m028_copyright),
     (29, "game_rooms", _m029_game_rooms),
+    (30, "connector", _m030_connector),
 ]
 
 

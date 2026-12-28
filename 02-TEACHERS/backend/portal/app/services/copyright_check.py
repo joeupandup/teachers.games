@@ -365,11 +365,17 @@ def _level(findings):
             else "quiet" if findings else "clear")
 
 
+def holds(level):
+    """Does an open check of this level keep the game off the website until staff look?"""
+    return level == "held" or (level == "quiet" and config.HOLD_FLAGGED_GAMES)
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # The copyright check (D94). It reads one stored version and the game's own words, and sorts what it finds:
 #   sure signs  -> the game is held until staff look ("held");
-#   maybe signs -> the game is live by its link and on its teacher's page, but out of search and the home page
-#                  until staff look ("quiet");
+#   maybe signs -> "quiet": held as well since 28 Dec 2026 (the owner: a game on hold is nowhere on the website).
+#                  With HOLD_FLAGGED_GAMES=0 it plays from its link and stands on its teacher's page, but stays out
+#                  of search and the home page until staff look;
 #   nothing     -> "clear".
 # It flags for a person to check; it does not decide what is copied. Link-only games (the address of a game on
 # another site) cannot be read, so only their title and description are checked.
@@ -1229,7 +1235,7 @@ def _decision_covers(db, game_id, version_number, findings):
 
 def status_for(level, wanted):
     """What a teacher's wanted status becomes: a held game waits for staff instead of going live."""
-    return "pending_review" if level == "held" and wanted == "published" else wanted
+    return "pending_review" if holds(level) and wanted == "published" else wanted
 
 
 def hold(db, game_id):
@@ -1254,7 +1260,7 @@ def let_through(db, game, actor_id, check_id=None):
     if not execute(db, """UPDATE copyright_checks SET state='cleared', decided_by=?, decided_at=?
                           WHERE id=? AND state='open'""", (actor_id, now, check["id"])).rowcount:
         return False
-    if check["level"] == "held" and check["wanted_status"] == "published" and game["status"] == "pending_review":
+    if holds(check["level"]) and check["wanted_status"] == "published" and game["status"] == "pending_review":
         set_status(db, game["id"], game["owner_id"], "published", now)
     return True
 
@@ -1262,7 +1268,7 @@ def let_through(db, game, actor_id, check_id=None):
 def held_for_publishing(db, game_id):
     """True while the game waits only because the check held what its teacher asked to publish."""
     check = open_check(db, game_id)
-    return bool(check and check["level"] == "held" and check["wanted_status"] == "published")
+    return bool(check and holds(check["level"]) and check["wanted_status"] == "published")
 
 
 def release(db, game_id, owner_id):
@@ -1293,6 +1299,9 @@ def notice(db, game_id):
     check = open_check(db, game_id)
     if not check:
         return None
-    return {"state": "held" if check["level"] == "held" else "quiet", "level": check["level"],
-            "findings": read_findings(check["findings"]), "date": check["created_at"][:10],
+    findings = read_findings(check["findings"])
+    # Only a clock note: nobody found anything, the second look just has to finish reading.
+    reading = bool(findings) and all(item["sign"] == "unreadable" and item.get("timeout") is True for item in findings)
+    state = "held" if check["level"] == "held" else "quiet" if not holds("quiet") else "reading" if reading else "waiting"
+    return {"state": state, "level": check["level"], "findings": findings, "date": check["created_at"][:10],
             "note": check["teacher_note"], "note_date": (check["teacher_note_at"] or "")[:10]}

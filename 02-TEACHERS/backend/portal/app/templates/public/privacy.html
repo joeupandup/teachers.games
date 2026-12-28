@@ -19,6 +19,11 @@
   <h2>{{ rt('Merits and comments') }}</h2>
   <p>{{ rt("A visitor's merit is stored with a keyed hash of a random cookie; a signed-in teacher's merit is stored with their account. No IP address, name or browser fingerprint is stored with a merit. The same browser or account can take back its merit. Comments come from signed-in teacher accounts, show the teacher's display name and username, and are checked before they appear; links and contact details are refused. Reports on comments are counted with keyed hashes, not IP addresses. Authors can delete their own comments, and moderators can hide comments or merits.") }}</p>
 
+  {% if connector_open %}
+  <h2>{{ rt('Connected tools') }}</h2>
+  <p>{{ rt("A teacher can allow a tool, for example Claude or ChatGPT, to post games in their name. For each connection we store the tool's name and web address, what the teacher allowed, and when it was connected, last used and ended. Its keys are stored only as one-way hashes. The tool gets the teacher's display name and the list of their games, drafts included, but no password and no email address. What it does with them follows its own privacy policy. Teachers can disconnect a tool at any time under “Connected tools” in their account menu.") }}</p>
+  {% endif %}
+
   <h2>{{ t('legal.privacy.hosting.heading') }}</h2>
   <p>{{ t('legal.privacy.hosting.body') }}</p>
 

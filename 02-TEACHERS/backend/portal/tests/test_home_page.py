@@ -188,7 +188,8 @@ class SpinTests(unittest.TestCase):
 
     def test_a_fragment_link_never_redraws_the_page(self):
         # Skip to content (#main) used to draw the page again, losing the class's Spin pick.
-        self.assertIn("window.addEventListener('popstate',()=>{if(location.pathname+location.search!==renderedAt)render();});", APP_JS)
+        # A game that lies over the page has its own address (3.5.3). Going on to it draws nothing either.
+        self.assertIn("window.addEventListener('popstate',()=>{if(!history.state?.cbgPlay&&location.pathname+location.search!==renderedAt)render();});", APP_JS)
         self.assertIn("renderedAt=location.pathname+location.search;", function_source("render"))
         self.assertLess(APP_JS.index("let renderedAt='';"), APP_JS.index("(async()=>{try{await refreshState();"),
                         "set up before the first page is drawn")
@@ -240,7 +241,7 @@ class HomeMarkupTests(unittest.TestCase):
         self.assertIn("games.slice(0,6).map(", tiles)
         self.assertIn('<ol class="pop-grid" data-fit-rows="3"', tiles)
         for part in ('<div class="pop-shot">', "gameCover(g,'pop-cover'", '<span class="pop-rank" aria-hidden="true">${n+1}</span>',
-                     "playButton(g,'pop-play')", '<div class="pop-text"><a data-nav class="pop-title"',
+                     "playButton(g,'pop-play')", '<div class="pop-text"><a class="pop-title" ${press}>',
                      '<p class="pop-about">${esc(g.summary)}</p>', '<small class="pop-starts">'):
             self.assertIn(part, tiles)
         self.assertIn("""href="${esc(url('games',{sort:'popular'})+'#popular-title')}">${T('Top 10 · last 7 days')}""", tiles)
@@ -276,9 +277,9 @@ class HomeMarkupTests(unittest.TestCase):
     def test_the_sheet_asks_for_full_screen_before_loading_and_cleans_up(self):
         quick = function_source("quickPlay")
         self.assertLess(quick.index("requestFullscreen"), quick.index("await api('game/'"))
-        # The game's details come first: a game on its creator's site never has its play page opened here.
-        self.assertLess(quick.index("if(game.external){closeQuickPlay();location.assign(url('game'"), quick.index("/play?lang="))
-        self.assertIn("frame.sandbox=gameBox(source)", quick)
+        # The game's details come first: a game that only plays on its creator's site never has its play page opened here.
+        self.assertLess(quick.index("if(playsElsewhere(game)){closeQuickPlay();location.assign("), quick.index("/play?lang="))
+        self.assertIn("const frame=gameFrame(source,game.title);", quick)
         self.assertIn("if(!sheet.isConnected)return;closeQuickPlay();", quick)
         close = function_source("closeQuickPlay")
         self.assertIn("document.exitFullscreen()", close)
@@ -310,8 +311,11 @@ class GameBoxTests(unittest.TestCase):
         lines = [line for line in APP_JS.splitlines() if line.startswith(("const HOSTED_BOX=", "const gameBox="))]
         self.assertEqual(len(lines), 2)
         self.assertEqual(self.choose(lines, "gameBox(source)"), expected)
-        self.assertEqual(APP_JS.count("frame.sandbox=gameBox(source);"), 2, "quick play and the game page")
-        self.assertEqual(APP_JS.count("frame.sandbox="), 2)
+        # One function makes the frame for quick play and for the game page (3.5.3). Only a page of ours that holds a game
+        # of another website in its own closed frame (/games/<slug>/inside) comes without a box.
+        self.assertEqual(APP_JS.count("if(!inside)frame.sandbox=gameBox(source);"), 1)
+        self.assertEqual(APP_JS.count("frame.sandbox="), 1)
+        self.assertEqual(APP_JS.count("const frame=gameFrame(source,game.title);"), 2, "quick play and the game page")
         for name in ("carousel.js", "lessons.js"):
             with self.subTest(script=name):
                 source = (PORTAL / "app/static/revival" / name).read_text(encoding="utf-8")

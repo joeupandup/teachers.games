@@ -77,6 +77,8 @@ def with_card_stars(db, rows, *, laurels=False):
             data.update(facts[row["id"]])
         if row["id"] in external and row["id"] not in locked:
             data["external"] = True
+            if external[row["id"]]:
+                data["inside"] = True
         if row["slug"] in in_well:
             data["in_well"] = True
         if row["status"] == "published" and row["owner_id"] in pairs:
@@ -203,6 +205,19 @@ def read_model(resource, *, public_only=False):
     if resource == "school-it":
         from ..services.classroom_setup import school_it
         return jsonify(school_it())
+    if resource == "link":
+        # The publish form asks while a teacher pastes a link. The address is compared with the services we know; it
+        # is never opened.
+        if public_only or not config.CLEAN_INSTANCE:
+            abort(404)
+        if not g.user:
+            abort(401)
+        from ..services import link_services
+        from ..services.creations import public_creation_url
+        try:
+            return jsonify(link_services.describe(public_creation_url(request.args.get("url"))))
+        except ValueError as problem:
+            return jsonify(known=False, problem=str(problem))
     # D87: on Teachers.games the Lessons (Knowledge Chips) and the Game Party belong to ClassboardGames.com.
     # Their data is closed with their pages unless the install opens them.
     if not config.CLEAN_LESSONS_OPEN and (resource in {"cartridge-games", "my-lessons", "my-cartridges"}
@@ -276,7 +291,7 @@ def read_model(resource, *, public_only=False):
             result = catalogue.browse(db, filters, 1, page_size=5)
             games = with_card_stars(db, result["games"])
         keep = ("creation_type", "classroom_mode", "duration_minutes", "students", "slug", "title", "username", "display_name", "language_focus", "thumbnail", "stars", "external",
-                "members_only")
+                "inside", "members_only")
         # Board codes (7 Nov 2026): a game's four characters typed into the board's search come first, as their
         # own suggestion. Never a jump: an ordinary four-letter word passes the check letter about once in 31.
         with get_db() as db:
@@ -752,6 +767,7 @@ def page_response(legacy_content=None, *, profile_username=None, short_profile_s
         if not g.user:
             return redirect(url_for("auth.login", next=request.path))
         robots = "noindex,nofollow"
+    from ..services import link_services
     from ..services.make_game import guide
     from ..services.classroom_setup import school_it
     classroom_setup = school_it() if view == "school-it" else None
@@ -764,6 +780,7 @@ def page_response(legacy_content=None, *, profile_username=None, short_profile_s
         page_description=description, canonical=canonical, robots=robots,
         game=game, recipe=recipe, profile=profile, curriculum=curriculum, lesson=lesson, legacy_content=legacy_content, make_game_guide=make_game_guide,
         classroom_setup=classroom_setup,
+        link_services=link_services.names() if config.CLEAN_INSTANCE and view == "publish" else None,
         make_game_json=json.dumps(make_game_guide, ensure_ascii=False) if make_game_guide else None,
         cartridge_prompts_json=_cartridge_prompts_json() if view == "make-lesson" else None,
         short_profile_surface=short_profile_surface, public_profile_url=public_profile_url,

@@ -362,12 +362,14 @@ def _approve_link(game_id):
         if not game:
             abort(404)
         if (not _same_upload(game) or game["status"] not in ("pending_review", "published")
-                or copyright_check.active_ban(db, game_id) or not link_review.needs_review(db, game_id)
-                or (game["status"] == "pending_review" and not game["ownership_attested"])):
+                or copyright_check.active_ban(db, game_id)
+                or (game["status"] == "published" and not link_review.needs_review(db, game_id))
+                # A game that was public before links were reviewed was accepted under the rules of its day.
+                or (game["status"] == "pending_review" and not (game["ownership_attested"] or game["published_at"]))):
             flash(mt("This upload has changed. Refresh and try again."), "error")
             return redirect(back)
         copyright = copyright_check.open_check(db, game_id)
-        if copyright and copyright["level"] == "held":
+        if copyright and copyright_check.holds(copyright["level"]):
             flash(lt("Resolve the copyright hold first."), "error")
             return redirect(back)
         if not link_review.approve(db, game_id):

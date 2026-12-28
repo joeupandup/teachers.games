@@ -4,12 +4,12 @@
 {% block title %}{{ rt('Copyright checks') }}{% endblock %}
 {% block content %}
 <div class="section-head"><h1>{{ rt('Copyright checks') }}</h1><a href="{{ url_for('admin.home') }}">{{ t('admin.homeLink') }}</a></div>
-<p class="lede">{{ rt('Games the copyright check flagged. Held games wait here before anyone can see them; the others are live by their link but kept out of search and the home page until you decide.') }}</p>
+<p class="lede">{{ rt('Games the copyright check flagged. Nobody else can see them until you decide.' if hold_flagged_games else 'Games the copyright check flagged. Held games wait here before anyone can see them; the others are live by their link but kept out of search and the home page until you decide.') }}</p>
 {% if not checks %}<div class="panel"><p>{{ rt('Nothing is waiting.') }}</p></div>{% endif %}
 {% for c in checks %}
 <article class="panel copyright-check copyright-check-{{ c.level }}">
   <div class="copyright-check-head">
-    <span class="tag copyright-tag copyright-tag-{{ 'held' if c.level == 'held' else 'quiet' }}">{{ rt('Held') if c.level == 'held' else rt('Live, kept quiet') }}</span>
+    <span class="tag copyright-tag copyright-tag-{{ 'held' if c.game_status != 'published' else 'quiet' }}">{{ rt('Held') if c.game_status != 'published' else rt('Live, kept quiet') }}</span>
     <h2><a href="{{ url_for('public.game_detail', slug=c.slug) }}">{{ c.title }}</a></h2>
     <span class="small">@{{ c.username }} · {{ c.created_at[:10] }}{% if c.strikes %} · <strong>{{ rt('Removed games of this teacher: {count}', count=c.strikes) }}</strong>{% endif %}</span>
   </div>

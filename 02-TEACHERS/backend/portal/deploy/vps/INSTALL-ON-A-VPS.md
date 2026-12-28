@@ -333,6 +333,8 @@ game shows its picture within a few minutes.
   plain `/games/<slug>` path, keeps the list that was in place beside it, asks nginx before it reloads, and then
   asks nginx itself until a listed link forwards. A listed `/g/<code>` answers 302 to its game's page; any other
   goes to the site as before. To go back, the step prints the one line that restores the previous list.
+- **The Game Well's own address, gamewell.teachers.games.** It does not forward: the same app serves the Game Well
+  there. It has a certificate and an nginx file of its own, and one setting: `GAME-WELL-ADDRESS.md`.
 
 The tools of the move itself are described in `scripts/evacuation/README.md`.
 

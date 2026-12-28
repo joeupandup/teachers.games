@@ -12,6 +12,9 @@
   {% include 'revival/_brand_head.html' %}
   <link rel="stylesheet" href="{{ url_for('static', filename='css/portal.css') }}">
   <script src="{{ url_for('static',filename='revival/boot.js') }}"></script>
+  {% if clean_instance and request.blueprint not in ['dashboard', 'admin'] %}
+  <script src="{{ url_for('static',filename='js/no-menu.js') }}"></script>
+  {% endif %}
   <link rel="stylesheet" href="{{ url_for('static',filename='revival/assets/fonts/fonts.css') }}">
   <link rel="stylesheet" href="{{ url_for('static',filename='revival/styles.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='revival/teachers-look.css') }}">
@@ -44,7 +47,7 @@
   </main>
 
   {% include 'revival/_native_footer.html' %}
-  <div id="cbg-config" hidden data-clean-instance="{{ 1 if clean_instance else 0 }}" data-signup="{{ 'closed' if signup_closed else 'open' }}" data-lessons="{{ 1 if lessons_open else 0 }}" data-lesson-library="{{ 1 if lesson_library_open else 0 }}" data-game-party="{{ 1 if game_party_open else 0 }}" data-native-header="1" data-base="{{ BASE_PATH }}" data-portal="{{ PUBLIC_BASE_URL }}" data-language="{{ locale }}"></div>
+  <div id="cbg-config" hidden data-clean-instance="{{ 1 if clean_instance else 0 }}" data-signup="{{ 'closed' if signup_closed else 'open' }}" data-lessons="{{ 1 if lessons_open else 0 }}" data-lesson-library="{{ 1 if lesson_library_open else 0 }}" data-game-party="{{ 1 if game_party_open else 0 }}"{% if connector_open %} data-connector="1"{% endif %} data-native-header="1" data-base="{{ BASE_PATH }}" data-portal="{{ PUBLIC_BASE_URL }}" data-language="{{ locale }}"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="{{ url_for('static',filename='revival/native.js') }}"></script>
   <script src="{{ url_for('static',filename='revival/i18n.js') }}" defer></script>

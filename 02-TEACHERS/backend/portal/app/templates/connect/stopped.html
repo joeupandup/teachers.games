@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ rt('Connect a tool') }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='revival/connected-tools.css') }}">{% endblock %}
+{% block content %}
+<section class="panel tool-ask" aria-labelledby="tool-ask-title">
+  <h1 id="tool-ask-title">{{ rt('The tool is not connected yet') }}</h1>
+  <p>{{ rt('Go back to your tool and connect it once more. This page works for half an hour each time.') }}</p>
+  {% if problem %}
+  <p class="hint">{{ rt('For the people who make the tool:') }} <span lang="en">{{ problem.error }}: {{ problem.description }}</span></p>
+  {% endif %}
+  <div class="tool-answer">
+    {% if back %}<a class="btn btn-outline" href="{{ back }}" rel="noreferrer">{{ rt('Go back to {host}', host=host) }}</a>{% endif %}
+    {% if current_user %}<a class="btn btn-primary" href="{{ url_for('dashboard.connected_tools', lang=locale) }}">{{ rt('Connected tools') }}</a>{% endif %}
+  </div>
+</section>
+{% endblock %}

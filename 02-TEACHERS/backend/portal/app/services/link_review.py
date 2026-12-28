@@ -4,50 +4,23 @@ A provider label is for display only. Only a published-project address or an
 explicit decision on this immutable version permits automatic publication.
 """
 import hashlib
-import re
 from urllib.parse import urlsplit
 
 from .. import config
 from ..db import execute, fetchall, fetchone
+from . import link_services
 from .creations import EXTERNAL_RUNTIMES, public_creation_url
 from .security import iso
 
-# One deployment label, never an arbitrary suffix match or a provider homepage.
-PROJECT_SUFFIXES = frozenset({
-    "vercel.app", "lovable.app", "base44.app", "chatgpt.site",
-    "v0.app", "replit.app", "my.canva.site",
-})
-SHARED_PAGES = {
-    "chatgpt.com": r"/canvas/shared/[a-fA-F0-9]{32}",
-    "claude.ai": r"/public/artifacts/[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}",
-    "claude.site": r"/artifacts/[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}",
-    "gemini.google.com": r"/share/[a-zA-Z0-9_-]{8,64}",
-    "share.gemini.google": r"/[A-Za-z0-9_-]{12}",
-    "g.co": r"/gemini/share/[a-zA-Z0-9_-]{8,64}",
-    "www.canva.com": r"/design/[a-zA-Z0-9_-]{6,64}/[a-zA-Z0-9_-]{6,128}/view",
-}
 PREFIX = "external-link:"
 
 
 def published_project(url):
-    """Narrow shapes only. Encoded paths and arbitrary parameters wait for review."""
+    """True for the address of a finished game at a service we know (link_services.py). All others wait for review."""
     try:
-        parts = urlsplit(public_creation_url(url))
+        return link_services.published(public_creation_url(url)) is not None
     except ValueError:
         return False
-    if parts.fragment or (parts.query and not re.fullmatch(r"(?:lang|hl)=[a-zA-Z-]{2,12}", parts.query)):
-        return False
-    host = parts.hostname
-    if host in SHARED_PAGES:
-        return bool(re.fullmatch(SHARED_PAGES[host] + "/?", parts.path))
-    project, _, suffix = host.partition(".")
-    if (suffix not in PROJECT_SUFFIXES or project.startswith("xn--")
-            or project in {"www", "app", "admin", "api", "login", "docs", "support", "dashboard"}):
-        return False
-    # Deployment root or a direct, ordinary game route. Tracking paths,
-    # redirects, filenames and ambiguous paths can still be reviewed manually.
-    return bool(re.fullmatch(r"/(?:(?:play|game|games|quiz|app)(?:/[a-zA-Z0-9_-]{1,100}){0,3}/?|index\.html)?",
-                             parts.path))
 
 
 def _key(row):
@@ -116,12 +89,17 @@ def approve(db, game_id):
 
 
 def waiting(db):
-    """Unapproved publication requests first. Also surface live legacy links for staff to assess."""
+    """Links that wait for staff, in the order of the queue.
+
+    A link of an accepted service needs no review. When its game waits all the same (it was sent in before the
+    service was accepted, or this site publishes only after review), it is listed too, so nothing gets stuck.
+    """
     if not config.CLEAN_INSTANCE:
         return {}
     rows = fetchall(db, """SELECT v.id,v.game_id,v.version_number,v.runtime_type,v.external_url,
                     g.public_id,g.owner_id,g.title,g.status,g.status_serial,g.current_version,
-                    g.updated_at,u.username
+                    g.updated_at,g.published_at,u.username,
+                    EXISTS(SELECT 1 FROM copyright_checks c WHERE c.game_id=g.id AND c.state='open') AS flagged
                 FROM games g JOIN game_versions v ON g.id=v.game_id AND g.current_version=v.version_number
                 JOIN users u ON u.id=g.owner_id
                 WHERE g.status IN ('pending_review','published')
@@ -133,7 +111,8 @@ def waiting(db):
         db, "SELECT state_key,value_bytes FROM publication_state WHERE state_key LIKE ?", (PREFIX + "%",))}
     pending = {}
     for row in rows:
-        if published_project(row["external_url"]) or decisions.get(_key(row)) == _identity(row):
+        if ((published_project(row["external_url"]) or decisions.get(_key(row)) == _identity(row))
+                and (row["status"] == "published" or row["flagged"])):
             continue
         try:
             host = urlsplit(public_creation_url(row["external_url"])).hostname

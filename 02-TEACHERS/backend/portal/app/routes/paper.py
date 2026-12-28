@@ -175,7 +175,7 @@ def _save(db, game, fields, licence, selected, publishing):
         item = fetchone(db, "SELECT * FROM games WHERE id=?", (item_id,))
         if publishing:
             level = copyright_check.check_version(db, item, number, wanted_status="published")
-            if level == "held":
+            if copyright_check.holds(level):
                 copyright_check.hold(db, item_id)
                 status = "pending_review"
         audit(db, owner, "paper.update" if game else "paper.create", "game", str(item_id),

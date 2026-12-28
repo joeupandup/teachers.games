@@ -2406,7 +2406,7 @@
     },
     "creator.ingest.external.platforms": {
       "kind": "text",
-      "value": "ChatGPT Sites, Claude Artifacts, Gemini Canvas, Canva Code, Lovable, Base44, Replit, v0 또는 자신의 웹사이트에서 공개 링크를 가져오세요."
+      "value": "Lovable, Base44, Bolt, Replit, Google AI Studio, YouWare, Websim, Netlify, Cloudflare, tiiny.host, GitHub Pages, EdgeOne Pages, Vercel, v0, ChatGPT Sites, Claude Artifacts, Gemini Canvas, Canva Code 또는 자신의 웹사이트에서 공개 링크를 가져오세요."
     },
     "creator.field.gameHtml": {
       "kind": "text",

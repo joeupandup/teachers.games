@@ -11,7 +11,7 @@ from . import config
 from .db import init_db, get_db, fetchone, execute, startup_db
 from .services.security import iso, parse_iso, utcnow
 from .services.csrf import ensure_csrf_token
-from .services import lesson_board
+from .services import lesson_board, well_address
 from .services.publication.control import portal_gate
 
 # Absolute WSGI ceiling remains the game-package envelope. Per-request limits
@@ -101,6 +101,10 @@ def _limit_request_body():
         request.max_form_parts = 20
         request.max_form_memory_size = 256 * 1024
         return
+    if request.blueprint == "connector":
+        from .routes.connector import limit_body
+        limit_body(request)
+        return
     if request.endpoint in {"lesson_records.create", "lesson_records.check", "lesson_records.save"}:
         request.max_content_length = 264 * 1024
         request.max_form_memory_size = 264 * 1024
@@ -159,7 +163,7 @@ def create_app():
 
     app.config["CLEAN_INSTANCE"] = config.CLEAN_INSTANCE
     if config.CLEAN_INSTANCE:
-        app.wsgi_app = config.clean_instance.only_origin(app.wsgi_app, config.PORTAL_ORIGIN)
+        app.wsgi_app = config.clean_instance.only_origin(app.wsgi_app, config.PORTAL_ORIGIN, config.GAME_WELL_ORIGIN)
         app.config["LESSON_BOARD_ORIGINS"] = ()
     if os.environ.get("CBG_PUBLICATION_SETTINGS"):
         from .services.publication.settings import keyring, paths, settings
@@ -184,6 +188,9 @@ def create_app():
             from .services.publication import register
 
             register.seed(app.extensions["publication_paths"], startup_connection)
+        from .services import on_hold
+
+        on_hold.settle(startup_connection)
 
     from .routes.public import bp as public_bp
     from .routes.discovery import bp as discovery_bp
@@ -200,10 +207,14 @@ def create_app():
 
     if config.CLEAN_INSTANCE:
         from .routes import identity
+    if config.CLEAN_CONNECTOR_OPEN:
+        from .routes import connected_tools, connector
 
     def stateless_public_resource(path):
         local = path[len(config.BASE_PATH):] if config.BASE_PATH and path.startswith(config.BASE_PATH + "/") else path
         if config.CLEAN_INSTANCE and identity.is_resource(local):
+            return True
+        if config.CLEAN_CONNECTOR_OPEN and connector.is_machine(local):
             return True
         return (local.startswith(("/static/", "/game-well/", "/avatars/", "/covers/", "/sitemaps/", "/api/library/", "/api/profile/", "/api/teacher-shares/"))
                 or local in {"/robots.txt", "/sitemap.xml"}
@@ -213,7 +224,8 @@ def create_app():
         """Keep Portal sessions entirely outside untrusted player requests."""
 
         def open_session(self, session_app, player_request):
-            if player_session_blocked(player_request.path) or stateless_public_resource(player_request.path):
+            if player_session_blocked(player_request.path) or (stateless_public_resource(player_request.path)
+                                                               and not well_address.is_door(player_request)):
                 return self.session_class()
             return super().open_session(session_app, player_request)
 
@@ -263,6 +275,9 @@ def create_app():
         from .services.bench_jobs import after_save
         app.after_request(after_save)
         paper.register_routes(app, prefix or "")
+        if config.CLEAN_CONNECTOR_OPEN:
+            connector.install(app, prefix)
+            connected_tools.register_routes(app, prefix or "")
     app.register_blueprint(dash_bp, url_prefix=prefix)
     from .routes import publication  # registers staff listing routes
     app.config["PUBLICATION_OWNER_ID"] = config.PUBLICATION_OWNER_ID
@@ -299,6 +314,7 @@ def create_app():
             "lessons_open": config.CLEAN_LESSONS_OPEN,
             "lesson_library_open": bool(app.config["LESSONS_ENABLED"]) and config.CLEAN_LESSON_LIBRARY_OPEN,
             "game_party_open": config.CLEAN_GAME_PARTY_OPEN,
+            "connector_open": config.CLEAN_CONNECTOR_OPEN,
             "current_user": getattr(g, "user", None),
             "now_year": utcnow().year,
             "publish_mode": config.PUBLISH_MODE,
@@ -307,6 +323,7 @@ def create_app():
             "portal_version": config.PORTAL_VERSION,
             "terminal_launch_enabled": config.TERMINAL_LAUNCH_ENABLED,
             "automatic_screenshots_enabled": config.AUTO_SCREENSHOTS_ENABLED,
+            "hold_flagged_games": config.HOLD_FLAGGED_GAMES,
             **config.GAME_PACKAGE_LIMIT.template_context(),
         }
 
@@ -331,7 +348,8 @@ def create_app():
         encoding = (request.headers.get("Content-Encoding") or "").strip().lower()
         if encoding and encoding != "identity":
             abort(415)
-        if stateless_public_resource(request.path):
+        door = well_address.is_door(request)
+        if stateless_public_resource(request.path) and not door:
             return
         # The public staging identity marker is deliberately stateless: no
         # session is read or created and therefore no Portal cookie is emitted.
@@ -350,7 +368,8 @@ def create_app():
         }:
             return
         # The Game Well asks who is signed in. A child in class has no account, and gets no session for this either.
-        if request.endpoint == "game_well_opens.signed_in_teacher" and not session.get("uid"):
+        # Nor does the old address of the Well give one, when it leads to the new one.
+        if (door or request.endpoint == "game_well_opens.signed_in_teacher") and not session.get("uid"):
             return
         ensure_csrf_token()
         if request.method in ("POST", "PUT", "PATCH", "DELETE"):
@@ -446,7 +465,7 @@ def create_app():
         # The Game Well shell and art are stateless, fingerprinted resources.
         # The blueprint also rechecks visibility on every cover revalidation.
         well_resource = (request.endpoint in {"game_well.resource", "game_well.home", "game_well.picture", "game_well.library"}
-                         and resp.status_code in (200, 206, 304))
+                         and resp.status_code in (200, 206, 304) and not well_address.is_door(request))
         identity_resource = (request.blueprint == "discovery.identity"
                              and resp.status_code in (200, 206, 304))
         if (not player_surface_kind(request.path) and request.endpoint != "static"
@@ -485,12 +504,17 @@ def create_app():
             )
         if 300 <= resp.status_code < 400:
             location = resp.headers.get("Location")
-            # Only the exact, reviewed destination attached by the Well can
-            # leave this origin. Keep the origin guard on all framework redirects.
-            approved_launch = (config.CLEAN_INSTANCE and request.endpoint == "game_well.external_launch"
+            # Only the exact, reviewed destination attached by the Well or by a press on a
+            # game can leave this origin. Keep the origin guard on all framework redirects.
+            approved_launch = (config.CLEAN_INSTANCE and request.endpoint in {"game_well.external_launch", "public.game_play"}
                                and resp.status_code == 302 and location and location.startswith("https://")
                                and location == getattr(resp, "well_destination", None))
-            if location and not approved_launch:
+            # The answer to a tool goes to the address it registered (routes/connected_tools.py).
+            approved_answer = (config.CLEAN_CONNECTOR_OPEN
+                               and request.endpoint in {"dashboard.connect_question", "dashboard.connect_allow"}
+                               and resp.status_code == 302 and location
+                               and location == getattr(resp, "connector_answer", None))
+            if location and not (approved_launch or approved_answer):
                 relative = _relative_on_origin_location(location)
                 if relative is None:
                     if "Location" in resp.headers:

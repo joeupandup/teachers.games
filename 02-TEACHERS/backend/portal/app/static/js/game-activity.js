@@ -20,5 +20,7 @@
   if(frame&&!frame.hasAttribute('src'))frame.src=frame.dataset.src;
   wrap.hidden=false;control.hidden=true;record();
  });
+ // The press that led here was the press on the game: it starts at once.
+ if(control&&new URLSearchParams(location.search).get('go')==='1')control.click();
  document.querySelectorAll('[data-external-start]').forEach(link=>link.addEventListener('click',record));
 })();

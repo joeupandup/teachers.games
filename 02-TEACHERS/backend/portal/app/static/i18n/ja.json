@@ -2406,7 +2406,7 @@
     },
     "creator.ingest.external.platforms": {
       "kind": "text",
-      "value": "ChatGPT Sites、Claude Artifacts、Gemini Canvas、Canva Code、Lovable、Base44、Replit、v0、または自分のウェブサイトの公開リンクを持ち込んでください。"
+      "value": "Lovable、Base44、Bolt、Replit、Google AI Studio、YouWare、Websim、Netlify、Cloudflare、tiiny.host、GitHub Pages、EdgeOne Pages、Vercel、v0、ChatGPT Sites、Claude Artifacts、Gemini Canvas、Canva Code、または自分のウェブサイトの公開リンクを持ち込んでください。"
     },
     "creator.field.gameHtml": {
       "kind": "text",

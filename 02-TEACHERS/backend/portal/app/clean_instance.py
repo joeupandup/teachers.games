@@ -3,11 +3,15 @@ import json
 import os
 from pathlib import Path
 import re
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 # The owner's master plan of 22 Nov 2026 (decision D87): the first deployment is teachersgames.org.
 # teachers.games is added here only on his word.
 ORIGIN = "https://teachersgames.org"
+# The Game Well's own address, on his word of 28 Dec 2026. The website stays at ORIGIN.
+WELL_ORIGIN = "https://gamewell.teachers.games"
+# Set in the environment of every request that came in at the Well's own address.
+AT_THE_WELL = "teachers.games.at_the_well"
 PROFILES = frozenset({"clean", "clean-local"})
 DATABASE_NAME = re.compile(r"[a-z][a-z0-9_]{0,42}_tg_clean\Z")
 MARKER = ".teachers-games-clean.json"
@@ -73,13 +77,61 @@ def check_database(db, expected):
         raise RuntimeError("The database identity does not match Teachers.games. The old portal database is refused.")
 
 
-def only_origin(wsgi, origin):
+# At its own address the Well stands at the root. These are its own files: the website keeps them under /game-well/.
+WELL_FILES = re.compile(r"/(?:(?:studio|reward)\.html|music\.js|portal-config\.json"
+                        r"|(?:assets|css|js|vendor|placeholders)/.+)?\Z")
+# The same three pages under their older names. Nobody needs two addresses for one page.
+WELL_PAGES = re.compile(r"/(?:game-well(?:/|/index\.html)?|index\.html|game-well/(studio\.html|reward\.html))\Z")
+# What its page asks the site for besides: the games in their frames, pictures, and the two questions of the Well.
+WELL_ASKS = re.compile(r"/(?:(?:game-well|api/game-well|play-frame|game-asset|static|avatars|share/well)/.+"
+                       r"|games/[A-Za-z0-9_-]{1,160}/inside|favicon\.(?:ico|svg)"
+                       r"|apple-touch-icon(?:-precomposed)?\.png|robots\.txt)\Z")
+
+
+def query_of(environ):
+    """The question part of an address, ready to be put behind another one: with its "?", or empty."""
+    query = quote(environ.get("QUERY_STRING", ""), safe="=&%+?/:@!$'()*,;~")
+    return "?" + query if query else ""
+
+
+def well_request(environ, website):
+    """A request at the Well's own address: its environment for the app, or the address to send the visitor to.
+
+    Only the Well answers here. Pages of the website, its sign-in among them, exist at the website's address alone.
+    """
+    path = environ.get("PATH_INFO", "") or "/"
+    ask = query_of(environ)
+    page = WELL_PAGES.fullmatch(path)
+    if page:
+        return None, "/" + (page[1] or "") + ask
+    if WELL_FILES.fullmatch(path):
+        return {**environ, "PATH_INFO": "/game-well" + path, AT_THE_WELL: True}, None
+    if WELL_ASKS.fullmatch(path):
+        return {**environ, AT_THE_WELL: True}, None
+    if environ.get("REQUEST_METHOD") in ("GET", "HEAD"):
+        return None, website + quote(path.encode("latin-1"), safe="/@:!$&'()*+,;=~") + ask
+    return None, None
+
+
+def only_origin(wsgi, origin, well=""):
     wanted = urlsplit(origin)
     host = wanted.netloc
     scheme = wanted.scheme
+    second = urlsplit(well)
     from werkzeug.wrappers import Response
 
     def serve(environ, start_response):
+        environ.pop(AT_THE_WELL, None)
+        if (well and environ.get("HTTP_HOST", "").lower() == second.netloc
+                and environ.get("wsgi.url_scheme") == second.scheme):
+            inside, away = well_request(environ, origin)
+            if inside:
+                return wsgi(inside, start_response)
+            answer = (Response(status=302, headers={"Location": away, "Cache-Control": "no-store",
+                                                    "Referrer-Policy": "no-referrer"}) if away
+                      else Response("This address serves the Game Well only.\n", status=404, content_type="text/plain"))
+            answer.autocorrect_location_header = False
+            return answer(environ, start_response)
         if (environ.get("HTTP_HOST", "").lower() != host or environ.get("wsgi.url_scheme") != scheme):
             return Response("This address does not serve Teachers.games.\n", status=400,
                             content_type="text/plain")(environ, start_response)

@@ -6,6 +6,7 @@ teacher uploads is ever imported, executed, or installed here.
 """
 from ..i18n import t
 from hashlib import sha256
+from html import escape
 import io
 import json
 import os
@@ -531,9 +532,19 @@ def _asset_base(slug, preview_handle=""):
     return value
 
 
+# No menu from a right click or a long press inside a game (the owner, 28 Dec 2026): the lines of the website's own
+# script, put in while the page is served. The stored game stays as its teacher made it.
+NO_MENU = "<script>" + re.sub(r"(?m)^\s*//.*\n", "", (
+    Path(__file__).resolve().parents[1] / "static/js/no-menu.js").read_text(encoding="utf-8")) + "</script>"
+
+
 def _force_player_base(html, base_href):
     """Make the player asset base the document's first effective asset base."""
-    return force_base(html, base_href)
+    page = force_base(html, base_href)
+    if not config.CLEAN_INSTANCE:
+        return page
+    base = '<base href="' + escape(base_href, quote=True) + '">'
+    return page.replace(base, base + NO_MENU, 1)
 
 
 def _game_document_csp(*, allow_remote_https=True, package="", local_blobs=False):

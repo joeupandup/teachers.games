@@ -8,6 +8,7 @@ from flask import current_app, Blueprint, render_template, request, abort, g, re
 from ..db import get_db, fetchall, fetchone, execute
 from ..services.auth_service import can_preview_game, login_required, audit
 from ..services.creations import external_runtime, CREATION_SECTIONS
+from ..services import link_services
 from ..services.profile_theme import read_theme, theme_style
 from ..services.rate_limit import check_rate_limit, client_ip
 from ..services import catalogue, ratings, game_activity, stars, members_only
@@ -266,11 +267,79 @@ def game_play(slug):
         # Star ratings need a play first; visitors carry it in the signed session.
         stars.mark_played(game["id"])
     external = external_runtime(version)
-    if external and external["url"] and external["type"] == "external_embed":
+    if (config.CLEAN_INSTANCE and external and external["url"] and not preview
+            and request.args.get("go") in (("out",) if external["inside"] else ("1", "out"))):
+        # Pressing a game opens it at once (the owner, 28 Dec 2026). The address is the game's own, stored and checked;
+        # nothing in this request can change where it leads. A game that plays inside our page starts there instead.
+        away = redirect(external["url"], 302)
+        away.well_destination = external["url"]  # the same mark as in the Game Well, read by security_headers
+        away.headers["Referrer-Policy"] = "no-referrer"
+        return stars.attach_visitor_cookie(away)
+    if external and external["url"] and external["type"] == "external_embed" and not config.CLEAN_INSTANCE:
         g.external_frame_origin = external["origin"]
     frame_url, frame_max_age = ("", 0) if external else player_frame(game)
     return stars.attach_visitor_cookie(make_response(render_template(
         "public/play.html", game=game, external=external, frame_url=frame_url, frame_max_age=frame_max_age)))
+
+
+def inside_page(title, url):
+    """A page of ours with nothing on it but the frame of one game on another website, for a frame of ours.
+
+    So the pages around it keep their own rule (frames from this website only), and the game can reach no address but
+    the one its teacher gave: a game that sends its frame on to another website shows nothing.
+    """
+    response = make_response(render_template("public/inside.html", title=title, url=url))
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'none'; style-src 'self'; frame-src https://" + urlsplit(url).hostname
+        + "; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; form-action 'none'")
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["X-Robots-Tag"] = "noindex, nofollow"
+    return response
+
+
+@bp.get("/games/<slug>/inside")
+def game_inside(slug):
+    """The game of another website that plays inside our page. Every rule of the play page counts here too."""
+    if not config.CLEAN_INSTANCE:
+        abort(404)
+    with get_db() as db:
+        game = fetchone(db, "SELECT * FROM games WHERE slug = ?", (slug,))
+        if not can_preview_game(g.user, game):
+            abort(404)
+        if game["status"] == "published" and not g.user and members_only.is_members_only(db, game["id"]):
+            abort(404)
+        version = _current_version(db, game)
+        if _link_pending(db, game, version):
+            abort(404)
+    external = external_runtime(version)
+    if not external or not external["url"] or not external["inside"]:
+        abort(404)
+    if request.headers.get("Sec-Fetch-Dest") == "document":
+        # Opened by itself, another website would stand under our address with nothing around it.
+        return redirect(url_for("public.game_detail", slug=game["slug"]), 302)
+    return inside_page(game["title"], external["url"])
+
+
+@bp.get("/dashboard/link-preview")
+@login_required
+def link_preview():
+    """In the publish form: the teacher sees how the game looks inside our page before it is sent in.
+
+    Only for a frame on our own page and only for the services we know, so that nobody can be sent a link of ours that
+    shows another website.
+    """
+    if (not config.CLEAN_INSTANCE or request.headers.get("Sec-Fetch-Dest") != "iframe"
+            or request.headers.get("Sec-Fetch-Site") != "same-origin"):
+        abort(404)
+    from ..services.creations import public_creation_url
+    try:
+        url = public_creation_url(request.args.get("url"))
+    except ValueError:
+        abort(404)
+    service = link_services.published(url)
+    if not service or not service.inside:
+        abort(404)
+    return inside_page(service.name, url)
 
 
 @bp.get("/games/<slug>/source")

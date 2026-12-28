@@ -349,7 +349,7 @@ body[data-classboard-native]{--text:var(--ink);--white:var(--ink);--faint:var(--
 :root[data-theme=light] [data-classboard-native] .badge-cyan,:root[data-theme=light] [data-classboard-native] .status-open{color:#006776}
 :root[data-theme=light] [data-classboard-native] .badge-violet{color:#64369c}
 :root[data-theme=light] [data-classboard-native] .status-published,:root[data-theme=light] [data-classboard-native] .status-active{color:#086b54}
-:root[data-theme=light] [data-classboard-native] .field-error,:root[data-theme=light] [data-classboard-native] .flash.error,:root[data-theme=light] [data-classboard-native] .error-list,:root[data-theme=light] [data-classboard-native] .btn-delete-entry,:root[data-theme=light] [data-classboard-native] .edit-delete-zone strong{color:#a32936}
+:root[data-theme=light] [data-classboard-native] .field-error,:root[data-theme=light] [data-classboard-native] .flash.error,:root[data-theme=light] [data-classboard-native] .error-list,:root[data-theme=light] [data-classboard-native] .btn-delete-entry,:root[data-theme=light] [data-classboard-native] .edit-delete-zone strong{color:#a32936}:root[data-theme=light] [data-classboard-native] .flash.warn{color:#74480a}
 [data-classboard-native] .avatar,[data-classboard-native] .avatar-choice img{border-radius:50%}
 
 /* The sign-in wordmark shares the header's colours in both appearances. */

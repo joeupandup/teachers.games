@@ -5,6 +5,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Lesson game</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='revival/lesson-wrapper.css') }}">
+  {% if clean_instance %}<script src="{{ url_for('static', filename='js/no-menu.js') }}"></script>{% endif %}
   <script defer src="{{ url_for('static', filename='revival/lesson-bridge.js') }}"></script>
   <script defer src="{{ url_for('static', filename='revival/lesson-wrapper.js') }}"></script>
 </head>

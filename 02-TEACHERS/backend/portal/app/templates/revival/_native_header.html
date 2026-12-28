@@ -108,6 +108,7 @@
         {% if lessons_open %}<a href="{{ url_for('revival.my_lessons', lang=locale) }}">{{ rt('My lessons') }}</a>{% endif %}
         <a href="{{ url_for('revival.lessons', lang=locale) }}">{{ rt('Build a playlist') }}</a>
         <a href="{{ url_for('dashboard.settings_profile') }}">{{ rt('Personalise my portfolio') }}</a>
+        {% if connector_open %}<a href="{{ url_for('dashboard.connected_tools', lang=locale) }}">{{ rt('Connected tools') }}</a>{% endif %}
         <a href="{{ url_for('dashboard.settings_security') }}">{{ rt('Account security') }}</a>
         {% else %}
         <a class="btn btn-blue header-menu-signin" href="{{ url_for('auth.login') }}">{{ rt('Sign in') }}</a>
